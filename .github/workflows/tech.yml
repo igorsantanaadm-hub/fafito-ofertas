@@ -33,8 +33,8 @@ jobs:
 
       - name: Salvar log de posts no repositório
         run: |
-          git config user.email "bot@canal-ofertas"
-          git config user.name "Canal Ofertas Bot"
-          git add channels/tech/posts_log.json
+          git config user.email "bot@fafito-ofertas"
+          git config user.name "Fafito Ofertas Bot"
+          [ -f channels/tech/posts_log.json ] && git add channels/tech/posts_log.json || true
           git diff --cached --quiet || git commit -m "log: posts tech $(date +%Y-%m-%d-%H%M)"
           git push

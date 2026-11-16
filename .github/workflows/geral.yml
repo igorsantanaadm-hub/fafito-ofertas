@@ -35,6 +35,6 @@ jobs:
         run: |
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
-          git add channels/geral/posts_log.json
+          [ -f channels/geral/posts_log.json ] && git add channels/geral/posts_log.json || true
           git diff --cached --quiet || git commit -m "log: posts geral $(date +%Y-%m-%d-%H%M)"
           git push
