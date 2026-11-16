@@ -7,6 +7,7 @@ Uso:
     python src/main.py geral         # reposta os melhores dos filiais
 """
 
+import os
 import sys
 import json
 import yaml
@@ -16,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from shopee_fetch import fetch_products, fetch_products_mock
+from ml_fetch import buscar_produtos_ml
 from curator import selecionar_top
 from publisher import formatar_mensagem, postar
 
@@ -47,7 +49,13 @@ def run(canal: str, mock: bool = False):
     if mock:
         produtos = fetch_products_mock(cfg["shopee_category_id"])
     else:
-        produtos = fetch_products(cfg["shopee_category_id"])
+        # Tenta Shopee primeiro; se não tiver credenciais, usa Mercado Livre
+        shopee_id = os.getenv("SHOPEE_APP_ID", "")
+        if shopee_id:
+            produtos = fetch_products(cfg["shopee_category_id"])
+        else:
+            print(f"[{cfg['channel_name']}] Shopee sem credenciais — usando Mercado Livre")
+            produtos = buscar_produtos_ml(canal)
 
     # Filtra ja postados
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids]
