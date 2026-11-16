@@ -4,46 +4,59 @@ def calcular_score(p: dict) -> int:
     - Desconto (40 pts)
     - Avaliacao (25 pts)
     - Volume de vendas (20 pts)
-    - Frete gratis (15 pts)
-    """
-    score = 0
+    - Frete gratis (10 pts)
 
-    desc = p.get("priceDiscountRate", 0) * 100
+    Quando a fonte nao informa um criterio (valor None, ex.: Lomadee nao
+    informa avaliacao, vendas nem frete), ele sai da conta e a nota e
+    recalculada sobre os pontos que sobraram, mantendo a escala 0-100.
+    (Os criterios somam 95; a nota final e sempre convertida para 0-100.)
+    """
+    pontos = 0
+    possivel = 40
+
+    desc = (p.get("priceDiscountRate") or 0) * 100
     if desc >= 50:
-        score += 40
+        pontos += 40
     elif desc >= 40:
-        score += 32
+        pontos += 32
     elif desc >= 30:
-        score += 24
+        pontos += 24
     elif desc >= 20:
-        score += 16
+        pontos += 16
     else:
-        score += 8
+        pontos += 8
 
     rating = p.get("ratingStar", 0)
-    if rating >= 4.8:
-        score += 25
-    elif rating >= 4.5:
-        score += 20
-    elif rating >= 4.0:
-        score += 15
-    else:
-        score += 5
+    if rating is not None:
+        possivel += 25
+        if rating >= 4.8:
+            pontos += 25
+        elif rating >= 4.5:
+            pontos += 20
+        elif rating >= 4.0:
+            pontos += 15
+        else:
+            pontos += 5
 
     vendas = p.get("sales", 0)
-    if vendas >= 10000:
-        score += 20
-    elif vendas >= 1000:
-        score += 15
-    elif vendas >= 100:
-        score += 10
-    else:
-        score += 5
+    if vendas is not None:
+        possivel += 20
+        if vendas >= 10000:
+            pontos += 20
+        elif vendas >= 1000:
+            pontos += 15
+        elif vendas >= 100:
+            pontos += 10
+        else:
+            pontos += 5
 
-    if p.get("freeShipping"):
-        score += 15
+    frete = p.get("freeShipping", False)
+    if frete is not None:
+        possivel += 10
+        if frete:
+            pontos += 10
 
-    return score
+    return round(pontos * 100 / possivel)
 
 
 def selecionar_top(produtos: list, min_score: int, top_n: int) -> list:

@@ -19,18 +19,19 @@ def formatar_mensagem(p: dict) -> str:
     desconto = int(p.get("priceDiscountRate", 0) * 100)
     preco_original = preco / (1 - p["priceDiscountRate"]) if p.get("priceDiscountRate") else preco
     frete = "Frete grátis ✅" if p.get("freeShipping") else "Ver frete"
-    rating = p.get("ratingStar", 0)
-    link = p.get("offerLink", p.get("productLink", ""))
+    rating = p.get("ratingStar")
+    link = p.get("offerLink") or p.get("productLink", "")
 
     preco_str = _esc(f"R$ {preco:.2f}")
     original_str = _esc(f"R$ {preco_original:.2f}")
-    rating_str = _esc(str(rating))
+    # Só mostra a nota quando a fonte informa (a Lomadee não informa)
+    info = frete if rating is None else f"{frete} \\| ⭐ {_esc(str(rating))}/5"
 
     return (
         f"🔥 *{nome}*\n\n"
         f"De: ~{original_str}~\n"
         f"Por: *{preco_str}* \\({desconto}% OFF\\)\n\n"
-        f"{frete} \\| ⭐ {rating_str}/5\n\n"
+        f"{info}\n\n"
         f"[COMPRAR AGORA]({link})\n\n"
         f"\\#tech \\#gadgets \\#oferta"
     )

@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
-from lomadee_fetch import buscar_produtos_lomadee
+from lomadee_fetch import buscar_produtos_lomadee, gerar_link_afiliado
 from curator import selecionar_top
 from publisher import formatar_mensagem, postar
 
@@ -55,8 +55,10 @@ def run(canal: str, mock: bool = False):
         if shopee_id:
             produtos = fetch_products(cfg["shopee_category_id"])
         else:
-            print(f"[{cfg['channel_name']}] Shopee sem credenciais — buscando ML + Lomadee")
-            produtos_ml = buscar_produtos_ml(canal)
+            print(f"[{cfg['channel_name']}] Shopee sem credenciais — buscando Lomadee")
+            # Mercado Livre desligado: a busca pública da API passou a responder 403.
+            # Para religar, defina a variável de ambiente ML_ENABLED=1.
+            produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
             produtos_lmd = buscar_produtos_lomadee(canal)
             produtos = produtos_ml + produtos_lmd
             print(f"[{cfg['channel_name']}] ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
@@ -65,17 +67,30 @@ def run(canal: str, mock: bool = False):
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids]
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
 
-    selecionados = selecionar_top(
+    # Pega candidatos de sobra: produto da Lomadee pode ficar sem link de afiliado
+    candidatos = selecionar_top(
         produtos,
         min_score=cfg["min_score"],
-        top_n=cfg["max_posts_per_run"],
+        top_n=cfg["max_posts_per_run"] * 3,
     )
 
-    if not selecionados:
+    if not candidatos:
         print(f"[{cfg['channel_name']}] Nenhum produto atingiu o score minimo ({cfg['min_score']})")
         return
 
-    for p in selecionados:
+    selecionados = []
+    for p in candidatos:
+        if len(selecionados) >= cfg["max_posts_per_run"]:
+            break
+
+        # Lomadee: o link rastreado é gerado só para o que vai ser postado
+        if p.get("fonte") == "lomadee" and not p.get("offerLink"):
+            p["offerLink"] = gerar_link_afiliado(p)
+            if not p["offerLink"]:
+                print(f"Sem link de afiliado, pulando: {p['productName'][:50]}")
+                continue
+
+        selecionados.append(p)
         texto = formatar_mensagem(p)
 
         if mock:
