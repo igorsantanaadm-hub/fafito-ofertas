@@ -1,0 +1,7 @@
+channel_name: "Beleza & Cuidados"
+telegram_channel: "-1004463383546"
+shopee_category_id: 10007
+min_discount_pct: 25
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70

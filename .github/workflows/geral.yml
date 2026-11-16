@@ -1,0 +1,40 @@
+name: Canal Geral (Hub)
+
+on:
+  schedule:
+    - cron: '30 14 * * *'    # 11h30 horário de Brasília — roda DEPOIS dos filiais
+    - cron: '30 22 * * *'    # 19h30 horário de Brasília — roda DEPOIS dos filiais
+  workflow_dispatch:
+
+jobs:
+  postar-ofertas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar bot de repost (canal geral)
+        run: python src/main.py geral
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+
+      - name: Salvar log de posts no repositório
+        run: |
+          git config user.email "bot@fafito-ofertas"
+          git config user.name "Fafito Ofertas Bot"
+          git add channels/geral/posts_log.json
+          git diff --cached --quiet || git commit -m "log: posts geral $(date +%Y-%m-%d-%H%M)"
+          git push

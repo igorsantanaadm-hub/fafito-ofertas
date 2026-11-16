@@ -1,0 +1,7 @@
+channel_name: "Casa & Decoração"
+telegram_channel: "-1004458279577"
+shopee_category_id: 11003
+min_discount_pct: 25
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70

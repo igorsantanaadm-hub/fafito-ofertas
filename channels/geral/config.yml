@@ -1,0 +1,13 @@
+channel_name: "Fafito Ofertas (Geral)"
+telegram_channel: "-1004316191192"
+# O canal geral não busca produtos diretamente na Shopee.
+# Ele reposta os melhores produtos dos canais filiais.
+# Configurações de curadoria para o repost:
+min_score_repost: 85       # só reposta produtos de alta pontuação
+max_posts_per_run: 5       # pode postar mais pois agrega vários canais
+canais_filiais:
+  - tech
+  - pet
+  - beleza
+  - casa
+  - moda

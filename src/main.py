@@ -2,8 +2,9 @@
 main.py — Orquestrador do Canal de Ofertas
 
 Uso:
-    python main.py tech          # roda com API real da Shopee
-    python main.py tech --mock   # roda com dados mockados (para testar)
+    python src/main.py tech          # roda canal tech com API real
+    python src/main.py tech --mock   # roda com dados mockados
+    python src/main.py geral         # reposta os melhores dos filiais
 """
 
 import sys
@@ -31,6 +32,11 @@ def run(canal: str, mock: bool = False):
 
     with open(cfg_path) as f:
         cfg = yaml.safe_load(f)
+
+    # Canal geral: repost dos filiais
+    if canal == "geral":
+        run_geral(cfg, log_path)
+        return
 
     # Carrega historico para evitar repetir produtos
     log = json.loads(log_path.read_text()) if log_path.exists() else []
@@ -66,16 +72,89 @@ def run(canal: str, mock: bool = False):
             postar(cfg["telegram_channel"], texto)
             print(f"Postado: {p['productName'][:50]}")
 
-        log.append({"itemId": str(p["itemId"]), "nome": p["productName"][:60]})
+        log.append({
+            "itemId": str(p["itemId"]),
+            "nome": p["productName"][:60],
+            "score": p.get("_score", 0),
+            "produto_data": p,  # salva dados completos para repost no canal geral
+        })
 
     # Mantém só os últimos 200 registros no log
     log_path.write_text(json.dumps(log[-200:], ensure_ascii=False, indent=2))
     print(f"\n[{cfg['channel_name']}] Concluido: {len(selecionados)} produto(s) postado(s)")
 
 
+def run_geral(cfg: dict, log_path: Path):
+    """
+    Canal geral: agrega os melhores produtos dos logs dos canais filiais
+    e reposta os que ainda não foram publicados no canal geral.
+    """
+    canal_geral = cfg["telegram_channel"]
+    min_score = cfg.get("min_score_repost", 85)
+    max_posts = cfg.get("max_posts_per_run", 5)
+    filiais = cfg.get("canais_filiais", [])
+
+    # Carrega log do canal geral para evitar repetições
+    log_geral = json.loads(log_path.read_text()) if log_path.exists() else []
+    ja_postados_geral = {str(p["itemId"]) for p in log_geral}
+
+    candidatos = []
+
+    for filial in filiais:
+        log_filial_path = PROJECT_ROOT / f"channels/{filial}/posts_log.json"
+        if not log_filial_path.exists():
+            print(f"[Geral] Log do filial '{filial}' não encontrado, pulando...")
+            continue
+
+        log_filial = json.loads(log_filial_path.read_text())
+
+        for entry in log_filial:
+            item_id = str(entry.get("itemId", ""))
+            score = entry.get("score", 0)
+
+            if item_id in ja_postados_geral:
+                continue
+            if score < min_score:
+                continue
+
+            candidatos.append(entry)
+
+    if not candidatos:
+        print("[Geral] Nenhum produto dos filiais atingiu o score minimo para repost")
+        return
+
+    # Ordena por score decrescente, pega os top N
+    candidatos.sort(key=lambda x: x.get("score", 0), reverse=True)
+    selecionados = candidatos[:max_posts]
+
+    print(f"[Geral] {len(selecionados)} produto(s) selecionados para repost")
+
+    for entry in selecionados:
+        # Reconstrói a mensagem a partir dos dados salvos no log
+        p = entry.get("produto_data")
+        if p:
+            from publisher import formatar_mensagem
+            texto = formatar_mensagem(p)
+            postar(canal_geral, texto)
+            print(f"[Geral] Repostado: {entry.get('nome', '')[:50]}")
+        else:
+            print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
+            continue
+
+        log_geral.append({
+            "itemId": str(entry.get("itemId", "")),
+            "nome": entry.get("nome", ""),
+            "score": entry.get("score", 0),
+        })
+
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text(json.dumps(log_geral[-200:], ensure_ascii=False, indent=2))
+    print(f"[Geral] Concluido: {len(selecionados)} produto(s) repostado(s)")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Uso: python main.py <canal> [--mock]")
+        print("Uso: python src/main.py <canal> [--mock]")
         sys.exit(1)
 
     canal = sys.argv[1]

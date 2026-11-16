@@ -51,4 +51,9 @@ def selecionar_top(produtos: list, min_score: int, top_n: int) -> list:
     scored = [(p, calcular_score(p)) for p in produtos]
     scored = [(p, s) for p, s in scored if s >= min_score]
     scored.sort(key=lambda x: x[1], reverse=True)
-    return [p for p, _ in scored[:top_n]]
+    # Injeta o score no produto para ser salvo no log e usado pelo canal geral
+    result = []
+    for p, s in scored[:top_n]:
+        p["_score"] = s
+        result.append(p)
+    return result
