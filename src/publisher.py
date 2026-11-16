@@ -5,6 +5,16 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 
+# Hashtags de cada canal (o canal de origem fica salvo no produto, em "_canal")
+HASHTAGS = {
+    "tech":   ["tech", "tecnologia", "oferta"],
+    "pet":    ["pet", "petshop", "oferta"],
+    "beleza": ["beleza", "cuidados", "oferta"],
+    "casa":   ["casa", "decoracao", "oferta"],
+    "moda":   ["moda", "estilo", "oferta"],
+}
+
+
 def _esc(text: str) -> str:
     """Escapa caracteres especiais do MarkdownV2 do Telegram."""
     for ch in r"\_*[]()~`>#+-=|{}.!":
@@ -27,13 +37,16 @@ def formatar_mensagem(p: dict) -> str:
     # Só mostra a nota quando a fonte informa (a Lomadee não informa)
     info = frete if rating is None else f"{frete} \\| ⭐ {_esc(str(rating))}/5"
 
+    tags = HASHTAGS.get(p.get("_canal"), ["oferta"])
+    hashtags = " ".join(f"\\#{t}" for t in tags)
+
     return (
         f"🔥 *{nome}*\n\n"
         f"De: ~{original_str}~\n"
         f"Por: *{preco_str}* \\({desconto}% OFF\\)\n\n"
         f"{info}\n\n"
         f"[COMPRAR AGORA]({link})\n\n"
-        f"\\#tech \\#gadgets \\#oferta"
+        f"{hashtags}"
     )
 
 

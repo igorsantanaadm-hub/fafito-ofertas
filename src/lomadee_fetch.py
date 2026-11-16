@@ -24,6 +24,9 @@ LOMADEE_API_KEY = os.getenv("LOMADEE_API_KEY") or os.getenv("LOMADEE_SOURCE_ID",
 # Desconto acima disso costuma ser erro de cadastro ("de R$ 9.999 por R$ 99")
 DESCONTO_MAXIMO_CONFIAVEL = 0.85
 
+# Máximo de páginas por palavra-chave (5 palavras × 4 páginas = 20 requisições)
+MAX_PAGINAS = 4
+
 CANAL_PARA_KEYWORDS = {
     "tech":   ["smartphone", "notebook", "headphone", "smart tv", "tablet"],
     "pet":    ["ração cachorro", "ração gato", "petisco pet", "brinquedo pet"],
@@ -41,7 +44,7 @@ def _headers() -> dict:
     }
 
 
-def buscar_produtos_lomadee(canal: str, limit: int = 25) -> list:
+def buscar_produtos_lomadee(canal: str, limit: int = 100) -> list:
     """Busca produtos por palavra-chave e devolve no formato padrão do bot."""
     if not LOMADEE_API_KEY:
         print("[Lomadee] Chave da API não configurada (secret LOMADEE_SOURCE_ID), pulando...")
@@ -54,27 +57,16 @@ def buscar_produtos_lomadee(canal: str, limit: int = 25) -> list:
     todos = []
     for keyword in keywords:
         try:
-            resp = requests.get(
-                f"{LOMADEE_API}/affiliate/products",
-                params={
-                    "search": keyword,
-                    "isAvailable": "true",
-                    "limit": max(1, min(limit, 100)),
-                    "page": 1,
-                },
-                timeout=20,
-                headers=_headers(),
-            )
-            if resp.status_code in (401, 403):
-                print(f"[Lomadee] Chave recusada ({resp.status_code}): {resp.text[:200]}")
-                break  # não adianta tentar as outras palavras
-            resp.raise_for_status()
-            itens = resp.json().get("data", [])
-            normalizados = [n for item in itens if (n := _normalizar_produto(item))]
-            print(f"[Lomadee] '{keyword}': {len(itens)} encontrados, {len(normalizados)} com desconto")
-            todos.extend(normalizados)
+            itens = _buscar_keyword(keyword, limit)
+        except _ChaveRecusada as e:
+            print(f"[Lomadee] Chave recusada: {e}")
+            break  # não adianta tentar as outras palavras
         except Exception as e:
             print(f"[Lomadee] Erro ao buscar '{keyword}': {e}")
+            continue
+        normalizados = [n for item in itens if (n := _normalizar_produto(item))]
+        print(f"[Lomadee] '{keyword}': {len(itens)} encontrados, {len(normalizados)} com desconto")
+        todos.extend(normalizados)
 
     # Remove duplicatas por ID
     vistos = set()
@@ -85,6 +77,44 @@ def buscar_produtos_lomadee(canal: str, limit: int = 25) -> list:
             resultado.append(p)
 
     return resultado
+
+
+class _ChaveRecusada(Exception):
+    pass
+
+
+def _buscar_keyword(keyword: str, limit: int) -> list:
+    """
+    Busca até `limit` produtos de uma palavra-chave, página por página.
+    A API pode devolver menos itens por página do que o pedido, então
+    continua pedindo a próxima até juntar `limit`, acabar o resultado
+    ou bater MAX_PAGINAS (para respeitar o limite de 60 requisições/min).
+    """
+    itens = []
+    for pagina in range(1, MAX_PAGINAS + 1):
+        resp = requests.get(
+            f"{LOMADEE_API}/affiliate/products",
+            params={
+                "search": keyword,
+                "isAvailable": "true",
+                "limit": max(1, min(limit, 100)),
+                "page": pagina,
+            },
+            timeout=20,
+            headers=_headers(),
+        )
+        if resp.status_code in (401, 403):
+            raise _ChaveRecusada(f"{resp.status_code} {resp.text[:200]}")
+        if resp.status_code >= 400 and itens:
+            break  # falhou no meio: aproveita o que já veio
+        resp.raise_for_status()
+        corpo = resp.json()
+        pagina_itens = corpo.get("data") or []
+        itens.extend(pagina_itens)
+        total = corpo.get("count") or 0
+        if not pagina_itens or len(itens) >= limit or len(itens) >= total:
+            break
+    return itens[:limit]
 
 
 def _melhor_preco(item: dict):

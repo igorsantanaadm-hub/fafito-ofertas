@@ -90,6 +90,7 @@ def run(canal: str, mock: bool = False):
                 print(f"Sem link de afiliado, pulando: {p['productName'][:50]}")
                 continue
 
+        p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
         selecionados.append(p)
         texto = formatar_mensagem(p)
 
