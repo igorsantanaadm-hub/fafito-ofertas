@@ -1,0 +1,40 @@
+[
+  {
+    "itemId": "1001",
+    "nome": "Fone Bluetooth JBL Tune 510BT",
+    "score": 84,
+    "produto_data": {
+      "itemId": "1001",
+      "productName": "Fone Bluetooth JBL Tune 510BT",
+      "priceMin": 18900000,
+      "priceMax": 18900000,
+      "priceDiscountRate": 0.37,
+      "ratingStar": 4.8,
+      "sales": 15000,
+      "imageUrl": "https://example.com/img1.jpg",
+      "productLink": "https://shopee.com.br/produto/1001",
+      "offerLink": "https://shope.ee/mock1",
+      "freeShipping": true,
+      "_score": 84
+    }
+  },
+  {
+    "itemId": "1002",
+    "nome": "SSD Kingston 480GB SATA III",
+    "score": 82,
+    "produto_data": {
+      "itemId": "1002",
+      "productName": "SSD Kingston 480GB SATA III",
+      "priceMin": 22000000,
+      "priceMax": 22000000,
+      "priceDiscountRate": 0.45,
+      "ratingStar": 4.7,
+      "sales": 8200,
+      "imageUrl": "https://example.com/img2.jpg",
+      "productLink": "https://shopee.com.br/produto/1002",
+      "offerLink": "https://shope.ee/mock2",
+      "freeShipping": true,
+      "_score": 82
+    }
+  }
+]
