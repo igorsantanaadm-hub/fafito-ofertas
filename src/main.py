@@ -11,14 +11,20 @@ import json
 import yaml
 from pathlib import Path
 
+# Garante que o diretório src está no path para imports relativos
+sys.path.insert(0, str(Path(__file__).parent))
+
 from shopee_fetch import fetch_products, fetch_products_mock
 from curator import selecionar_top
 from publisher import formatar_mensagem, postar
 
+# Raiz do projeto (um nível acima de src/)
+PROJECT_ROOT = Path(__file__).parent.parent
+
 
 def run(canal: str, mock: bool = False):
-    cfg_path = Path(f"channels/{canal}/config.yml")
-    log_path = Path(f"channels/{canal}/posts_log.json")
+    cfg_path = PROJECT_ROOT / f"channels/{canal}/config.yml"
+    log_path = PROJECT_ROOT / f"channels/{canal}/posts_log.json"
 
     if not cfg_path.exists():
         raise FileNotFoundError(f"Config nao encontrado: {cfg_path}")
