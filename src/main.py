@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
+from lomadee_fetch import buscar_produtos_lomadee
 from curator import selecionar_top
 from publisher import formatar_mensagem, postar
 
@@ -54,8 +55,11 @@ def run(canal: str, mock: bool = False):
         if shopee_id:
             produtos = fetch_products(cfg["shopee_category_id"])
         else:
-            print(f"[{cfg['channel_name']}] Shopee sem credenciais — usando Mercado Livre")
-            produtos = buscar_produtos_ml(canal)
+            print(f"[{cfg['channel_name']}] Shopee sem credenciais — buscando ML + Lomadee")
+            produtos_ml = buscar_produtos_ml(canal)
+            produtos_lmd = buscar_produtos_lomadee(canal)
+            produtos = produtos_ml + produtos_lmd
+            print(f"[{cfg['channel_name']}] ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
 
     # Filtra ja postados
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids]

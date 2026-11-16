@@ -31,6 +31,7 @@ jobs:
           SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ML_AFFILIATE_ID: ${{ secrets.ML_AFFILIATE_ID }}
+          LOMADEE_SOURCE_ID: ${{ secrets.LOMADEE_SOURCE_ID }}
 
       - name: Salvar log de posts no repositório
         run: |
