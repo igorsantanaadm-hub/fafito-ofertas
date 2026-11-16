@@ -5,9 +5,16 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 
+def _esc(text: str) -> str:
+    """Escapa caracteres especiais do MarkdownV2 do Telegram."""
+    for ch in r"\_*[]()~`>#+-=|{}.!":
+        text = text.replace(ch, f"\\{ch}")
+    return text
+
+
 def formatar_mensagem(p: dict) -> str:
     """Formata a mensagem de oferta para o Telegram com Markdown."""
-    nome = p["productName"][:60]
+    nome = _esc(p["productName"][:60])
     preco = p["priceMin"] / 100_000
     desconto = int(p.get("priceDiscountRate", 0) * 100)
     preco_original = preco / (1 - p["priceDiscountRate"]) if p.get("priceDiscountRate") else preco
@@ -15,13 +22,17 @@ def formatar_mensagem(p: dict) -> str:
     rating = p.get("ratingStar", 0)
     link = p.get("offerLink", p.get("productLink", ""))
 
+    preco_str = _esc(f"R$ {preco:.2f}")
+    original_str = _esc(f"R$ {preco_original:.2f}")
+    rating_str = _esc(str(rating))
+
     return (
         f"🔥 *{nome}*\n\n"
-        f"De: ~R$ {preco_original:.2f}~\n"
-        f"Por: *R$ {preco:.2f}* ({desconto}% OFF)\n\n"
-        f"{frete} | ⭐ {rating}/5\n\n"
+        f"De: ~{original_str}~\n"
+        f"Por: *{preco_str}* \\({desconto}% OFF\\)\n\n"
+        f"{frete} \\| ⭐ {rating_str}/5\n\n"
         f"[COMPRAR AGORA]({link})\n\n"
-        f"#tech #gadgets #oferta"
+        f"\\#tech \\#gadgets \\#oferta"
     )
 
 
