@@ -36,5 +36,6 @@ jobs:
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
           [ -f channels/moda/posts_log.json ] && git add channels/moda/posts_log.json || true
+          git pull --rebase origin main
           git diff --cached --quiet || git commit -m "log: posts moda $(date +%Y-%m-%d-%H%M)"
           git push
