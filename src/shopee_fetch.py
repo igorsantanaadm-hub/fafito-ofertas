@@ -41,6 +41,13 @@ def fetch_products(category_id: int, limit: int = 50) -> list:
     resp.raise_for_status()
 
     data = resp.json()
+
+    # Se a conta Shopee ainda não foi aprovada, cai no mock automaticamente
+    if "data" not in data or data.get("data") is None:
+        print(f"[Shopee] API retornou resposta inesperada: {data}")
+        print("[Shopee] Conta afiliada pendente — usando mock como fallback")
+        return fetch_products_mock(category_id)
+
     return data["data"]["productOfferV2"]["nodes"]
 
 
