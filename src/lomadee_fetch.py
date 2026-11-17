@@ -117,6 +117,28 @@ def _buscar_keyword(keyword: str, limit: int) -> list:
     return itens[:limit]
 
 
+# Avisos de diagnóstico que só precisam aparecer uma vez por execução
+_avisos = {"preco_texto": False, "link": 0}
+
+
+def _num(valor) -> float:
+    """
+    Converte o preço para número. A API às vezes manda texto ("19990",
+    "199.90" ou "199,90") em vez de número; valor inválido vira 0.
+    """
+    if isinstance(valor, (int, float)):
+        return float(valor)
+    if isinstance(valor, str):
+        texto = valor.strip().replace("R$", "").strip()
+        if "," in texto:  # formato brasileiro: 1.299,90
+            texto = texto.replace(".", "").replace(",", ".")
+        try:
+            return float(texto)
+        except ValueError:
+            return 0.0
+    return 0.0
+
+
 def _melhor_preco(item: dict):
     """Entre as variações disponíveis do produto, devolve (preço, preço original) da mais barata, em centavos."""
     melhor = None
@@ -124,8 +146,12 @@ def _melhor_preco(item: dict):
         if opcao.get("available") is False:
             continue
         for pr in opcao.get("pricing") or []:
-            preco = pr.get("price") or 0
-            original = pr.get("listPrice") or preco
+            if isinstance(pr.get("price"), str) and not _avisos["preco_texto"]:
+                # Mostra uma vez no log para conferir a unidade (centavos ou reais)
+                print(f"[Lomadee] Preço veio como texto: {pr}")
+                _avisos["preco_texto"] = True
+            preco = _num(pr.get("price"))
+            original = _num(pr.get("listPrice")) or preco
             if preco > 0 and (melhor is None or preco < melhor[0]):
                 melhor = (preco, original)
     return melhor
@@ -185,16 +211,30 @@ def gerar_link_afiliado(produto: dict) -> str:
             timeout=20,
             headers=_headers(),
         )
-        resp.raise_for_status()
+        if resp.status_code >= 400:
+            print(f"[Lomadee] Encurtador respondeu {resp.status_code}: {resp.text[:300]}")
+            return ""
         canais = resp.json()
         if isinstance(canais, dict):
             canais = canais.get("data", [canais])
-        for canal in canais:
+        if isinstance(canais, dict):
+            canais = [canais]
+        for canal in canais or []:
+            if not isinstance(canal, dict):
+                continue
             urls = canal.get("shortUrls") or []
             if urls:
                 return urls[0]
             if canal.get("message"):
                 print(f"[Lomadee] Link bloqueado: {canal['message']}")
+        # Sem link e sem mensagem: mostra a resposta (só as 2 primeiras vezes)
+        # para descobrir o formato que a API está devolvendo
+        if _avisos["link"] < 2:
+            _avisos["link"] += 1
+            print(
+                f"[Lomadee] Encurtador sem link ({resp.status_code}) "
+                f"org={produto.get('_lomadee_org', '')!r}: {resp.text[:400]}"
+            )
     except Exception as e:
         print(f"[Lomadee] Erro ao gerar link de afiliado: {e}")
     return ""
