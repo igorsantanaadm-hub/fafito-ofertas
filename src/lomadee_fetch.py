@@ -54,6 +54,8 @@ def buscar_produtos_lomadee(canal: str, limit: int = 100) -> list:
     if not keywords:
         return []
 
+    listar_canais()
+
     todos = []
     for keyword in keywords:
         try:
@@ -194,12 +196,51 @@ def _normalizar_produto(item: dict) -> dict | None:
     }
 
 
+def listar_canais() -> list:
+    """
+    Mostra no log os canais de divulgação que a Lomadee enxerga na conta.
+    O encurtador gera um link por canal: sem canal ativo, nenhum link sai.
+    """
+    try:
+        resp = requests.get(f"{LOMADEE_API}/affiliate/channels", timeout=20, headers=_headers())
+        if resp.status_code >= 400:
+            print(f"[Lomadee] Não foi possível listar os canais ({resp.status_code}): {resp.text[:200]}")
+            return []
+        canais = resp.json().get("data") or []
+    except Exception as e:
+        print(f"[Lomadee] Erro ao listar canais: {e}")
+        return []
+
+    if not canais:
+        print("[Lomadee] ATENÇÃO: a conta não tem nenhum canal de divulgação cadastrado — "
+              "cadastre um no painel da Lomadee, senão nenhum link de afiliado é gerado")
+    else:
+        resumo = ", ".join(f"{c.get('name')} ({'ativo' if c.get('active') else 'inativo'})" for c in canais)
+        print(f"[Lomadee] Canais da conta: {resumo}")
+    return canais
+
+
+# Lojas (organizationId) que já devolveram lista vazia nesta execução:
+# os outros produtos delas são pulados sem gastar requisição
+_orgs_sem_link = set()
+
+# Limite de chamadas ao encurtador por execução (a API permite 60 por minuto)
+MAX_TENTATIVAS_LINK = 25
+_tentativas_link = {"n": 0}
+
+
 def gerar_link_afiliado(produto: dict) -> str:
     """
     Gera o link rastreado (encurtado) do produto na Lomadee.
     Devolve "" se não conseguir; nesse caso o produto não deve ser postado,
     porque o link comum da loja não gera comissão.
     """
+    org = produto.get("_lomadee_org", "")
+    if org in _orgs_sem_link:
+        return ""
+    if _tentativas_link["n"] >= MAX_TENTATIVAS_LINK:
+        return ""
+    _tentativas_link["n"] += 1
     try:
         resp = requests.post(
             f"{LOMADEE_API}/affiliate/shortener/url",
@@ -219,7 +260,12 @@ def gerar_link_afiliado(produto: dict) -> str:
             canais = canais.get("data", [canais])
         if isinstance(canais, dict):
             canais = [canais]
-        for canal in canais or []:
+        if not canais:
+            # Nenhum canal da conta pode gerar link para esta loja
+            _orgs_sem_link.add(org)
+            print(f"[Lomadee] Loja {org} sem canal liberado para link — pulando os produtos dela")
+            return ""
+        for canal in canais:
             if not isinstance(canal, dict):
                 continue
             urls = canal.get("shortUrls") or []

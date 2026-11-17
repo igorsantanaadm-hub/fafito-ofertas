@@ -67,11 +67,14 @@ def run(canal: str, mock: bool = False):
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids]
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
 
-    # Pega candidatos de sobra: produto da Lomadee pode ficar sem link de afiliado
+    # Pega todos os candidatos acima do score: produto da Lomadee pode ficar sem
+    # link de afiliado (loja sem canal liberado). O laço abaixo para quando
+    # completar max_posts_per_run; lojas sem link e o limite de chamadas ao
+    # encurtador são controlados em lomadee_fetch.gerar_link_afiliado.
     candidatos = selecionar_top(
         produtos,
         min_score=cfg["min_score"],
-        top_n=cfg["max_posts_per_run"] * 3,
+        top_n=len(produtos),
     )
 
     if not candidatos:
@@ -83,6 +86,7 @@ def run(canal: str, mock: bool = False):
         return
 
     selecionados = []
+    sem_link = 0
     for p in candidatos:
         if len(selecionados) >= cfg["max_posts_per_run"]:
             break
@@ -91,7 +95,7 @@ def run(canal: str, mock: bool = False):
         if p.get("fonte") == "lomadee" and not p.get("offerLink"):
             p["offerLink"] = gerar_link_afiliado(p)
             if not p["offerLink"]:
-                print(f"Sem link de afiliado, pulando: {p['productName'][:50]}")
+                sem_link += 1
                 continue
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
@@ -110,6 +114,9 @@ def run(canal: str, mock: bool = False):
             "score": p.get("_score", 0),
             "produto_data": p,  # salva dados completos para repost no canal geral
         })
+
+    if sem_link:
+        print(f"[{cfg['channel_name']}] {sem_link} candidato(s) pulado(s) por falta de link de afiliado")
 
     # Mantém só os últimos 200 registros no log
     log_path.write_text(json.dumps(log[-200:], ensure_ascii=False, indent=2))
