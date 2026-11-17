@@ -76,6 +76,10 @@ def run(canal: str, mock: bool = False):
 
     if not candidatos:
         print(f"[{cfg['channel_name']}] Nenhum produto atingiu o score minimo ({cfg['min_score']})")
+        # Mostra os que chegaram mais perto, para ajudar a calibrar o min_score
+        for p in selecionar_top(produtos, min_score=0, top_n=5):
+            desc = int(p.get("priceDiscountRate", 0) * 100)
+            print(f"  - score {p['_score']} | {desc}% OFF | {p['productName'][:50]}")
         return
 
     selecionados = []
