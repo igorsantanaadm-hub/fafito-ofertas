@@ -142,7 +142,7 @@ def _num(valor) -> float:
 
 
 def _melhor_preco(item: dict):
-    """Entre as variações disponíveis do produto, devolve (preço, preço original) da mais barata, em centavos."""
+    """Entre as variações disponíveis do produto, devolve (preço, preço original) da mais barata, em reais."""
     melhor = None
     for opcao in item.get("options") or []:
         if opcao.get("available") is False:
@@ -181,7 +181,9 @@ def _normalizar_produto(item: dict) -> dict | None:
     return {
         "itemId": f"lmd-{item.get('_id') or item.get('id', '')}",
         "productName": (item.get("name") or "")[:100],
-        "priceMin": preco * 1000,   # centavos → formato da Shopee (reais × 100000)
+        # A Lomadee manda o preço em reais (ex.: 69.9). Conferido em 18/11/2026:
+        # tratar como centavos fazia os posts saírem 100x mais baratos (R$ 0,70).
+        "priceMin": round(preco * 100_000),   # reais → formato da Shopee (reais × 100000)
         "priceDiscountRate": round(desconto, 4),
         # A Lomadee não informa nota, vendas nem frete: None = "sem informação".
         # O curator ignora esses critérios em vez de dar nota baixa.
@@ -224,8 +226,10 @@ def listar_canais() -> list:
 # os outros produtos delas são pulados sem gastar requisição
 _orgs_sem_link = set()
 
-# Limite de chamadas ao encurtador por execução (a API permite 60 por minuto)
-MAX_TENTATIVAS_LINK = 25
+# Limite de produtos testados por execução (cada um pode gerar uma chamada ao
+# encurtador, que permite 60 por minuto). Muitos produtos do catálogo estão
+# fora do ar, então o limite é folgado.
+MAX_TENTATIVAS_LINK = 40
 _tentativas_link = {"n": 0}
 
 
@@ -263,6 +267,27 @@ def _loja_ativa(org: str):
         print(f"[Lomadee] Erro ao consultar a loja {org}: {e}")
     _lojas_ativas[org] = ativa
     return ativa
+
+
+def _pagina_existe(url: str) -> bool:
+    """
+    Abre a página do produto na loja (seguindo redirecionamentos). O catálogo
+    da Lomadee traz produtos que já saíram do site: o link de afiliado funciona,
+    mas cai numa página "Não encontrado" (HTTP 404).
+    """
+    if not url:
+        return False
+    try:
+        resp = requests.get(url, timeout=20, allow_redirects=True, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; FafitoOfertas/1.0)",
+        })
+    except Exception as e:
+        print(f"[Lomadee] Não foi possível abrir a página do produto ({e}) — pulando")
+        return False
+    if resp.status_code >= 400:
+        print(f"[Lomadee] Página do produto fora do ar ({resp.status_code}) — pulando: {url[:90]}")
+        return False
+    return True
 
 
 def _link_funciona(url: str) -> bool:
@@ -303,6 +328,9 @@ def gerar_link_afiliado(produto: dict) -> str:
     _tentativas_link["n"] += 1
     if _loja_ativa(org) is False:
         _orgs_sem_link.add(org)
+        return ""
+    if not _pagina_existe(produto.get("productLink", "")):
+        # Produto saiu do site da loja mas continua no catálogo da Lomadee
         return ""
     link = _pedir_link(produto, org)
     if link and not _link_funciona(link):
