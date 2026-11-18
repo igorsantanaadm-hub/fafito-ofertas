@@ -15,6 +15,7 @@ Fluxo:
 
 import os
 import re
+import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 
@@ -301,6 +302,19 @@ def _loja_ativa(org: str):
     return ativa
 
 
+_HEADERS_NAVEGADOR = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9",
+}
+
+# Títulos de página de erro (já sem acento e em minúsculas)
+_TITULOS_NAO_ENCONTRADO = (
+    "nao encontrad", "not found", "oops", "pagina inexistente", "produto indisponivel",
+)
+
+
 def _pagina_existe(url: str) -> bool:
     """
     Abre a página do produto na loja (seguindo redirecionamentos). O catálogo
@@ -310,14 +324,17 @@ def _pagina_existe(url: str) -> bool:
     if not url:
         return False
     try:
-        resp = requests.get(url, timeout=20, allow_redirects=True, headers={
-            "User-Agent": "Mozilla/5.0 (compatible; FafitoOfertas/1.0)",
-        })
+        # Cabeçalhos de navegador: algumas lojas (VTEX) respondem 200 para robôs
+        # numa página que, no navegador, é 404 "Oops! Página não encontrada".
+        resp = requests.get(url, timeout=20, allow_redirects=True, headers=_HEADERS_NAVEGADOR)
     except Exception as e:
         print(f"[Lomadee] Não foi possível abrir a página do produto ({e}) — pulando")
         return False
-    if resp.status_code >= 400:
-        print(f"[Lomadee] Página do produto fora do ar ({resp.status_code}) — pulando: {url[:90]}")
+    titulo = re.search(r"<title[^>]*>([^<]*)", resp.text or "", re.I)
+    titulo = _sem_acento(titulo.group(1)) if titulo else ""
+    if resp.status_code >= 400 or any(t in titulo for t in _TITULOS_NAO_ENCONTRADO):
+        print(f"[Lomadee] Página do produto fora do ar ({resp.status_code}, "
+              f"título {titulo[:50]!r}) — pulando: {url[:90]}")
         return False
     return True
 
@@ -445,18 +462,26 @@ def _sem_acento(texto: str) -> str:
 def _listar_campanhas() -> list:
     campanhas = []
     for pagina in range(1, MAX_PAGINAS_CAMPANHAS + 1):
-        resp = requests.get(
-            f"{LOMADEE_API}/affiliate/campaigns",
-            params={"types": "GenericCoupon,Offer", "status": "onTime",
-                    "limit": 20, "page": pagina},
-            timeout=20,
-            headers=_headers(),
-        )
+        resp = None
+        for tentativa in range(2):  # a API às vezes responde 500; tenta de novo uma vez
+            resp = requests.get(
+                f"{LOMADEE_API}/affiliate/campaigns",
+                params={"types": "GenericCoupon,Offer", "status": "onTime",
+                        "limit": 20, "page": pagina},
+                timeout=20,
+                headers=_headers(),
+            )
+            if resp.status_code < 500:
+                break
+            time.sleep(2)
         if resp.status_code in (401, 403):
             print(f"[Campanhas] Chave sem acesso às campanhas ({resp.status_code}) — "
                   f"gere uma chave com o escopo campaigns:read: {resp.text[:150]}")
             return []
-        resp.raise_for_status()
+        if resp.status_code >= 400:
+            print(f"[Campanhas] Página {pagina} falhou ({resp.status_code}): {resp.text[:150]}")
+            break  # fica com as páginas que já vieram
+
         corpo = resp.json()
         dados = corpo.get("data") or []
         if isinstance(dados, dict):
