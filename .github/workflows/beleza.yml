@@ -38,6 +38,7 @@ jobs:
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
           [ -f channels/beleza/posts_log.json ] && git add channels/beleza/posts_log.json || true
-          git pull --rebase origin main
           git diff --cached --quiet || git commit -m "log: posts beleza $(date +%Y-%m-%d-%H%M)"
+          # commita antes do pull: o rebase recusa rodar com mudança não commitada
+          git pull --rebase origin main
           git push

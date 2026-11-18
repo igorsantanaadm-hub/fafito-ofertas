@@ -265,6 +265,7 @@ def gerar_link_afiliado(produto: dict) -> str:
             _orgs_sem_link.add(org)
             print(f"[Lomadee] Loja {org} sem canal liberado para link — pulando os produtos dela")
             return ""
+        mensagens = []
         for canal in canais:
             if not isinstance(canal, dict):
                 continue
@@ -272,7 +273,13 @@ def gerar_link_afiliado(produto: dict) -> str:
             if urls:
                 return urls[0]
             if canal.get("message"):
-                print(f"[Lomadee] Link bloqueado: {canal['message']}")
+                mensagens.append(canal["message"])
+        if mensagens:
+            # A loja recusou todos os canais (tipo de canal não aceito ou
+            # afiliação pendente): os outros produtos dela também seriam recusados
+            _orgs_sem_link.add(org)
+            print(f"[Lomadee] Loja {org} bloqueou o link: {'; '.join(sorted(set(mensagens)))}")
+            return ""
         # Sem link e sem mensagem: mostra a resposta (só as 2 primeiras vezes)
         # para descobrir o formato que a API está devolvendo
         if _avisos["link"] < 2:
