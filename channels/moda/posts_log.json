@@ -208,5 +208,73 @@
       "_score": 100,
       "_canal": "moda"
     }
+  },
+  {
+    "itemId": "lmd-68f2ae9e17c7d7974ebb3e9a",
+    "nome": "Vestido Midi Canelado Dianna Marrom",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68f2ae9e17c7d7974ebb3e9a",
+      "productName": "Vestido Midi Canelado Dianna Marrom",
+      "priceMin": 3499000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/OMacdrpyKK7S",
+      "productLink": "https://www.rovitex.com.br/vestido-midi-canelado-dianna-marrom-dn000667040/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/4531960/DN00066-7040-00.jpg.jpg?v=639167184863930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-68f38fa317c7d7974ebb4074",
+    "nome": "Vestido Midi Canelado Dianna Laranja",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68f38fa317c7d7974ebb4074",
+      "productName": "Vestido Midi Canelado Dianna Laranja",
+      "priceMin": 3499000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/7XZ2OQIOjnPF",
+      "productLink": "https://www.rovitex.com.br/vestido-midi-canelado-dianna-laranja-dn00066271/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/4531860/DN00066-271-00.jpg.jpg?v=639167181463300000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-692f21f47c5e746f626c53f5",
+    "nome": "Vestido Feminino Curto Dianna Verde",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f21f47c5e746f626c53f5",
+      "productName": "Vestido Feminino Curto Dianna Verde",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/8xXLkAjLpwpb",
+      "productLink": "https://www.rovitex.com.br/vestido-feminino-curto-dianna-verde-dn00078945/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/4532275/DN00078-945-00.jpg.jpg?v=639167197579400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "cmp-6afdad5630ad19b7f7e3e1ab",
+    "nome": "Achados incríveis para renovar o guarda-roupa infantil, com ",
+    "score": 0
   }
 ]
