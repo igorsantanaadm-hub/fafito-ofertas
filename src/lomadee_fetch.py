@@ -277,6 +277,31 @@ _orgs_sem_link = set()
 MAX_TENTATIVAS_LINK = 40
 _tentativas_link = {"n": 0}
 
+# Cupons/ofertas têm limite próprio: não podem ficar sem vez porque os
+# produtos gastaram as tentativas
+MAX_TENTATIVAS_CAMPANHA = 10
+_tentativas_campanha = {"n": 0}
+
+# Páginas de produto recusadas por loja. Loja que bloqueia o robô (403, como a
+# Vestis) ou cujas páginas vêm vazias é pulada depois de poucas falhas, para não
+# gastar as tentativas da execução inteira com ela.
+MAX_FALHAS_PAGINA_POR_LOJA = 3
+_falhas_pagina = {}
+
+
+def _registrar_falha_pagina(org: str, bloqueio: bool = False):
+    _falhas_pagina[org] = _falhas_pagina.get(org, 0) + 1
+    if bloqueio or _falhas_pagina[org] >= MAX_FALHAS_PAGINA_POR_LOJA:
+        _orgs_sem_link.add(org)
+        motivo = "bloqueia o acesso do robô" if bloqueio else f"{_falhas_pagina[org]} páginas recusadas"
+        print(f"[Lomadee] Loja {_nomes_lojas.get(org) or org}: {motivo} — pulando os outros produtos dela")
+
+
+def _avisar_limite(tipo: str, limite: int):
+    if not _avisos.get(f"limite_{tipo}"):
+        _avisos[f"limite_{tipo}"] = True
+        print(f"[Lomadee] Limite de {limite} tentativas de {tipo} atingido nesta execução")
+
 
 # Resultado da checagem de cada loja: True (ativa), False (desativada), None (não deu para saber)
 _lojas_ativas = {}
@@ -345,29 +370,38 @@ def _pagina_existe(url: str) -> bool:
     da Lomadee traz produtos que já saíram do site: o link de afiliado funciona,
     mas cai numa página "Não encontrado" (HTTP 404).
     """
+    return _checar_pagina(url) == "ok"
+
+
+def _checar_pagina(url: str) -> str:
+    """Devolve "ok", "bloqueio" (403/429: a loja recusa o robô) ou "falha"."""
     if not url:
-        return False
+        return "falha"
     try:
         # Cabeçalhos de navegador: algumas lojas (VTEX) respondem 200 para robôs
         # numa página que, no navegador, é 404 "Oops! Página não encontrada".
         resp = requests.get(url, timeout=20, allow_redirects=True, headers=_HEADERS_NAVEGADOR)
     except Exception as e:
         print(f"[Lomadee] Não foi possível abrir a página do produto ({e}) — pulando")
-        return False
+        return "falha"
     titulo = re.search(r"<title[^>]*>([^<]*)", resp.text or "", re.I)
     titulo = _sem_acento(titulo.group(1)) if titulo else ""
+    if resp.status_code in (403, 429):
+        print(f"[Lomadee] Loja recusou o acesso ({resp.status_code}, "
+              f"título {titulo[:50]!r}) — pulando: {url[:90]}")
+        return "bloqueio"
     if resp.status_code >= 400 or any(t in titulo for t in _TITULOS_NAO_ENCONTRADO):
         print(f"[Lomadee] Página do produto fora do ar ({resp.status_code}, "
               f"título {titulo[:50]!r}) — pulando: {url[:90]}")
-        return False
+        return "falha"
     # Exige sinal de página de produto. Algumas lojas (Rovitex/VTEX) respondem
     # 200 para o servidor do GitHub numa página que no navegador é 404; a página
     # de produto de verdade traz os dados estruturados (JSON-LD Product / og:type).
     if not _MARCADOR_PRODUTO.search(resp.text or ""):
         print(f"[Lomadee] Página sem dados de produto (título {titulo[:50]!r}) — pulando: {url[:90]}")
-        return False
+        return "falha"
     print(f"[Lomadee] Página ok ({resp.status_code}): {titulo[:60]!r}")
-    return True
+    return "ok"
 
 
 def _link_funciona(url: str) -> bool:
@@ -404,13 +438,17 @@ def gerar_link_afiliado(produto: dict) -> str:
     if org in _orgs_sem_link:
         return ""
     if _tentativas_link["n"] >= MAX_TENTATIVAS_LINK:
+        _avisar_limite("produto", MAX_TENTATIVAS_LINK)
         return ""
     _tentativas_link["n"] += 1
     if _loja_ativa(org) is False:
         _orgs_sem_link.add(org)
         return ""
-    if not _pagina_existe(produto.get("productLink", "")):
-        # Produto saiu do site da loja mas continua no catálogo da Lomadee
+    pagina = _checar_pagina(produto.get("productLink", ""))
+    if pagina != "ok":
+        # Produto saiu do site da loja (continua no catálogo da Lomadee)
+        # ou a loja recusa o robô: depois de poucas falhas, pula a loja inteira
+        _registrar_falha_pagina(org, bloqueio=(pagina == "bloqueio"))
         return ""
     link = _pedir_link(produto, org)
     if link and not _link_funciona(link):
@@ -573,9 +611,14 @@ def buscar_campanhas(categorias: list, termos: list, ja_postados: set) -> list:
 def gerar_link_campanha(campanha: dict) -> str:
     """Link rastreado da campanha (type Coupon/Offer + featureId), conferindo loja e link."""
     org = campanha.get("organizationId", "")
-    if org in _orgs_sem_link or _tentativas_link["n"] >= MAX_TENTATIVAS_LINK:
+    nome = str(campanha.get("name", ""))[:50]
+    if org in _orgs_sem_link:
+        print(f"[Campanhas] '{nome}': loja já recusada nesta execução — pulando")
         return ""
-    _tentativas_link["n"] += 1
+    if _tentativas_campanha["n"] >= MAX_TENTATIVAS_CAMPANHA:
+        _avisar_limite("campanha", MAX_TENTATIVAS_CAMPANHA)
+        return ""
+    _tentativas_campanha["n"] += 1
     if _loja_ativa(org) is False:
         _orgs_sem_link.add(org)
         return ""
@@ -589,4 +632,6 @@ def gerar_link_campanha(campanha: dict) -> str:
         return ""
     if link:
         campanha["_loja"] = _nomes_lojas.get(org, "")
+    else:
+        print(f"[Campanhas] '{nome}': sem link de afiliado — pulando")
     return link
