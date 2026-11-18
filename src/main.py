@@ -52,16 +52,24 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
         cfg.get("termos") or [],
         postados_ids,
     )
+    # A Lomadee repete a mesma campanha com IDs diferentes (ex.: "NOVIDADES com
+    # 10%OFF" da Iodice): também pula pelo nome já postado no canal
+    nomes_postados = {str(e.get("nome", "")).strip().lower()
+                      for e in log if str(e.get("itemId", "")).startswith("cmp-")}
     postadas = 0
     for c in campanhas:
         if postadas >= limite:
             break
+        nome = str(c.get("name", ""))[:60].strip().lower()
+        if nome in nomes_postados:
+            continue
         link = gerar_link_campanha(c)
         if not link:
             continue
         postar(cfg["telegram_channel"], formatar_campanha(c, link, canal))
         print(f"Postado (campanha): {str(c.get('name', ''))[:50]}")
         postadas += 1
+        nomes_postados.add(nome)
         log.append({
             "itemId": f"cmp-{c.get('id')}",
             "nome": str(c.get("name", ""))[:60],
