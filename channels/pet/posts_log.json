@@ -36,5 +36,26 @@
       "freeShipping": true,
       "_score": 82
     }
+  },
+  {
+    "itemId": "lmd-6a9985f01582b1e4ba1c217d",
+    "nome": "Puff Cama Pet Humana - Sofá na Caixa",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9985f01582b1e4ba1c217d",
+      "productName": "Puff Cama Pet Humana - Sofá na Caixa",
+      "priceMin": 1079100.0,
+      "priceDiscountRate": 0.6131,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/aMy2QiZQbhKL",
+      "productLink": "https://sofanacaixa.com.br/products/puff-cama-pet-humana?variant=51648526909806",
+      "imagem": "https://cdn.shopify.com/s/files/1/0846/3741/7789/files/puff-cama-pet-humana_1.webp?v=1785414891",
+      "fonte": "lomadee",
+      "_lomadee_org": "08240553-644a-4b31-b7e6-d07f3b895c3b",
+      "_score": 100,
+      "_canal": "pet"
+    }
   }
 ]
