@@ -344,5 +344,26 @@
     "itemId": "cmp-6afcae58fa36bc815ddbd2e2",
     "nome": "NOVIDADES com 10%OFF",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6a9855311582b1e4ba1c0486",
+    "nome": "Conjunto com Jaqueta Puffer Our Generation",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9855311582b1e4ba1c0486",
+      "productName": "Conjunto com Jaqueta Puffer Our Generation",
+      "priceMin": 39999000,
+      "priceDiscountRate": 0.4286,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/S1aStrJOgMCh",
+      "productLink": "https://www.candide.com.br/conjunto-com-jaqueta-puffer-our-generation-0618/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1449071/0618_0-.jpg?v=639294818182670000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 80,
+      "_canal": "moda"
+    }
   }
 ]
