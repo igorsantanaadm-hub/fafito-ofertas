@@ -276,5 +276,73 @@
     "itemId": "cmp-6afdad5630ad19b7f7e3e1ab",
     "nome": "Achados incríveis para renovar o guarda-roupa infantil, com ",
     "score": 0
+  },
+  {
+    "itemId": "lmd-692f220a7c5e746f626c590f",
+    "nome": "Vestido Feminino Curto Dianna Preto",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f220a7c5e746f626c590f",
+      "productName": "Vestido Feminino Curto Dianna Preto",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/LAvOyUVZMeb1",
+      "productLink": "https://www.rovitex.com.br/vestido-feminino-curto-dianna-preto-dn000787539/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/4532417/DN00078-7539-00.jpg.jpg?v=639167203969700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-692f220a7c5e746f626c5910",
+    "nome": "Vestido Feminino Curto Dianna Verde",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f220a7c5e746f626c5910",
+      "productName": "Vestido Feminino Curto Dianna Verde",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Z888wtXSYFcf",
+      "productLink": "https://www.rovitex.com.br/vestido-feminino-curto-dianna-verde-dn000781170/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/4531739/DN00078-1170-00.jpg.jpg?v=639167176327700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-692f220a7c5e746f626c5913",
+    "nome": "Vestido Feminino Curto Dianna Vermelho",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f220a7c5e746f626c5913",
+      "productName": "Vestido Feminino Curto Dianna Vermelho",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0nr2zRIk7yip",
+      "productLink": "https://www.rovitex.com.br/vestido-feminino-curto-dianna-vermelho-dn000781777/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/4532038/DN00078-1777-00.jpg.jpg?v=639167187027430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "cmp-6afcae58fa36bc815ddbd2e2",
+    "nome": "NOVIDADES com 10%OFF",
+    "score": 0
   }
 ]
