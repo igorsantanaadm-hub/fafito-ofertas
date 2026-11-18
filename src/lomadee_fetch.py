@@ -14,6 +14,10 @@ Fluxo:
 """
 
 import os
+import re
+import unicodedata
+from datetime import datetime, timedelta, timezone
+
 import requests
 
 LOMADEE_API = "https://api.lomadee.com.br"
@@ -27,6 +31,7 @@ DESCONTO_MAXIMO_CONFIAVEL = 0.85
 # Máximo de páginas por palavra-chave (5 palavras × 4 páginas = 20 requisições)
 MAX_PAGINAS = 4
 
+# Termos usados quando o config.yml do canal não tem a lista "termos"
 CANAL_PARA_KEYWORDS = {
     "tech":   ["smartphone", "notebook", "headphone", "smart tv", "tablet"],
     "pet":    ["ração cachorro", "ração gato", "petisco pet", "brinquedo pet"],
@@ -34,6 +39,28 @@ CANAL_PARA_KEYWORDS = {
     "casa":   ["panela", "organizador", "luminária", "tapete", "cama"],
     "moda":   ["tênis", "camiseta", "mochila", "calça jeans", "bolsa"],
 }
+
+# Quantos termos cada execução busca (5 termos × até 4 páginas = 20 requisições,
+# dentro do limite de 60 por minuto da Lomadee)
+TERMOS_POR_EXECUCAO = 5
+
+BRASILIA = timezone(timedelta(hours=-3))
+
+
+def escolher_termos(termos: list, n: int = TERMOS_POR_EXECUCAO, agora: datetime | None = None) -> list:
+    """
+    Rodízio de termos: cada execução pega os próximos `n` da lista, voltando ao
+    começo quando acaba. A posição vem da data e do turno (manhã, almoço, noite),
+    então não precisa guardar estado. Com 3 execuções por dia e 15 termos,
+    todos os termos são usados uma vez por dia.
+    """
+    if len(termos) <= n:
+        return list(termos)
+    agora = (agora or datetime.now(timezone.utc)).astimezone(BRASILIA)
+    turno = 0 if agora.hour < 11 else 1 if agora.hour < 17 else 2
+    execucao = agora.date().toordinal() * 3 + turno
+    inicio = (execucao * n) % len(termos)
+    return [termos[(inicio + i) % len(termos)] for i in range(n)]
 
 
 def _headers() -> dict:
@@ -44,15 +71,17 @@ def _headers() -> dict:
     }
 
 
-def buscar_produtos_lomadee(canal: str, limit: int = 100) -> list:
-    """Busca produtos por palavra-chave e devolve no formato padrão do bot."""
+def buscar_produtos_lomadee(canal: str, limit: int = 100, termos: list | None = None) -> list:
+    """Busca produtos por palavra-chave (em rodízio) e devolve no formato padrão do bot."""
     if not LOMADEE_API_KEY:
         print("[Lomadee] Chave da API não configurada (secret LOMADEE_SOURCE_ID), pulando...")
         return []
 
-    keywords = CANAL_PARA_KEYWORDS.get(canal, [])
-    if not keywords:
+    todos_termos = termos or CANAL_PARA_KEYWORDS.get(canal, [])
+    if not todos_termos:
         return []
+    keywords = escolher_termos(todos_termos)
+    print(f"[Lomadee] Termos desta execução ({len(keywords)} de {len(todos_termos)}): {', '.join(keywords)}")
 
     listar_canais()
 
@@ -235,6 +264,7 @@ _tentativas_link = {"n": 0}
 
 # Resultado da checagem de cada loja: True (ativa), False (desativada), None (não deu para saber)
 _lojas_ativas = {}
+_nomes_lojas = {}  # organizationId → nome da loja (usado no post de cupom)
 
 
 def _loja_ativa(org: str):
@@ -255,6 +285,8 @@ def _loja_ativa(org: str):
             loja = resp.json()
             if isinstance(loja, dict) and isinstance(loja.get("data"), dict):
                 loja = loja["data"]
+            if (loja or {}).get("name"):
+                _nomes_lojas[org] = loja["name"]
             rede = (loja or {}).get("network") or {}
             if rede.get("active") is False:
                 ativa = False
@@ -339,12 +371,16 @@ def gerar_link_afiliado(produto: dict) -> str:
     return link
 
 
-def _pedir_link(produto: dict, org: str) -> str:
-    """Chama o encurtador da Lomadee e devolve o primeiro link curto."""
+def _pedir_link(produto: dict, org: str, corpo: dict | None = None) -> str:
+    """
+    Chama o encurtador da Lomadee e devolve o primeiro link curto.
+    `corpo` troca o pedido padrão (produto, type=Custom) pelo de uma campanha
+    (type=Coupon/Offer com featureId).
+    """
     try:
         resp = requests.post(
             f"{LOMADEE_API}/affiliate/shortener/url",
-            json={
+            json=corpo or {
                 "organizationId": produto.get("_lomadee_org", ""),
                 "type": "Custom",
                 "url": produto.get("productLink", ""),
@@ -391,3 +427,110 @@ def _pedir_link(produto: dict, org: str) -> str:
     except Exception as e:
         print(f"[Lomadee] Erro ao gerar link de afiliado: {e}")
     return ""
+
+
+# ---------------------------------------------------------------------------
+# Campanhas: cupons genéricos e ofertas das lojas (GET /affiliate/campaigns)
+# Cupom pessoal (PersonalCoupon) fica de fora: é individual, não serve para canal.
+# ---------------------------------------------------------------------------
+
+MAX_PAGINAS_CAMPANHAS = 3  # 20 campanhas por página
+
+
+def _sem_acento(texto: str) -> str:
+    texto = unicodedata.normalize("NFKD", str(texto or "").lower())
+    return "".join(c for c in texto if not unicodedata.combining(c))
+
+
+def _listar_campanhas() -> list:
+    campanhas = []
+    for pagina in range(1, MAX_PAGINAS_CAMPANHAS + 1):
+        resp = requests.get(
+            f"{LOMADEE_API}/affiliate/campaigns",
+            params={"types": "GenericCoupon,Offer", "status": "onTime",
+                    "limit": 20, "page": pagina},
+            timeout=20,
+            headers=_headers(),
+        )
+        if resp.status_code in (401, 403):
+            print(f"[Campanhas] Chave sem acesso às campanhas ({resp.status_code}) — "
+                  f"gere uma chave com o escopo campaigns:read: {resp.text[:150]}")
+            return []
+        resp.raise_for_status()
+        corpo = resp.json()
+        dados = corpo.get("data") or []
+        if isinstance(dados, dict):
+            dados = [dados]
+        campanhas.extend(dados)
+        total_paginas = (corpo.get("meta") or {}).get("totalPages") or 1
+        if not dados or pagina >= total_paginas:
+            break
+    return campanhas
+
+
+def buscar_campanhas(categorias: list, termos: list, ja_postados: set) -> list:
+    """
+    Campanhas ativas que combinam com o canal: alguma categoria da campanha
+    contém um item de `categorias`, ou o nome/descrição cita um dos `termos`.
+    Devolve as ainda não postadas, cupons e destaques primeiro.
+    """
+    if not LOMADEE_API_KEY:
+        return []
+    try:
+        campanhas = _listar_campanhas()
+    except Exception as e:
+        print(f"[Campanhas] Erro ao buscar: {e}")
+        return []
+
+    # Resumo das categorias disponíveis: serve para calibrar o config.yml
+    contagem = {}
+    for c in campanhas:
+        for cat in c.get("categories") or []:
+            contagem[cat] = contagem.get(cat, 0) + 1
+    resumo = ", ".join(f"{k} ({v})" for k, v in sorted(contagem.items(), key=lambda x: -x[1])[:15])
+    print(f"[Campanhas] {len(campanhas)} ativas. Categorias: {resumo or 'nenhuma informada'}")
+
+    cats = [_sem_acento(c) for c in categorias or []]
+    palavras = [_sem_acento(t) for t in termos or []]
+    escolhidas = []
+    for c in campanhas:
+        cid = str(c.get("id") or "")
+        if not cid or f"cmp-{cid}" in ja_postados or not c.get("organizationId"):
+            continue
+        if c.get("type") == "GenericCoupon" and not c.get("code"):
+            continue  # cupom sem código não tem o que divulgar
+        cats_c = [_sem_acento(x) for x in c.get("categories") or []]
+        texto = _sem_acento(f"{c.get('name', '')} {c.get('description', '')}")
+        cita_termo = any(re.search(rf"\b{re.escape(p)}\b", texto) for p in palavras)
+        if any(k in cc for k in cats for cc in cats_c) or cita_termo:
+            escolhidas.append(c)
+
+    escolhidas.sort(key=lambda c: (
+        c.get("type") != "GenericCoupon",          # cupons primeiro
+        not c.get("isHighlight"),                  # depois os destaques
+        ((c.get("period") or {}).get("endAt") or "9999"),  # e os que acabam antes
+    ))
+    print(f"[Campanhas] {len(escolhidas)} combinam com o canal e ainda não foram postadas")
+    return escolhidas
+
+
+def gerar_link_campanha(campanha: dict) -> str:
+    """Link rastreado da campanha (type Coupon/Offer + featureId), conferindo loja e link."""
+    org = campanha.get("organizationId", "")
+    if org in _orgs_sem_link or _tentativas_link["n"] >= MAX_TENTATIVAS_LINK:
+        return ""
+    _tentativas_link["n"] += 1
+    if _loja_ativa(org) is False:
+        _orgs_sem_link.add(org)
+        return ""
+    corpo = {
+        "organizationId": org,
+        "type": "Coupon" if campanha.get("type") == "GenericCoupon" else "Offer",
+        "featureId": str(campanha.get("id")),
+    }
+    link = _pedir_link({"_lomadee_org": org}, org, corpo)
+    if link and not _link_funciona(link):
+        return ""
+    if link:
+        campanha["_loja"] = _nomes_lojas.get(org, "")
+    return link

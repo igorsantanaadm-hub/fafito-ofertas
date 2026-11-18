@@ -1,0 +1,36 @@
+channel_name: "Bebidas"
+# t.me/c/4341033071 → ID do canal no bot (o bot precisa ser administrador do canal)
+telegram_channel: "-1004341033071"
+shopee_category_id:   # vazio: não busca na Shopee (preencher quando a API for aprovada)
+min_discount_pct: 20
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca na Lomadee: cada execução usa 5, em rodízio (15 = todos 1x por dia)
+termos:
+  - vinho tinto
+  - vinho branco
+  - espumante
+  - cerveja
+  - cerveja artesanal
+  - whisky
+  - gin
+  - vodka
+  - cachaça
+  - licor
+  - kit vinho
+  - energético
+  - café em grãos
+  - chá
+  - água com gás
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima)
+max_campanhas_per_run: 1
+categorias_campanha:
+  - bebidas
+  - vinhos
+  - cervejas
+  - destilados
+  - supermercado

@@ -18,9 +18,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
-from lomadee_fetch import buscar_produtos_lomadee, gerar_link_afiliado
+from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
+                           buscar_campanhas, gerar_link_campanha)
 from curator import selecionar_top
-from publisher import formatar_mensagem, postar
+from publisher import formatar_mensagem, formatar_campanha, postar
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -43,6 +44,32 @@ def carregar_log(log_path: Path) -> list:
     return limpo
 
 
+def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int:
+    """Posta cupons/ofertas da Lomadee que combinam com o canal e ainda não saíram."""
+    limite = cfg.get("max_campanhas_per_run", 1)
+    campanhas = buscar_campanhas(
+        cfg.get("categorias_campanha", []),
+        cfg.get("termos") or [],
+        postados_ids,
+    )
+    postadas = 0
+    for c in campanhas:
+        if postadas >= limite:
+            break
+        link = gerar_link_campanha(c)
+        if not link:
+            continue
+        postar(cfg["telegram_channel"], formatar_campanha(c, link, canal))
+        print(f"Postado (campanha): {str(c.get('name', ''))[:50]}")
+        postadas += 1
+        log.append({
+            "itemId": f"cmp-{c.get('id')}",
+            "nome": str(c.get("name", ""))[:60],
+            "score": 0,  # campanhas não entram no repost do canal geral
+        })
+    return postadas
+
+
 def run(canal: str, mock: bool = False):
     cfg_path = PROJECT_ROOT / f"channels/{canal}/config.yml"
     log_path = PROJECT_ROOT / f"channels/{canal}/posts_log.json"
@@ -50,7 +77,7 @@ def run(canal: str, mock: bool = False):
     if not cfg_path.exists():
         raise FileNotFoundError(f"Config nao encontrado: {cfg_path}")
 
-    with open(cfg_path) as f:
+    with open(cfg_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
     # Canal geral: repost dos filiais
@@ -70,17 +97,17 @@ def run(canal: str, mock: bool = False):
     else:
         # Busca nas duas fontes e junta: se uma falhar, a outra ainda posta
         produtos_shopee = []
-        if os.getenv("SHOPEE_APP_ID", ""):
+        if os.getenv("SHOPEE_APP_ID", "") and cfg.get("shopee_category_id"):
             try:
                 produtos_shopee = fetch_products(cfg["shopee_category_id"])
             except Exception as e:
                 print(f"[Shopee] Erro na busca, seguindo só com a Lomadee: {e}")
         else:
-            print(f"[{cfg['channel_name']}] Shopee sem credenciais — usando só a Lomadee")
+            print(f"[{cfg['channel_name']}] Shopee sem credenciais ou categoria — usando só a Lomadee")
         # Mercado Livre desligado: a busca pública da API passou a responder 403.
         # Para religar, defina a variável de ambiente ML_ENABLED=1.
         produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
-        produtos_lmd = buscar_produtos_lomadee(canal)
+        produtos_lmd = buscar_produtos_lomadee(canal, termos=cfg.get("termos"))
         produtos = produtos_shopee + produtos_ml + produtos_lmd
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | "
               f"ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
@@ -106,7 +133,7 @@ def run(canal: str, mock: bool = False):
         for p in selecionar_top(produtos, min_score=0, top_n=5):
             desc = int(p.get("priceDiscountRate", 0) * 100)
             print(f"  - score {p['_score']} | {desc}% OFF | {p['productName'][:50]}")
-        return
+        # segue mesmo assim: ainda pode postar um cupom/oferta
 
     selecionados = []
     sem_link = 0
@@ -140,6 +167,14 @@ def run(canal: str, mock: bool = False):
 
     if sem_link:
         print(f"[{cfg['channel_name']}] {sem_link} candidato(s) pulado(s) por falta de link de afiliado")
+
+    # Cupons e ofertas das lojas (Lomadee): até max_campanhas_per_run por execução
+    if not mock and cfg.get("max_campanhas_per_run", 1) > 0:
+        try:
+            postar_campanhas(cfg, canal, log, postados_ids)
+        except Exception as e:
+            # cupom é extra: um erro aqui não pode impedir de salvar os produtos postados
+            print(f"[Campanhas] Erro, seguindo sem cupons: {e}")
 
     # Mantém só os últimos 200 registros no log
     log_path.write_text(json.dumps(log[-200:], ensure_ascii=False, indent=2))

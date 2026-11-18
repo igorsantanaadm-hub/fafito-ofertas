@@ -5,3 +5,34 @@ min_discount_pct: 25
 min_rating: 4.3
 max_posts_per_run: 3
 min_score: 70
+
+# Termos de busca na Lomadee: cada execução usa 5, em rodízio (15 = todos 1x por dia)
+termos:
+  - tênis
+  - camiseta
+  - mochila
+  - calça jeans
+  - bolsa
+  - vestido
+  - jaqueta
+  - moletom
+  - sandália
+  - bermuda
+  - relógio
+  - óculos de sol
+  - carteira
+  - boné
+  - roupa infantil
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima)
+max_campanhas_per_run: 1
+categorias_campanha:
+  - moda
+  - vestuário
+  - vestuario
+  - calçados
+  - calcados
+  - acessórios
+  - acessorios
+  - esporte

@@ -12,7 +12,18 @@ HASHTAGS = {
     "beleza": ["beleza", "cuidados", "oferta"],
     "casa":   ["casa", "decoracao", "oferta"],
     "moda":   ["moda", "estilo", "oferta"],
+    "bebidas": ["bebidas", "vinho", "oferta"],
 }
+
+# Rodapé obrigatório por canal (ex.: bebida alcoólica — CONAR exige aviso)
+RODAPES = {
+    "bebidas": "🔞 Venda proibida para menores de 18 anos. Beba com moderação.",
+}
+
+
+def _rodape(canal: str) -> str:
+    texto = RODAPES.get(canal)
+    return f"\n\n_{_esc(texto)}_" if texto else ""
 
 
 def _esc(text: str) -> str:
@@ -47,7 +58,38 @@ def formatar_mensagem(p: dict) -> str:
         f"{info}\n\n"
         f"[COMPRAR AGORA]({link})\n\n"
         f"{hashtags}"
+        f"{_rodape(p.get('_canal'))}"
     )
+
+
+def _validade(fim: str) -> str:
+    """'2026-11-30T23:59:59Z' → '30/11'."""
+    if not fim or len(fim) < 10:
+        return ""
+    ano, mes, dia = fim[:10].split("-")
+    return f"{dia}/{mes}"
+
+
+def formatar_campanha(c: dict, link: str, canal: str) -> str:
+    """Post de cupom (código) ou oferta (promoção da loja) da Lomadee."""
+    eh_cupom = c.get("type") == "GenericCoupon"
+    titulo = _esc((c.get("name") or "Oferta especial")[:80])
+    descricao = _esc((c.get("description") or "").strip()[:200])
+    validade = _validade((c.get("period") or {}).get("endAt") or "")
+    tags = " ".join(f"\\#{t}" for t in HASHTAGS.get(canal, ["oferta"]))
+
+    loja = _esc(c.get("_loja") or "")
+    rotulo = "🎟️ CUPOM" if eh_cupom else "🏷️ OFERTA"
+    linhas = [f"{rotulo}{' ' + loja if loja else ''}: *{titulo}*"]
+    if descricao:
+        linhas.append(descricao)
+    if eh_cupom:
+        codigo = str(c.get("code", "")).replace("\\", "").replace("`", "")
+        linhas.append(f"Código: `{codigo}`")
+    if validade:
+        linhas.append(_esc(f"Válido até {validade}"))
+    botao = "USAR CUPOM" if eh_cupom else "VER OFERTA"
+    return "\n\n".join(linhas) + f"\n\n[{botao}]({link})\n\n{tags}{_rodape(canal)}"
 
 
 def postar(channel_id: str, texto: str) -> dict:

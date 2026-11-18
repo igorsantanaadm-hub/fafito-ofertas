@@ -5,3 +5,34 @@ min_discount_pct: 30
 min_rating: 4.5
 max_posts_per_run: 3
 min_score: 70
+
+# Termos de busca na Lomadee: cada execução usa 5, em rodízio (15 = todos 1x por dia)
+termos:
+  - smartphone
+  - notebook
+  - fone bluetooth
+  - smart tv
+  - tablet
+  - smartwatch
+  - caixa de som bluetooth
+  - carregador portátil
+  - mouse gamer
+  - teclado
+  - monitor
+  - ssd
+  - câmera de segurança
+  - echo dot
+  - console
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima)
+max_campanhas_per_run: 1
+categorias_campanha:
+  - eletrônicos
+  - eletronicos
+  - informática
+  - informatica
+  - tecnologia
+  - games
+  - celulares
+  - telefonia
