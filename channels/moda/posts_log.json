@@ -1,43 +1,5 @@
 [
   {
-    "itemId": "1001",
-    "nome": "Fone Bluetooth JBL Tune 510BT",
-    "score": 84,
-    "produto_data": {
-      "itemId": "1001",
-      "productName": "Fone Bluetooth JBL Tune 510BT",
-      "priceMin": 18900000,
-      "priceMax": 18900000,
-      "priceDiscountRate": 0.37,
-      "ratingStar": 4.8,
-      "sales": 15000,
-      "imageUrl": "https://example.com/img1.jpg",
-      "productLink": "https://shopee.com.br/produto/1001",
-      "offerLink": "https://shope.ee/mock1",
-      "freeShipping": true,
-      "_score": 84
-    }
-  },
-  {
-    "itemId": "1002",
-    "nome": "SSD Kingston 480GB SATA III",
-    "score": 82,
-    "produto_data": {
-      "itemId": "1002",
-      "productName": "SSD Kingston 480GB SATA III",
-      "priceMin": 22000000,
-      "priceMax": 22000000,
-      "priceDiscountRate": 0.45,
-      "ratingStar": 4.7,
-      "sales": 8200,
-      "imageUrl": "https://example.com/img2.jpg",
-      "productLink": "https://shopee.com.br/produto/1002",
-      "offerLink": "https://shope.ee/mock2",
-      "freeShipping": true,
-      "_score": 82
-    }
-  },
-  {
     "itemId": "lmd-6967b457401bb13dd29013c9",
     "nome": "Mochila Peixinho Infantil para Menina em Microfibra (Rosa Pi",
     "score": 100,
@@ -181,6 +143,69 @@
       "fonte": "lomadee",
       "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
       "_score": 80,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-692f21f67c5e746f626c548e",
+    "nome": "Vestido Feminino Select Azul",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f21f67c5e746f626c548e",
+      "productName": "Vestido Feminino Select Azul",
+      "priceMin": 4199000,
+      "priceDiscountRate": 0.5334,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/y6SGguVhigk7",
+      "productLink": "https://www.rovitex.com.br/vestido-feminino-select-azul-410759v1547/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/3635547/4107595V-1547-00.jpg?v=639090278688170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6ababdf8b97676eae90eb7b8",
+    "nome": "Vestido Estampado Rovitex Bege",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6ababdf8b97676eae90eb7b8",
+      "productName": "Vestido Estampado Rovitex Bege",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.8,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/DjFBITzfBMDd",
+      "productLink": "https://www.rovitex.com.br/vestido-estampado-rovitex-bege-4101451553a/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/5260609/4101455V-1553A-00.jpg.jpg?v=639254604886800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6ababe1cb97676eae90ebc92",
+    "nome": "Vestido Estampado Rovitex Azul",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6ababe1cb97676eae90ebc92",
+      "productName": "Vestido Estampado Rovitex Azul",
+      "priceMin": 5999000,
+      "priceDiscountRate": 0.7,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/XwqV5gLvZmoS",
+      "productLink": "https://www.rovitex.com.br/vestido-estampado-rovitex-azul-4101455050/p",
+      "imagem": "https://rovitex.vteximg.com.br/arquivos/ids/5258501/4101455V-5050-00.jpg.jpg?v=639254553990730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "_score": 100,
       "_canal": "moda"
     }
   }
