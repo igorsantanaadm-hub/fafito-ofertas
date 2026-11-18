@@ -36,5 +36,68 @@
       "freeShipping": true,
       "_score": 82
     }
+  },
+  {
+    "itemId": "lmd-6967b457401bb13dd29013c9",
+    "nome": "Mochila Peixinho Infantil para Menina em Microfibra (Rosa Pi",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6967b457401bb13dd29013c9",
+      "productName": "Mochila Peixinho Infantil para Menina em Microfibra (Rosa Pink Neon) Up Baby",
+      "priceMin": 69900.0,
+      "priceDiscountRate": 0.6003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/xU5cNB3UqJns",
+      "productLink": "https://www.vestis.com.br/up-baby-mochila-peixinho-infantil-para-menina-em-microfibra-rosa-pink-neon-art-45687_033253/p",
+      "imagem": "https://vestis.vteximg.com.br/arquivos/ids/394164/mochila-peixinho-infantil-para-menina-em-microfibra-rosa-pink-neon.jpg?v=638693698191370000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6877a08a-be27-4b5d-844e-db4689a58256",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-692f21aa7c5e746f626c4b03",
+    "nome": "Calça Wide Leg Jeans Juvenil (Azul) Gloss",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f21aa7c5e746f626c4b03",
+      "productName": "Calça Wide Leg Jeans Juvenil (Azul) Gloss",
+      "priceMin": 121900.0,
+      "priceDiscountRate": 0.6002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/h4YmLOAb0ikO",
+      "productLink": "https://www.vestis.com.br/gloss_calca_wide_leg_jeans_juvenil_azul_art_31591_134308/p",
+      "imagem": "https://vestis.vteximg.com.br/arquivos/ids/342643/31591_194025.jpg?v=638264902567900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6877a08a-be27-4b5d-844e-db4689a58256",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-692f21b37c5e746f626c4cfd",
+    "nome": "Calça Jeans Infantil Menino (Azul) Up Baby",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f21b37c5e746f626c4cfd",
+      "productName": "Calça Jeans Infantil Menino (Azul) Up Baby",
+      "priceMin": 93900.0,
+      "priceDiscountRate": 0.6003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/EHBAb2LEADAJ",
+      "productLink": "https://www.vestis.com.br/up_baby_calca_jeans_infantil_menino_azul_art_44974_193921/p",
+      "imagem": "https://vestis.vteximg.com.br/arquivos/ids/355265/45088-44974_193921.jpg?v=638470625576600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6877a08a-be27-4b5d-844e-db4689a58256",
+      "_score": 100,
+      "_canal": "moda"
+    }
   }
 ]
