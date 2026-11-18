@@ -28,6 +28,12 @@ termos:
 # um destes textos (ou se o nome/descrição cita um dos termos acima)
 max_campanhas_per_run: 1
 categorias_campanha:
+  # categorias que a Lomadee usa (em inglês), vistas no log de 18/11
+  - electronics
+  - technology
+  - computers
+  - games
+  - phones
   - eletrônicos
   - eletronicos
   - informática

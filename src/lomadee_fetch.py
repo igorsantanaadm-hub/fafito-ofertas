@@ -315,6 +315,15 @@ _TITULOS_NAO_ENCONTRADO = (
 )
 
 
+_MARCADOR_PRODUTO = re.compile(
+    r'"@type"\s*:\s*"Product"'
+    r'|property=["\']og:type["\']\s+content=["\']product'
+    r'|content=["\']product["\']\s+property=["\']og:type'
+    r'|itemtype=["\']https?://schema\.org/Product',
+    re.I,
+)
+
+
 def _pagina_existe(url: str) -> bool:
     """
     Abre a página do produto na loja (seguindo redirecionamentos). O catálogo
@@ -336,6 +345,13 @@ def _pagina_existe(url: str) -> bool:
         print(f"[Lomadee] Página do produto fora do ar ({resp.status_code}, "
               f"título {titulo[:50]!r}) — pulando: {url[:90]}")
         return False
+    # Exige sinal de página de produto. Algumas lojas (Rovitex/VTEX) respondem
+    # 200 para o servidor do GitHub numa página que no navegador é 404; a página
+    # de produto de verdade traz os dados estruturados (JSON-LD Product / og:type).
+    if not _MARCADOR_PRODUTO.search(resp.text or ""):
+        print(f"[Lomadee] Página sem dados de produto (título {titulo[:50]!r}) — pulando: {url[:90]}")
+        return False
+    print(f"[Lomadee] Página ok ({resp.status_code}): {titulo[:60]!r}")
     return True
 
 
