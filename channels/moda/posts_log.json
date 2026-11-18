@@ -99,5 +99,89 @@
       "_score": 100,
       "_canal": "moda"
     }
+  },
+  {
+    "itemId": "lmd-693b2e927c5e746f626c9b94",
+    "nome": "Bolsa p Couro Beatriz - Offwhite",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-693b2e927c5e746f626c9b94",
+      "productName": "Bolsa p Couro Beatriz - Offwhite",
+      "priceMin": 8990000,
+      "priceDiscountRate": 0.5003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/cWAgSHDvLBjP",
+      "productLink": "https://www.soulier.com.br/bolsa-p-couro-beatriz-04-01-0206-0006/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/376605/04010206_0006_01-BOLSA-P-COURO-BEATRIZ.jpg?v=638975362805730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-68794ed8e85a67d4453ae596",
+    "nome": "Mochila de Pelúcia Patrulha Canina Marshall",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-68794ed8e85a67d4453ae596",
+      "productName": "Mochila de Pelúcia Patrulha Canina Marshall",
+      "priceMin": 6999000,
+      "priceDiscountRate": 0.4167,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/lO063xC8dfPj",
+      "productLink": "https://www.candide.com.br/mochila-de-pelucia-patrulha-canina-marshall-2830/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1446032/2830_0-.jpg?v=639294802448300000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 80,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-68794ed8e85a67d4453ae598",
+    "nome": "Mochila de Pelúcia Patrulha Canina Chase",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-68794ed8e85a67d4453ae598",
+      "productName": "Mochila de Pelúcia Patrulha Canina Chase",
+      "priceMin": 6999000,
+      "priceDiscountRate": 0.4167,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/I5hmdbvCFWxQ",
+      "productLink": "https://www.candide.com.br/mochila-de-pelucia-patrulha-canina-chase-2832/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1446103/2832_0-.jpg?v=639294802422670000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 80,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-693b2eac7c5e746f626caeb2",
+    "nome": "Bolsa m Couro Duda - Offwhite",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-693b2eac7c5e746f626caeb2",
+      "productName": "Bolsa m Couro Duda - Offwhite",
+      "priceMin": 23990000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uukw0qZgqzYo",
+      "productLink": "https://www.soulier.com.br/bolsa-m-couro-duda-04-02-0259-0006/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/384500/31.jpg?v=639004526399700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 80,
+      "_canal": "moda"
+    }
   }
 ]
