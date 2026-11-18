@@ -19,5 +19,75 @@
       "_score": 40,
       "_canal": "bebidas"
     }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9ae0",
+    "nome": "Aquecedor de Água a Gás  Lorenzetti 800EF-B GN - Bivolt",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9ae0",
+      "productName": "Aquecedor de Água a Gás  Lorenzetti 800EF-B GN - Bivolt",
+      "priceMin": 99800000,
+      "priceDiscountRate": 0.6411,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/6QpJMJVHfMKd",
+      "productLink": "https://www.friopecas.com.br/aquecedor-de-agua-a-gas-lorenzetti-800ef-b-gn-bivolt/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/242436/1.jpg.jpg?v=638665970570470000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-6851c18acd2fe4fb974f9de5",
+    "nome": "Aquecedor de Água a Gás Lorenzetti LZ 1600DE GLP – Bivolt",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c18acd2fe4fb974f9de5",
+      "productName": "Aquecedor de Água a Gás Lorenzetti LZ 1600DE GLP – Bivolt",
+      "priceMin": 104800000,
+      "priceDiscountRate": 0.7032,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/1CkbwkIG3gAw",
+      "productLink": "https://www.friopecas.com.br/-aquecedor-de-agua-a-gas-lorenzetti-lz-1600de-glp-bivolt/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/191706/137708-e-137709---lz-1600de.jpg?v=637629008123400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-6851c196cd2fe4fb974f9f26",
+    "nome": "Cooktop a Gás Fischer 4 Bocas com Mesa de Vidro Preto – Bivo",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c196cd2fe4fb974f9f26",
+      "productName": "Cooktop a Gás Fischer 4 Bocas com Mesa de Vidro Preto – Bivolt",
+      "priceMin": 32800000,
+      "priceDiscountRate": 0.6116,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/NR3KwtetBz3h",
+      "productLink": "https://www.friopecas.com.br/fogao-cooktop-gas-mesa-vidro-fischer-4bocas-preto-bivolt/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/168947/Fogao-Cooktop-Gas-Mesa-Vidro-Fischer-4-Bocas-Preto-–-Bivolt.jpg?v=636955229961900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "cmp-6afda34230ad19b7f7e3d9d5",
+    "nome": "15% EM TODO SITE CUMULATIVO COM OUTRAS OFERTAS",
+    "loja": "Mais Mu",
+    "link": "https://lmdee.link/elFM6XtlXcXU",
+    "score": 0
   }
 ]
