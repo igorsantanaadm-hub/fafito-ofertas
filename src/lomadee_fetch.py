@@ -32,6 +32,12 @@ DESCONTO_MAXIMO_CONFIAVEL = 0.85
 # Máximo de páginas por palavra-chave (5 palavras × 4 páginas = 20 requisições)
 MAX_PAGINAS = 4
 
+# Lojas que não dá para validar daqui e mandam link quebrado. Rovitex (18/11/2026):
+# para o servidor do GitHub a página de produto abre, mas no navegador no Brasil
+# boa parte dos produtos dá 404 "Oops! Página não encontrada".
+# Cada canal pode bloquear outras em `lojas_bloqueadas` no config.yml.
+DOMINIOS_BLOQUEADOS = {"rovitex.com.br"}
+
 # Termos usados quando o config.yml do canal não tem a lista "termos"
 CANAL_PARA_KEYWORDS = {
     "tech":   ["smartphone", "notebook", "headphone", "smart tv", "tablet"],
@@ -189,8 +195,17 @@ def _melhor_preco(item: dict):
     return melhor
 
 
+def loja_bloqueada(url: str, extras: list | None = None) -> bool:
+    """True se o domínio do link está na lista de lojas bloqueadas."""
+    dominio = re.sub(r"^https?://(www\.)?", "", str(url or "").lower()).split("/")[0]
+    bloqueadas = DOMINIOS_BLOQUEADOS | {d.lower().removeprefix("www.") for d in extras or []}
+    return any(dominio == d or dominio.endswith("." + d) for d in bloqueadas)
+
+
 def _normalizar_produto(item: dict) -> dict | None:
     if item.get("available") is False or not item.get("url"):
+        return None
+    if loja_bloqueada(item["url"]):
         return None
 
     precos = _melhor_preco(item)

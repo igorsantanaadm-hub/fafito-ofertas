@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
-                           buscar_campanhas, gerar_link_campanha)
+                           buscar_campanhas, gerar_link_campanha, loja_bloqueada)
 from curator import selecionar_top
 from publisher import formatar_mensagem, formatar_campanha, postar
 
@@ -65,6 +65,8 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
         log.append({
             "itemId": f"cmp-{c.get('id')}",
             "nome": str(c.get("name", ""))[:60],
+            "loja": c.get("_loja", ""),
+            "link": link,  # para conferir depois se o link abre
             "score": 0,  # campanhas não entram no repost do canal geral
         })
     return postadas
@@ -112,8 +114,10 @@ def run(canal: str, mock: bool = False):
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | "
               f"ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
 
-    # Filtra ja postados
-    produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids]
+    # Filtra ja postados e lojas bloqueadas no config.yml do canal
+    extras = cfg.get("lojas_bloqueadas") or []
+    produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids
+                and not loja_bloqueada(p.get("productLink", ""), extras)]
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
 
     # Regras do canal: desconto mínimo, avaliação mínima e score (ver curator.passa_regras).
