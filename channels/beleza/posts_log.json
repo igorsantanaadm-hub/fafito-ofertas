@@ -61,5 +61,68 @@
       "_score": 100,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6afa06144edf110f2a076272",
+    "nome": "Protetor Solar Iluminador Episol FPS 60 Bronze Glow 40ml Man",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6afa06144edf110f2a076272",
+      "productName": "Protetor Solar Iluminador Episol FPS 60 Bronze Glow 40ml Mantecorp Skincare",
+      "priceMin": 7990000,
+      "priceDiscountRate": 0.3341,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/RSvKwDof0vZU",
+      "productLink": "https://www.drogariarosario.com.br/protetor-solar-aquosa-iluminador-fps-60-mantecorp-skincare-episol-bronze-caixa-40ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/327570/optimized-0.webp?v=639088391157030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6afa166e4edf110f2a0766f6",
+    "nome": "Protetor Solar Iluminador Episol FPS 60 Bronze Glow 40ml Man",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6afa166e4edf110f2a0766f6",
+      "productName": "Protetor Solar Iluminador Episol FPS 60 Bronze Glow 40ml Mantecorp Skincare",
+      "priceMin": 7990000,
+      "priceDiscountRate": 0.3341,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/VlELdq9ruq62",
+      "productLink": "https://www.drogasmil.com.br/protetor-solar-aquosa-iluminador-fps-60-mantecorp-skincare-episol-bronze-caixa-40ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/327570/optimized-0.webp?v=639088391157030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6afa18ae4edf110f2a076768",
+    "nome": "Tinta Esmalte Contra Ferrugem Brilhante 900 ML Cinza Escuro ",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6afa18ae4edf110f2a076768",
+      "productName": "Tinta Esmalte Contra Ferrugem Brilhante 900 ML Cinza Escuro Suvinil",
+      "priceMin": 6349000,
+      "priceDiscountRate": 0.3889,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/zyNLBkUvfEyD",
+      "productLink": "https://www.amoedo.com.br/tinta-esmalte-contra-ferrugem-brilhante-900-ml-cinza-escuro-suvinil/p",
+      "imagem": "https://amoedo.vteximg.com.br/arquivos/ids/161099/Tinta-Esmalte-Contra-Ferrugem-Brilhante-900-ML-Cinza-Escuro-Suvinil.jpg?v=638207272962630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e198615b-4c17-4180-b06f-43376f162714",
+      "_score": 60,
+      "_canal": "beleza"
+    }
   }
 ]
