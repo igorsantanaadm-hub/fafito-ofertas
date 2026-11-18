@@ -162,5 +162,26 @@
       "_score": 80,
       "_canal": "moda"
     }
+  },
+  {
+    "itemId": "lmd-693b2eac7c5e746f626caeb2",
+    "nome": "Bolsa m Couro Duda - Offwhite",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-693b2eac7c5e746f626caeb2",
+      "productName": "Bolsa m Couro Duda - Offwhite",
+      "priceMin": 23990000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uukw0qZgqzYo",
+      "productLink": "https://www.soulier.com.br/bolsa-m-couro-duda-04-02-0259-0006/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/384500/31.jpg?v=639004526399700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 80,
+      "_canal": "moda"
+    }
   }
 ]
