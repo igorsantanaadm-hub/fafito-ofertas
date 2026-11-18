@@ -59,10 +59,34 @@ def calcular_score(p: dict) -> int:
     return round(pontos * 100 / possivel)
 
 
-def selecionar_top(produtos: list, min_score: int, top_n: int) -> list:
-    """Filtra por score minimo e retorna os top_n melhores."""
+def passa_regras(p: dict, score: int, min_score: int, min_desconto: float = 0,
+                 min_rating: float | None = None) -> bool:
+    """
+    Regras de corte de cada canal (config.yml):
+    - desconto >= min_discount_pct
+    - avaliacao >= min_rating, quando a fonte informa a avaliacao
+    - score >= min_score so quando a fonte informa avaliacao (Shopee).
+      Sem avaliacao (Lomadee) o score depende so do desconto, e o
+      min_discount_pct ja faz esse papel; exigir 70 ali significava
+      exigir 40% de desconto.
+    """
+    desc = (p.get("priceDiscountRate") or 0) * 100
+    if desc < min_desconto:
+        return False
+    rating = p.get("ratingStar")
+    if rating is None:
+        return True
+    if min_rating is not None and rating < min_rating:
+        return False
+    return score >= min_score
+
+
+def selecionar_top(produtos: list, min_score: int, top_n: int,
+                   min_desconto: float = 0, min_rating: float | None = None) -> list:
+    """Filtra pelas regras do canal e retorna os top_n melhores por score."""
     scored = [(p, calcular_score(p)) for p in produtos]
-    scored = [(p, s) for p, s in scored if s >= min_score]
+    scored = [(p, s) for p, s in scored
+              if passa_regras(p, s, min_score, min_desconto, min_rating)]
     scored.sort(key=lambda x: x[1], reverse=True)
     # Injeta o score no produto para ser salvo no log e usado pelo canal geral
     result = []

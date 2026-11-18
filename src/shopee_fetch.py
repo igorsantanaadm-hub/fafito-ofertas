@@ -42,13 +42,50 @@ def fetch_products(category_id: int, limit: int = 50) -> list:
 
     data = resp.json()
 
-    # Se a conta Shopee ainda não foi aprovada, cai no mock automaticamente
-    if "data" not in data or data.get("data") is None:
-        print(f"[Shopee] API retornou resposta inesperada: {data}")
-        print("[Shopee] Conta afiliada pendente — usando mock como fallback")
-        return fetch_products_mock(category_id)
+    # Conta ou API ainda não aprovada (ou erro na consulta): não posta nada da
+    # Shopee. Antes caía nos produtos de teste, que foram postados com link falso.
+    if not data.get("data") or not (data["data"].get("productOfferV2") or {}).get("nodes"):
+        print(f"[Shopee] Resposta sem produtos (conta/API pendente?): {str(data)[:300]}")
+        return []
 
-    return data["data"]["productOfferV2"]["nodes"]
+    nodes = data["data"]["productOfferV2"]["nodes"]
+    produtos = [n for item in nodes if (n := _normalizar(item))]
+    print(f"[Shopee] {len(nodes)} encontrados, {len(produtos)} válidos")
+    return produtos
+
+
+def _num(valor) -> float:
+    try:
+        return float(valor)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _normalizar(item: dict) -> dict | None:
+    """
+    Converte para o formato interno do bot (o mesmo do mock):
+    priceMin em reais × 100000, priceDiscountRate de 0 a 1, ratingStar número.
+    A API da Shopee devolve preço como texto em reais ("189.90") e desconto
+    em porcentagem (37). Conferir no primeiro log real com a conta aprovada.
+    """
+    if not item.get("offerLink"):
+        return None  # sem link de afiliado não gera comissão
+    preco = item.get("priceMin")
+    if isinstance(preco, str):
+        preco = round(_num(preco) * 100_000)
+    desconto = _num(item.get("priceDiscountRate"))
+    if desconto > 1:
+        desconto = desconto / 100
+    rating = item.get("ratingStar")
+    return {
+        **item,
+        "itemId": f"shp-{item.get('itemId')}",
+        "priceMin": preco or 0,
+        "priceDiscountRate": round(desconto, 4),
+        "ratingStar": _num(rating) if rating not in (None, "") else None,
+        "sales": int(_num(item.get("sales"))) if item.get("sales") is not None else None,
+        "fonte": "shopee",
+    }
 
 
 # --- Mock para testar sem aprovacao da Shopee ---

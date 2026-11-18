@@ -2,8 +2,9 @@ name: Canal Moda & Estilo
 
 on:
   schedule:
-    - cron: '0 14 * * *'    # 11h horário de Brasília (UTC-3)
-    - cron: '0 22 * * *'    # 19h horário de Brasília (UTC-3)
+    - cron: '0 13 * * *'    # 10h00 horário de Brasília (UTC-3)
+    - cron: '0 16 * * *'    # 13h00 horário de Brasília (UTC-3)
+    - cron: '0 23 * * *'    # 20h00 horário de Brasília (UTC-3)
   workflow_dispatch:
 
 jobs:
@@ -42,3 +43,15 @@ jobs:
           # commita antes do pull: o rebase recusa rodar com mudança não commitada
           git pull --rebase origin main
           git push
+
+      - name: Avisar erro no Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$ALERT_CHAT_ID" ]; then echo "Secret TELEGRAM_ALERT_CHAT_ID não configurado"; exit 0; fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${ALERT_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Fafito: o workflow '${{ github.workflow }}' falhou. Log: ${RUN_URL}" > /dev/null

@@ -26,6 +26,23 @@ from publisher import formatar_mensagem, postar
 PROJECT_ROOT = Path(__file__).parent.parent
 
 
+def _eh_produto_teste(entry: dict) -> bool:
+    """Produtos mockados (links shope.ee/mock) que foram postados no primeiro dia."""
+    dados = entry.get("produto_data") or {}
+    return "shope.ee/mock" in str(dados.get("offerLink", ""))
+
+
+def carregar_log(log_path: Path) -> list:
+    """Lê o posts_log.json descartando os produtos de teste (somem na próxima gravação)."""
+    if not log_path.exists():
+        return []
+    log = json.loads(log_path.read_text())
+    limpo = [e for e in log if not _eh_produto_teste(e)]
+    if len(limpo) < len(log):
+        print(f"[Log] {len(log) - len(limpo)} produto(s) de teste removido(s) de {log_path.parent.name}")
+    return limpo
+
+
 def run(canal: str, mock: bool = False):
     cfg_path = PROJECT_ROOT / f"channels/{canal}/config.yml"
     log_path = PROJECT_ROOT / f"channels/{canal}/posts_log.json"
@@ -42,7 +59,8 @@ def run(canal: str, mock: bool = False):
         return
 
     # Carrega historico para evitar repetir produtos
-    log = json.loads(log_path.read_text()) if log_path.exists() else []
+    # (sem os produtos de teste que entraram no primeiro dia)
+    log = carregar_log(log_path)
     postados_ids = {str(p["itemId"]) for p in log}
 
     print(f"[{cfg['channel_name']}] Buscando produtos (mock={mock})...")
@@ -50,35 +68,40 @@ def run(canal: str, mock: bool = False):
     if mock:
         produtos = fetch_products_mock(cfg["shopee_category_id"])
     else:
-        # Tenta Shopee primeiro; se não tiver credenciais, usa Mercado Livre
-        shopee_id = os.getenv("SHOPEE_APP_ID", "")
-        if shopee_id:
-            produtos = fetch_products(cfg["shopee_category_id"])
+        # Busca nas duas fontes e junta: se uma falhar, a outra ainda posta
+        produtos_shopee = []
+        if os.getenv("SHOPEE_APP_ID", ""):
+            try:
+                produtos_shopee = fetch_products(cfg["shopee_category_id"])
+            except Exception as e:
+                print(f"[Shopee] Erro na busca, seguindo só com a Lomadee: {e}")
         else:
-            print(f"[{cfg['channel_name']}] Shopee sem credenciais — buscando Lomadee")
-            # Mercado Livre desligado: a busca pública da API passou a responder 403.
-            # Para religar, defina a variável de ambiente ML_ENABLED=1.
-            produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
-            produtos_lmd = buscar_produtos_lomadee(canal)
-            produtos = produtos_ml + produtos_lmd
-            print(f"[{cfg['channel_name']}] ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
+            print(f"[{cfg['channel_name']}] Shopee sem credenciais — usando só a Lomadee")
+        # Mercado Livre desligado: a busca pública da API passou a responder 403.
+        # Para religar, defina a variável de ambiente ML_ENABLED=1.
+        produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
+        produtos_lmd = buscar_produtos_lomadee(canal)
+        produtos = produtos_shopee + produtos_ml + produtos_lmd
+        print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | "
+              f"ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
 
     # Filtra ja postados
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids]
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
 
-    # Pega todos os candidatos acima do score: produto da Lomadee pode ficar sem
-    # link de afiliado (loja sem canal liberado). O laço abaixo para quando
-    # completar max_posts_per_run; lojas sem link e o limite de chamadas ao
-    # encurtador são controlados em lomadee_fetch.gerar_link_afiliado.
-    candidatos = selecionar_top(
-        produtos,
-        min_score=cfg["min_score"],
-        top_n=len(produtos),
+    # Regras do canal: desconto mínimo, avaliação mínima e score (ver curator.passa_regras).
+    # Pega todos os candidatos que passam: produto da Lomadee pode ficar sem
+    # link de afiliado. O laço abaixo para quando completar max_posts_per_run.
+    regras = dict(
+        min_score=cfg.get("min_score", 70),
+        min_desconto=cfg.get("min_discount_pct", 0),
+        min_rating=cfg.get("min_rating"),
     )
+    candidatos = selecionar_top(produtos, top_n=len(produtos), **regras)
 
     if not candidatos:
-        print(f"[{cfg['channel_name']}] Nenhum produto atingiu o score minimo ({cfg['min_score']})")
+        print(f"[{cfg['channel_name']}] Nenhum produto passou nas regras "
+              f"(desconto >= {regras['min_desconto']}%, score >= {regras['min_score']})")
         # Mostra os que chegaram mais perto, para ajudar a calibrar o min_score
         for p in selecionar_top(produtos, min_score=0, top_n=5):
             desc = int(p.get("priceDiscountRate", 0) * 100)
@@ -145,7 +168,7 @@ def run_geral(cfg: dict, log_path: Path):
             print(f"[Geral] Log do filial '{filial}' não encontrado, pulando...")
             continue
 
-        log_filial = json.loads(log_filial_path.read_text())
+        log_filial = carregar_log(log_filial_path)
 
         for entry in log_filial:
             item_id = str(entry.get("itemId", ""))
