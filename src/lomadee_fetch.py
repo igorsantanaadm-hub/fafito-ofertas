@@ -229,11 +229,71 @@ MAX_TENTATIVAS_LINK = 25
 _tentativas_link = {"n": 0}
 
 
+# Resultado da checagem de cada loja: True (ativa), False (desativada), None (não deu para saber)
+_lojas_ativas = {}
+
+
+def _loja_ativa(org: str):
+    """
+    Consulta a loja na Lomadee. A busca de produtos também traz lojas que estão
+    desativadas para o afiliado; o link delas é gerado, mas abre a página
+    "brand is disabled". Devolve False para essas, para não postar.
+    """
+    if org in _lojas_ativas:
+        return _lojas_ativas[org]
+    ativa = None
+    try:
+        resp = requests.get(f"{LOMADEE_API}/affiliate/brands/{org}", timeout=20, headers=_headers())
+        if resp.status_code == 404:
+            ativa = False
+            print(f"[Lomadee] Loja {org} não encontrada para a conta — pulando")
+        elif resp.status_code < 400:
+            loja = resp.json()
+            if isinstance(loja, dict) and isinstance(loja.get("data"), dict):
+                loja = loja["data"]
+            rede = (loja or {}).get("network") or {}
+            if rede.get("active") is False:
+                ativa = False
+                print(f"[Lomadee] Loja {loja.get('name') or org} está desativada — pulando")
+            elif rede.get("active") is True:
+                ativa = True
+        else:
+            print(f"[Lomadee] Não foi possível consultar a loja {org} ({resp.status_code})")
+    except Exception as e:
+        print(f"[Lomadee] Erro ao consultar a loja {org}: {e}")
+    _lojas_ativas[org] = ativa
+    return ativa
+
+
+def _link_funciona(url: str) -> bool:
+    """
+    Abre o link curto sem seguir o redirecionamento. Link bom redireciona (3xx)
+    para a loja; link de loja desativada responde com a página "brand is disabled".
+    """
+    try:
+        resp = requests.get(url, timeout=15, allow_redirects=False,
+                            headers={"User-Agent": "FafitoOfertas/1.0"})
+    except Exception as e:
+        print(f"[Lomadee] Não foi possível testar o link {url}: {e}")
+        return False
+    destino = resp.headers.get("Location", "") if hasattr(resp, "headers") else ""
+    texto = (resp.text or "")[:3000].lower()
+    if resp.status_code >= 400 or "disabled" in texto or "disabled" in destino.lower():
+        print(f"[Lomadee] Link {url} não abre a loja ({resp.status_code}): {texto[:120]!r}")
+        return False
+    if not 300 <= resp.status_code < 400 and not _avisos.get("link_200"):
+        # Não redirecionou: registra uma vez para conferir se é página válida
+        _avisos["link_200"] = True
+        print(f"[Lomadee] Link {url} respondeu {resp.status_code} sem redirecionar: {texto[:200]!r}")
+    return True
+
+
 def gerar_link_afiliado(produto: dict) -> str:
     """
     Gera o link rastreado (encurtado) do produto na Lomadee.
     Devolve "" se não conseguir; nesse caso o produto não deve ser postado,
     porque o link comum da loja não gera comissão.
+    Antes de devolver, confere se a loja está ativa e se o link abre.
     """
     org = produto.get("_lomadee_org", "")
     if org in _orgs_sem_link:
@@ -241,6 +301,18 @@ def gerar_link_afiliado(produto: dict) -> str:
     if _tentativas_link["n"] >= MAX_TENTATIVAS_LINK:
         return ""
     _tentativas_link["n"] += 1
+    if _loja_ativa(org) is False:
+        _orgs_sem_link.add(org)
+        return ""
+    link = _pedir_link(produto, org)
+    if link and not _link_funciona(link):
+        _orgs_sem_link.add(org)
+        return ""
+    return link
+
+
+def _pedir_link(produto: dict, org: str) -> str:
+    """Chama o encurtador da Lomadee e devolve o primeiro link curto."""
     try:
         resp = requests.post(
             f"{LOMADEE_API}/affiliate/shortener/url",
