@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "itemId": "lmd-693b2e927c5e746f626c9c08",
+    "nome": "Panela de Pressão Inox Brinox Ultra com Fundo Triplo 4 Litro",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-693b2e927c5e746f626c9c08",
+      "productName": "Panela de Pressão Inox Brinox Ultra com Fundo Triplo 4 Litros Ø20cm com 4 Dispostivos de Segurança",
+      "priceMin": 33683000,
+      "priceDiscountRate": 0.5188,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/TKmLJgKgPsZ0",
+      "productLink": "https://www.brinox.com.br/panela-de-pressao-inox-brinox-ultra-com-fundo-triplo-4-litros--20-cm-com-4-dispostivos-de-seguranca/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/287071/4L---Ultra.png?v=639263830035000000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ac2201582b1e4ba1c41fd",
+    "nome": "Câmera de Vídeo Intelbras Wi-Fi Full HD Full Collor Branca I",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9ac2201582b1e4ba1c41fd",
+      "productName": "Câmera de Vídeo Intelbras Wi-Fi Full HD Full Collor Branca IME 500 - Bivolt",
+      "priceMin": 14800000,
+      "priceDiscountRate": 0.7403,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/HdtTiiKa13Rr",
+      "productLink": "https://www.friopecas.com.br/camera-video-intelbras-br-wifi-ime-500-1030621/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/232013/1030621-1-.jpg?v=638472398110200000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-6a7ccf2b906323ad651e2965",
+    "nome": "Monitor Vx Pro, 19 Pol, 60hz, 5ms, HDMI/vga - Vx190x",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a7ccf2b906323ad651e2965",
+      "productName": "Monitor Vx Pro, 19 Pol, 60hz, 5ms, HDMI/vga - Vx190x",
+      "priceMin": 22211000,
+      "priceDiscountRate": 0.4433,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/it6pp8nWOt1d",
+      "productLink": "https://www.shopinfo.com.br/monitor-vx-pro-19-pol-60hz-5ms-hdmi-vga-vx190x/p",
+      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1724264/monitor-vx-pro-19-pol-60hz-5ms-hdmi-vga-vx190x_0.jpg?v=639184346683070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "_score": 80,
+      "_canal": "tech"
+    }
+  }
+]
