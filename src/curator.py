@@ -11,17 +11,31 @@ def _normalizar_nome(texto: str) -> str:
     return re.sub(r"[-_/]+", " ", texto)
 
 
+_PALAVRAS_IGNORADAS = {
+    # ligações que as lojas põem ou tiram ("Chaveiro de Pelúcia" / "Chaveiro Pelúcia")
+    "de", "da", "do", "das", "dos", "com", "e", "para", "p", "em", "a", "o",
+    # cores: o mesmo produto em outra cor conta como repetição
+    "preto", "preta", "branco", "branca", "azul", "vermelho", "vermelha", "rosa",
+    "verde", "amarelo", "amarela", "cinza", "roxo", "roxa", "lilas", "laranja",
+    "marrom", "bege", "dourado", "dourada", "prata", "prateado", "prateada",
+    "grafite", "nude", "offwhite", "off", "white",
+    "black", "pink", "blue", "red", "claro", "clara", "escuro", "escura",
+}
+
+
 def chave_produto(nome: str) -> str:
     """
     Nome reduzido para reconhecer o mesmo produto vendido por lojas diferentes
-    (cada loja tem um código próprio na Lomadee). Tira acento e pontuação e
-    usa os 45 primeiros caracteres: o posts_log.json guarda só 60 do nome, e
-    as lojas mudam o final ("450g Cosmed" / "450g - Cosmed"). Cores e tamanhos
-    do mesmo produto no fim de um nome longo também contam como repetição.
+    (cada loja tem um código próprio na Lomadee). Tira acento, pontuação,
+    palavras de ligação e cores, e usa os 45 primeiros caracteres: o
+    posts_log.json guarda só 60 do nome, e as lojas mudam o final
+    ("450g Cosmed" / "450g - Cosmed"). Assim o mesmo produto em outra cor
+    também conta como repetição.
     """
     texto = _normalizar_nome(nome)
     texto = re.sub(r"[^a-z0-9 ]+", " ", texto)
-    return " ".join(texto.split())[:45]
+    palavras = [w for w in texto.split() if w not in _PALAVRAS_IGNORADAS]
+    return " ".join(palavras)[:45]
 
 
 def termo_recusado(nome: str, recusados: list) -> str:
