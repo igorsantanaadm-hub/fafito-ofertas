@@ -20,7 +20,7 @@ from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada)
-from curator import selecionar_top
+from curator import selecionar_top, termo_recusado
 from publisher import formatar_mensagem, formatar_campanha, postar
 
 # Raiz do projeto (um nível acima de src/)
@@ -126,6 +126,23 @@ def run(canal: str, mock: bool = False):
     extras = cfg.get("lojas_bloqueadas") or []
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids
                 and not loja_bloqueada(p.get("productLink", ""), extras)]
+    # Termos recusados do canal (config.yml → recusados): produto fora do nicho
+    # que a busca da Lomadee devolve por ser solta (ex.: "Porta Perfume com
+    # Boneca" em Beleza, "Aquecedor de Água a Gás" em Bebidas)
+    recusados = cfg.get("recusados") or []
+    if recusados:
+        aceitos, barrados = [], {}
+        for p in produtos:
+            termo = termo_recusado(p.get("productName", ""), recusados)
+            if termo:
+                barrados.setdefault(termo, []).append(p.get("productName", ""))
+            else:
+                aceitos.append(p)
+        produtos = aceitos
+        for termo, nomes in sorted(barrados.items(), key=lambda x: -len(x[1])):
+            print(f"[{cfg['channel_name']}] Recusado por '{termo}' ({len(nomes)}): "
+                  f"{'; '.join(n[:45] for n in nomes[:3])}")
+
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
 
     # Regras do canal: desconto mínimo, avaliação mínima e score (ver curator.passa_regras).

@@ -24,6 +24,24 @@ termos:
   - desodorante
   - esmalte
 
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
+# traz produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - boneca
+  - brinquedo
+  - porta perfume
+  - tinta
+  - ferrugem
+  - automotivo
+  - automotiva
+  - parede
+  - madeira
+  - metal
+  - genérico
+  - comprimido
+  - mg
+
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)
 max_campanhas_per_run: 1

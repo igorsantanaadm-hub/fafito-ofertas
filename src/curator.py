@@ -1,3 +1,31 @@
+import re
+import unicodedata
+
+
+def _normalizar_nome(texto: str) -> str:
+    """Minúsculas, sem acento, hífen vira espaço e número colado em letra se
+    separa ("20mg" → "20 mg"), para comparar palavra por palavra."""
+    texto = unicodedata.normalize("NFKD", str(texto or "").lower())
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    texto = re.sub(r"(\d)([a-z])", r"\1 \2", texto)
+    return re.sub(r"[-_/]+", " ", texto)
+
+
+def termo_recusado(nome: str, recusados: list) -> str:
+    """
+    Devolve o primeiro termo da lista `recusados` (do config.yml do canal)
+    que aparece no nome do produto, ou "" se nenhum aparece.
+    Compara palavra inteira, sem acento e aceitando plural: "boneca" pega
+    "Bonecas", mas não "Bonecão"; "caixa de som" pega só a expressão inteira.
+    """
+    texto = _normalizar_nome(nome)
+    for termo in recusados or []:
+        alvo = _normalizar_nome(termo).strip()
+        if alvo and re.search(rf"\b{re.escape(alvo)}(s|es)?\b", texto):
+            return termo
+    return ""
+
+
 def calcular_score(p: dict) -> int:
     """
     Pontua um produto de 0 a 100 com base em:
