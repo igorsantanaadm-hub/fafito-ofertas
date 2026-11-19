@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9abb",
+    "nome": "Bicicleta Houston Aro 29 Discovery Prata",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9abb",
+      "productName": "Bicicleta Houston Aro 29 Discovery Prata",
+      "priceMin": 64800000,
+      "priceDiscountRate": 0.6901,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0jUbvgZcFTgx",
+      "productLink": "https://www.friopecas.com.br/bicicleta-houston-aro-29-discovery-prata/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/208090/Bicicleta-Houston-Prata.jpg?v=638640956763530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-6851c163cd2fe4fb974f9b61",
+    "nome": "Bicicleta Free Action Aro 29 Masc Flexus 1.5 Preta",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c163cd2fe4fb974f9b61",
+      "productName": "Bicicleta Free Action Aro 29 Masc Flexus 1.5 Preta",
+      "priceMin": 69800000,
+      "priceDiscountRate": 0.6737,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/HRGdCVOgHSZh",
+      "productLink": "https://www.friopecas.com.br/bicicleta-free-action-aro-29-masc-flexus-1-5-preta/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/204444/Bicicleta-Aro-29-3020601311302-015--147800.jpg?v=638647952707170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-6a62200022d51be16ed64f9e",
+    "nome": "Luva Academia Halteres Convoy  YS37032 - Preto - P",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a62200022d51be16ed64f9e",
+      "productName": "Luva Academia Halteres Convoy  YS37032 - Preto - P",
+      "priceMin": 3126000,
+      "priceDiscountRate": 0.3607,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/murJIJshIf1m",
+      "productLink": "https://www.lojaodosesportes.com.br/luva-academia-halteres-convoy-ys37032?parceiro=8445&#38;variant_id=1777",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/luva_academia_halteres_convoy_ys37032_1069_variacao_1777_1_e3f69f70e3ecf7c0a25f5a23c63ef343.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 60,
+      "_canal": "fitness"
+    }
+  }
+]
