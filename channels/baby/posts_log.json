@@ -124,5 +124,68 @@
       "_score": 80,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-6a9ad885245c596a967dc0ad",
+    "nome": "Mordedor Baby Tools Alicate - Cometa",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad885245c596a967dc0ad",
+      "productName": "Mordedor Baby Tools Alicate - Cometa",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.4447,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/erCHpkpBQZiu",
+      "productLink": "https://www.toymania.com.br/mordedor-baby-tools-alicate---cometa/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/977386/Mordedor-Baby-Tools-Alicate---Cometa-1.jpg?v=638149234163930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6894efc1071901eb48fcef29",
+    "nome": "Lenço Umedecido Bem Básico Bebê C/ 192 Toalhinhas",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6894efc1071901eb48fcef29",
+      "productName": "Lenço Umedecido Bem Básico Bebê C/ 192 Toalhinhas",
+      "priceMin": 2499000,
+      "priceDiscountRate": 0.3244,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CqYxeH4OCDme",
+      "productLink": "https://www.drogasmil.com.br/lenco-umedecido-bem-basico-bebe-c-192-toalhinhas/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/174943/7898655870122_1.jpg?v=637598839596900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 60,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a32",
+    "nome": "Poltrona Duck Infantil  - Verde",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a32",
+      "productName": "Poltrona Duck Infantil  - Verde",
+      "priceMin": 165375000,
+      "priceDiscountRate": 0.325,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/6mMf6sjaUBzg",
+      "productLink": "https://littleduck.com.br/products/poltrona-duck-infantil-verde?variant=40821855977521",
+      "imagem": "",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 60,
+      "_canal": "baby"
+    }
   }
 ]
