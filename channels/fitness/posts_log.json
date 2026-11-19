@@ -61,5 +61,68 @@
       "_score": 60,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-68b4e4417d03f9fb1c637723",
+    "nome": "Suplemento Multivitamínico Lavitan 50+ Mulher 60 Comprimidos",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68b4e4417d03f9fb1c637723",
+      "productName": "Suplemento Multivitamínico Lavitan 50+ Mulher 60 Comprimidos",
+      "priceMin": 1000000,
+      "priceDiscountRate": 0.6834,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/TI8Vq4T85nSI",
+      "productLink": "https://www.drogasmil.com.br/lavitan-50--mulher---60-comprimidos/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/323709/28ed33ec-8030-49d9-b97c-71dc28f23281.jpg?v=639167146852400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 100,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-692f22007c5e746f626c56a4",
+    "nome": "Suplemento Vitamínico Lavitan 50+ Sênior 60 Comprimidos",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-692f22007c5e746f626c56a4",
+      "productName": "Suplemento Vitamínico Lavitan 50+ Sênior 60 Comprimidos",
+      "priceMin": 1000000,
+      "priceDiscountRate": 0.7142,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/q7PpoNGruxnE",
+      "productLink": "https://www.drogasmil.com.br/lavitan-senior-50--60cpr/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/323484/dc9e1467-23fe-4de0-b365-c2c6726480b1.jpg?v=639167146830330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 100,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-6abc06886456192e9580f3a4",
+    "nome": "Suplemento Colágeno Hidrolisado Lavitan Super Fórmula 300g",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6abc06886456192e9580f3a4",
+      "productName": "Suplemento Colágeno Hidrolisado Lavitan Super Fórmula 300g",
+      "priceMin": 2000000,
+      "priceDiscountRate": 0.8276,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/p0KWSUVlzOME",
+      "productLink": "https://www.drogariarosario.com.br/lavitan-super-formula-verisol-colageno-hidrolisado-hibisco-limao-300g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/324018/d2debca4-fbc8-4779-aa2f-17daaaf43478.jpg?v=639167146852200000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 100,
+      "_canal": "fitness"
+    }
   }
 ]
