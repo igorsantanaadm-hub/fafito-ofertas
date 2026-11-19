@@ -61,5 +61,68 @@
       "_score": 80,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-695bc6ad92cb117565567aa0",
+    "nome": "Livro Fantoche Unicórnio - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-695bc6ad92cb117565567aa0",
+      "productName": "Livro Fantoche Unicórnio - Ciranda Cultural",
+      "priceMin": 2999000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/R3EttXLWEebp",
+      "productLink": "https://www.toymania.com.br/livro-fantoche-unicornio---ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988729/Livro-Fantoche-Unic-rnio---Ciranda-Cultural-0.jpg?v=638475961424330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-689f701ef10b88eba388f8c8",
+    "nome": "Livro Patrulha Canina Skye com Massa - Estrela",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-689f701ef10b88eba388f8c8",
+      "productName": "Livro Patrulha Canina Skye com Massa - Estrela",
+      "priceMin": 3599000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Mvue52zPAJZu",
+      "productLink": "https://www.toymania.com.br/livro-patrulha-canina-skye-com-massa---estrela/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/998322/Livro-Patrulha-Canina-Skye-com-Massa---Estrela-0.jpg?v=638624354428770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad884245c596a967dbf9c",
+    "nome": "Livro Barbie Colorindo as Sereias - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad884245c596a967dbf9c",
+      "productName": "Livro Barbie Colorindo as Sereias - Ciranda Cultural",
+      "priceMin": 1499000,
+      "priceDiscountRate": 0.4002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/q0FSvtYuH4zN",
+      "productLink": "https://www.toymania.com.br/livro-barbie-colorindo-as-sereias---ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1001969/Livro-Barbie-Colorindo-as-Sereias---Ciranda-Cultural-0.jpg?v=639038275364270000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
   }
 ]
