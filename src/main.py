@@ -104,7 +104,7 @@ def run(canal: str, mock: bool = False):
     print(f"[{cfg['channel_name']}] Buscando produtos (mock={mock})...")
 
     if mock:
-        produtos = fetch_products_mock(cfg["shopee_category_id"])
+        produtos = fetch_products_mock(cfg.get("shopee_category_id", 0))
     else:
         # Busca nas duas fontes e junta: se uma falhar, a outra ainda posta
         produtos_shopee = []
