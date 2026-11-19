@@ -187,5 +187,68 @@
       "_score": 80,
       "_canal": "tech"
     }
+  },
+  {
+    "itemId": "lmd-6a7ccf2b906323ad651e296a",
+    "nome": "Monitor VX Pro VX230X, 23 Pol, FHD, 75Hz, HDMI/VGA, VX230X",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a7ccf2b906323ad651e296a",
+      "productName": "Monitor VX Pro VX230X, 23 Pol, FHD, 75Hz, HDMI/VGA, VX230X",
+      "priceMin": 34433000,
+      "priceDiscountRate": 0.4261,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/yFOhq97wIxej",
+      "productLink": "https://www.shopinfo.com.br/monitor-vx-pro-vx230x-23-pol-fhd-75hz-hdmi-vga-vx230x/p",
+      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1724296/monitor-vx-pro-vx230x-23-pol-fhd-75hz-hdmi-vga-vx230x_0.jpg?v=639149871194430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "_score": 80,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-6ac9202c9b9ed12fda5e8e54",
+    "nome": "Câmera de Segurança Bullet IR Branca 25M ZFCB-228P Tecvoz",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6ac9202c9b9ed12fda5e8e54",
+      "productName": "Câmera de Segurança Bullet IR Branca 25M ZFCB-228P Tecvoz",
+      "priceMin": 12999000,
+      "priceDiscountRate": 0.4258,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/z923KzF12ZbL",
+      "productLink": "https://www.ferramentaskennedy.com.br/camera-de-seguranca-bullet-ir-branca-25m-zfcb-228p-tecvoz/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260169/Camera-de-Seguranca-Bullet-IR-Branca-25M-ZFCB-228P-Tecvoz.jpg?v=638470786442130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 80,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-6ac9202c9b9ed12fda5e8e51",
+    "nome": "Câmera de Segurança Dome Flex HD 25M 2MP ZDM-228P Tecvoz",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6ac9202c9b9ed12fda5e8e51",
+      "productName": "Câmera de Segurança Dome Flex HD 25M 2MP ZDM-228P Tecvoz",
+      "priceMin": 8554000,
+      "priceDiscountRate": 0.4172,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/qNXARTioeJNh",
+      "productLink": "https://www.ferramentaskennedy.com.br/camera-de-seguranca-dome-flex-hd-25m-2mp-zdm-228p-tecvoz/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260172/Camera-de-Seguranca-Dome-Flex-HD-25M-2MP-ZDM-228P-Tecvoz.jpg?v=638470786675700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 80,
+      "_canal": "tech"
+    }
   }
 ]
