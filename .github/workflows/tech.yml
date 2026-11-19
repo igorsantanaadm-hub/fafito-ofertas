@@ -7,6 +7,11 @@ on:
     - cron: '0 22 * * *'    # 19h00 horário de Brasília (UTC-3)
   workflow_dispatch:          # permite rodar manualmente pelo GitHub
 
+# Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   postar-ofertas:
     runs-on: ubuntu-latest
@@ -35,6 +40,8 @@ jobs:
           LOMADEE_SOURCE_ID: ${{ secrets.LOMADEE_SOURCE_ID }}
 
       - name: Salvar log de posts no repositório
+        # salva mesmo se algum post falhou: o que já saiu não pode ser postado de novo
+        if: always()
         run: |
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"

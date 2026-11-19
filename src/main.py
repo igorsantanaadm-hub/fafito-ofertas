@@ -37,7 +37,7 @@ def carregar_log(log_path: Path) -> list:
     """Lê o posts_log.json descartando os produtos de teste (somem na próxima gravação)."""
     if not log_path.exists():
         return []
-    log = json.loads(log_path.read_text())
+    log = json.loads(log_path.read_text(encoding="utf-8"))
     limpo = [e for e in log if not _eh_produto_teste(e)]
     if len(limpo) < len(log):
         print(f"[Log] {len(log) - len(limpo)} produto(s) de teste removido(s) de {log_path.parent.name}")
@@ -169,6 +169,7 @@ def run(canal: str, mock: bool = False):
     nomes_postados = {chave_produto(e.get("nome", "")) for e in log
                       if not str(e.get("itemId", "")).startswith("cmp-")}
     selecionados = []
+    falhas = []
     sem_link = 0
     repetidos = 0
     for p in candidatos:
@@ -187,16 +188,22 @@ def run(canal: str, mock: bool = False):
                 continue
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
+
+        try:
+            texto = formatar_mensagem(p)
+            if mock:
+                print(f"\n--- PREVIEW (mock) ---\n{texto}\n---")
+            else:
+                postar(cfg["telegram_channel"], texto)
+                print(f"Postado: {p['productName'][:50]}")
+        except Exception as e:
+            # Pula só este produto: o histórico dos que já saíram ainda é salvo
+            falhas.append(f"{p.get('productName', '')[:50]}: {e}")
+            print(f"[{cfg['channel_name']}] ERRO ao postar {p.get('productName', '')[:50]}: {e}")
+            continue
+
         selecionados.append(p)
         nomes_postados.add(chave)
-        texto = formatar_mensagem(p)
-
-        if mock:
-            print(f"\n--- PREVIEW (mock) ---\n{texto}\n---")
-        else:
-            postar(cfg["telegram_channel"], texto)
-            print(f"Postado: {p['productName'][:50]}")
-
         log.append({
             "itemId": str(p["itemId"]),
             "nome": p["productName"][:60],
@@ -219,8 +226,21 @@ def run(canal: str, mock: bool = False):
             print(f"[Campanhas] Erro, seguindo sem cupons: {e}")
 
     # Mantém só os últimos 200 registros no log
-    log_path.write_text(json.dumps(log[-200:], ensure_ascii=False, indent=2))
+    log_path.write_text(json.dumps(log[-200:], ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n[{cfg['channel_name']}] Concluido: {len(selecionados)} produto(s) postado(s)")
+    _encerrar_com_falhas(falhas)
+
+
+def _encerrar_com_falhas(falhas: list):
+    """
+    Depois de salvar o histórico, termina com erro se algum post foi recusado:
+    o workflow salva o log mesmo assim (if: always()) e manda o alerta.
+    """
+    if falhas:
+        print(f"\n{len(falhas)} post(s) recusado(s):")
+        for f in falhas:
+            print(f"  - {f}")
+        sys.exit(1)
 
 
 def run_geral(cfg: dict, log_path: Path):
@@ -234,7 +254,7 @@ def run_geral(cfg: dict, log_path: Path):
     filiais = cfg.get("canais_filiais", [])
 
     # Carrega log do canal geral para evitar repetições
-    log_geral = json.loads(log_path.read_text()) if log_path.exists() else []
+    log_geral = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
     ja_postados_geral = {str(p["itemId"]) for p in log_geral}
 
     candidatos = []
@@ -268,17 +288,22 @@ def run_geral(cfg: dict, log_path: Path):
 
     print(f"[Geral] {len(selecionados)} produto(s) selecionados para repost")
 
+    falhas = []
+    repostados = 0
     for entry in selecionados:
         # Reconstrói a mensagem a partir dos dados salvos no log
         p = entry.get("produto_data")
-        if p:
-            from publisher import formatar_mensagem
-            texto = formatar_mensagem(p)
-            postar(canal_geral, texto)
-            print(f"[Geral] Repostado: {entry.get('nome', '')[:50]}")
-        else:
+        if not p:
             print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
             continue
+        try:
+            postar(canal_geral, formatar_mensagem(p))
+        except Exception as e:
+            falhas.append(f"{entry.get('nome', '')[:50]}: {e}")
+            print(f"[Geral] ERRO ao repostar {entry.get('nome', '')[:50]}: {e}")
+            continue
+        print(f"[Geral] Repostado: {entry.get('nome', '')[:50]}")
+        repostados += 1
 
         log_geral.append({
             "itemId": str(entry.get("itemId", "")),
@@ -287,8 +312,9 @@ def run_geral(cfg: dict, log_path: Path):
         })
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    log_path.write_text(json.dumps(log_geral[-200:], ensure_ascii=False, indent=2))
-    print(f"[Geral] Concluido: {len(selecionados)} produto(s) repostado(s)")
+    log_path.write_text(json.dumps(log_geral[-200:], ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[Geral] Concluido: {repostados} produto(s) repostado(s)")
+    _encerrar_com_falhas(falhas)
 
 
 if __name__ == "__main__":

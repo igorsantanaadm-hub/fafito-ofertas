@@ -1,4 +1,5 @@
 import os
+import time
 import requests
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -92,17 +93,40 @@ def formatar_campanha(c: dict, link: str, canal: str) -> str:
     return "\n\n".join(linhas) + f"\n\n[{botao}]({link})\n\n{tags}{_rodape(canal)}"
 
 
+def _motivo(resp) -> str:
+    """Texto que o Telegram devolve explicando o erro (ex.: "chat not found")."""
+    try:
+        return str(resp.json().get("description", ""))[:300]
+    except ValueError:
+        return (resp.text or "")[:300]
+
+
 def postar(channel_id: str, texto: str) -> dict:
-    """Posta uma mensagem no canal Telegram via Bot API."""
-    resp = requests.post(
-        f"{TG_API}/sendMessage",
-        json={
-            "chat_id": channel_id,
-            "text": texto,
-            "parse_mode": "MarkdownV2",
-            "disable_web_page_preview": False,
-        },
-        timeout=15,
-    )
-    resp.raise_for_status()
+    """
+    Posta uma mensagem no canal Telegram via Bot API.
+    Se o Telegram pedir para esperar (429), espera e tenta mais uma vez.
+    Em erro, levanta RuntimeError com o motivo que o Telegram deu.
+    """
+    for tentativa in range(2):
+        resp = requests.post(
+            f"{TG_API}/sendMessage",
+            json={
+                "chat_id": channel_id,
+                "text": texto,
+                "parse_mode": "MarkdownV2",
+                "disable_web_page_preview": False,
+            },
+            timeout=15,
+        )
+        if resp.status_code == 429 and tentativa == 0:
+            try:
+                espera = int(resp.json().get("parameters", {}).get("retry_after", 5))
+            except (ValueError, AttributeError):
+                espera = 5
+            time.sleep(min(max(espera, 1), 30))
+            continue
+        break
+    if resp.status_code >= 400:
+        raise RuntimeError(f"Telegram recusou o post no chat {channel_id} "
+                           f"({resp.status_code}): {_motivo(resp)}")
     return resp.json()

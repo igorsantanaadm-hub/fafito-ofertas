@@ -7,6 +7,11 @@ on:
     - cron: '30 23 * * *'    # 20h30 horário de Brasília (UTC-3)
   workflow_dispatch:
 
+# Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   postar-ofertas:
     runs-on: ubuntu-latest
@@ -33,6 +38,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
 
       - name: Salvar log de posts no repositório
+        # salva mesmo se algum post falhou: o que já saiu não pode ser postado de novo
+        if: always()
         run: |
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
