@@ -187,5 +187,68 @@
       "_score": 80,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-688a5f2499cf150e8ce75eb4",
+    "nome": "Creme Hidratante Bepantol Derma Proteção E Hidratação 20g",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-688a5f2499cf150e8ce75eb4",
+      "productName": "Creme Hidratante Bepantol Derma Proteção E Hidratação 20g",
+      "priceMin": 2190000,
+      "priceDiscountRate": 0.437,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/3YoFVSeem1x9",
+      "productLink": "https://www.promofarma.com.br/creme-hidratante-bepantol-derma-protecao-e-hidratacao-20g-1036364/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/166093/7891106907286.jpg?v=637952065062730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 80,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-695bc1cc92cb1175655664e4",
+    "nome": "Creme Protetor Hidratante Derma Sem Fragrância 20g Bepantriz",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-695bc1cc92cb1175655664e4",
+      "productName": "Creme Protetor Hidratante Derma Sem Fragrância 20g Bepantriz",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.4994,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/s9w5XW9VLHLB",
+      "productLink": "https://www.drogariarosario.com.br/creme-bepantriz-derma-20g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/290446/d5fae4ec-a098-4a86-b82a-df5b3617ec03.jpg?v=639167142223800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 80,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-695bc1a192cb117565566036",
+    "nome": "Creme Hidratante Masculino Imortal 80ml",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc1a192cb117565566036",
+      "productName": "Creme Hidratante Masculino Imortal 80ml",
+      "priceMin": 2856000,
+      "priceDiscountRate": 0.32,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/FPYpLbtgb4Ak",
+      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-masculino-imortal-80ml/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164555/Tubo Hidratante Amakha Paris.png?v=639271772562800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 60,
+      "_canal": "beleza"
+    }
   }
 ]

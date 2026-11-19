@@ -131,5 +131,75 @@
     "loja": "Homedock",
     "link": "https://lmdee.link/t7MuRG31xjdF",
     "score": 0
+  },
+  {
+    "itemId": "lmd-693b2e8f7c5e746f626c9aca",
+    "nome": "Panela de Pressão Indução Brinox Pressure Antiaderente Ceram",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-693b2e8f7c5e746f626c9aca",
+      "productName": "Panela de Pressão Indução Brinox Pressure Antiaderente Ceramic Life 4,2 Litros Areia",
+      "priceMin": 24209000,
+      "priceDiscountRate": 0.5158,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/RB3Q5HcfvWTw",
+      "productLink": "https://www.brinox.com.br/panela-de-pressao-inducao-brinox-pressure-antiaderente-ceramic-life-4-2-litros-areia/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/287138/42L---Areia.png?v=639263838236870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9aec",
+    "nome": "Panela Wok Panelux 5 Litros 32cm Antiaderente com Tampa de V",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9aec",
+      "productName": "Panela Wok Panelux 5 Litros 32cm Antiaderente com Tampa de Vidro Premium Marrom",
+      "priceMin": 6800000,
+      "priceDiscountRate": 0.6655,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/m9R2ORx47Him",
+      "productLink": "https://www.friopecas.com.br/panela-wok-panelux-5-litros-32cm-antiaderente-com-tampa-de-vidro-premium-marrom/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207753/Wok-Marrom.jpg?v=638647840319470000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e8f7c5e746f626c9ae1",
+    "nome": "Panela de Pressão Indução Brinox Antiaderente Ceramic Life 4",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-693b2e8f7c5e746f626c9ae1",
+      "productName": "Panela de Pressão Indução Brinox Antiaderente Ceramic Life 4,2 L Marble Blend Cinza Claro",
+      "priceMin": 24209000,
+      "priceDiscountRate": 0.5158,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/XEEQoBeRoLNw",
+      "productLink": "https://www.brinox.com.br/-panela-de-pressao-brinox-4-2-l-antiaderente-ceramic-life-marble-blend-com-inducao-cinza-claro_4952205/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/287019/42L---Marble-Blend.png?v=639286413663070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "cmp-6af1f0a3fe921b3cbde26979",
+    "nome": "R$ 350 OFF para pedidos acima de R$ 4.999,99",
+    "loja": "Homedock",
+    "link": "https://lmdee.link/l0dHEkYMWVv9",
+    "score": 0
   }
 ]
