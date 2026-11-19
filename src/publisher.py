@@ -51,11 +51,17 @@ def formatar_mensagem(p: dict) -> str:
 
     tags = HASHTAGS.get(p.get("_canal"), ["oferta"])
     hashtags = " ".join(f"\\#{t}" for t in tags)
+    # Oferta postada à mão (postar_manual.py): preço digitado, com a hora em que foi conferido
+    if p.get("_preco_em"):
+        hashtags += f"\n\n_{_esc('Preço de ' + p['_preco_em'] + ', sujeito a alteração.')}_"
+
+    # Sem desconto (oferta manual sem preço antigo): mostra só o preço
+    precos = (f"De: ~{original_str}~\nPor: *{preco_str}* \\({desconto}% OFF\\)"
+              if desconto > 0 else f"Por: *{preco_str}*")
 
     return (
         f"🔥 *{nome}*\n\n"
-        f"De: ~{original_str}~\n"
-        f"Por: *{preco_str}* \\({desconto}% OFF\\)\n\n"
+        f"{precos}\n\n"
         f"{info}\n\n"
         f"[COMPRAR AGORA]({link})\n\n"
         f"{hashtags}"

@@ -1,0 +1,71 @@
+name: Postar oferta manual
+
+# Aba Actions → "Postar oferta manual" → Run workflow → preencha os campos.
+# Amazon: cole o link do produto (a tag fafito-20 entra sozinha).
+# Shopee e outras lojas: cole o link de afiliado já gerado no painel da loja.
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: 'Canal'
+        required: true
+        type: choice
+        options: [tech, pet, beleza, casa, moda, bebidas, geral]
+      link:
+        description: 'Link (Amazon: link do produto; Shopee/outras: link de afiliado pronto)'
+        required: true
+        type: string
+      nome:
+        description: 'Nome do produto (como vai aparecer no post)'
+        required: true
+        type: string
+      preco:
+        description: 'Preço atual (ex.: 199,90)'
+        required: true
+        type: string
+      preco_antigo:
+        description: 'Preço antigo "De" (opcional, ex.: 299,90)'
+        required: false
+        type: string
+
+# Uma por vez: dois posts manuais seguidos não brigam ao salvar o histórico
+concurrency:
+  group: postar-manual
+  cancel-in-progress: false
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Postar oferta
+        run: python src/postar_manual.py
+        env:
+          # os campos vão por variável de ambiente (nunca direto no comando)
+          CANAL: ${{ inputs.canal }}
+          LINK: ${{ inputs.link }}
+          NOME: ${{ inputs.nome }}
+          PRECO: ${{ inputs.preco }}
+          PRECO_ANTIGO: ${{ inputs.preco_antigo }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+
+      - name: Salvar log de posts no repositório
+        run: |
+          git config user.email "bot@fafito-ofertas"
+          git config user.name "Fafito Ofertas Bot"
+          git add channels/*/posts_log.json
+          git diff --cached --quiet || git commit -m "log: post manual ${{ inputs.canal }} $(date +%Y-%m-%d-%H%M)"
+          git pull --rebase origin main
+          git push
