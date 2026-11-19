@@ -1,0 +1,48 @@
+channel_name: "Livros e Papelaria"
+telegram_channel: "-1004457918884"
+min_discount_pct: 20
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca (Lomadee: 5 por execução; AliExpress: 3), em rodízio
+termos:
+  - livro
+  - box livros
+  - mangá
+  - livro infantil
+  - kindle
+  - hq quadrinhos
+  - livro de colorir
+  - agenda 2027
+  - caderno
+  - caneta
+  - livro autoajuda
+  - livro romance
+  - bíblia
+  - marca texto
+  - livro de receitas
+
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca é solta e traz
+# produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - genérico
+  - boneca
+  - boneco
+  - brinquedo
+  - capa de celular
+  - película
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima).
+# Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.
+max_campanhas_per_run: 1
+categorias_campanha:
+  - books
+  - book
+  - livros
+  - livraria
+  - papelaria
+  - stationery
+  - office

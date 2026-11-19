@@ -20,6 +20,7 @@ from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada)
+from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto
 from publisher import formatar_mensagem, formatar_campanha, postar
 
@@ -118,9 +119,11 @@ def run(canal: str, mock: bool = False):
         # Para religar, defina a variável de ambiente ML_ENABLED=1.
         produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
         produtos_lmd = buscar_produtos_lomadee(canal, termos=cfg.get("termos"))
-        produtos = produtos_shopee + produtos_ml + produtos_lmd
-        print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | "
-              f"ML: {len(produtos_ml)} | Lomadee: {len(produtos_lmd)}")
+        # AliExpress: o canal pode ter termos próprios (termos_aliexpress), senão usa os mesmos
+        produtos_ali = buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [])
+        produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali
+        print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | ML: {len(produtos_ml)} | "
+              f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)}")
 
     # Filtra ja postados e lojas bloqueadas no config.yml do canal
     extras = cfg.get("lojas_bloqueadas") or []

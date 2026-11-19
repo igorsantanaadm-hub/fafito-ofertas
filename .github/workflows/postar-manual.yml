@@ -10,7 +10,7 @@ on:
         description: 'Canal'
         required: true
         type: choice
-        options: [tech, pet, beleza, casa, moda, bebidas, geral]
+        options: [tech, pet, beleza, casa, moda, bebidas, fitness, livros, baby, automotivo, geral]
       link:
         description: 'Link (Amazon: link do produto; Shopee/outras: link de afiliado pronto)'
         required: true

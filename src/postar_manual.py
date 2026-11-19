@@ -31,7 +31,8 @@ from publisher import formatar_mensagem, postar
 PROJECT_ROOT = Path(__file__).parent.parent
 AMAZON_TAG = os.getenv("AMAZON_TAG") or "fafito-20"
 BRASILIA = timezone(timedelta(hours=-3))
-CANAIS = ("tech", "pet", "beleza", "casa", "moda", "bebidas", "geral")
+CANAIS = ("tech", "pet", "beleza", "casa", "moda", "bebidas",
+          "fitness", "livros", "baby", "automotivo", "geral")
 
 
 def preco_reais(texto: str) -> float:

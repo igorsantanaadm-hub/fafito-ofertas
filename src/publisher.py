@@ -14,6 +14,10 @@ HASHTAGS = {
     "casa":   ["casa", "decoracao", "oferta"],
     "moda":   ["moda", "estilo", "oferta"],
     "bebidas": ["bebidas", "vinho", "oferta"],
+    "fitness": ["fitness", "academia", "oferta"],
+    "livros": ["livros", "leitura", "oferta"],
+    "baby": ["bebe", "maternidade", "oferta"],
+    "automotivo": ["automotivo", "carro", "oferta"],
 }
 
 # Rodapé obrigatório por canal (ex.: bebida alcoólica — CONAR exige aviso)

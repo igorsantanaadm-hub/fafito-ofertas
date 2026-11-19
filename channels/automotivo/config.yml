@@ -1,0 +1,50 @@
+channel_name: "Automotivo e Ferramentas"
+telegram_channel: "-1004316890753"
+min_discount_pct: 25
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca (Lomadee: 5 por execução; AliExpress: 3), em rodízio
+termos:
+  - pneu
+  - óleo motor
+  - som automotivo
+  - câmera de ré
+  - aspirador automotivo
+  - capa banco carro
+  - tapete carro
+  - carregador veicular
+  - suporte celular carro
+  - lâmpada led farol
+  - cera automotiva
+  - compressor de ar portátil
+  - multimídia carro
+  - furadeira
+  - jogo de ferramentas
+
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca é solta e traz
+# produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - genérico
+  - boneca
+  - boneco
+  - brinquedo
+  - miniatura
+  - hot wheels
+  - infantil
+  - controle remoto
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima).
+# Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.
+max_campanhas_per_run: 1
+categorias_campanha:
+  - automotive
+  - auto
+  - automotivo
+  - tools
+  - ferramentas
+  - car
+  - carros

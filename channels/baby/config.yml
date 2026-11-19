@@ -1,0 +1,52 @@
+channel_name: "Bebê e Infantil"
+telegram_channel: "-1004352902098"
+min_discount_pct: 20
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca (Lomadee: 5 por execução; AliExpress: 3), em rodízio
+termos:
+  - fralda
+  - lenço umedecido
+  - carrinho de bebê
+  - cadeirinha carro
+  - mamadeira
+  - chupeta
+  - body bebê
+  - berço
+  - banheira bebê
+  - babá eletrônica
+  - brinquedo bebê
+  - enxoval bebê
+  - mordedor
+  - tapete de atividades
+  - brinquedo infantil
+
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca é solta e traz
+# produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - genérico
+  - geriátrica
+  - geriátrico
+  - adulto
+  - pet
+  - cachorro
+  - gato
+  - erótico
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima).
+# Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.
+max_campanhas_per_run: 1
+categorias_campanha:
+  - baby
+  - babies
+  - kids
+  - toys
+  - bebê
+  - bebe
+  - infantil
+  - brinquedos
+  - maternidade
