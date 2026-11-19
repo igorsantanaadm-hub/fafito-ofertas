@@ -267,6 +267,14 @@ def run_geral(cfg: dict, log_path: Path):
 
         log_filial = carregar_log(log_filial_path)
 
+        # Termos recusados do canal de origem: o histórico tem posts de antes
+        # da lista existir (ex.: "Panela de Pressão" na Tech)
+        recusados = []
+        cfg_filial_path = PROJECT_ROOT / f"channels/{filial}/config.yml"
+        if cfg_filial_path.exists():
+            with open(cfg_filial_path, encoding="utf-8") as f:
+                recusados = (yaml.safe_load(f) or {}).get("recusados") or []
+
         for entry in log_filial:
             item_id = str(entry.get("itemId", ""))
             score = entry.get("score", 0)
@@ -275,6 +283,11 @@ def run_geral(cfg: dict, log_path: Path):
                 continue
             if score < min_score:
                 continue
+            nome = (entry.get("produto_data") or {}).get("productName") or entry.get("nome", "")
+            termo = termo_recusado(nome, recusados)
+            if termo:
+                print(f"[Geral] Recusado por '{termo}' ({filial}): {nome[:50]}")
+                continue
 
             candidatos.append(entry)
 
@@ -282,9 +295,19 @@ def run_geral(cfg: dict, log_path: Path):
         print("[Geral] Nenhum produto dos filiais atingiu o score minimo para repost")
         return
 
-    # Ordena por score decrescente, pega os top N
+    # Ordena por score decrescente e pega os top N, sem repetir o mesmo produto
+    # (vendido por lojas diferentes ou postado em dois canais)
     candidatos.sort(key=lambda x: x.get("score", 0), reverse=True)
-    selecionados = candidatos[:max_posts]
+    nomes_geral = {chave_produto(e.get("nome", "")) for e in log_geral}
+    selecionados = []
+    for entry in candidatos:
+        if len(selecionados) >= max_posts:
+            break
+        chave = chave_produto(entry.get("nome", ""))
+        if chave in nomes_geral:
+            continue
+        nomes_geral.add(chave)
+        selecionados.append(entry)
 
     print(f"[Geral] {len(selecionados)} produto(s) selecionados para repost")
 

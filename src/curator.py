@@ -18,7 +18,7 @@ _PALAVRAS_IGNORADAS = {
     "preto", "preta", "branco", "branca", "azul", "vermelho", "vermelha", "rosa",
     "verde", "amarelo", "amarela", "cinza", "roxo", "roxa", "lilas", "laranja",
     "marrom", "bege", "dourado", "dourada", "prata", "prateado", "prateada",
-    "grafite", "nude", "offwhite", "off", "white",
+    "grafite", "nude", "offwhite", "linho", "natural", "transparente", "marinho", "off", "white",
     "black", "pink", "blue", "red", "claro", "clara", "escuro", "escura",
 }
 
