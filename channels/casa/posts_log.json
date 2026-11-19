@@ -271,5 +271,68 @@
     "loja": "BALAROTI",
     "link": "https://lmdee.link/G9ZPgZWNOi9v",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6851c153cd2fe4fb974f98ed",
+    "nome": "Liquidificador Britânia 1050W 2,65 Litros 4 Velocidades + Pu",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c153cd2fe4fb974f98ed",
+      "productName": "Liquidificador Britânia 1050W 2,65 Litros 4 Velocidades + Pulsar Preto Diamante 800 – 220 Volts",
+      "priceMin": 6800000,
+      "priceDiscountRate": 0.6087,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/RI1a5OXJfenb",
+      "productLink": "https://www.friopecas.com.br/liquidificador-britania-preto-diamante-800-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/230856/Liq-Diamante-800-PR.jpg?v=639008202947600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c16bcd2fe4fb974f9ce1",
+    "nome": "Liquidificador Philco 1200W 3 Litros 12 Velocidades Inox e P",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c16bcd2fe4fb974f9ce1",
+      "productName": "Liquidificador Philco 1200W 3 Litros 12 Velocidades Inox e Preto PLQ1350 220 Volts",
+      "priceMin": 14800000,
+      "priceDiscountRate": 0.516,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/dGYr73AMMVGo",
+      "productLink": "https://www.friopecas.com.br/liquidificador-philco-turbo-plq1350-inox-preto--220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/191939/137285--Liquidificador--1.jpg?v=639008839635500000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c18acd2fe4fb974f9df0",
+    "nome": "Liquidificador Britânia 1200W 3 Litros 12 Velocidades Vermel",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c18acd2fe4fb974f9df0",
+      "productName": "Liquidificador Britânia 1200W 3 Litros 12 Velocidades Vermelho Fortis Turbo BLQ1300V – 220 Volts",
+      "priceMin": 7500000,
+      "priceDiscountRate": 0.701,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/hGdZcEaOft0S",
+      "productLink": "https://www.friopecas.com.br/liquidificador-britania-3-litros-1200w-fortis-turbo-vermelho-blq1300v-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/193303/137475.jpg?v=639008208146070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
   }
 ]
