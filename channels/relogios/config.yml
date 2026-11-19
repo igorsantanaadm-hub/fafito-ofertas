@@ -35,6 +35,8 @@ recusados:
   - boneca
   - boneco
   - brinquedo
+  # revisão de 19/11: marca de brinquedo
+  - divirta-se
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
@@ -43,7 +45,10 @@ exigidos:
   - smartwatch
   - smartband
   - watch
-  - pulseira
+  # revisão de 19/11: pulseiras de smartband
+  - mi band
+  - smart band
+  - amazfit
 
 # Lojas que não servem para este canal
 lojas_bloqueadas:

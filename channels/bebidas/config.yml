@@ -43,6 +43,38 @@ recusados:
   - blocos de montar
   - jogo de cama
   - divirta-se
+  # revisão de 19/11: "vinho" e "champagne" também são nomes de cor
+  - vestido
+  - blusa
+  - camiseta
+  - camisa
+  - saia
+  - calça
+  - bolsa
+  - carteira
+  - sapato
+  - sandália
+  - tênis
+  - toalha
+  - lençol
+  - edredom
+  - cortina
+  - almofada
+  - tapete
+  # revisão de 19/11: cor vinho/rosé em beleza e relógio
+  - esmalte
+  - batom
+  - perfume
+  - colônia
+  - micelar
+  - gold
+  - relógio
+  # revisão de 19/11: "suco" e "café" em eletrodoméstico e móvel
+  - espremedor
+  - centrífuga
+  - extrator
+  - mesa de café
+  - mesa de centro
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano (vistos no teste de 19/11).
@@ -67,7 +99,6 @@ exigidos:
   - energético
   - café
   - chá
-  - água
   - suco
   - refrigerante
   - kombucha
@@ -77,6 +108,11 @@ exigidos:
   - saca-rolhas
   - coqueteleira
   - decanter
+  # revisão de 19/11: "água" sozinha pegava água micelar e de colônia
+  - água com gás
+  - água mineral
+  - água tônica
+  - água de coco
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)

@@ -15,7 +15,7 @@ termos:
   - creme hidratante
   - protetor solar
   - maquiagem
-  - base
+  - base líquida
   - máscara de cílios
   - sérum facial
   - secador de cabelo
@@ -41,6 +41,103 @@ recusados:
   - genérico
   - comprimido
   - mg
+  # revisão de 19/11: "base" de cama e de notebook
+  - box
+  - cama
+  - colchão
+  - notebook
+  - cooler
+  # revisão de 19/11: prancha de surf, secador de salada, escova sanitária, hidratante de couro
+  - surf
+  - bodyboard
+  - salada
+  - louça
+  - sanitária
+  - couro
+  # revisão de 19/11: máscara que não é de beleza
+  - pff2
+  - n95
+  - máscara cirúrgica
+  - máscara descartável
+  - fantasia
+  - carnaval
+  # revisão de 19/11: creme de cozinha, perfume de ambiente, produtos pet
+  - creme de leite
+  - leite condensado
+  - para ambiente
+  - aromatizador
+  - pet
+  - grama
+  - divirta-se
+
+# Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
+# palavra inteira, aceita plural). Criada na revisão de 19/11.
+exigidos:
+  - perfume
+  - colônia
+  - body splash
+  - shampoo
+  - condicionador
+  - creme
+  - hidratante
+  - loção
+  - sabonete
+  - protetor solar
+  - fps
+  - bronzeador
+  - maquiagem
+  - base
+  - batom
+  - gloss
+  - rímel
+  - máscara
+  - cílios
+  - delineador
+  - sombra
+  - blush
+  - corretivo
+  - primer
+  - pó compacto
+  - pó facial
+  - iluminador
+  - pincel
+  - esponja
+  - sérum
+  - serum
+  - tônico
+  - demaquilante
+  - micelar
+  - esfoliante
+  - skincare
+  - facial
+  - corporal
+  - capilar
+  - cabelo
+  - leave-in
+  - finalizador
+  - ampola
+  - tintura
+  - coloração
+  - secador
+  - prancha
+  - chapinha
+  - escova
+  - modelador
+  - babyliss
+  - desodorante
+  - antitranspirante
+  - esmalte
+  - unha
+  - manicure
+  - depilador
+  - depilação
+  - depilatória
+  - barbeador
+  - barba
+  - pós-barba
+  - beleza
+  - cosmético
+  - dermocosmético
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)

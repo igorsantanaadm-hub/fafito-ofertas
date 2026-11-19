@@ -45,6 +45,12 @@ recusados:
   - tylenol
   - dipirona
   - antitérmico
+  # revisão de 19/11: "body" de adulto, banheira de hidromassagem
+  - splash
+  - modelador
+  - lingerie
+  - hidromassagem
+  - chaveiro
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

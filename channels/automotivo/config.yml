@@ -45,6 +45,27 @@ recusados:
   # vistos no teste de 19/11: carrinho de brinquedo passava por "carro"
   - carrinho
   - bluey
+  # revisão de 19/11: carrinhos de brinquedo passavam por "carro"
+  - divirta-se
+  - monster
+  - minis
+  - pelúcia
+  # revisão de 19/11: "alicate" de bebê e de unha
+  - mordedor
+  - baby
+  - unha
+  - cutícula
+  # revisão de 19/11: "óleo" e "cera" de beleza
+  - condicionador
+  - shampoo
+  - capilar
+  - cabelo
+  - depilatória
+  - depilação
+  # revisão de 19/11: "moto" pegava Motorola Moto G; "multimídia" pegava projetor
+  - smartphone
+  - moto g
+  - projetor
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
@@ -68,7 +89,6 @@ exigidos:
   - macaco
   - multimídia
   - câmera de ré
-  - aspirador
   - cera
   - polidor
   - bateria

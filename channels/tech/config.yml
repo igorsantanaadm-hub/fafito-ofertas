@@ -40,6 +40,12 @@ recusados:
   - chaveiro
   - brinquedo
   - genérico
+  # revisão de 19/11: console (móvel) e monitor de pressão
+  - aparador
+  - mesa console
+  - pressão arterial
+  - glicose
+  - divirta-se
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)

@@ -51,6 +51,18 @@ recusados:
   - chibi
   - anime
   - divirta-se
+  # revisão de 19/11: balança e luva de cozinha, corda de violão, elástico de cabelo
+  - cozinha
+  - luva térmica
+  - descartável
+  - nitrílica
+  - látex
+  - procedimento
+  - violão
+  - guitarra
+  - varal
+  - cabelo
+  - aro 20
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
@@ -87,10 +99,12 @@ exigidos:
   - dry fit
   - colchonete
   - balança
-  - top
-  - bermuda
-  - short
-  - regata
+  # revisão de 19/11: 
+  - musculação
+  - crossfit
+  - ciclismo
+  - esporte
+  - natação
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).

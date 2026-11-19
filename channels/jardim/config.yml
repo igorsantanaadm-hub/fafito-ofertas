@@ -36,6 +36,30 @@ recusados:
   - cachorro
   - gato
   - fitness
+  # revisão de 19/11: "solar" e "grama" fora do nicho
+  - protetor solar
+  - fps
+  - bronzeador
+  - gramas
+  - whey
+  # revisão de 19/11: vaso sanitário, aparador e cortador de beleza/cozinha
+  - sanitário
+  - pelos
+  - barba
+  - nariz
+  - cabelo
+  - legumes
+  - frios
+  - unha
+  # revisão de 19/11: rede de internet, cadeira gamer, piscina de bolinhas
+  - cabo de rede
+  - roteador
+  - wi-fi
+  - wifi
+  - gamer
+  - escritório
+  - bolinhas
+  - divirta-se
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
@@ -61,7 +85,6 @@ exigidos:
   - poda
   - irrigação
   - aspersor
-  - pá
   - ancinho
   - cadeira
   - espreguiçadeira
