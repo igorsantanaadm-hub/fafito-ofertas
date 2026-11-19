@@ -1,0 +1,49 @@
+channel_name: "Relógios"
+telegram_channel: "-1004398348150"
+min_discount_pct: 25
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca (Lomadee: 5 por execução; AliExpress: 3), em rodízio
+termos:
+  - relógio masculino
+  - relógio feminino
+  - smartwatch
+  - relógio casio
+  - relógio digital
+  - relógio orient
+  - relógio technos
+  - relógio invicta
+  - relógio esportivo
+  - relógio automático
+  - pulseira smartwatch
+  - relógio mondaine
+  - apple watch
+  - relógio infantil
+  - caixa para relógios
+
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca é solta e traz
+# produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - genérico
+  - parede
+  - despertador
+  - cozinha
+  - ponto
+  - boneca
+  - boneco
+  - brinquedo
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima).
+# Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.
+max_campanhas_per_run: 1
+categorias_campanha:
+  - watches
+  - watch
+  - relógios
+  - relogios
+  - joias
+  - jewelry

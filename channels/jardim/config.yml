@@ -1,0 +1,49 @@
+channel_name: "Jardim e Área Externa"
+telegram_channel: "-1004426230210"
+min_discount_pct: 25
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca (Lomadee: 5 por execução; AliExpress: 3), em rodízio
+termos:
+  - mangueira jardim
+  - cortador de grama
+  - vaso de planta
+  - terra adubada
+  - adubo
+  - sementes
+  - kit jardinagem
+  - regador
+  - aparador de grama
+  - luminária solar jardim
+  - piscina inflável
+  - churrasqueira
+  - cadeira de jardim
+  - ombrelone
+  - rede de descanso
+
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca é solta e traz
+# produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - genérico
+  - boneca
+  - boneco
+  - brinquedo
+  - miniatura
+  - pet
+  - cachorro
+  - gato
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima).
+# Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.
+max_campanhas_per_run: 1
+categorias_campanha:
+  - garden
+  - jardim
+  - jardinagem
+  - home & garden
+  - casa e jardim
+  - outdoor

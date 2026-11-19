@@ -1,0 +1,53 @@
+channel_name: "Óculos"
+telegram_channel: "-1004403433132"
+min_discount_pct: 30
+min_rating: 4.3
+max_posts_per_run: 3
+min_score: 70
+
+# Termos de busca (Lomadee: 5 por execução; AliExpress: 3), em rodízio
+termos:
+  - óculos de sol
+  - óculos polarizado
+  - armação óculos de grau
+  - óculos ray-ban
+  - óculos oakley
+  - óculos aviador
+  - óculos feminino
+  - óculos masculino
+  - óculos esportivo
+  - óculos luz azul
+  - óculos infantil
+  - estojo óculos
+  - lente de contato
+  - óculos retrô
+  - óculos de sol redondo
+
+# Termos recusados: produto cujo nome tem um destes termos não é postado
+# (sem acento, palavra inteira, aceita plural). A busca é solta e traz
+# produtos fora do nicho; o log mostra o que cada termo barrou.
+recusados:
+  - genérico
+  - boneca
+  - boneco
+  - brinquedo
+  - realidade virtual
+  - vr
+  - 3d
+  - segurança
+  - epi
+  - solda
+  - natação
+
+# Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
+# um destes textos (ou se o nome/descrição cita um dos termos acima).
+# Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.
+max_campanhas_per_run: 1
+categorias_campanha:
+  - eyewear
+  - glasses
+  - sunglasses
+  - óculos
+  - oculos
+  - ótica
+  - otica
