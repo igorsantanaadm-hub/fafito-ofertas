@@ -124,5 +124,68 @@
       "_score": 60,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6afa06084edf110f2a076267",
+    "nome": "Creme Hidratante Corporal Dexpantenol Bepantriz Derma 450g C",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6afa06084edf110f2a076267",
+      "productName": "Creme Hidratante Corporal Dexpantenol Bepantriz Derma 450g Cimed",
+      "priceMin": 2000000,
+      "priceDiscountRate": 0.7139,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/dsAzvepog79c",
+      "productLink": "https://www.drogariarosario.com.br/cr-hid-bepantriz-derma-450g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/323911/4e7ada63-0e56-4b95-99da-a8d51738e8d1.jpg?v=639167146937100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 100,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6afa16624edf110f2a0766f0",
+    "nome": "Creme Hidratante Corporal Dexpantenol Bepantriz Derma 450g C",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6afa16624edf110f2a0766f0",
+      "productName": "Creme Hidratante Corporal Dexpantenol Bepantriz Derma 450g Cimed",
+      "priceMin": 2000000,
+      "priceDiscountRate": 0.7139,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CGIKzHFxFOsr",
+      "productLink": "https://www.drogasmil.com.br/cr-hid-bepantriz-derma-450g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/323911/4e7ada63-0e56-4b95-99da-a8d51738e8d1.jpg?v=639167146937100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 100,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6aec76f2cf3fc0522dfed794",
+    "nome": "Condicionador Siage Nutri Oleos Poder 200Ml",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6aec76f2cf3fc0522dfed794",
+      "productName": "Condicionador Siage Nutri Oleos Poder 200Ml",
+      "priceMin": 3199000,
+      "priceDiscountRate": 0.4124,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/HtMjHnO2nM9M",
+      "productLink": "https://www.drogariarosario.com.br/cond-siage-nutri-oleos-poder-200ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/322233/c44e3035-7215-4254-b1cf-4baf8f2540e5.jpg?v=639167146788800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 80,
+      "_canal": "beleza"
+    }
   }
 ]
