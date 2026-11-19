@@ -271,5 +271,68 @@
       "_score": 40,
       "_canal": "pet"
     }
+  },
+  {
+    "itemId": "lmd-688a5f0c99cf150e8ce75b10",
+    "nome": "Shampoo Cetoconazol 100ml Cimed",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-688a5f0c99cf150e8ce75b10",
+      "productName": "Shampoo Cetoconazol 100ml Cimed",
+      "priceMin": 2390000,
+      "priceDiscountRate": 0.2916,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GeiUK3E7NJmD",
+      "productLink": "https://www.promofarma.com.br/shampoo-cetoconazol-100ml-cimed-1031979/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/170869/large-637172098680842134-173286_2.png?v=638267768444900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad869245c596a967db616",
+    "nome": "Playset Peppa Pig Guarda-Roupa - Hasbro",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a9ad869245c596a967db616",
+      "productName": "Playset Peppa Pig Guarda-Roupa - Hasbro",
+      "priceMin": 17999000,
+      "priceDiscountRate": 0.28,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/VOxBOf1cMyGp",
+      "productLink": "https://www.toymania.com.br/playset-peppa-pig-guarda-roupa/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1009750/Playset-Peppa-Pig-Guarda-Roupa---Hasbro-0.jpg?v=638919088927630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a1e",
+    "nome": "Apoio para Cabeceira - Cinza",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a1e",
+      "productName": "Apoio para Cabeceira - Cinza",
+      "priceMin": 58311000,
+      "priceDiscountRate": 0.2692,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BLvbcIHjXsXV",
+      "productLink": "https://littleduck.com.br/products/poltrona-duck-cinza-copia?variant=40681533407281",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/apoio-de-cabeceira-Imagem-30701799473201.webp?v=1787834835",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 40,
+      "_canal": "pet"
+    }
   }
 ]
