@@ -138,7 +138,7 @@ def postar(channel_id: str, texto: str) -> dict:
                 "parse_mode": "MarkdownV2",
                 "disable_web_page_preview": False,
             },
-            timeout=15,
+            timeout=30,
         )
         if resp.status_code == 429 and tentativa == 0:
             try:

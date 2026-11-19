@@ -39,6 +39,48 @@ recusados:
   - boneco
   - funko
   - camurça
+  # vistos no teste de 19/11: brinquedos de personagem e móvel
+  - patrulha canina
+  - peppa
+  - playset
+  - robótico
+  - cabeceira
+
+# Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
+# palavra inteira, aceita plural). Barra o que a busca traz por engano (vistos no teste de 19/11).
+exigidos:
+  - pet
+  - cachorro
+  - cachorros
+  - cão
+  - cães
+  - canino
+  - gato
+  - gatos
+  - felino
+  - filhote
+  - ração
+  - petisco
+  - sachê
+  - areia
+  - arranhador
+  - coleira
+  - peitoral
+  - guia
+  - comedouro
+  - bebedouro
+  - fonte
+  - tapete higiênico
+  - antipulgas
+  - carrapato
+  - caixa de transporte
+  - caminha
+  - aquário
+  - peixe
+  - pássaro
+  - calopsita
+  - hamster
+  - roedor
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)

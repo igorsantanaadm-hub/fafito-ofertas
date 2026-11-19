@@ -42,6 +42,9 @@ recusados:
   - frigobar
   - freezer
   - ar condicionado
+  # vistos no teste de 19/11: carrinho de brinquedo passava por "carro"
+  - carrinho
+  - bluey
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

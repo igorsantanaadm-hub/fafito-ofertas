@@ -46,6 +46,11 @@ recusados:
   - aro 14
   - aro 16
   - unicórnio
+  # vistos no teste de 19/11: boneco de anime passava por "academia"
+  - my hero academia
+  - chibi
+  - anime
+  - divirta-se
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

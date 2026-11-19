@@ -35,6 +35,8 @@ recusados:
   - boneca
   - our generation
   - genérico
+  # vistos no teste de 19/11: óculos de natação
+  - natação
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)
