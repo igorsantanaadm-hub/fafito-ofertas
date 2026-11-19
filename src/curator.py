@@ -21,6 +21,9 @@ _PALAVRAS_IGNORADAS = {
     "grafite", "nude", "offwhite", "linho", "natural", "transparente", "marinho",
     "celeste", "turquesa", "coral", "mostarda", "chumbo", "off", "white",
     "black", "pink", "blue", "red", "claro", "clara", "escuro", "escura",
+    # cores de loja de moda (19/11: "Carteira Couro Mari - Cinza" e "- Merlot" saíram juntas)
+    "merlot", "vinho", "bordo", "caramelo", "camel", "terracota", "oliva", "areia",
+    "fendi", "caqui", "kaki", "salmao", "petroleo", "militar", "mescla", "estampado", "estampada",
 }
 
 

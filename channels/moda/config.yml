@@ -46,6 +46,13 @@ recusados:
   - pet
   - mergulho
   - divirta-se
+  # revisão de 19/11: "roupa infantil" trazia Playset Peppa Pig Guarda-Roupa
+  - guarda-roupa
+  - playset
+  - peppa
+  - hasbro
+  - brinquedo
+  - boneco
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)

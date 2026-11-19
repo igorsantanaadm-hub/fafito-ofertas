@@ -31,7 +31,6 @@ recusados:
   - boneca
   - brinquedo
   - porta perfume
-  - tinta
   - ferrugem
   - automotivo
   - automotiva
@@ -69,6 +68,12 @@ recusados:
   - pet
   - grama
   - divirta-se
+  # revisão de 19/11: "tinta" sozinha barrava tinta de cabelo; agora só tinta de pintura
+  - tinta esmalte
+  - tinta acrílica
+  - tinta spray
+  - tinta látex
+  - tinta para parede
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Criada na revisão de 19/11.
