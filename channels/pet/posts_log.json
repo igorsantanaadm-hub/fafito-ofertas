@@ -82,5 +82,68 @@
       "_score": 80,
       "_canal": "pet"
     }
+  },
+  {
+    "itemId": "lmd-68794ee2e85a67d4453ae7ff",
+    "nome": "BONECO VINIL PJMASKS - MENINO GATO",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-68794ee2e85a67d4453ae7ff",
+      "productName": "BONECO VINIL PJMASKS - MENINO GATO",
+      "priceMin": 14999000,
+      "priceDiscountRate": 0.3478,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/tDfqxxo8TDbQ",
+      "productLink": "https://www.candide.com.br/boneco-vinil-pjmasks-menino-gato/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1448829/1715_0-.jpg?v=639294791854730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 60,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-692f21e87c5e746f626c50bd",
+    "nome": "Boneco Funko Pop! Disney Esboços - Gato de Cheshire",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-692f21e87c5e746f626c50bd",
+      "productName": "Boneco Funko Pop! Disney Esboços - Gato de Cheshire",
+      "priceMin": 9999000,
+      "priceDiscountRate": 0.3334,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ROfA6oSd9SyE",
+      "productLink": "https://www.candide.com.br/boneco-funko-pop-disney-esboos-gato-de-cheshire-12456/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1421797/12456_0-.jpg?v=639294812281500000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 60,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ac7e41582b1e4ba1c43fc",
+    "nome": "Bolsa m Couro Camurca - Areia",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a9ac7e41582b1e4ba1c43fc",
+      "productName": "Bolsa m Couro Camurca - Areia",
+      "priceMin": 32990000,
+      "priceDiscountRate": 0.3401,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/2RFG4qKlJIYf",
+      "productLink": "https://www.soulier.com.br/bolsa-m-couro-camurca-04-02-0277-0226/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/411553/04020277_0226_01-BOLSA-M-COURO-CAMURCA.jpg?v=639252547329070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 60,
+      "_canal": "pet"
+    }
   }
 ]
