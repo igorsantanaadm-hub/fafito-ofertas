@@ -334,5 +334,68 @@
       "_score": 100,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6851c16bcd2fe4fb974f9ce0",
+    "nome": "Aspirador de Pó Britânia Dust Off Azul BAS1280AZ - 220 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c16bcd2fe4fb974f9ce0",
+      "productName": "Aspirador de Pó Britânia Dust Off Azul BAS1280AZ - 220 Volts",
+      "priceMin": 15800000,
+      "priceDiscountRate": 0.6391,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/bdhQ55DtlRgg",
+      "productLink": "https://www.friopecas.com.br/aspirador-de-po-dust-off-britania-bas1280az-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/192188/137291---Aspirador-.jpg?v=637636132089270000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c195cd2fe4fb974f9f0b",
+    "nome": "Aspirador de Pó Vertical WAP Clean Speed 2 em 1 – 220 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c195cd2fe4fb974f9f0b",
+      "productName": "Aspirador de Pó Vertical WAP Clean Speed 2 em 1 – 220 Volts",
+      "priceMin": 17800000,
+      "priceDiscountRate": 0.535,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/XpRgQxdMI7L6",
+      "productLink": "https://www.friopecas.com.br/aspirador-de-po-vertical-wap-clean-speed-2em1-220volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/245944/aspirador-de-po-vertical-2-em-1-wap-clean-speed-03.jpg.jpg?v=638709275671130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c14dcd2fe4fb974f985f",
+    "nome": "Aspirador de Pó Philco com Filtro HEPA Branco e Laranja PAS1",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c14dcd2fe4fb974f985f",
+      "productName": "Aspirador de Pó Philco com Filtro HEPA Branco e Laranja PAS1690 – 127 Volts",
+      "priceMin": 25800000,
+      "priceDiscountRate": 0.5714,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AaHaxfbbBavv",
+      "productLink": "https://www.friopecas.com.br/aspirador-de-po-philco-com-filtro-hepa-branco-e-laranja-pas1690-127-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/245657/1026730---01.jpg?v=638690842901400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
   }
 ]
