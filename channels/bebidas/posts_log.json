@@ -96,5 +96,68 @@
     "loja": "China in Box",
     "link": "https://lmdee.link/wJjvWmVBkrhZ",
     "score": 0
+  },
+  {
+    "itemId": "lmd-692f21e47c5e746f626c4ed6",
+    "nome": "Kit 10 Grãos de Bico 200G Só Aquecer Vapza",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-692f21e47c5e746f626c4ed6",
+      "productName": "Kit 10 Grãos de Bico 200G Só Aquecer Vapza",
+      "priceMin": 6540000,
+      "priceDiscountRate": 0.4,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/OBowFcCEwa7Z",
+      "productLink": "https://www.vapza.com.br/kit-10-graos-de-bico-200g-so-aquecer-vapza/p",
+      "imagem": "https://vapza.vteximg.com.br/arquivos/ids/157212/Grao-de-bico pronto So Aquecer Vapza 10x200g – embalagem.png?v=639282098791070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e03cdaaf-233d-4019-9171-0e12be587de0",
+      "_score": 80,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-692f220d7c5e746f626c5a57",
+    "nome": "CaDA Blocos de Montar Casa de Chá Japonesa - Fun Divirta-se",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-692f220d7c5e746f626c5a57",
+      "productName": "CaDA Blocos de Montar Casa de Chá Japonesa - Fun Divirta-se",
+      "priceMin": 45599000,
+      "priceDiscountRate": 0.43,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CfDBdux6wLhO",
+      "productLink": "https://www.toymania.com.br/cada-blocos-de-montar-casa-de-cha-japonesa/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010419/Blocos-de-Montar-Casa-de-Ch--Japonesa---Fun-Divirta-se-0.jpg?v=638932113276770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa2159d95dd0f698a0b7",
+    "nome": "Jogo de Cama Queen 300 Fios Vercelli 240x280cm Branco/Vinho",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa2159d95dd0f698a0b7",
+      "productName": "Jogo de Cama Queen 300 Fios Vercelli 240x280cm Branco/Vinho",
+      "priceMin": 111993000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/K1rVel09iE1X",
+      "productLink": "https://www.catran.com.br/cama-queen/jogo-de-cama-queen/jogo-de-cama-queen-300-fios-vercelli-240x280cm-trussardi.html?codbar=290297915017",
+      "imagem": "https://www.catran.com.br/cama-queen/jogo-de-cama-queen/jogo-de-cama-queen-300-fios-vercelli-240x280cm-trussardi.html?codbar=290297915017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "bebidas"
+    }
   }
 ]
