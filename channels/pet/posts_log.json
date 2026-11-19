@@ -145,5 +145,68 @@
       "_score": 60,
       "_canal": "pet"
     }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a53",
+    "nome": "Cama Montessoriana Viuva - Cinza",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a53",
+      "productName": "Cama Montessoriana Viuva - Cinza",
+      "priceMin": 219000000,
+      "priceDiscountRate": 0.5788,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/K8qiaQqSrNlv",
+      "productLink": "https://littleduck.com.br/products/cama-montessoriana-viuva-verde-copia?variant=41201474535473",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/1_7a1b6487-9d24-44c1-87cb-7a01175b88d9.webp?v=1788383212",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 100,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a54",
+    "nome": "Cama Montessoriana Viuva - Linho",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a54",
+      "productName": "Cama Montessoriana Viuva - Linho",
+      "priceMin": 219000000,
+      "priceDiscountRate": 0.5788,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/tmxlufB0FhHc",
+      "productLink": "https://littleduck.com.br/products/cama-montessoriana-viuva-linho?variant=41201466736689",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/1_3c2d9db6-0ab8-40ef-9643-33450318856f.webp?v=1788383086",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 100,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a55",
+    "nome": "Cama Montessoriana Viuva - Azul Marinho",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a55",
+      "productName": "Cama Montessoriana Viuva - Azul Marinho",
+      "priceMin": 219000000,
+      "priceDiscountRate": 0.5788,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ya243AsE2Jmb",
+      "productLink": "https://littleduck.com.br/products/cama-montessoriana-viuva-azul-marinho?variant=41201469390897",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/cama-montessoriana-solteiro-azul-marinho-little-duck-Imagem-31818256482353.webp?v=1787835110",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 100,
+      "_canal": "pet"
+    }
   }
 ]
