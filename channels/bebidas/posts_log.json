@@ -159,5 +159,68 @@
       "_score": 60,
       "_canal": "bebidas"
     }
+  },
+  {
+    "itemId": "lmd-693b2e927c5e746f626c9bfe",
+    "nome": "Saca Rolhas Brinox Bar e Vinho Aço Inox Preto",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-693b2e927c5e746f626c9bfe",
+      "productName": "Saca Rolhas Brinox Bar e Vinho Aço Inox Preto",
+      "priceMin": 1894000,
+      "priceDiscountRate": 0.2983,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/tcy8ZlFhAFEZ",
+      "productLink": "https://www.brinox.com.br/saca_rolhas_brinox_bar_e_vinho_aco_inox_preto/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/285568/Preto-Brinox.jpg?v=639216080279770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 40,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-6aec8bf0cf3fc0522dfee4fb",
+    "nome": "Rejunte Acrílico 1kg Marrom Café Quartzolit",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6aec8bf0cf3fc0522dfee4fb",
+      "productName": "Rejunte Acrílico 1kg Marrom Café Quartzolit",
+      "priceMin": 3699000,
+      "priceDiscountRate": 0.2747,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/wBl0BDV1t3vh",
+      "productLink": "https://www.amoedo.com.br/rejunte-acrilico-1kg-marrom-cafe-quartzolit/p",
+      "imagem": "https://amoedo.vteximg.com.br/arquivos/ids/158146/rejunte-acrilico-1kg_todas_as_cores_8.png?v=638206155238170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e198615b-4c17-4180-b06f-43376f162714",
+      "_score": 40,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-688a5f1199cf150e8ce75c5e",
+    "nome": "Complemento Alimentar Nutren Senior Café Com Leite 740g",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-688a5f1199cf150e8ce75c5e",
+      "productName": "Complemento Alimentar Nutren Senior Café Com Leite 740g",
+      "priceMin": 13592000,
+      "priceDiscountRate": 0.2,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/haTXSLmXbkFD",
+      "productLink": "https://www.promofarma.com.br/complemento-alimentar-nutren-senior-cafe-com-leite-740g-1074309/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/174913/1074309.suplemento-alimentar-nutren-senior-cafe-com-leite-740g.jpg?v=638633871448100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "bebidas"
+    }
   }
 ]
