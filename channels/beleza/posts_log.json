@@ -250,5 +250,68 @@
       "_score": 60,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6a9ad862245c596a967db355",
+    "nome": "Sérum Facial Regenerativo Dove 28ml Tratamento Hidratante",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9ad862245c596a967db355",
+      "productName": "Sérum Facial Regenerativo Dove 28ml Tratamento Hidratante",
+      "priceMin": 4290000,
+      "priceDiscountRate": 0.676,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ZGWKur7NS7Ln",
+      "productLink": "https://www.drogasmil.com.br/serum-facial-dove-regenerative-28ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/263484/7891150096431_99_7_1200_72_RGB.png?v=638701424113330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 100,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6ababbc6b97676eae90eb3d7",
+    "nome": "Protetor Solar Episol Color Pele Morena Fps70 40g",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6ababbc6b97676eae90eb3d7",
+      "productName": "Protetor Solar Episol Color Pele Morena Fps70 40g",
+      "priceMin": 6990000,
+      "priceDiscountRate": 0.4242,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CiNJIJoppiZ5",
+      "productLink": "https://www.promofarma.com.br/protetor-solar-episol-color-pele-morena-fps70-40g-1032072/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/172396/Captura-de-tela-2024-05-15-154853.png?v=638514021821300000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 80,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e947c5e746f626c9f2d",
+    "nome": "Máscara Capilar Matizadora Efeito Perolado 300g",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-693b2e947c5e746f626c9f2d",
+      "productName": "Máscara Capilar Matizadora Efeito Perolado 300g",
+      "priceMin": 8525000,
+      "priceDiscountRate": 0.45,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/cvkPrrsLDNGt",
+      "productLink": "https://www.amakhaparis.com.br/mascara-capilar-matizadora-efeito-perolado-300g/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/163797/1734fd20608a9b994e35a72fce398e2b.jpg?v=639253461791100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 80,
+      "_canal": "beleza"
+    }
   }
 ]
