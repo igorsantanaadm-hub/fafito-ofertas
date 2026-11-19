@@ -442,5 +442,68 @@
     "loja": "Morena Rosa",
     "link": "https://lmdee.link/atNv3wzBQ47w",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6a62200122d51be16ed650e5",
+    "nome": "Óculos Natação Adulto Yins YS37052 - celeste",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a62200122d51be16ed650e5",
+      "productName": "Óculos Natação Adulto Yins YS37052 - celeste",
+      "priceMin": 2366000,
+      "priceDiscountRate": 0.3588,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/paKH9WBdGzCp",
+      "productLink": "https://www.lojaodosesportes.com.br/oculos-natacao-adulto-yins-ys37052?parceiro=8445&#38;variant_id=1163",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/oculos_natacao_adulto_yins_ys37052_791_variacao_1163_1_efa615d8eea18e8b6b95c216a00cdd35.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 60,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-693b2eb57c5e746f626cb816",
+    "nome": "Carteira Alca Removivel Neo - Offwhite",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-693b2eb57c5e746f626cb816",
+      "productName": "Carteira Alca Removivel Neo - Offwhite",
+      "priceMin": 12990000,
+      "priceDiscountRate": 0.3502,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/IrkEVAuNNsW2",
+      "productLink": "https://www.soulier.com.br/carteira-alca-removivel-neo-06-03-0467-0006/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/384592/06030467_0006_01-CARTEIRA-ALCA-REMOVIVEL-NEO.jpg?v=639004553858830000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 60,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6a62200122d51be16ed650e7",
+    "nome": "Óculos Natação Armação confortável Yins YS37051 - Azul",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a62200122d51be16ed650e7",
+      "productName": "Óculos Natação Armação confortável Yins YS37051 - Azul",
+      "priceMin": 1416000,
+      "priceDiscountRate": 0.2884,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JAe4nwdFnhjI",
+      "productLink": "https://www.lojaodosesportes.com.br/oculos-natacao-armacao-confortavel-yins-ys37051?parceiro=8445&#38;variant_id=1169",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/oculos_natacao_armacao_confortavel_yins_ys37051_793_variacao_1169_1_9a596bdc70f3fb58234c3597540141ae.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 40,
+      "_canal": "moda"
+    }
   }
 ]
