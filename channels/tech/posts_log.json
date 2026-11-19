@@ -61,5 +61,68 @@
       "_score": 80,
       "_canal": "tech"
     }
+  },
+  {
+    "itemId": "lmd-6851c14dcd2fe4fb974f9842",
+    "nome": "Caixa Acústica Philco Bluetooth Preta PCX20000 – Bivolt",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c14dcd2fe4fb974f9842",
+      "productName": "Caixa Acústica Philco Bluetooth Preta PCX20000 – Bivolt",
+      "priceMin": 114800000,
+      "priceDiscountRate": 0.5073,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/iSV1j2OaJAJc",
+      "productLink": "https://www.friopecas.com.br/caixa-acustica-philco-bluetooth-preta-pcx20000-bivolt/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/229821/pcx20000-02.jpg?v=638717776748000000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-689f7009f10b88eba388f2a8",
+    "nome": "Chaveiro Pelúcia Capivara com Fone Vermelho - BBR Toys",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-689f7009f10b88eba388f2a8",
+      "productName": "Chaveiro Pelúcia Capivara com Fone Vermelho - BBR Toys",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.4084,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/hSsDh47VjmXq",
+      "productLink": "https://www.toymania.com.br/chaveiro-pelucia-capivara-com-fone-vermelho/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1008846/Chaveiro-Pel-cia-Capivara-com-Fone-Vermelho---BBR-Toys-0.jpg?v=638901026002170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-689f7009f10b88eba388f2a7",
+    "nome": "Chaveiro de Pelúcia Capivara com Fone Rosa - BBR Toys",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-689f7009f10b88eba388f2a7",
+      "productName": "Chaveiro de Pelúcia Capivara com Fone Rosa - BBR Toys",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.4084,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Z3nPMWs0IsFB",
+      "productLink": "https://www.toymania.com.br/chaveiro-pelucia-capivara-com-fone-rosa/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1008848/Chaveiro-de-Pel-cia-Capivara-com-Fone-Rosa---BBR-Toys-0.jpg?v=638901033606030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "tech"
+    }
   }
 ]
