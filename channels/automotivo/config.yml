@@ -35,6 +35,13 @@ recusados:
   - hot wheels
   - infantil
   - controle remoto
+  # eletrodomésticos com "compressor" no nome (teste de 19/11: bebedouro Philco)
+  - bebedouro
+  - geladeira
+  - refrigerador
+  - frigobar
+  - freezer
+  - ar condicionado
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
@@ -54,7 +61,7 @@ exigidos:
   - furadeira
   - parafusadeira
   - chave
-  - compressor
+  - compressor de ar
   - macaco
   - multimídia
   - câmera de ré
