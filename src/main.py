@@ -146,6 +146,18 @@ def run(canal: str, mock: bool = False):
             print(f"[{cfg['channel_name']}] Recusado por '{termo}' ({len(nomes)}): "
                   f"{'; '.join(n[:45] for n in nomes[:3])}")
 
+    # Palavras exigidas (config.yml → exigidos): o nome precisa ter pelo menos uma.
+    # Nos nichos em que a Lomadee tem pouco produto, a busca devolve qualquer coisa
+    # com uma palavra parecida ("relógio automático" → "Fogão Automático").
+    exigidos = cfg.get("exigidos") or []
+    if exigidos:
+        fora = [p.get("productName", "") for p in produtos
+                if not termo_recusado(p.get("productName", ""), exigidos)]
+        produtos = [p for p in produtos if termo_recusado(p.get("productName", ""), exigidos)]
+        if fora:
+            print(f"[{cfg['channel_name']}] Sem palavra do nicho ({len(fora)}): "
+                  f"{'; '.join(n[:40] for n in fora[:4])}")
+
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
 
     # Regras do canal: desconto mínimo, avaliação mínima e score (ver curator.passa_regras).

@@ -47,6 +47,46 @@ recusados:
   - aro 16
   - unicórnio
 
+# Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
+# palavra inteira, aceita plural). Barra o que a busca traz por engano.
+exigidos:
+  - whey
+  - creatina
+  - proteína
+  - suplemento
+  - academia
+  - treino
+  - yoga
+  - pilates
+  - halter
+  - halteres
+  - anilha
+  - kettlebell
+  - corrida
+  - running
+  - tênis
+  - legging
+  - bicicleta
+  - ergométrica
+  - esteira
+  - elástico
+  - corda
+  - luva
+  - garrafa
+  - squeeze
+  - coqueteleira
+  - smartwatch
+  - fitness
+  - esportivo
+  - esportiva
+  - dry fit
+  - colchonete
+  - balança
+  - top
+  - bermuda
+  - short
+  - regata
+
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).
 # Categorias ainda não conferidas no log: ajustar depois das primeiras execuções.

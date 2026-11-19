@@ -67,5 +67,10 @@ jobs:
           git config user.name "Fafito Ofertas Bot"
           git add channels/*/posts_log.json
           git diff --cached --quiet || git commit -m "log: post manual ${{ inputs.canal }} $(date +%Y-%m-%d-%H%M)"
-          git pull --rebase origin main
-          git push
+          # vários canais podem salvar ao mesmo tempo: se o push for recusado, puxa e tenta de novo
+          for tentativa in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "Push recusado (tentativa $tentativa), tentando de novo..."
+            sleep $((tentativa * 5 + RANDOM % 5))
+          done
+          exit 1

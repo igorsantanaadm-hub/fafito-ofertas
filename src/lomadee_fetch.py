@@ -167,7 +167,8 @@ def _num(valor) -> float:
     if isinstance(valor, (int, float)):
         return float(valor)
     if isinstance(valor, str):
-        texto = valor.strip().replace("R$", "").strip()
+        # tira símbolo de moeda e espaços ("R$ 36,00", "$ 36,00")
+        texto = re.sub(r"[^\d,.\-]", "", valor)
         if "," in texto:  # formato brasileiro: 1.299,90
             texto = texto.replace(".", "").replace(",", ".")
         try:

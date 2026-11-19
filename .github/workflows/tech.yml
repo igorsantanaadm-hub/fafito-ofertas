@@ -51,8 +51,13 @@ jobs:
           [ -f channels/tech/posts_log.json ] && git add channels/tech/posts_log.json || true
           git diff --cached --quiet || git commit -m "log: posts tech $(date +%Y-%m-%d-%H%M)"
           # commita antes do pull: o rebase recusa rodar com mudança não commitada
-          git pull --rebase origin main
-          git push
+          # vários canais podem salvar ao mesmo tempo: se o push for recusado, puxa e tenta de novo
+          for tentativa in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "Push recusado (tentativa $tentativa), tentando de novo..."
+            sleep $((tentativa * 5 + RANDOM % 5))
+          done
+          exit 1
 
       - name: Avisar erro no Telegram
         if: failure()

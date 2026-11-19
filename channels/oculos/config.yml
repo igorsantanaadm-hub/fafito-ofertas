@@ -38,6 +38,24 @@ recusados:
   - epi
   - solda
   - natação
+  - pelúcia
+  - creme
+
+# Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
+# palavra inteira, aceita plural). Barra o que a busca traz por engano.
+exigidos:
+  - óculos
+  - armação
+  - lente
+  - lentes
+  - sunglasses
+  - polarizado
+  - ray-ban
+  - oakley
+
+# Lojas que não servem para este canal
+lojas_bloqueadas:
+  - toymania.com.br
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).

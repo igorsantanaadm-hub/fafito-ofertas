@@ -35,6 +35,45 @@ recusados:
   - pet
   - cachorro
   - gato
+  - fitness
+
+# Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
+# palavra inteira, aceita plural). Barra o que a busca traz por engano.
+exigidos:
+  - jardim
+  - jardinagem
+  - grama
+  - mangueira
+  - vaso
+  - planta
+  - adubo
+  - terra
+  - semente
+  - regador
+  - piscina
+  - churrasqueira
+  - ombrelone
+  - rede
+  - solar
+  - aparador
+  - roçadeira
+  - cortador
+  - poda
+  - irrigação
+  - aspersor
+  - pá
+  - ancinho
+  - cadeira
+  - espreguiçadeira
+  - gazebo
+  - fertilizante
+  - substrato
+  - cachepô
+  - floreira
+
+# Lojas que não servem para este canal
+lojas_bloqueadas:
+  - toymania.com.br
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).

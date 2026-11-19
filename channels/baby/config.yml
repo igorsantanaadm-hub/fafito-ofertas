@@ -35,6 +35,46 @@ recusados:
   - cachorro
   - gato
   - erótico
+  - mg
+  - suspensão
+  - gotas
+  - xarope
+  - comprimido
+  - remédio
+  - analgésico
+  - tylenol
+  - dipirona
+  - antitérmico
+
+# Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
+# palavra inteira, aceita plural). Barra o que a busca traz por engano.
+exigidos:
+  - bebê
+  - bebe
+  - baby
+  - infantil
+  - criança
+  - kids
+  - fralda
+  - mamadeira
+  - chupeta
+  - berço
+  - carrinho de bebê
+  - cadeirinha
+  - body
+  - enxoval
+  - mordedor
+  - babá
+  - banheira
+  - brinquedo
+  - boneca
+  - boneco
+  - pelúcia
+  - maternidade
+  - amamentação
+  - lenço umedecido
+  - andador
+  - fraldário
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).
