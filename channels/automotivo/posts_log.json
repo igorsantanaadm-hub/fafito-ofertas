@@ -131,5 +131,68 @@
       "_score": 100,
       "_canal": "automotivo"
     }
+  },
+  {
+    "itemId": "lmd-68683c815a25501bfcd1919f",
+    "nome": "Furadeira Britânia de Impacto Britânia 2 em 1 Verde BFU01M –",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68683c815a25501bfcd1919f",
+      "productName": "Furadeira Britânia de Impacto Britânia 2 em 1 Verde BFU01M – 127 Volts",
+      "priceMin": 15800000,
+      "priceDiscountRate": 0.518,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/bQTLwI3WxUWq",
+      "productLink": "https://www.friopecas.com.br/furadeira-britania-de-impacto-britania-2-em-1-verde-bfu01m-127-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207170/Furadeira-BFU01M-.jpg?v=637955806341130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-692f22087c5e746f626c58d8",
+    "nome": "Carregador para Carro Elétrico Koev 7KW 220V Preto Komeco",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-692f22087c5e746f626c58d8",
+      "productName": "Carregador para Carro Elétrico Koev 7KW 220V Preto Komeco",
+      "priceMin": 356160000,
+      "priceDiscountRate": 0.328,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JC7NpoDyVeIu",
+      "productLink": "https://www.amoedo.com.br/carregador-para-carro-eletrico-koev-7kw-220v-preto-komeco/p",
+      "imagem": "https://amoedo.vteximg.com.br/arquivos/ids/208042/carregador-carro-eletrico-komeco-1000X1000-v002.jpg?v=638906886621870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e198615b-4c17-4180-b06f-43376f162714",
+      "_score": 60,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6ac920289b9ed12fda5e8dd7",
+    "nome": "Furadeira Parafusadeira GWB 12V 10 SB a Bateria Bosch",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac920289b9ed12fda5e8dd7",
+      "productName": "Furadeira Parafusadeira GWB 12V 10 SB a Bateria Bosch",
+      "priceMin": 89332000,
+      "priceDiscountRate": 0.2994,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/4VODgA4MhqP5",
+      "productLink": "https://www.ferramentaskennedy.com.br/furadeira-parafusadeira-gwb-12v-10-sb-a-bateria-bosch/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260716/Furadeira-Parafusadeira-GWB-12V-10-SB-a-Bateria-Bosch.jpg?v=638470819531130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
   }
 ]
