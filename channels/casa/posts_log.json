@@ -201,5 +201,75 @@
     "loja": "Homedock",
     "link": "https://lmdee.link/l0dHEkYMWVv9",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9af2",
+    "nome": "Cafeteira Britânia CP30 30 Xícaras Preto Inox 220V",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9af2",
+      "productName": "Cafeteira Britânia CP30 30 Xícaras Preto Inox 220V",
+      "priceMin": 8800000,
+      "priceDiscountRate": 0.6327,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/XDq9xDZIuB5P",
+      "productLink": "https://www.friopecas.com.br/cafeteira-eletrica-britania-preta-inox-cp30-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/242421/1.jpg.jpg?v=639129177014900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9af3",
+    "nome": "Cafeteira Elétrica Britânia 800W Preto Inox 127V CP30",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9af3",
+      "productName": "Cafeteira Elétrica Britânia 800W Preto Inox 127V CP30",
+      "priceMin": 9800000,
+      "priceDiscountRate": 0.591,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/2drFIruPTunj",
+      "productLink": "https://www.friopecas.com.br/cafeteira-eletrica-britania-preta-inox-cp30-127-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/242417/1.jpg.jpg?v=639129180323030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9af4",
+    "nome": "Cafeteira Elétrica Britânia CP15 600ml 550W Preto Inox 220V",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9af4",
+      "productName": "Cafeteira Elétrica Britânia CP15 600ml 550W Preto Inox 220V",
+      "priceMin": 7800000,
+      "priceDiscountRate": 0.6378,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AtPI65qLEXrt",
+      "productLink": "https://www.friopecas.com.br/cafeteira-eletrica-britania-600ml-preta-inox-cp15-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/242407/1.jpg.jpg?v=639129175065870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "cmp-6af483f1cc3452f2ac6047f6",
+    "nome": "10% OFF nas seguintes categorias: Jardinagem, Casa e decoraç",
+    "loja": "BALAROTI",
+    "link": "https://lmdee.link/G9ZPgZWNOi9v",
+    "score": 0
   }
 ]
