@@ -61,5 +61,68 @@
       "_score": 40,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-68baffe27d03f9fb1c6397ea",
+    "nome": "Chocalho Mordedor Coruja Owly - Chicco",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68baffe27d03f9fb1c6397ea",
+      "productName": "Chocalho Mordedor Coruja Owly - Chicco",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.5241,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/L5wB5pe1IVhL",
+      "productLink": "https://www.toymania.com.br/chocalho-mordedor-coruja-owly---chicco/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/974010/1079-17-CHOCALHO-MORDEDOR-CORUJINHA_1-8058664136537.jpg?v=638030790383170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 100,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-689f7010f10b88eba388f465",
+    "nome": "Mordedor Minha Hortinha Brócolis - Toyster",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-689f7010f10b88eba388f465",
+      "productName": "Mordedor Minha Hortinha Brócolis - Toyster",
+      "priceMin": 2039000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/xsCkSJ76A3b2",
+      "productLink": "https://www.toymania.com.br/mordedor-minha-hortinha-brocolis/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006141/Mordedor-Minha-Hortinha-Br-colis---Toyster-0.jpg?v=638844823373900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad885245c596a967dc0a2",
+    "nome": "Mordedor Baby Tools Serrote - Cometa",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad885245c596a967dc0a2",
+      "productName": "Mordedor Baby Tools Serrote - Cometa",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.4447,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JfY9cQDEQPNp",
+      "productLink": "https://www.toymania.com.br/mordedor-baby-tools-serrote---cometa/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/977389/Mordedor-Baby-Tools-Serrote---Cometa-1.jpg?v=638149241630500000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "baby"
+    }
   }
 ]

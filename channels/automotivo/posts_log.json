@@ -68,5 +68,68 @@
     "loja": "PCYES",
     "link": "https://lmdee.link/TmmvT8RTbkgD",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6851c195cd2fe4fb974f9ed4",
+    "nome": "Bebedouro Philco Compressor PBE02BF– 220 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c195cd2fe4fb974f9ed4",
+      "productName": "Bebedouro Philco Compressor PBE02BF– 220 Volts",
+      "priceMin": 38800000,
+      "priceDiscountRate": 0.6788,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/W2HL2M34lu0q",
+      "productLink": "https://www.friopecas.com.br/bebedouro-philco-compressor-pbe02bf-220volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/173365/Bebedouro-Compressor-PBE02BF.jpg?v=638941670054170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6851c195cd2fe4fb974f9eef",
+    "nome": "Furadeira Philco PFU01M - 127 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c195cd2fe4fb974f9eef",
+      "productName": "Furadeira Philco PFU01M - 127 Volts",
+      "priceMin": 10800000,
+      "priceDiscountRate": 0.6591,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/pwjm4IMtBqOh",
+      "productLink": "https://www.friopecas.com.br/furadeira-philco-pfu01m-127volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207142/Furadeira-Philco-PFU01M-.jpg?v=637955790739870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6851c18acd2fe4fb974f9da5",
+    "nome": "Furadeira Britânia de Impacto 2 em 1 Verde BFU01M – 220 Volt",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c18acd2fe4fb974f9da5",
+      "productName": "Furadeira Britânia de Impacto 2 em 1 Verde BFU01M – 220 Volts",
+      "priceMin": 5800000,
+      "priceDiscountRate": 0.8033,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/NxqRvoe2JVwd",
+      "productLink": "https://www.friopecas.com.br/furadeira-britania-de-impacto-2-em-1-verde-bfu01m-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/245021/Furadeira-BFU01M-.jpg?v=638681391855500000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "automotivo"
+    }
   }
 ]
