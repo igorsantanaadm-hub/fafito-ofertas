@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "itemId": "lmd-689f700cf10b88eba388f37e",
+    "nome": "Livro de Colorir Comfy and Fluffy Red - Ciranda Cultural",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-689f700cf10b88eba388f37e",
+      "productName": "Livro de Colorir Comfy and Fluffy Red - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.5003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/UM4QIAmATFot",
+      "productLink": "https://www.toymania.com.br/comfy-and-fluffy-red---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006847/Livro-de-Colorir-Comfy-and-Fluffy-Red-Ciranda-0.jpg?v=638874889820800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 100,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-695bc6ad92cb117565567a9a",
+    "nome": "Livro Veículos - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-695bc6ad92cb117565567a9a",
+      "productName": "Livro Veículos - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.4626,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uY9K2NDPYDPA",
+      "productLink": "https://www.toymania.com.br/livro-veiculos---ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988840/Livro-Ve-culos---Ciranda-Cultural-0.jpg?v=639017683080930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-695bc6ad92cb117565567a9f",
+    "nome": "Livro Fantoche Dinossauro - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-695bc6ad92cb117565567a9f",
+      "productName": "Livro Fantoche Dinossauro - Ciranda Cultural",
+      "priceMin": 2999000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/sZEEMwMl46w0",
+      "productLink": "https://www.toymania.com.br/livro-fantoche-dinossauro---ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988731/Livro-Fantoche-Dinossauro---Ciranda-Cultural-0.jpg?v=638475970235700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  }
+]
