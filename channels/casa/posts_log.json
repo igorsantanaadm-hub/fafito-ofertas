@@ -61,5 +61,75 @@
       "_score": 100,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6851c12fcd2fe4fb974f9512",
+    "nome": "Liquidificador Britania 2,1 Litros Black 3 Velocidades Preto",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c12fcd2fe4fb974f9512",
+      "productName": "Liquidificador Britania 2,1 Litros Black 3 Velocidades Preto – 127 Volts",
+      "priceMin": 7000000,
+      "priceDiscountRate": 0.6091,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/tUo2HvVYdS73",
+      "productLink": "https://www.friopecas.com.br/liquidificador-britania-black-preto-127-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/244881/Liquidificador-1--1025742.png?v=639008162395970000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c153cd2fe4fb974f98f2",
+    "nome": "Liquidificador Philco 3 Litros 12 Velocidades Preto PH900 – ",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c153cd2fe4fb974f98f2",
+      "productName": "Liquidificador Philco 3 Litros 12 Velocidades Preto PH900 – 220 Volts",
+      "priceMin": 7500000,
+      "priceDiscountRate": 0.6872,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/27nUpFbQdXhA",
+      "productLink": "https://www.friopecas.com.br/liquidificador-philco-3-litros-preto-ph900-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/245109/1025812---Liquidificador-Philco-3-Litros-Preto-PH900---127-volts---1.jpg?v=639008171810730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c153cd2fe4fb974f98fb",
+    "nome": "Liquidificador Britania 600W 2,1 Litros 3 Velocidades Black ",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c153cd2fe4fb974f98fb",
+      "productName": "Liquidificador Britania 600W 2,1 Litros 3 Velocidades Black – 220 Volts",
+      "priceMin": 7500000,
+      "priceDiscountRate": 0.5812,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ZFVrCl1KSdiY",
+      "productLink": "https://www.friopecas.com.br/liquidificador-britania-black-pt-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/244887/Liquidificador-1--1025742.png?v=639008166051070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "cmp-6af1f0d7fe921b3cbde269c9",
+    "nome": "R$ 500 OFF para pedidos acima de R$ 6.799,99",
+    "loja": "Homedock",
+    "link": "https://lmdee.link/t7MuRG31xjdF",
+    "score": 0
   }
 ]

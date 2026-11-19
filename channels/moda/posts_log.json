@@ -365,5 +365,75 @@
       "_score": 80,
       "_canal": "moda"
     }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a43",
+    "nome": "Cama Montessoriana Sol - Linho | Little Duck",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a43",
+      "productName": "Cama Montessoriana Sol - Linho | Little Duck",
+      "priceMin": 189000000,
+      "priceDiscountRate": 0.5784,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/2pOLxcGLzDS1",
+      "productLink": "https://littleduck.com.br/products/cama-montessoriana-sol-linho-little-duck?variant=40897006010417",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/cama-montessoriana-sol-linho-little-duck-Imagem-31358591008817.webp?v=1787835054",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a45",
+    "nome": "Cama Montessoriana Sol - Rosa | Little Duck",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a45",
+      "productName": "Cama Montessoriana Sol - Rosa | Little Duck",
+      "priceMin": 189000000,
+      "priceDiscountRate": 0.5784,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JlFGa53yz8P1",
+      "productLink": "https://littleduck.com.br/products/cama-montessoriana-sol-rosa-little-duck?variant=40897006469169",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/cama-montessoriana-sol-rosa-little-duck-Imagem-31358565285937.webp?v=1787835068",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a44",
+    "nome": "Cama Montessoriana Sol - Cinza | Little Duck",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a44",
+      "productName": "Cama Montessoriana Sol - Cinza | Little Duck",
+      "priceMin": 189000000,
+      "priceDiscountRate": 0.5784,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/pRomPTMJPO4U",
+      "productLink": "https://littleduck.com.br/products/cama-montessoriana-sol-cinza-little-duck?variant=40897006141489",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/cama-montessoriana-sol-cinza-little-duck-Imagem-31358576984113.webp?v=1787835048",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 100,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "cmp-6afc8ff3fa36bc815ddbb74c",
+    "nome": "10%OFF em NOVIDADES! Garanta seu look novo ",
+    "loja": "Morena Rosa",
+    "link": "https://lmdee.link/jvbG08VYAioE",
+    "score": 0
   }
 ]
