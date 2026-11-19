@@ -124,5 +124,68 @@
       "_score": 80,
       "_canal": "tech"
     }
+  },
+  {
+    "itemId": "lmd-687f9bf799cf150e8ce7338f",
+    "nome": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Pr",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-687f9bf799cf150e8ce7338f",
+      "productName": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Preto, K628-RGB-B-PT-BLUE",
+      "priceMin": 21990000,
+      "priceDiscountRate": 0.5014,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/jz8OLS1GZv1w",
+      "productLink": "https://www.shopinfo.com.br/teclado-mecanico-gamer-redragon-pollux-rgb-switch-blue-preto-k628-rgb-b-pt-blue-90510/p",
+      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1716482/1.png?v=638996117823330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "_score": 100,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-6851c131cd2fe4fb974f958a",
+    "nome": "Caixa de Som Gradiente Power Party Preta GCA310 – Bivolt",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6851c131cd2fe4fb974f958a",
+      "productName": "Caixa de Som Gradiente Power Party Preta GCA310 – Bivolt",
+      "priceMin": 104800000,
+      "priceDiscountRate": 0.49,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/IaW4zD76njB6",
+      "productLink": "https://www.friopecas.com.br/caixa-acustica-gradiente-pt-gca310-biv-1034434/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/246559/PRINCIPAL.png.png?v=638752222237770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 80,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-68c4ec72e1700be5468031b0",
+    "nome": "Teclado Gamer Evolut Hawke Usb, Rainbow - Eg206",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-68c4ec72e1700be5468031b0",
+      "productName": "Teclado Gamer Evolut Hawke Usb, Rainbow - Eg206",
+      "priceMin": 4433000,
+      "priceDiscountRate": 0.479,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/nAvmMo2HZhT1",
+      "productLink": "https://www.shopinfo.com.br/teclado-gamer-evolut-hawke-usb-rainbow---eg206-37907/p",
+      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1723348/1.png?v=638990918477030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "_score": 80,
+      "_canal": "tech"
+    }
   }
 ]
