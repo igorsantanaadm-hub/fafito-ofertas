@@ -1,0 +1,44 @@
+[
+  {
+    "itemId": "lmd-689f7022f10b88eba388f9a4",
+    "nome": "Pelúcia Disney Stitch com Óculos 33cm - Fun Divirta-se",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-689f7022f10b88eba388f9a4",
+      "productName": "Pelúcia Disney Stitch com Óculos 33cm - Fun Divirta-se",
+      "priceMin": 9999000,
+      "priceDiscountRate": 0.6,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/QYaXpwI70yT9",
+      "productLink": "https://www.toymania.com.br/disney-pelucia-stitch-33cm-com-oculos-fun-divirta-se/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1017191/FUN-F0175-3-Image-1.jpg?v=639179093935070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 100,
+      "_canal": "oculos"
+    }
+  },
+  {
+    "itemId": "lmd-695bc1a192cb117565566036",
+    "nome": "Creme Hidratante Masculino Imortal 80ml",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc1a192cb117565566036",
+      "productName": "Creme Hidratante Masculino Imortal 80ml",
+      "priceMin": 2856000,
+      "priceDiscountRate": 0.32,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/FPYpLbtgb4Ak",
+      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-masculino-imortal-80ml/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164555/Tubo Hidratante Amakha Paris.png?v=639271772562800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 60,
+      "_canal": "oculos"
+    }
+  }
+]
