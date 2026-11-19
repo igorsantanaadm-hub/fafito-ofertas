@@ -22,7 +22,7 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada)
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto
-from publisher import formatar_mensagem, formatar_campanha, postar
+from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -173,6 +173,7 @@ def run(canal: str, mock: bool = False):
                       if not str(e.get("itemId", "")).startswith("cmp-")}
     selecionados = []
     falhas = []
+    canal_bloqueado = False
     sem_link = 0
     repetidos = 0
     for p in candidatos:
@@ -199,6 +200,12 @@ def run(canal: str, mock: bool = False):
             else:
                 postar(cfg["telegram_channel"], texto)
                 print(f"Postado: {p['productName'][:50]}")
+        except ErroDoCanal as e:
+            # O canal não aceita posts do bot: os próximos também falhariam
+            falhas.append(str(e))
+            print(f"[{cfg['channel_name']}] ERRO: {e} — parando esta execução")
+            canal_bloqueado = True
+            break
         except Exception as e:
             # Pula só este produto: o histórico dos que já saíram ainda é salvo
             falhas.append(f"{p.get('productName', '')[:50]}: {e}")
@@ -221,7 +228,7 @@ def run(canal: str, mock: bool = False):
         print(f"[{cfg['channel_name']}] {sem_link} candidato(s) pulado(s) por falta de link de afiliado")
 
     # Cupons e ofertas das lojas (Lomadee): até max_campanhas_per_run por execução
-    if not mock and cfg.get("max_campanhas_per_run", 1) > 0:
+    if not mock and not canal_bloqueado and cfg.get("max_campanhas_per_run", 1) > 0:
         try:
             postar_campanhas(cfg, canal, log, postados_ids)
         except Exception as e:
@@ -324,6 +331,10 @@ def run_geral(cfg: dict, log_path: Path):
             continue
         try:
             postar(canal_geral, formatar_mensagem(p))
+        except ErroDoCanal as e:
+            falhas.append(str(e))
+            print(f"[Geral] ERRO: {e} — parando esta execução")
+            break
         except Exception as e:
             falhas.append(f"{entry.get('nome', '')[:50]}: {e}")
             print(f"[Geral] ERRO ao repostar {entry.get('nome', '')[:50]}: {e}")

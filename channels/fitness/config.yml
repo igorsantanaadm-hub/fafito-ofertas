@@ -12,7 +12,7 @@ termos:
   - tênis de corrida
   - legging academia
   - garrafa térmica
-  - halter
+  - halteres
   - tapete de yoga
   - elástico exercício
   - smartwatch esportivo
@@ -36,6 +36,16 @@ recusados:
   - pet
   - cachorro
   - gato
+  # vistos no log de 20/11: roupa "halter neck", tapete de sala, pasta com
+  # elástico e bicicleta infantil (aro 12/16 e personagens)
+  - neck
+  - vestido
+  - tapete antiderrapante
+  - pasta
+  - aro 12
+  - aro 14
+  - aro 16
+  - unicórnio
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).

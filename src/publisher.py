@@ -106,6 +106,15 @@ def formatar_campanha(c: dict, link: str, canal: str) -> str:
     return "\n\n".join(linhas) + f"\n\n[{botao}]({link})\n\n{tags}{_rodape(canal)}"
 
 
+class ErroDoCanal(RuntimeError):
+    """O Telegram recusou por causa do canal (bot fora dele, sem permissão, ID errado):
+    nenhum outro post desta execução vai passar, então não adianta continuar."""
+
+
+_ERROS_DO_CANAL = ("chat not found", "not a member", "not enough rights", "kicked",
+                   "chat_write_forbidden", "have no rights", "need administrator")
+
+
 def _motivo(resp) -> str:
     """Texto que o Telegram devolve explicando o erro (ex.: "chat not found")."""
     try:
@@ -140,6 +149,10 @@ def postar(channel_id: str, texto: str) -> dict:
             continue
         break
     if resp.status_code >= 400:
-        raise RuntimeError(f"Telegram recusou o post no chat {channel_id} "
-                           f"({resp.status_code}): {_motivo(resp)}")
+        motivo = _motivo(resp)
+        erro = ErroDoCanal if (resp.status_code == 403
+                               or any(t in motivo.lower() for t in _ERROS_DO_CANAL)) else RuntimeError
+        raise erro(f"Telegram recusou o post no chat {channel_id} ({resp.status_code}): {motivo}"
+                   + (" — confira se o bot é administrador do canal e se o ID está certo"
+                      if erro is ErroDoCanal else ""))
     return resp.json()
