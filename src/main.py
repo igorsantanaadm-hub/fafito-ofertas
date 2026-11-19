@@ -20,7 +20,7 @@ from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada)
-from curator import selecionar_top, termo_recusado
+from curator import selecionar_top, termo_recusado, chave_produto
 from publisher import formatar_mensagem, formatar_campanha, postar
 
 # Raiz do projeto (um nível acima de src/)
@@ -164,11 +164,20 @@ def run(canal: str, mock: bool = False):
             print(f"  - score {p['_score']} | {desc}% OFF | {p['productName'][:50]}")
         # segue mesmo assim: ainda pode postar um cupom/oferta
 
+    # O mesmo produto vendido por lojas diferentes tem códigos diferentes:
+    # também pula pelo nome, contra os últimos 200 posts do canal e os desta execução
+    nomes_postados = {chave_produto(e.get("nome", "")) for e in log
+                      if not str(e.get("itemId", "")).startswith("cmp-")}
     selecionados = []
     sem_link = 0
+    repetidos = 0
     for p in candidatos:
         if len(selecionados) >= cfg["max_posts_per_run"]:
             break
+        chave = chave_produto(p.get("productName", ""))
+        if chave in nomes_postados:
+            repetidos += 1
+            continue
 
         # Lomadee: o link rastreado é gerado só para o que vai ser postado
         if p.get("fonte") == "lomadee" and not p.get("offerLink"):
@@ -179,6 +188,7 @@ def run(canal: str, mock: bool = False):
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
         selecionados.append(p)
+        nomes_postados.add(chave)
         texto = formatar_mensagem(p)
 
         if mock:
@@ -194,6 +204,9 @@ def run(canal: str, mock: bool = False):
             "produto_data": p,  # salva dados completos para repost no canal geral
         })
 
+    if repetidos:
+        print(f"[{cfg['channel_name']}] {repetidos} candidato(s) pulado(s): mesmo produto "
+              f"já postado (outra loja ou execução anterior)")
     if sem_link:
         print(f"[{cfg['channel_name']}] {sem_link} candidato(s) pulado(s) por falta de link de afiliado")
 

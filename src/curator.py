@@ -11,6 +11,19 @@ def _normalizar_nome(texto: str) -> str:
     return re.sub(r"[-_/]+", " ", texto)
 
 
+def chave_produto(nome: str) -> str:
+    """
+    Nome reduzido para reconhecer o mesmo produto vendido por lojas diferentes
+    (cada loja tem um código próprio na Lomadee). Tira acento e pontuação e
+    usa os 45 primeiros caracteres: o posts_log.json guarda só 60 do nome, e
+    as lojas mudam o final ("450g Cosmed" / "450g - Cosmed"). Cores e tamanhos
+    do mesmo produto no fim de um nome longo também contam como repetição.
+    """
+    texto = _normalizar_nome(nome)
+    texto = re.sub(r"[^a-z0-9 ]+", " ", texto)
+    return " ".join(texto.split())[:45]
+
+
 def termo_recusado(nome: str, recusados: list) -> str:
     """
     Devolve o primeiro termo da lista `recusados` (do config.yml do canal)
