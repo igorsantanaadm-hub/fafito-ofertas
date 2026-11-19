@@ -208,5 +208,68 @@
       "_score": 100,
       "_canal": "pet"
     }
+  },
+  {
+    "itemId": "lmd-6ac7ce8a9b9ed12fda5e1192",
+    "nome": "Triciclo Pet Friends - Nathor",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac7ce8a9b9ed12fda5e1192",
+      "productName": "Triciclo Pet Friends - Nathor",
+      "priceMin": 19999000,
+      "priceDiscountRate": 0.2857,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/R4shRYxVAF7E",
+      "productLink": "https://www.toymania.com.br/triciclo-pet-friends-nathor/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1020987/triciclo-pet-friends-nathor.png?v=639269123172500000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-68badc777d03f9fb1c639766",
+    "nome": "Patrulha Canina Marshall Pet Robótico para Montar - Estrela",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-68badc777d03f9fb1c639766",
+      "productName": "Patrulha Canina Marshall Pet Robótico para Montar - Estrela",
+      "priceMin": 9999000,
+      "priceDiscountRate": 0.2968,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AOccURA7rSbK",
+      "productLink": "https://www.toymania.com.br/patrulha-canina-marshall-pet-robotico-para-montar/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010069/Patrulha-Canina-Marshall-Pet-Rob-tico-para-Montar---Estrela-0.jpg?v=638926708786170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "pet"
+    }
+  },
+  {
+    "itemId": "lmd-68badc777d03f9fb1c639767",
+    "nome": "Patrulha Canina Chase Pet Robótico para Montar - Estrela",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-68badc777d03f9fb1c639767",
+      "productName": "Patrulha Canina Chase Pet Robótico para Montar - Estrela",
+      "priceMin": 9999000,
+      "priceDiscountRate": 0.2968,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/cU12GaANsFNb",
+      "productLink": "https://www.toymania.com.br/patrulha-canina-chase-pet-robotico-para-montar/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010064/Patrulha-Canina-Chase-Pet-Rob-tico-para-Montar---Estrela-0.jpg?v=638926702700930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "pet"
+    }
   }
 ]
