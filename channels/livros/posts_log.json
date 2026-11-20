@@ -187,5 +187,68 @@
       "_score": 80,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-6a9ad859245c596a967db086",
+    "nome": "Galinha Pintadinha Livro Cantando o ABC - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad859245c596a967db086",
+      "productName": "Galinha Pintadinha Livro Cantando o ABC - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.499,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/QgelkcxKRyXZ",
+      "productLink": "https://www.toymania.com.br/galinha-pintadinha-livro-cantando-o-abc-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016311/3012-Image-1.jpg?v=639149680339630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad859245c596a967db0f8",
+    "nome": "Livro Interativo Futebol Brasil x Argentina - Ciranda Cultur",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad859245c596a967db0f8",
+      "productName": "Livro Interativo Futebol Brasil x Argentina - Ciranda Cultural",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.4279,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0giEUNjKs9a5",
+      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-argentina-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016188/86611-Image-1.jpg?v=639147952152770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad85a245c596a967db0fd",
+    "nome": "Livro Interativo Futebol Brasil x Itália -  Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad85a245c596a967db0fd",
+      "productName": "Livro Interativo Futebol Brasil x Itália -  Ciranda Cultural",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.4279,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JLWZvBho9WlE",
+      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-italia-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016191/86635-Image-1.jpg?v=639147966031630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
   }
 ]
