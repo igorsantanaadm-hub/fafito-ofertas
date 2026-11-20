@@ -383,5 +383,68 @@
       "_score": 60,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6abab235b97676eae90ea91b",
+    "nome": "Sérum Facial Niacinamida Ultra 10% Controle de Oleosidade 30",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6abab235b97676eae90ea91b",
+      "productName": "Sérum Facial Niacinamida Ultra 10% Controle de Oleosidade 30ml Simple Organic",
+      "priceMin": 4194000,
+      "priceDiscountRate": 0.4,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ZPyVofeuPlHx",
+      "productLink": "https://www.drogariarosario.com.br/niacinamida-facial-ultra-serum-simple-organic-caixa-30ml-conta-gotas/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/329815/optimized-0.png?v=639105820052930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 80,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6aec76f9cf3fc0522dfed7f3",
+    "nome": "Protetor Solar Episol Glow FPS 60 Efeito Bronzeado 40ml Mant",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6aec76f9cf3fc0522dfed7f3",
+      "productName": "Protetor Solar Episol Glow FPS 60 Efeito Bronzeado 40ml Mantecorp",
+      "priceMin": 7990000,
+      "priceDiscountRate": 0.3341,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ascC6PtckmXX",
+      "productLink": "https://www.drogariarosario.com.br/protetor-solar-aquosa-iluminador-fps-60-mantecorp-skincare-episol-glow-caixa-40ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/326840/PROT-SOLAR-EPISOL-GLOW-MANTECORP-60FPS-.jpg?v=639086832220830000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6af331974edf110f2a05feb9",
+    "nome": "Protetor Solar Facial Neutrogena Derm Care Sem Cor FPS 70 - ",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6af331974edf110f2a05feb9",
+      "productName": "Protetor Solar Facial Neutrogena Derm Care Sem Cor FPS 70 - 40g",
+      "priceMin": 5090000,
+      "priceDiscountRate": 0.3637,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/jvvigG25XROF",
+      "productLink": "https://www.drogasmil.com.br/ntg-sun-fresh-pele-ol-scor-fps70-40g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/295331/e4a0cbff-a670-4c47-9b6f-b727a2045d53.jpg?v=639167142851930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 60,
+      "_canal": "beleza"
+    }
   }
 ]
