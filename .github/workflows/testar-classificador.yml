@@ -1,0 +1,22 @@
+name: Testar classificador (não posta)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  models: read   # libera o GitHub Models (gratuito) para o GITHUB_TOKEN
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Medir classificador na bateria de casos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python src/testar_classificador.py
