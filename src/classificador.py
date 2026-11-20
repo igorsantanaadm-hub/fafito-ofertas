@@ -107,11 +107,11 @@ def _votos(texto: str, n: int, quem: str) -> list | None:
     return [str(r).strip() == "1" for r in respostas]
 
 
-def _post(quem: str, url: str, headers: dict, corpo: dict, espera_429: bool):
+def _post(quem: str, url: str, headers: dict, corpo: dict, espera_429: bool, prazo: int = 60):
     """POST com uma nova tentativa no 429 por minuto. Devolve a resposta ou None."""
     for tentativa in range(2):
         try:
-            resp = requests.post(url, headers=headers, json=corpo, timeout=60)
+            resp = requests.post(url, headers=headers, json=corpo, timeout=prazo)
         except Exception as e:
             print(f"[Classificador] {quem}: erro de rede: {e}")
             return None
@@ -143,6 +143,7 @@ def classificar_gemini(canal: str, nomes: list, modelo: str = GEMINI_MODELO) -> 
         {"contents": [{"parts": [{"text": _prompt(canal, nomes)}]}],
          "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}},
         espera_429=True,
+        prazo=60 if "lite" in modelo else 120,  # o Flash "pensa" antes e demora mais
     )
     if resp is None:
         return None
