@@ -5,14 +5,16 @@ filtros de palavras do config.yml, que não dão conta de nomes ambíguos
 
 Usa o Gemini Flash-Lite do Google, no plano gratuito. Precisa do secret
 GEMINI_API_KEY (chave grátis em aistudio.google.com). Uma requisição por
-execução avalia a lista inteira de candidatos.
+execução avalia a lista inteira de candidatos. Se o Flash-Lite falhar, tenta o
+Gemini Flash (mesma chave) e, se existir GROQ_API_KEY, o Groq (ver PROVEDORES).
 
 Testado em 19/11 e descartado: modelo local de embeddings (fastembed,
 paraphrase-multilingual-MiniLM), que acertou só 62% da bateria e barrava
 até "Ração Golden Cães" no Pet.
 
-Se der erro, devolve None e o bot segue só com os filtros de palavras.
-(O GitHub Models, que seria a opção sem chave, foi encerrado em 30/07/2026.)
+Se todos falharem, devolve None e o bot segue só com os filtros de palavras.
+Também descartados: GitHub Models (encerrado em 30/07/2026) e modelos grátis do
+OpenRouter (50 consultas/dia por conta e a lista de modelos grátis muda sempre).
 """
 
 import json
@@ -30,11 +32,12 @@ RAIZ = Path(__file__).parent.parent
 DESCRICAO = {
     "tech": "eletrônicos e tecnologia",
     "pet": "produtos para cachorro, gato, peixes de aquário, pássaros e outros animais de estimação",
-    "beleza": "cosméticos, perfumaria, cuidados com pele e cabelo",
+    "beleza": "cosméticos, perfumaria, cuidados com pele e cabelo, barbear e depilação "
+              "(barbeador, aparador de pelos, depilador)",
     "casa": "utilidades domésticas, cozinha, cama mesa e banho, decoração",
     "moda": "roupas, calçados, bolsas e acessórios de vestuário",
     "bebidas": "bebidas: vinho, cerveja, destilados, café, chá, água e acessórios de bar",
-    "fitness": "academia, exercício, esporte e suplemento esportivo",
+    "fitness": "academia, exercício, esporte, ciclismo (bicicleta adulta, aro 26/29) e suplemento esportivo",
     "livros": "livros, quadrinhos e papelaria",
     "baby": "bebê e infância: fralda, mamadeira, enxoval, brinquedo infantil",
     "automotivo": "carro e moto (acessórios, peças, som, limpeza) e ferramentas elétricas e manuais "
@@ -54,8 +57,16 @@ def _canais() -> dict:
     return textos
 
 
-# -------------------------------------------------------------------- gemini
+# ------------------------------------------------------------------ consulta
+# Ordem de tentativa (todas gratuitas). Se uma falhar (erro, limite, resposta
+# torta), tenta a próxima; se todas falharem, classificar() devolve None.
+#   1. Gemini Flash-Lite  — GEMINI_API_KEY (testado: 97% sozinho na bateria)
+#   2. Gemini Flash       — mesma chave, cota separada por modelo
+#   3. Groq (Llama 3.3)   — só se existir o secret GROQ_API_KEY (console.groq.com,
+#                           grátis, sem cartão). Opcional.
 GEMINI_MODELO = os.getenv("GEMINI_MODELO", "gemini-flash-lite-latest")
+GEMINI_RESERVA = os.getenv("GEMINI_RESERVA", "gemini-flash-latest")
+GROQ_MODELO = os.getenv("GROQ_MODELO", "llama-3.3-70b-versatile")
 
 
 def _prompt(canal: str, nomes: list) -> str:
@@ -83,40 +94,113 @@ def _motivo_429(resp) -> str:
     return resp.text[:800]
 
 
-def classificar_gemini(canal: str, nomes: list) -> list | None:
-    chave = os.getenv("GEMINI_API_KEY", "")
-    if not chave or not nomes:
+def _votos(texto: str, n: int, quem: str) -> list | None:
+    """Lê {"respostas": [...]} do texto do modelo; None se vier torto."""
+    try:
+        respostas = json.loads(re.search(r"\{.*\}", texto, re.S).group(0))["respostas"]
+    except Exception as e:
+        print(f"[Classificador] {quem}: resposta inesperada ({e}): {texto[:300]}")
         return None
+    if len(respostas) != n:
+        print(f"[Classificador] {quem}: {len(respostas)} respostas para {n} produtos — ignorando")
+        return None
+    return [str(r).strip() == "1" for r in respostas]
+
+
+def _post(quem: str, url: str, headers: dict, corpo: dict, espera_429: bool, prazo: int = 60):
+    """POST com uma nova tentativa no 429 por minuto. Devolve a resposta ou None."""
     for tentativa in range(2):
         try:
-            resp = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
-                headers={"x-goog-api-key": chave, "Content-Type": "application/json"},
-                json={"contents": [{"parts": [{"text": _prompt(canal, nomes)}]}],
-                      "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}},
-                timeout=60,
-            )
+            resp = requests.post(url, headers=headers, json=corpo, timeout=prazo)
         except Exception as e:
-            print(f"[Classificador] Gemini: erro de rede: {e}")
+            print(f"[Classificador] {quem}: erro de rede: {e}")
             return None
-        if resp.status_code != 429 or tentativa:
+        if resp.status_code != 429 or tentativa or not espera_429:
             break
-        # limite por minuto: espera o tempo que o Google pede (até 60s) e tenta de novo
+        motivo = _motivo_429(resp)
+        if "PerDay" in motivo:  # cota diária: esperar não adianta, passa para a reserva
+            break
         espera = re.search(r'"retryDelay":\s*"(\d+)', resp.text)
         espera = min(int(espera.group(1)) + 1 if espera else 30, 60)
-        print(f"[Classificador] Gemini pediu para esperar (429): {_motivo_429(resp)} — aguardando {espera}s")
+        print(f"[Classificador] {quem} pediu para esperar (429): {motivo} — aguardando {espera}s")
         time.sleep(espera)
     if resp.status_code >= 400:
         motivo = _motivo_429(resp) if resp.status_code == 429 else resp.text[:300]
-        print(f"[Classificador] Gemini respondeu {resp.status_code}: {motivo}")
+        print(f"[Classificador] {quem} respondeu {resp.status_code}: {motivo}")
+        return None
+    return resp
+
+
+def classificar_gemini(canal: str, nomes: list, modelo: str = GEMINI_MODELO) -> list | None:
+    chave = os.getenv("GEMINI_API_KEY", "")
+    if not chave or not nomes:
+        return None
+    quem = f"Gemini ({modelo})"
+    resp = _post(
+        quem,
+        f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+        {"x-goog-api-key": chave, "Content-Type": "application/json"},
+        {"contents": [{"parts": [{"text": _prompt(canal, nomes)}]}],
+         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}},
+        espera_429=True,
+        prazo=60 if "lite" in modelo else 120,  # o Flash "pensa" antes e demora mais
+    )
+    if resp is None:
         return None
     try:
         texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-        respostas = json.loads(re.search(r"\{.*\}", texto, re.S).group(0))["respostas"]
     except Exception as e:
-        print(f"[Classificador] Gemini: resposta inesperada ({e}): {resp.text[:300]}")
+        print(f"[Classificador] {quem}: resposta inesperada ({e}): {resp.text[:300]}")
         return None
-    if len(respostas) != len(nomes):
-        print(f"[Classificador] Gemini: {len(respostas)} respostas para {len(nomes)} produtos — ignorando")
+    return _votos(texto, len(nomes), quem)
+
+
+def classificar_gemini_reserva(canal: str, nomes: list) -> list | None:
+    return classificar_gemini(canal, nomes, GEMINI_RESERVA)
+
+
+def classificar_groq(canal: str, nomes: list) -> list | None:
+    chave = os.getenv("GROQ_API_KEY", "")
+    if not chave or not nomes:
         return None
-    return [str(r).strip() == "1" for r in respostas]
+    quem = f"Groq ({GROQ_MODELO})"
+    resp = _post(
+        quem,
+        "https://api.groq.com/openai/v1/chat/completions",
+        {"Authorization": f"Bearer {chave}", "Content-Type": "application/json"},
+        {"model": GROQ_MODELO, "temperature": 0,
+         "response_format": {"type": "json_object"},
+         "messages": [{"role": "user", "content": _prompt(canal, nomes)}]},
+        espera_429=False,
+    )
+    if resp is None:
+        return None
+    try:
+        texto = resp.json()["choices"][0]["message"]["content"]
+    except Exception as e:
+        print(f"[Classificador] {quem}: resposta inesperada ({e}): {resp.text[:300]}")
+        return None
+    return _votos(texto, len(nomes), quem)
+
+
+PROVEDORES = [
+    (f"Gemini {GEMINI_MODELO}", "GEMINI_API_KEY", classificar_gemini),
+    (f"Gemini {GEMINI_RESERVA}", "GEMINI_API_KEY", classificar_gemini_reserva),
+    (f"Groq {GROQ_MODELO}", "GROQ_API_KEY", classificar_groq),
+]
+
+
+def classificar(canal: str, nomes: list) -> tuple[list | None, str]:
+    """
+    Vota 1/0 em cada nome tentando os provedores na ordem. Devolve (votos, provedor)
+    ou (None, "") se nenhum respondeu — aí o bot segue só com os filtros de palavras.
+    """
+    if canal not in DESCRICAO or not nomes:
+        return None, ""
+    for nome, var, fn in PROVEDORES:
+        if not os.getenv(var, ""):
+            continue
+        votos = fn(canal, nomes)
+        if votos is not None:
+            return votos, nome
+    return None, ""
