@@ -15,7 +15,7 @@ RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "tests"))
 
-from classificador import classificar_embeddings, classificar_gemini, GEMINI_MODELO  # noqa: E402
+from classificador import classificar_gemini, GEMINI_MODELO  # noqa: E402
 from curator import termo_recusado  # noqa: E402
 from casos_nicho import CASOS  # noqa: E402
 
@@ -35,8 +35,8 @@ def medir(titulo: str, fn) -> None:
         nomes = [n for n, _ in casos]
         votos = fn(canal, nomes)
         if votos is None:
-            print(f"{canal:11} não respondeu — pulando o método")
-            return
+            print(f"{canal:11} não respondeu (falta o secret GEMINI_API_KEY?)")
+            sys.exit(1)
         a = {"so": 0, "palavras": 0, "juntos": 0}
         erros = []
         for (nome, deve), voto in zip(casos, votos):
@@ -59,5 +59,4 @@ def medir(titulo: str, fn) -> None:
           f"juntos {tot['juntos']} ({tot['juntos'] * 100 // n}%)")
 
 
-medir("EMBEDDINGS (local, sem chave)", classificar_embeddings)
 medir(f"GEMINI ({GEMINI_MODELO})", classificar_gemini)

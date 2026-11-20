@@ -1,16 +1,15 @@
 """
 classificador.py — Decide se cada produto é do nicho do canal. Complementa os
 filtros de palavras do config.yml, que não dão conta de nomes ambíguos
-("Rejunte Marrom Café" em Bebidas). Dois jeitos, ambos gratuitos:
+("Rejunte Marrom Café" em Bebidas).
 
-1. embeddings (local): modelo multilíngue pequeno (fastembed, roda na CPU do
-   GitHub Actions, sem conta nem chave). Compara o nome do produto com a
-   descrição de todos os canais e de alguns nichos "de fora"; aprova se o
-   canal certo for o mais parecido.
+Usa o Gemini Flash-Lite do Google, no plano gratuito. Precisa do secret
+GEMINI_API_KEY (chave grátis em aistudio.google.com). Uma requisição por
+execução avalia a lista inteira de candidatos.
 
-2. gemini: IA do Google, plano gratuito (Flash-Lite). Precisa do secret
-   GEMINI_API_KEY (chave grátis em aistudio.google.com). Uma requisição por
-   execução avalia a lista inteira.
+Testado em 19/11 e descartado: modelo local de embeddings (fastembed,
+paraphrase-multilingual-MiniLM), que acertou só 62% da bateria e barrava
+até "Ração Golden Cães" no Pet.
 
 Se der erro, devolve None e o bot segue só com os filtros de palavras.
 (O GitHub Models, que seria a opção sem chave, foi encerrado em 30/07/2026.)
@@ -25,16 +24,6 @@ import requests
 import yaml
 
 RAIZ = Path(__file__).parent.parent
-
-# Nichos que não são de nenhum canal, mas aparecem muito na busca solta da Lomadee
-NICHOS_DE_FORA = {
-    "_construcao": "material de construção e reforma: rejunte, argamassa, tinta de parede, piso, torneira, ferramenta de pedreiro",
-    "_farmacia": "remédios e farmácia: comprimido, xarope, suplemento vitamínico, complemento alimentar, pomada",
-    "_moveis": "móveis: sofá, cadeira de escritório, guarda-roupa, cama, mesa, estante",
-    "_eletro": "eletrodomésticos de cozinha: fogão, cooktop, geladeira, aquecedor de água, purificador",
-    "_brinquedo": "brinquedos: boneco, playset, carrinho de brinquedo, pelúcia, blocos de montar",
-    "_alimentos": "alimentos e mercearia: grão-de-bico, arroz, feijão, biscoito, chocolate, molho",
-}
 
 # Descrições curtas por canal (o nome e os termos de busca do config.yml completam)
 DESCRICAO = {
@@ -61,34 +50,6 @@ def _canais() -> dict:
         termos = (yaml.safe_load(open(p, encoding="utf-8")) or {}).get("termos") or [] if p.exists() else []
         textos[canal] = f"{desc}: {', '.join(termos[:15])}"
     return textos
-
-
-# ---------------------------------------------------------------- embeddings
-_modelo = {}
-
-
-def classificar_embeddings(canal: str, nomes: list) -> list | None:
-    try:
-        import numpy as np
-        from fastembed import TextEmbedding
-    except ImportError:
-        print("[Classificador] fastembed não instalado (pip install fastembed)")
-        return None
-    try:
-        if "m" not in _modelo:
-            _modelo["m"] = TextEmbedding("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
-            rotulos = {**_canais(), **NICHOS_DE_FORA}
-            _modelo["rotulos"] = list(rotulos)
-            _modelo["vet"] = np.array(list(_modelo["m"].embed(list(rotulos.values()))))
-        m, rot, vet = _modelo["m"], _modelo["rotulos"], _modelo["vet"]
-        prod = np.array(list(m.embed(nomes)))
-        sim = (prod / np.linalg.norm(prod, axis=1, keepdims=True)) @ \
-              (vet / np.linalg.norm(vet, axis=1, keepdims=True)).T
-        aceitos = {canal} | ({"_brinquedo"} if canal == "baby" else set())
-        return [rot[i] in aceitos for i in sim.argmax(axis=1)]
-    except Exception as e:
-        print(f"[Classificador] Erro no modelo local: {e}")
-        return None
 
 
 # -------------------------------------------------------------------- gemini
