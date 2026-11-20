@@ -271,5 +271,68 @@
       "_score": 60,
       "_canal": "tech"
     }
+  },
+  {
+    "itemId": "lmd-687f9bf699cf150e8ce73329",
+    "nome": "Headset Gamer Neologic Ngx Dark, RGB, Preto, NGXDARK",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-687f9bf699cf150e8ce73329",
+      "productName": "Headset Gamer Neologic Ngx Dark, RGB, Preto, NGXDARK",
+      "priceMin": 9578000,
+      "priceDiscountRate": 0.5417,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/nGwrsMI5OLq3",
+      "productLink": "https://www.shopinfo.com.br/headset-gamer-neologic-ngx-dark-rgb-drivers-de-50mm-plug-2-3-5mm-usb-preto-ngxdark/p",
+      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1724147/1.png?v=639088522742170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "_score": 100,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-692f22087c5e746f626c58d8",
+    "nome": "Carregador para Carro Elétrico Koev 7KW 220V Preto Komeco",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-692f22087c5e746f626c58d8",
+      "productName": "Carregador para Carro Elétrico Koev 7KW 220V Preto Komeco",
+      "priceMin": 356160000,
+      "priceDiscountRate": 0.328,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JC7NpoDyVeIu",
+      "productLink": "https://www.amoedo.com.br/carregador-para-carro-eletrico-koev-7kw-220v-preto-komeco/p",
+      "imagem": "https://amoedo.vteximg.com.br/arquivos/ids/208042/carregador-carro-eletrico-komeco-1000X1000-v002.jpg?v=638906886621870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e198615b-4c17-4180-b06f-43376f162714",
+      "_score": 60,
+      "_canal": "tech"
+    }
+  },
+  {
+    "itemId": "lmd-6a98520d1582b1e4ba1bffca",
+    "nome": "Ar Condicionado Portátil Hisense 12000 BTUs Frio Branco 127V",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a98520d1582b1e4ba1bffca",
+      "productName": "Ar Condicionado Portátil Hisense 12000 BTUs Frio Branco 127V AP-12CWBRNPS01",
+      "priceMin": 259800000,
+      "priceDiscountRate": 0.3613,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/7Mt2IK1nKlm4",
+      "productLink": "https://www.friopecas.com.br/ar-portatil-hisense-12k-127-f-1027461/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/254056/Controle-Ar-Portatil-1.jpg?v=639204891956100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 60,
+      "_canal": "tech"
+    }
   }
 ]
