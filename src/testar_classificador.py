@@ -16,7 +16,8 @@ RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "tests"))
 
-from classificador import classificar_gemini, GEMINI_MODELO  # noqa: E402
+from classificador import (classificar_gemini, classificar_gemini_reserva, classificar_groq,  # noqa: E402
+                           GEMINI_MODELO, GEMINI_RESERVA, GROQ_MODELO)
 from curator import termo_recusado  # noqa: E402
 from casos_nicho import CASOS  # noqa: E402
 from controle_nicho import CONTROLE  # noqa: E402
@@ -38,7 +39,7 @@ def medir(titulo: str, fn, bateria=CASOS) -> None:
         votos = fn(canal, nomes)
         time.sleep(7)  # respeita o limite por minuto do plano gratuito
         if votos is None:
-            print(f"{canal:11} não respondeu (falta o secret GEMINI_API_KEY?)")
+            print(f"{canal:11} não respondeu (falta o secret GEMINI_API_KEY ou GROQ_API_KEY?)")
             sys.exit(1)
         a = {"so": 0, "palavras": 0, "juntos": 0}
         erros = []
@@ -62,6 +63,14 @@ def medir(titulo: str, fn, bateria=CASOS) -> None:
           f"juntos {tot['juntos']} ({tot['juntos'] * 100 // n}%)")
 
 
+# Qual provedor medir: gemini (padrão), reserva (Gemini Flash) ou groq
+METODOS = {
+    "gemini": (f"GEMINI ({GEMINI_MODELO})", classificar_gemini),
+    "reserva": (f"GEMINI RESERVA ({GEMINI_RESERVA})", classificar_gemini_reserva),
+    "groq": (f"GROQ ({GROQ_MODELO})", classificar_groq),
+}
+titulo, fn = next((METODOS[a] for a in sys.argv[1:] if a in METODOS), METODOS["gemini"])
+
 if "controle" not in sys.argv:
-    medir(f"GEMINI ({GEMINI_MODELO})", classificar_gemini)
-medir("GEMINI — CONTROLE (só produtos bons)", classificar_gemini, CONTROLE)
+    medir(titulo, fn)
+medir(f"{titulo} — CONTROLE (só produtos bons)", fn, CONTROLE)

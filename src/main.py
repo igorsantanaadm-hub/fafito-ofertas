@@ -22,10 +22,36 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada)
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto
+from classificador import classificar
 from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
+
+# Quantos candidatos (os de maior score) vão para a IA numa única consulta
+MAX_CLASSIFICAR = 40
+
+
+def filtrar_nicho(canal: str, nome_canal: str, candidatos: list, nomes_postados: set) -> list:
+    """
+    Pergunta à IA (classificador.py) quais dos melhores candidatos são do nicho e
+    remove os votados 0. Uma consulta por execução. Os já postados (mesmo nome)
+    não entram na consulta. Se a IA não responder, segue só com os filtros de palavras.
+    """
+    lote = [p for p in candidatos
+            if chave_produto(p.get("productName", "")) not in nomes_postados][:MAX_CLASSIFICAR]
+    if not lote:
+        return candidatos
+    votos, provedor = classificar(canal, [p.get("productName", "") for p in lote])
+    if votos is None:
+        print(f"[{nome_canal}] Classificador de nicho indisponível — seguindo só com os filtros de palavras")
+        return candidatos
+    barrados = {id(p) for p, ok in zip(lote, votos) if not ok}
+    print(f"[{nome_canal}] Classificador ({provedor}): {len(lote)} avaliados, {len(barrados)} fora do nicho")
+    for p, ok in zip(lote, votos):
+        if not ok:
+            print(f"  - fora do nicho: {p.get('productName', '')[:70]}")
+    return [p for p in candidatos if id(p) not in barrados]
 
 
 def _eh_produto_teste(entry: dict) -> bool:
@@ -183,6 +209,12 @@ def run(canal: str, mock: bool = False):
     # também pula pelo nome, contra os últimos 200 posts do canal e os desta execução
     nomes_postados = {chave_produto(e.get("nome", "")) for e in log
                       if not str(e.get("itemId", "")).startswith("cmp-")}
+
+    # IA de nicho: pega o que as palavras não pegam ("Rejunte Marrom Café" em Bebidas).
+    # Não roda no --mock (produtos falsos e gasto de cota à toa).
+    if candidatos and not mock:
+        candidatos = filtrar_nicho(canal, cfg["channel_name"], candidatos, nomes_postados)
+
     selecionados = []
     falhas = []
     canal_bloqueado = False
