@@ -313,5 +313,26 @@
       "_score": 60,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-6a99ba551582b1e4ba1c2a27",
+    "nome": "Baba Eletrônica Baby Monitor Visão Noturna",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a99ba551582b1e4ba1c2a27",
+      "productName": "Baba Eletrônica Baby Monitor Visão Noturna",
+      "priceMin": 38052000,
+      "priceDiscountRate": 0.2084,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/SZP2yT8FJ9Qa",
+      "productLink": "https://littleduck.com.br/products/baba-eletronica?variant=40732408021041",
+      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/baba-eletr-nica-baby-monitor-vis-o-noturna-Imagem-30847721472049.webp?v=1787834856",
+      "fonte": "lomadee",
+      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "_score": 40,
+      "_canal": "baby"
+    }
   }
 ]
