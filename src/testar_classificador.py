@@ -18,6 +18,7 @@ sys.path.insert(0, str(RAIZ / "tests"))
 from classificador import classificar_gemini, GEMINI_MODELO  # noqa: E402
 from curator import termo_recusado  # noqa: E402
 from casos_nicho import CASOS  # noqa: E402
+from controle_nicho import CONTROLE  # noqa: E402
 
 
 def passa_palavras(nome: str, cfg: dict) -> bool:
@@ -27,10 +28,10 @@ def passa_palavras(nome: str, cfg: dict) -> bool:
     return not exig or bool(termo_recusado(nome, exig))
 
 
-def medir(titulo: str, fn) -> None:
+def medir(titulo: str, fn, bateria=CASOS) -> None:
     print(f"\n==================== {titulo}")
     tot = {"so": 0, "palavras": 0, "juntos": 0, "n": 0}
-    for canal, casos in CASOS.items():
+    for canal, casos in bateria.items():
         cfg = yaml.safe_load(open(RAIZ / f"channels/{canal}/config.yml", encoding="utf-8"))
         nomes = [n for n, _ in casos]
         votos = fn(canal, nomes)
@@ -60,3 +61,4 @@ def medir(titulo: str, fn) -> None:
 
 
 medir(f"GEMINI ({GEMINI_MODELO})", classificar_gemini)
+medir("GEMINI — CONTROLE (só produtos bons)", classificar_gemini, CONTROLE)
