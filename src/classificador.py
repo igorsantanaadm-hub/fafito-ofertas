@@ -18,6 +18,7 @@ Se der erro, devolve None e o bot segue só com os filtros de palavras.
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 import requests
@@ -69,23 +70,44 @@ def _prompt(canal: str, nomes: list) -> str:
     )
 
 
+def _motivo_429(resp) -> str:
+    """Qual limite estourou (por minuto ou por dia), lido do erro do Google."""
+    try:
+        detalhes = resp.json()["error"].get("details") or []
+        cotas = [v.get("quotaId", "") for d in detalhes for v in d.get("violations") or []]
+        if cotas:
+            return ", ".join(sorted(set(cotas)))
+    except Exception:
+        pass
+    return resp.text[:800]
+
+
 def classificar_gemini(canal: str, nomes: list) -> list | None:
     chave = os.getenv("GEMINI_API_KEY", "")
     if not chave or not nomes:
         return None
-    try:
-        resp = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
-            headers={"x-goog-api-key": chave, "Content-Type": "application/json"},
-            json={"contents": [{"parts": [{"text": _prompt(canal, nomes)}]}],
-                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}},
-            timeout=60,
-        )
-    except Exception as e:
-        print(f"[Classificador] Gemini: erro de rede: {e}")
-        return None
+    for tentativa in range(2):
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
+                headers={"x-goog-api-key": chave, "Content-Type": "application/json"},
+                json={"contents": [{"parts": [{"text": _prompt(canal, nomes)}]}],
+                      "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}},
+                timeout=60,
+            )
+        except Exception as e:
+            print(f"[Classificador] Gemini: erro de rede: {e}")
+            return None
+        if resp.status_code != 429 or tentativa:
+            break
+        # limite por minuto: espera o tempo que o Google pede (até 60s) e tenta de novo
+        espera = re.search(r'"retryDelay":\s*"(\d+)', resp.text)
+        espera = min(int(espera.group(1)) + 1 if espera else 30, 60)
+        print(f"[Classificador] Gemini pediu para esperar (429): {_motivo_429(resp)} — aguardando {espera}s")
+        time.sleep(espera)
     if resp.status_code >= 400:
-        print(f"[Classificador] Gemini respondeu {resp.status_code}: {resp.text[:300]}")
+        motivo = _motivo_429(resp) if resp.status_code == 429 else resp.text[:300]
+        print(f"[Classificador] Gemini respondeu {resp.status_code}: {motivo}")
         return None
     try:
         texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]

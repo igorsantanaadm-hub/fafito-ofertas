@@ -7,6 +7,7 @@ filtros de palavras (o produto só passa se os dois aprovarem).
 """
 
 import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -35,6 +36,7 @@ def medir(titulo: str, fn, bateria=CASOS) -> None:
         cfg = yaml.safe_load(open(RAIZ / f"channels/{canal}/config.yml", encoding="utf-8"))
         nomes = [n for n, _ in casos]
         votos = fn(canal, nomes)
+        time.sleep(7)  # respeita o limite por minuto do plano gratuito
         if votos is None:
             print(f"{canal:11} não respondeu (falta o secret GEMINI_API_KEY?)")
             sys.exit(1)
@@ -60,5 +62,6 @@ def medir(titulo: str, fn, bateria=CASOS) -> None:
           f"juntos {tot['juntos']} ({tot['juntos'] * 100 // n}%)")
 
 
-medir(f"GEMINI ({GEMINI_MODELO})", classificar_gemini)
+if "controle" not in sys.argv:
+    medir(f"GEMINI ({GEMINI_MODELO})", classificar_gemini)
 medir("GEMINI — CONTROLE (só produtos bons)", classificar_gemini, CONTROLE)
