@@ -187,5 +187,26 @@
       "_score": 60,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-6abac045b97676eae90ec8f2",
+    "nome": "Carrinho de Corrida Sortido Roda Livre Beko - Kendy",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6abac045b97676eae90ec8f2",
+      "productName": "Carrinho de Corrida Sortido Roda Livre Beko - Kendy",
+      "priceMin": 499000,
+      "priceDiscountRate": 0.4258,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/rjTTbCnjCWrA",
+      "productLink": "https://www.toymania.com.br/carrinho-de-corrida-sortido-roda-livre-beko---kendy/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/970303/Carrinho-de-Corrida-Sortido-Roda-Livre-Beko---Kendy-1.jpg?v=637962644379100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "fitness"
+    }
   }
 ]
