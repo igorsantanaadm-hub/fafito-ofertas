@@ -124,5 +124,68 @@
       "_score": 100,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-6a9acca21582b1e4ba1c56e2",
+    "nome": "Suplemento Alimentar Adequa 30 Sachês De 7g",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9acca21582b1e4ba1c56e2",
+      "productName": "Suplemento Alimentar Adequa 30 Sachês De 7g",
+      "priceMin": 9990000,
+      "priceDiscountRate": 0.4739,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/3fGYuo6KTZxv",
+      "productLink": "https://www.promofarma.com.br/suplemento-alimentar-adequa-30-saches-de-7g-1135885/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/196515/903701---Suplemento-Alimentar-Adequa-30-Saches-de-7g-Cada-2.webp?v=639105636069130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 80,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-6a62200022d51be16ed64ddc",
+    "nome": "Corda com Rolamento Convoy Pvc YS37061 - Vermelho",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a62200022d51be16ed64ddc",
+      "productName": "Corda com Rolamento Convoy Pvc YS37061 - Vermelho",
+      "priceMin": 1416000,
+      "priceDiscountRate": 0.3534,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/LI9SSz96P3T3",
+      "productLink": "https://www.lojaodosesportes.com.br/corda-com-rolamento-convoy-pvc-ys37061?parceiro=8445&#38;variant_id=2907",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/corda_com_rolamento_convoy_pvc_ys37061_1551_variacao_2907_1_91fd1bc684d4ee11778fdd7578685c05.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 60,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-6a62200022d51be16ed64f9d",
+    "nome": "Luva Academia Halteres Convoy  YS37032 - Preto - GG",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a62200022d51be16ed64f9d",
+      "productName": "Luva Academia Halteres Convoy  YS37032 - Preto - GG",
+      "priceMin": 3126000,
+      "priceDiscountRate": 0.3607,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/eOHRivVZVgdP",
+      "productLink": "https://www.lojaodosesportes.com.br/luva-academia-halteres-convoy-ys37032?parceiro=8445&#38;variant_id=1773",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/luva_academia_halteres_convoy_ys37032_1069_variacao_1773_1_e3f69f70e3ecf7c0a25f5a23c63ef343.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 60,
+      "_canal": "fitness"
+    }
   }
 ]
