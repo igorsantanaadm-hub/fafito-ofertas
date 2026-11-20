@@ -187,5 +187,68 @@
       "_score": 60,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-6a9ad885245c596a967dc0a0",
+    "nome": "Mordedor Baby Tools Martelo - Cometa",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad885245c596a967dc0a0",
+      "productName": "Mordedor Baby Tools Martelo - Cometa",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.4447,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/aEiQLRmeGYKL",
+      "productLink": "https://www.toymania.com.br/mordedor-baby-tools-martelo---cometa/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/977395/Mordedor-Baby-Tools-Martelo---Cometa-1.jpg?v=638149252103530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6894efc4071901eb48fcefaf",
+    "nome": "Sabonete Líquido Granado Bebê Glicerina Tradicional 500ml",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6894efc4071901eb48fcefaf",
+      "productName": "Sabonete Líquido Granado Bebê Glicerina Tradicional 500ml",
+      "priceMin": 2999000,
+      "priceDiscountRate": 0.2085,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/5oWdq5kVleqx",
+      "productLink": "https://www.drogasmil.com.br/sabonete-liquido-bebe-tradicional-500ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/321607/5fb3dd33-bbdf-4406-a9f3-8312e1d92ce5.jpg?v=639167146763570000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 40,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad859245c596a967db0e2",
+    "nome": "Baby Alive Boneca Bebê Confeiteira Morena - Hasbro",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a9ad859245c596a967db0e2",
+      "productName": "Baby Alive Boneca Bebê Confeiteira Morena - Hasbro",
+      "priceMin": 7999000,
+      "priceDiscountRate": 0.2,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BachTtjX4VFd",
+      "productLink": "https://www.toymania.com.br/baby-alive-bebe-confeiteira-morena-hasbro/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1017530/G2984-Image-1.jpg?v=639195656333300000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "baby"
+    }
   }
 ]
