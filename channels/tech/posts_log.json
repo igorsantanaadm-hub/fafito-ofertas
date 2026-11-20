@@ -250,5 +250,26 @@
       "_score": 80,
       "_canal": "tech"
     }
+  },
+  {
+    "itemId": "lmd-6a98520c1582b1e4ba1bffb6",
+    "nome": "Smart TV Philco 32\" Roku TV Dolby Áudio HDR10 P32CRB - Bivol",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a98520c1582b1e4ba1bffb6",
+      "productName": "Smart TV Philco 32\" Roku TV Dolby Áudio HDR10 P32CRB - Bivolt",
+      "priceMin": 95800000,
+      "priceDiscountRate": 0.39,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/acEc5n2cWqRc",
+      "productLink": "https://www.friopecas.com.br/tv-smart-philco-32-p32crb-biv-1039832/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/252409/TV-1-1000x10000.jpg?v=639137610641030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 60,
+      "_canal": "tech"
+    }
   }
 ]
