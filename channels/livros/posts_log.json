@@ -250,5 +250,68 @@
       "_score": 80,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-6a9ad859245c596a967db0f7",
+    "nome": "Boruto Conheca A Turma: Livro Para Colorir Com Adesivos - Ci",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad859245c596a967db0f7",
+      "productName": "Boruto Conheca A Turma: Livro Para Colorir Com Adesivos - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.4272,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/clOHBpa6J7Cw",
+      "productLink": "https://www.toymania.com.br/boruto-conheca-a-turma-livro-para-colorir-com-adesivos-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016366/20064-Image-1.jpg?v=639149810044000000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad85a245c596a967db0fe",
+    "nome": "Livro Interativo Futebol Brasil X França - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad85a245c596a967db0fe",
+      "productName": "Livro Interativo Futebol Brasil X França - Ciranda Cultural",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.4279,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/FA4SYbrk0t5Z",
+      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-franca-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016189/86642-Image-1.jpg?v=639147958597830000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad85a245c596a967db0ff",
+    "nome": "Livro Interativo Futebol Brasil x Alemanha - Ciranda Cultura",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad85a245c596a967db0ff",
+      "productName": "Livro Interativo Futebol Brasil x Alemanha - Ciranda Cultural",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.4279,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/R9TByRi1EyA4",
+      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-alemanha-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016804/86659-Image-1.jpg?v=639167842838400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
   }
 ]
