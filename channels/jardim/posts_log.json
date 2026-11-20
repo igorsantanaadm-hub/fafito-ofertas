@@ -61,5 +61,68 @@
       "_score": 80,
       "_canal": "jardim"
     }
+  },
+  {
+    "itemId": "lmd-6a9ac7f01582b1e4ba1c4710",
+    "nome": "Anabela Couro Tresse - Terra",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9ac7f01582b1e4ba1c4710",
+      "productName": "Anabela Couro Tresse - Terra",
+      "priceMin": 9990000,
+      "priceDiscountRate": 0.6156,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/TAGFTxvr7Ap1",
+      "productLink": "https://www.soulier.com.br/anabela-couro-tresse-02-05-0486-0552/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/405067/02050486_0552_01-ANABELA-COURO-TRESSE.jpg?v=639142986094270000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 100,
+      "_canal": "jardim"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ac7ef1582b1e4ba1c46f1",
+    "nome": "Rasteira Anatomica Soft Babi - Terra",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9ac7ef1582b1e4ba1c46f1",
+      "productName": "Rasteira Anatomica Soft Babi - Terra",
+      "priceMin": 8990000,
+      "priceDiscountRate": 0.5266,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/QXG5AbQWZx29",
+      "productLink": "https://www.soulier.com.br/rasteira-anatomica-soft-babi-02-01-0667-0552/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/403883/02010667_0552_01-RASTEIRA-ANATOMICA-SOFT-BABI.jpg?v=639258709238670000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 100,
+      "_canal": "jardim"
+    }
+  },
+  {
+    "itemId": "lmd-6abac04db97676eae90eca26",
+    "nome": "Vaso de Planta Veneza Terracota  West Garden",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6abac04db97676eae90eca26",
+      "productName": "Vaso de Planta Veneza Terracota  West Garden",
+      "priceMin": 1440000,
+      "priceDiscountRate": 0.424,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/5h1bjr7NiOgI",
+      "productLink": "https://www.amoedo.com.br/vaso-veneza-20x17-cm-2582terra-cota-/p",
+      "imagem": "https://amoedo.vteximg.com.br/arquivos/ids/191276/2286686-VASO-VENEZA-20X17CM-Amoedo.png?v=638487960333530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e198615b-4c17-4180-b06f-43376f162714",
+      "_score": 80,
+      "_canal": "jardim"
+    }
   }
 ]
