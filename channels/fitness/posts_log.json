@@ -208,5 +208,47 @@
       "_score": 80,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-6a62200022d51be16ed64f9c",
+    "nome": "Luva Academia Halteres Convoy  YS37032 - Preto - G",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a62200022d51be16ed64f9c",
+      "productName": "Luva Academia Halteres Convoy  YS37032 - Preto - G",
+      "priceMin": 3126000,
+      "priceDiscountRate": 0.3607,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/9U6ktwX18CBj",
+      "productLink": "https://www.lojaodosesportes.com.br/luva-academia-halteres-convoy-ys37032?parceiro=8445&#38;variant_id=1771",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/luva_academia_halteres_convoy_ys37032_1069_variacao_1771_1_e3f69f70e3ecf7c0a25f5a23c63ef343.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 60,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-6a62200122d51be16ed651f9",
+    "nome": "Tapete para Yoga EVA YINS YS38130 - Rosa",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a62200122d51be16ed651f9",
+      "productName": "Tapete para Yoga EVA YINS YS38130 - Rosa",
+      "priceMin": 7116000,
+      "priceDiscountRate": 0.2502,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uBPVSd3hEekj",
+      "productLink": "https://www.lojaodosesportes.com.br/tapete-para-yoga-eva-yins-ys38130?parceiro=8445&#38;variant_id=535",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/tapete_para_yoga_eva_yins_ys38130_395_variacao_535_1_45894e054533ddf916b7c22b3a04911c.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 40,
+      "_canal": "fitness"
+    }
   }
 ]
