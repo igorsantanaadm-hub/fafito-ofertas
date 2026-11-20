@@ -124,5 +124,68 @@
       "_score": 80,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-695bc6ad92cb117565567a9e",
+    "nome": "Livro Fantoche Cachorrinho - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-695bc6ad92cb117565567a9e",
+      "productName": "Livro Fantoche Cachorrinho - Ciranda Cultural",
+      "priceMin": 2999000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/M8YFL38yqrkM",
+      "productLink": "https://www.toymania.com.br/livro-fantoche-cachorrinho---ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988733/Livro-Fantoche-Cachorrinho---Ciranda-Cultural-0.jpg?v=638475977402200000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-692f21f97c5e746f626c550b",
+    "nome": "Super Massa Livro Por Um Doce Sorriso - Estrela",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-692f21f97c5e746f626c550b",
+      "productName": "Super Massa Livro Por Um Doce Sorriso - Estrela",
+      "priceMin": 4799000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/I0pa683ezTnX",
+      "productLink": "https://www.toymania.com.br/livro-por-um-doce-sorriso-massa-estrela-kit-doces-cupcakes/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010876/Super-Massa-Livro-Por-Um-Doce-Sorriso---Estrela-0.jpg?v=638943372399870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-695bc6ad92cb117565567a9c",
+    "nome": "Meu Livro Secreto É Proibido Abrir! - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-695bc6ad92cb117565567a9c",
+      "productName": "Meu Livro Secreto É Proibido Abrir! - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.412,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/VOWaGpktwdb4",
+      "productLink": "https://www.toymania.com.br/meu-livro-secreto-e-proibido-abrir----ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988739/Meu-Livro-Secreto---Proibido-Abrir----Ciranda-Cultural--0.jpg?v=639059110150870000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
   }
 ]
