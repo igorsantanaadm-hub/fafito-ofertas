@@ -530,5 +530,68 @@
       "_score": 60,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6851c16bcd2fe4fb974f9cd5",
+    "nome": "Aspirador de Pó Mallory Speedy 2 em 1 Cinza e Laranja - 220 ",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c16bcd2fe4fb974f9cd5",
+      "productName": "Aspirador de Pó Mallory Speedy 2 em 1 Cinza e Laranja - 220 Volts",
+      "priceMin": 15800000,
+      "priceDiscountRate": 0.518,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/f7w11UxoIimG",
+      "productLink": "https://www.friopecas.com.br/aspirador-de-po-speedy-mallory-2-em-1-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207989/Aspirador-de-Po-Mallory-..jpg?v=638640767493030000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c18acd2fe4fb974f9df1",
+    "nome": "Aspirador de Pó Vertical Britânia 1200W 2 em 1 Azul BAS1200A",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c18acd2fe4fb974f9df1",
+      "productName": "Aspirador de Pó Vertical Britânia 1200W 2 em 1 Azul BAS1200AZ – 220 Volts",
+      "priceMin": 9800000,
+      "priceDiscountRate": 0.7673,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/f8K9AggBV4cw",
+      "productLink": "https://www.friopecas.com.br/aspirador-de-po-vertical-britania-1200w-2-em-1-azul-bas1200az-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/211681/Aspirador-de-Po-Vertical-Britania-.jpg?v=638022142615100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c13acd2fe4fb974f96b5",
+    "nome": "Aspirador de Pó Britânia com Filtro 2 em 1 Vertical Vermelho",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c13acd2fe4fb974f96b5",
+      "productName": "Aspirador de Pó Britânia com Filtro 2 em 1 Vertical Vermelho BAS1290 – 220 Volts",
+      "priceMin": 10800000,
+      "priceDiscountRate": 0.6336,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AkxYg3kWqjD9",
+      "productLink": "https://www.friopecas.com.br/aspirador-po-britania-vm-bas1290v-220-1033109/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/237929/_0000_BAS1290V_01.jpg.jpg?v=638683955236600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
   }
 ]
