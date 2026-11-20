@@ -29,7 +29,7 @@ RAIZ = Path(__file__).parent.parent
 # Descrições curtas por canal (o nome e os termos de busca do config.yml completam)
 DESCRICAO = {
     "tech": "eletrônicos e tecnologia",
-    "pet": "produtos para cachorro, gato e animais de estimação",
+    "pet": "produtos para cachorro, gato, peixes de aquário, pássaros e outros animais de estimação",
     "beleza": "cosméticos, perfumaria, cuidados com pele e cabelo",
     "casa": "utilidades domésticas, cozinha, cama mesa e banho, decoração",
     "moda": "roupas, calçados, bolsas e acessórios de vestuário",
@@ -37,10 +37,11 @@ DESCRICAO = {
     "fitness": "academia, exercício, esporte e suplemento esportivo",
     "livros": "livros, quadrinhos e papelaria",
     "baby": "bebê e infância: fralda, mamadeira, enxoval, brinquedo infantil",
-    "automotivo": "acessórios automotivos e ferramentas",
+    "automotivo": "carro e moto (acessórios, peças, som, limpeza) e ferramentas elétricas e manuais "
+                  "(furadeira, parafusadeira, esmerilhadeira, lixadeira, politriz, jogo de chaves)",
     "oculos": "óculos de sol, óculos de grau, armações e lentes de contato",
     "relogios": "relógios de pulso e smartwatches",
-    "jardim": "jardinagem, piscina, churrasqueira e área externa",
+    "jardim": "jardinagem, plantas, piscina, churrasqueira e móveis e itens de área externa e praia",
 }
 
 
