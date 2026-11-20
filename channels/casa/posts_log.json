@@ -467,5 +467,68 @@
     "loja": "Coza",
     "link": "https://lmdee.link/xG2wGKaCg6Y2",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6851c153cd2fe4fb974f98dd",
+    "nome": "Cafeteira Britania 800W 1,2 Litros Preto/Inox CP30 – 127 Vol",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c153cd2fe4fb974f98dd",
+      "productName": "Cafeteira Britania 800W 1,2 Litros Preto/Inox CP30 – 127 Volts",
+      "priceMin": 7800000,
+      "priceDiscountRate": 0.6744,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/o3BQJy3D6P4i",
+      "productLink": "https://www.friopecas.com.br/cafeteira-britania-1-2-litros-preto-inox-cp30-127-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/226402/CP30.jpg?v=639129172625630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa2159d95dd0f698a2e1",
+    "nome": "Tapete Antiderrapante Decore Concentric 50x70cm Cinza",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa2159d95dd0f698a2e1",
+      "productName": "Tapete Antiderrapante Decore Concentric 50x70cm Cinza",
+      "priceMin": 2600000,
+      "priceDiscountRate": 0.381,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Q8t8wyerWyps",
+      "productLink": "https://www.catran.com.br/copa-e-cozinha/tapete-e-passadeira/tapete-antiderrapante-decore-concentric-50x70cm-kacyumara.html?codbar=298408047017",
+      "imagem": "https://www.catran.com.br/copa-e-cozinha/tapete-e-passadeira/tapete-antiderrapante-decore-concentric-50x70cm-kacyumara.html?codbar=298408047017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa2059d95dd0f6989a04",
+    "nome": "Jogo de Cama Queen 300 Fios Avallon Branco",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa2059d95dd0f6989a04",
+      "productName": "Jogo de Cama Queen 300 Fios Avallon Branco",
+      "priceMin": 111230000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CDuxeRqDwua0",
+      "productLink": "https://www.catran.com.br/cama-queen/jogo-de-cama-queen/jogo-de-cama-queen-300-fios-avallon-artelasse.html?codbar=243060483017",
+      "imagem": "https://www.catran.com.br/cama-queen/jogo-de-cama-queen/jogo-de-cama-queen-300-fios-avallon-artelasse.html?codbar=243060483017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
   }
 ]
