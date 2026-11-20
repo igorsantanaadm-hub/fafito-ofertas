@@ -257,5 +257,26 @@
       "_score": 40,
       "_canal": "automotivo"
     }
+  },
+  {
+    "itemId": "lmd-695bc40292cb117565566865",
+    "nome": "Saca Filtro Óleo 80-95mm Bumafer",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc40292cb117565566865",
+      "productName": "Saca Filtro Óleo 80-95mm Bumafer",
+      "priceMin": 3221000,
+      "priceDiscountRate": 0.3222,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/aTUPUWCgMvYC",
+      "productLink": "https://www.ferramentaskennedy.com.br/saca-filtro-oleo-80-95mm-bumafer-306192/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/282074/saca-filtro-oleo-80-95mm.jpg?v=638555722465530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 60,
+      "_canal": "automotivo"
+    }
   }
 ]
