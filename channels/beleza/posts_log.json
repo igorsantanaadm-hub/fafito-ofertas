@@ -320,5 +320,68 @@
     "loja": "BioVittare Farmácia de Manipulação",
     "link": "https://lmdee.link/UUHzL9wngoFc",
     "score": 0
+  },
+  {
+    "itemId": "lmd-695bc19e92cb117565565f45",
+    "nome": "Creme Hidratante para o Corpo GD 80ml",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc19e92cb117565565f45",
+      "productName": "Creme Hidratante para o Corpo GD 80ml",
+      "priceMin": 2646000,
+      "priceDiscountRate": 0.37,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/gSt2aaKQ3MGQ",
+      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-para-o-corpo-gd-80ml/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164553/Tubo Roxo de Locao Hidratante GD.png?v=639271768135400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-695bc19f92cb117565565f9f",
+    "nome": "Creme Hidratante para o Corpo Escandalosa 80ml",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc19f92cb117565565f9f",
+      "productName": "Creme Hidratante para o Corpo Escandalosa 80ml",
+      "priceMin": 2646000,
+      "priceDiscountRate": 0.37,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/4Xe8OlnCrn05",
+      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-para-o-corpo-escandalosa-80ml/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164546/Tubo Hidratante Escandalosa Amakha Paris.png?v=639271763526700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-689367a6071901eb48fce9ef",
+    "nome": "Creme Hidratante Bepantol Intenso Derma Toque Seco 30g",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-689367a6071901eb48fce9ef",
+      "productName": "Creme Hidratante Bepantol Intenso Derma Toque Seco 30g",
+      "priceMin": 2990000,
+      "priceDiscountRate": 0.3266,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/3c6o0VOraUsd",
+      "productLink": "https://www.promofarma.com.br/creme-hidratante-bepantol-intenso-derma-toque-seco-30g-1070846/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/166104/7891106913522.jpg?v=637952065089400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 60,
+      "_canal": "beleza"
+    }
   }
 ]
