@@ -222,5 +222,47 @@
       "_score": 40,
       "_canal": "bebidas"
     }
+  },
+  {
+    "itemId": "lmd-693b2ea57c5e746f626ca8f3",
+    "nome": "Saca Rolhas Brinox Acessórios para Vinho Aço Inox",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-693b2ea57c5e746f626ca8f3",
+      "productName": "Saca Rolhas Brinox Acessórios para Vinho Aço Inox",
+      "priceMin": 5578000,
+      "priceDiscountRate": 0.3027,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/y3llhXgaKXD9",
+      "productLink": "https://www.brinox.com.br/saca-rolhas-brinox-acessorios-para-vinho-aco-inox/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/247742/Saca-Rolhas---Acessorios-de-Vinho---Brinox.jpg?v=639032183407600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 60,
+      "_canal": "bebidas"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e957c5e746f626c9f88",
+    "nome": "Saca Rolhas com 2° Estágio Brinox Acessórios para Vinho Pret",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-693b2e957c5e746f626c9f88",
+      "productName": "Saca Rolhas com 2° Estágio Brinox Acessórios para Vinho Preto",
+      "priceMin": 1473000,
+      "priceDiscountRate": 0.2631,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/pZIDoKhYiPMo",
+      "productLink": "https://www.brinox.com.br/saca-rolhas-com-2--estagio-brinox-acessorios-para-vinho-preto/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/281032/Saca_Rolhas_com_2°_Estagio_Brinox_Acessorios_para_Vinho_Preto.jpg?v=639052924461570000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 40,
+      "_canal": "bebidas"
+    }
   }
 ]
