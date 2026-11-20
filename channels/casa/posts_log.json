@@ -397,5 +397,75 @@
       "_score": 100,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-693b2e927c5e746f626c9c08",
+    "nome": "Panela de Pressão Inox Brinox Ultra com Fundo Triplo 4 Litro",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-693b2e927c5e746f626c9c08",
+      "productName": "Panela de Pressão Inox Brinox Ultra com Fundo Triplo 4 Litros Ø20cm com 4 Dispostivos de Segurança",
+      "priceMin": 33683000,
+      "priceDiscountRate": 0.5188,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/TKmLJgKgPsZ0",
+      "productLink": "https://www.brinox.com.br/panela-de-pressao-inox-brinox-ultra-com-fundo-triplo-4-litros--20-cm-com-4-dispostivos-de-seguranca/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/287071/4L---Ultra.png?v=639263830035000000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ac7e41582b1e4ba1c43c6",
+    "nome": "Jogo de Panelas Brinox 10 Peças Ceramic Life Floria Rosa",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9ac7e41582b1e4ba1c43c6",
+      "productName": "Jogo de Panelas Brinox 10 Peças Ceramic Life Floria Rosa",
+      "priceMin": 24209000,
+      "priceDiscountRate": 0.579,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/tV99Zoiv778C",
+      "productLink": "https://www.brinox.com.br/jogo-de-panelas-brinox-10-pecas-ceramic-life-floria-rosa/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/286249/promocao-brinox-flora-ceramic-life-com-utensilios-.png?v=639265627405970000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e8f7c5e746f626c9aee",
+    "nome": "Jogo de Panelas Brinox Antiaderente Ceramic Life 7 Peças Eas",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-693b2e8f7c5e746f626c9aee",
+      "productName": "Jogo de Panelas Brinox Antiaderente Ceramic Life 7 Peças Easy Preto",
+      "priceMin": 47367000,
+      "priceDiscountRate": 0.5263,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/gHYcXlwVmOLj",
+      "productLink": "https://www.brinox.com.br/jogo-de-panelas-brinox-antiaderente-ceramic-life-7-pecas-easy-preto_4789110-1/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/282325/foto-easy.png?v=639052218527370000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "cmp-6af367c2fe921b3cbde33c5f",
+    "nome": "Cupom de 20% off em todo o site!",
+    "loja": "Coza",
+    "link": "https://lmdee.link/xG2wGKaCg6Y2",
+    "score": 0
   }
 ]
