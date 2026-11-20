@@ -194,5 +194,68 @@
       "_score": 40,
       "_canal": "automotivo"
     }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9ad5",
+    "nome": "Caixa Plástica para Ferramentas 17\" Tramontina com Bandeja R",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9ad5",
+      "productName": "Caixa Plástica para Ferramentas 17\" Tramontina com Bandeja Removível",
+      "priceMin": 3000000,
+      "priceDiscountRate": 0.6503,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JS1ZEHGimu4q",
+      "productLink": "https://www.friopecas.com.br/caixa-plastica-para-ferramentas-17-tramontina-com-bandeja-removivel/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207038/43804017PDMA001.jpg?v=637955659688600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6ac920279b9ed12fda5e8dca",
+    "nome": "Furadeira Parafusadeira de Impacto GSB 18V-150 Biturbo Bosch",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac920279b9ed12fda5e8dca",
+      "productName": "Furadeira Parafusadeira de Impacto GSB 18V-150 Biturbo Bosch",
+      "priceMin": 233332000,
+      "priceDiscountRate": 0.2696,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/k6rEcAjsEkKI",
+      "productLink": "https://www.ferramentaskennedy.com.br/furadeira-parafusadeira-de-impacto-gsb-18v-150-biturbo-bosch/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260771/Furadeira-Parafusadeira-de-Impacto-GSB-18V-150-Biturbo-Bosch.jpg?v=638470821763170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6ac9202c9b9ed12fda5e8e71",
+    "nome": "Furadeira sem impacto GBM 16-2 RE Professional 127V Bosch",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac9202c9b9ed12fda5e8e71",
+      "productName": "Furadeira sem impacto GBM 16-2 RE Professional 127V Bosch",
+      "priceMin": 129110000,
+      "priceDiscountRate": 0.2997,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Zg9M7FrBV0RM",
+      "productLink": "https://www.ferramentaskennedy.com.br/furadeira-sem-impacto-gbm-16-2-re-professional-127v-bosch/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260271/Furadeira-sem-impacto-GBM-16-2-RE-Professional-127V-Bosch.jpg?v=638470791633970000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
   }
 ]
