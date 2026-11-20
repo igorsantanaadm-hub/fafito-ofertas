@@ -250,5 +250,68 @@
       "_score": 40,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-68794ee9e85a67d4453ae8b7",
+    "nome": "Mini Veículo Bluey Com Boneco Colecionável - Carro 4x4",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-68794ee9e85a67d4453ae8b7",
+      "productName": "Mini Veículo Bluey Com Boneco Colecionável - Carro 4x4",
+      "priceMin": 17999000,
+      "priceDiscountRate": 0.4,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Uknk8ciHdQnP",
+      "productLink": "https://www.candide.com.br/mini-veculo-bluey-com-boneco-colecionvel-carro-x-7967b/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1429341/7967B_2-.jpg?v=639294810684100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 80,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6894efce071901eb48fcf09d",
+    "nome": "Lenço Umedecido Mini Moon com Fragrância Pack 4 Unidades",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6894efce071901eb48fcf09d",
+      "productName": "Lenço Umedecido Mini Moon com Fragrância Pack 4 Unidades",
+      "priceMin": 2799000,
+      "priceDiscountRate": 0.3564,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/rbKl3Ra8rD9N",
+      "productLink": "https://www.drogasmil.com.br/lenco-umed-mini-moon-cfrag-l4p3/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/255772/Minimoon_lenco_umedecido_L4P3_CF.jpg?v=638749671543000000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 60,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6abab237b97676eae90ea9b5",
+    "nome": "Lenço Umedecido Mini Moon Sem Fragrância Pack 4 Unidades",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6abab237b97676eae90ea9b5",
+      "productName": "Lenço Umedecido Mini Moon Sem Fragrância Pack 4 Unidades",
+      "priceMin": 2699000,
+      "priceDiscountRate": 0.3415,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0Nk0F8czjVZa",
+      "productLink": "https://www.drogariarosario.com.br/pack-lenco-umedecido-mini-moon-sem-fragrancia---leve-4-pague-3/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/255773/Minimoon_lenco_umedecido_L4P3_SF.jpg?v=638749672754770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 60,
+      "_canal": "baby"
+    }
   }
 ]
