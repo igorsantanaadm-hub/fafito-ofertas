@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: read
-  models: read   # libera o GitHub Models (gratuito) para o GITHUB_TOKEN
 
 jobs:
   testar:
@@ -15,8 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r requirements.txt
-      - name: Medir classificador na bateria de casos
+      - run: pip install -r requirements.txt fastembed
+      - name: Medir classificadores na bateria de casos
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # opcional: chave grátis do Google AI Studio; sem ela só o modelo local é medido
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python src/testar_classificador.py
