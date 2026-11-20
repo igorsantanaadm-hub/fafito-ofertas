@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       lote:
-        description: "casos (bateria + controle) ou controle (só produtos bons)"
+        description: "casos (bateria + controle), controle (só produtos bons) ou lomadee (diagnóstico da API)"
         default: casos
       metodo:
         description: "gemini (Flash-Lite), reserva (Gemini Flash) ou groq"
@@ -22,7 +22,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Diagnóstico da API da Lomadee (só consulta)
+        if: inputs.lote == 'lomadee'
+        env:
+          LOMADEE_SOURCE_ID: ${{ secrets.LOMADEE_SOURCE_ID }}
+        run: python src/diagnostico_lomadee.py
       - name: Medir classificadores na bateria de casos
+        if: inputs.lote != 'lomadee'
         env:
           # chave grátis do Google AI Studio (Settings → Secrets → Actions)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
