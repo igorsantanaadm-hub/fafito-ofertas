@@ -568,5 +568,68 @@
       "_score": 40,
       "_canal": "moda"
     }
+  },
+  {
+    "itemId": "lmd-6a62200122d51be16ed650bc",
+    "nome": "Mochila Convoy Casual CO70014 - Preto",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a62200122d51be16ed650bc",
+      "productName": "Mochila Convoy Casual CO70014 - Preto",
+      "priceMin": 6166000,
+      "priceDiscountRate": 0.3503,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/6zQfDEBBr2dP",
+      "productLink": "https://www.lojaodosesportes.com.br/mochila-convoy-casual-co70014?parceiro=8445&#38;variant_id=1241",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/mochila_convoy_casual_co70014_845_variacao_1241_1_f2ff6445ab0d9aed0b40f963ea111317.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 60,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e927c5e746f626c9bae",
+    "nome": "Bolsa p Couro Beatriz - Ocre",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-693b2e927c5e746f626c9bae",
+      "productName": "Bolsa p Couro Beatriz - Ocre",
+      "priceMin": 11990000,
+      "priceDiscountRate": 0.3335,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Pa8X4RIZ2lMf",
+      "productLink": "https://www.soulier.com.br/bolsa-p-couro-beatriz-04-01-0206-0098/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/376459/04010206_0098_01-BOLSA-P-COURO-BEATRIZ.jpg?v=638975352925070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 60,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ac7eb1582b1e4ba1c4532",
+    "nome": "Mochila Lona Basica - Preto",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a9ac7eb1582b1e4ba1c4532",
+      "productName": "Mochila Lona Basica - Preto",
+      "priceMin": 18990000,
+      "priceDiscountRate": 0.2964,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/3b70WwoBBW6z",
+      "productLink": "https://www.soulier.com.br/mochila-lona-basica-04-17-0248-0001/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/411684/04170248_0001_01-MOCHILA-LONA-BASICA.jpg?v=639252555929470000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 40,
+      "_canal": "moda"
+    }
   }
 ]
