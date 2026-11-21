@@ -593,5 +593,75 @@
       "_score": 100,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6af1c18a4edf110f2a05af33",
+    "nome": "Jogo de Panelas Brinox Ruby Antiaderente Pró-flon 10 Peças V",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6af1c18a4edf110f2a05af33",
+      "productName": "Jogo de Panelas Brinox Ruby Antiaderente Pró-flon 10 Peças Vermelho",
+      "priceMin": 24209000,
+      "priceDiscountRate": 0.579,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/f6Hjx1ANjo0G",
+      "productLink": "https://www.brinox.com.br/jogo-de-panelas-brinox-ruby-10-pecas-vermelho/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/288728/jogo-de-panelas-ruby-10-pecas-vermelho-brinox_0.jpg?v=639283562650330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9ae6",
+    "nome": "Jogo de Panelas Panelux 5 Peças Premium Revestimento Interno",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9ae6",
+      "productName": "Jogo de Panelas Panelux 5 Peças Premium Revestimento Interno e Externo Antiaderente Vermelho",
+      "priceMin": 10800000,
+      "priceDiscountRate": 0.6789,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/9u0yhNDICP9U",
+      "productLink": "https://www.friopecas.com.br/jogo-de-panelas-panelux-5-pecas-premium-revestimento-interno-e-externo-antiaderente-vermelho/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207741/148324.1.jpg?v=638647954992430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9aee",
+    "nome": "Jogo de Panelas Panelux 7 Peças Magnific Revestimento Intern",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9aee",
+      "productName": "Jogo de Panelas Panelux 7 Peças Magnific Revestimento Interno e Externo Antiaderente Vermelho",
+      "priceMin": 17800000,
+      "priceDiscountRate": 0.5891,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AEk27yXhWtHP",
+      "productLink": "https://www.friopecas.com.br/jogo-de-panelas-panelux-7-pecas-magnific-revestimento-interno-e-externo-antiaderente-vermelho/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207690/148283.1.jpg?v=638647954818930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "cmp-6af366c3fe921b3cbde33a6d",
+    "nome": "Cupom de 10% off em todo o site ",
+    "loja": "Brinox",
+    "link": "https://lmdee.link/IJMbrvoBLtVM",
+    "score": 0
   }
 ]
