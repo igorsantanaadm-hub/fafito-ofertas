@@ -278,5 +278,68 @@
       "_score": 60,
       "_canal": "automotivo"
     }
+  },
+  {
+    "itemId": "lmd-6ac920279b9ed12fda5e8dcc",
+    "nome": "Furadeira Parafusadeira a Bateria GSR 120-Li 3/8” 12V Bosch",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac920279b9ed12fda5e8dcc",
+      "productName": "Furadeira Parafusadeira a Bateria GSR 120-Li 3/8” 12V Bosch",
+      "priceMin": 39999000,
+      "priceDiscountRate": 0.2891,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CZaE2ikMG1ft",
+      "productLink": "https://www.ferramentaskennedy.com.br/furadeira-parafusadeira-a-bateria-gsr-120-li-38-12v-bosch/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260764/Furadeira-Parafusadeira-a-Bateria-GSR-120-Li-3-8”-12V-Bosch.jpg?v=638470821555430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6ac920279b9ed12fda5e8dcb",
+    "nome": "Furadeira Parafusadeira de Impacto GSB 120-LI 3/8” 12V Bosch",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac920279b9ed12fda5e8dcb",
+      "productName": "Furadeira Parafusadeira de Impacto GSB 120-LI 3/8” 12V Bosch",
+      "priceMin": 41888000,
+      "priceDiscountRate": 0.2886,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/qWF8s9HAdTF0",
+      "productLink": "https://www.ferramentaskennedy.com.br/furadeira-parafusadeira-de-impacto-gsb-120-li-38-12v-bosch/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260767/Furadeira-Parafusadeira-de-Impacto-GSB-120-LI-3-8”-12V-Bosch.jpg?v=638882890266600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
+  },
+  {
+    "itemId": "lmd-6ac920279b9ed12fda5e8dcd",
+    "nome": "Furadeira Parafusadeira a Bateria 1/2\" GSR 18V-60 FC Biv Bos",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ac920279b9ed12fda5e8dcd",
+      "productName": "Furadeira Parafusadeira a Bateria 1/2\" GSR 18V-60 FC Biv Bosch",
+      "priceMin": 397221000,
+      "priceDiscountRate": 0.2695,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/QLqZKzqWOC1l",
+      "productLink": "https://www.ferramentaskennedy.com.br/furadeira-parafusadeira-a-bateria-12-gsr-18v-60-fc-biv-bosch/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/260755/Furadeira-Parafusadeira-a-Bateria-1-2--GSR-18V-60-FC-Biv-Bosch.jpg?v=638470821426730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
   }
 ]
