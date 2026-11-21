@@ -334,5 +334,68 @@
       "_score": 40,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-689f7010f10b88eba388f469",
+    "nome": "Mordedor Dentinhos - Toyster",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-689f7010f10b88eba388f469",
+      "productName": "Mordedor Dentinhos - Toyster",
+      "priceMin": 1289000,
+      "priceDiscountRate": 0.2413,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CfvynDcw8pzi",
+      "productLink": "https://www.toymania.com.br/mordedor-dentinhos/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1005929/Mordedor-Dentinhos---Toyster-0.jpg?v=638839500345830000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-689f7010f10b88eba388f46a",
+    "nome": "Mordedor Tartaruguinha - Toyster",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-689f7010f10b88eba388f46a",
+      "productName": "Mordedor Tartaruguinha - Toyster",
+      "priceMin": 1639000,
+      "priceDiscountRate": 0.2547,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/f1D5fdHDsGXs",
+      "productLink": "https://www.toymania.com.br/mordedor-tartaruguinha/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006940/Mordedor-Tartaruguinha---Toyster-0.jpg?v=638866478734970000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-68794ec8e85a67d4453ae2b5",
+    "nome": "Instrumento Musical Infantil Bluey - Guitarra",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-68794ec8e85a67d4453ae2b5",
+      "productName": "Instrumento Musical Infantil Bluey - Guitarra",
+      "priceMin": 12999000,
+      "priceDiscountRate": 0.2353,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/rCIsr39gOhSy",
+      "productLink": "https://www.candide.com.br/instrumento-musical-infantil-bluey-guitarra/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1429379/7975_0-.jpg?v=639294808811600000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 40,
+      "_canal": "baby"
+    }
   }
 ]
