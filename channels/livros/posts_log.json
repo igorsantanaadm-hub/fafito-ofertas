@@ -313,5 +313,68 @@
       "_score": 80,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-6a9ad859245c596a967db076",
+    "nome": "O Grande Livro Das Copas Do Mundo - Ciranda Cultural",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6a9ad859245c596a967db076",
+      "productName": "O Grande Livro Das Copas Do Mundo - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.4272,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/IFlDe8k11zCh",
+      "productLink": "https://www.toymania.com.br/livro-das-copas-do-mundo-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016154/28725-Image-1.jpg?v=639147235050900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-692f21f97c5e746f626c550a",
+    "nome": "Super Massa Livro O Leão que Não Queria Ser Rei - Estrela",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-692f21f97c5e746f626c550a",
+      "productName": "Super Massa Livro O Leão que Não Queria Ser Rei - Estrela",
+      "priceMin": 4799000,
+      "priceDiscountRate": 0.4001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/3MVUbcHDg9ng",
+      "productLink": "https://www.toymania.com.br/livro-o-leao-que-nao-queria-ser-rei-massa-estrela-kit-zoolog/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010885/Super-Massa-Livro-O-Le-o-que-N-o-Queria-Ser-Rei---Estrela-0.jpg?v=638943379320000000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 80,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-689f700cf10b88eba388f37d",
+    "nome": "Livro de Colorir Comfy Vibes - Ciranda Cultural",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-689f700cf10b88eba388f37d",
+      "productName": "Livro de Colorir Comfy Vibes - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.3009,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/MCpO8pt02YqV",
+      "productLink": "https://www.toymania.com.br/comfy-vibes---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006849/Comfy-Vibes---Livro-de-Colorir---Ciranda-0.jpg?v=638874919487170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 60,
+      "_canal": "livros"
+    }
   }
 ]
