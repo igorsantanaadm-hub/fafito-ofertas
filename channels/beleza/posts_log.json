@@ -509,5 +509,68 @@
       "_score": 40,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6abab236b97676eae90ea98a",
+    "nome": "Cenoura Bronze Protetor Solar Corporal FPS 50 Loção 200+110m",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6abab236b97676eae90ea98a",
+      "productName": "Cenoura Bronze Protetor Solar Corporal FPS 50 Loção 200+110ml Ultraleve Resistente à água",
+      "priceMin": 3999000,
+      "priceDiscountRate": 0.3981,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ISSKuJZ1C2sE",
+      "productLink": "https://www.drogariarosario.com.br/kit-protetor-solar-fps-50-200ml---protetor-solar-fps-50-110ml-cenoura---bronze-gratis-75--de-desconto-no-protetor-solar-110ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/365093/7896108571473_1.jpg?v=639195608255700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-695bc1a192cb11756556602a",
+    "nome": "Duo Hidratante com Máscara Líquida Magic Repair",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc1a192cb11756556602a",
+      "productName": "Duo Hidratante com Máscara Líquida Magic Repair",
+      "priceMin": 17759000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BxRy40sbaz1y",
+      "productLink": "https://www.amakhaparis.com.br/kit-shampoo-condicionador-mascara-liquida-magic-repair/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/163699/85fe22aaca95c9334dba95f8b79b9327.png?v=639239799040630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-695bc19f92cb117565565f74",
+    "nome": "Duo hidratante com Máscara Efeito Teia Magic Repair",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-695bc19f92cb117565565f74",
+      "productName": "Duo hidratante com Máscara Efeito Teia Magic Repair",
+      "priceMin": 18102000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GO7iQ2kVM7Tm",
+      "productLink": "https://www.amakhaparis.com.br/kit-shampoo-condicionador-mascara-efeito-teia-magic-repair/p",
+      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/163747/28d8489638620c900ddf5485ad48b6c6.png?v=639245770327970000",
+      "fonte": "lomadee",
+      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "_score": 60,
+      "_canal": "beleza"
+    }
   }
 ]
