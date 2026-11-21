@@ -124,5 +124,26 @@
       "_score": 80,
       "_canal": "jardim"
     }
+  },
+  {
+    "itemId": "lmd-6a9adaa5245c596a967dc34d",
+    "nome": "Vaso Vidro 27cm Transparente Florarte",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6a9adaa5245c596a967dc34d",
+      "productName": "Vaso Vidro 27cm Transparente Florarte",
+      "priceMin": 9535000,
+      "priceDiscountRate": 0.5521,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CcdpDc6ZUbHp",
+      "productLink": "https://www.amoedo.com.br/vaso-vidro-27cm-transparente-florarte/p",
+      "imagem": "https://amoedo.vteximg.com.br/arquivos/ids/212486/2417300-Vaso-Vidro-27cm-Transparente-Florarte-Amoedo.jpg?v=639113386695100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e198615b-4c17-4180-b06f-43376f162714",
+      "_score": 100,
+      "_canal": "jardim"
+    }
   }
 ]
