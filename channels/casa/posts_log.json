@@ -663,5 +663,68 @@
     "loja": "Brinox",
     "link": "https://lmdee.link/IJMbrvoBLtVM",
     "score": 0
+  },
+  {
+    "itemId": "lmd-6941aa2159d95dd0f698a2ac",
+    "nome": "Toalha de Praia Levanto Smeraldo",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa2159d95dd0f698a2ac",
+      "productName": "Toalha de Praia Levanto Smeraldo",
+      "priceMin": 20923000,
+      "priceDiscountRate": 0.3023,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/j2RcswtVKier",
+      "productLink": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578021017",
+      "imagem": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578021017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa2159d95dd0f698a2ad",
+    "nome": "Toalha de Praia Levanto Estate",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa2159d95dd0f698a2ad",
+      "productName": "Toalha de Praia Levanto Estate",
+      "priceMin": 20923000,
+      "priceDiscountRate": 0.3023,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/fmy4CrP2xLxy",
+      "productLink": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578022017",
+      "imagem": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578022017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa1f59d95dd0f698975a",
+    "nome": "Toalha de Rosto Avulsa Doppia Rubi",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa1f59d95dd0f698975a",
+      "productName": "Toalha de Rosto Avulsa Doppia Rubi",
+      "priceMin": 5110000,
+      "priceDiscountRate": 0.3085,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/14y5fKPZFTAK",
+      "productLink": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-doppia-trussardi.html?codbar=188775595017",
+      "imagem": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-doppia-trussardi.html?codbar=188775595017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
   }
 ]
