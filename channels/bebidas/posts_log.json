@@ -264,5 +264,26 @@
       "_score": 40,
       "_canal": "bebidas"
     }
+  },
+  {
+    "itemId": "lmd-693b2ea57c5e746f626ca8f2",
+    "nome": "Saca Rolhas Abridor de Garrafas Brinox Bar e Vinho Preto",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-693b2ea57c5e746f626ca8f2",
+      "productName": "Saca Rolhas Abridor de Garrafas Brinox Bar e Vinho Preto",
+      "priceMin": 1894000,
+      "priceDiscountRate": 0.2983,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/fy32pta168Ai",
+      "productLink": "https://www.brinox.com.br/saca_rolhas_abridor_de_garrafas_brinox_bar_e_vinho_preto/p",
+      "imagem": "https://brinox.vteximg.com.br/arquivos/ids/257371/Preto-Brinox.jpg?v=637030301780200000",
+      "fonte": "lomadee",
+      "_lomadee_org": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "_score": 40,
+      "_canal": "bebidas"
+    }
   }
 ]
