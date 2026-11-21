@@ -250,5 +250,47 @@
       "_score": 40,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-6894efc4071901eb48fcef9d",
+    "nome": "Suplemento Alimentar GOnutri Melatonina - 120 Comprimidos Su",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6894efc4071901eb48fcef9d",
+      "productName": "Suplemento Alimentar GOnutri Melatonina - 120 Comprimidos Sublinguais",
+      "priceMin": 3299000,
+      "priceDiscountRate": 0.2501,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JokO2OtBJKzV",
+      "productLink": "https://www.drogasmil.com.br/gonutri-melatonina-vitamina-120-comprimidos/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/270634/ALTA_simulacao_GOnutri_melatonina_comp_cartucho.png?v=639104318073270000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 40,
+      "_canal": "fitness"
+    }
+  },
+  {
+    "itemId": "lmd-692f21a37c5e746f626c4a54",
+    "nome": "Suplemento Alimentar Nutren A-z Multivitamínico 30 Cápsulas",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-692f21a37c5e746f626c4a54",
+      "productName": "Suplemento Alimentar Nutren A-z Multivitamínico 30 Cápsulas",
+      "priceMin": 3217000,
+      "priceDiscountRate": 0.2501,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/4iPXcKXtBCVy",
+      "productLink": "https://www.promofarma.com.br/suplemento-alimentar-nutren-a-z-multivitaminico-30-capsulas-1134443/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/194409/1134443.2.jpg?v=638984691433470000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "fitness"
+    }
   }
 ]
