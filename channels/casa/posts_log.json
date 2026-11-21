@@ -726,5 +726,68 @@
       "_score": 60,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6851c13acd2fe4fb974f96bd",
+    "nome": "Aspirador de Água e Pó Philco 20 Litros Preto e Azul PAS80 –",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c13acd2fe4fb974f96bd",
+      "productName": "Aspirador de Água e Pó Philco 20 Litros Preto e Azul PAS80 – 220 Volts",
+      "priceMin": 18800000,
+      "priceDiscountRate": 0.5996,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/4Uftd0SGb1V2",
+      "productLink": "https://www.friopecas.com.br/aspirador-po-philco-pt-az-pas80-220-1033038/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/237984/PAS80_001.jpg.jpg?v=638683956666700000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c13acd2fe4fb974f96be",
+    "nome": "Aspirador de Água e Pó Philco 20 Litros Preto e Azul PAS80 –",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c13acd2fe4fb974f96be",
+      "productName": "Aspirador de Água e Pó Philco 20 Litros Preto e Azul PAS80 – 127 Volts",
+      "priceMin": 18800000,
+      "priceDiscountRate": 0.566,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/7yYfFOW1SNcC",
+      "productLink": "https://www.friopecas.com.br/aspirador-po-philco-pt-az-pas80-127-1033037/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/237938/PAS80_001.jpg.jpg?v=638647759185730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c18acd2fe4fb974f9df8",
+    "nome": "Aspirador de Pó para Sólidos e Líquidos Tramontina 50 Litros",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c18acd2fe4fb974f9df8",
+      "productName": "Aspirador de Pó para Sólidos e Líquidos Tramontina 50 Litros 1400W Inox - 127 Volts",
+      "priceMin": 89800000,
+      "priceDiscountRate": 0.762,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/fIZJ8v4TLKSZ",
+      "productLink": "https://www.friopecas.com.br/aspirador-de-po-para-solidos-e-liquidos-tramontina-50-litros-1400w-inox-127-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/191599/1.jpg?v=639017728860730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
   }
 ]
