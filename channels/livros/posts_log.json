@@ -439,5 +439,68 @@
       "_score": 60,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-689f700df10b88eba388f382",
+    "nome": "Livro de Colorir Cozy Time - Ciranda Cultural",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-689f700df10b88eba388f382",
+      "productName": "Livro de Colorir Cozy Time - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.2649,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/qrTaVF2h4jzf",
+      "productLink": "https://www.toymania.com.br/cozy-time---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006826/Cozy-Time---Livro-de-Colorir---Ciranda-0.jpg?v=638874919132730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-689f700df10b88eba388f381",
+    "nome": "Livro de Colorir Comfy Days Relaxante - Ciranda Cultural",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-689f700df10b88eba388f381",
+      "productName": "Livro de Colorir Comfy Days Relaxante - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.2649,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/38mRNW69FUgn",
+      "productLink": "https://www.toymania.com.br/comfy-days---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006838/Livro-de-Colorir-Comfy-Days-Relaxante-Ciranda-0.jpg?v=638875905632530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad881245c596a967dbdda",
+    "nome": "Dinossauros Ler, Colorir e Brincar - Ciranda Cultural",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a9ad881245c596a967dbdda",
+      "productName": "Dinossauros Ler, Colorir e Brincar - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.2309,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/fuLaseZSO8BI",
+      "productLink": "https://www.toymania.com.br/dinossauros-ler-colorir-e-brincar---ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988711/1121-93-4811.jpg?v=638475899690370000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "livros"
+    }
   }
 ]
