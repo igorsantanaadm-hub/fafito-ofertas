@@ -376,5 +376,68 @@
       "_score": 60,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-689f700cf10b88eba388f378",
+    "nome": "Livro Patrulha Canina Filhotes em Ação - Ciranda Cultural",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-689f700cf10b88eba388f378",
+      "productName": "Livro Patrulha Canina Filhotes em Ação - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.3334,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/niMW4Vurkmn0",
+      "productLink": "https://www.toymania.com.br/patrulha-canina---filhotes-em-acao/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006494/Livro-Patrulha-Canina-Filhotes-em-A--o---Ciranda-Cultural-0.jpg?v=638850734495230000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 60,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-689f700df10b88eba388f380",
+    "nome": "Livro de Colorir Cute and Cozy Orange - Ciranda Cultural",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-689f700df10b88eba388f380",
+      "productName": "Livro de Colorir Cute and Cozy Orange - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.3057,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/cdUwakt1yaFa",
+      "productLink": "https://www.toymania.com.br/cute-and-cozy-orange---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006845/Cute-and-Cozy-Orange---Livro-de-Colorir-0.jpg?v=638874890134430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 60,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ad859245c596a967db07a",
+    "nome": "Livro de Atividades Os Monstrinhos das Emoções - Ciranda Cul",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6a9ad859245c596a967db07a",
+      "productName": "Livro de Atividades Os Monstrinhos das Emoções - Ciranda Cultural",
+      "priceMin": 9999000,
+      "priceDiscountRate": 0.3747,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/VsSHCBVe8C9X",
+      "productLink": "https://www.toymania.com.br/livro-de-atividades-os-monstrinhos-das-emocoes-e-sentimentos-ciranda-cultural/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016246/20590-Image-1.jpg?v=639148836124170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 60,
+      "_canal": "livros"
+    }
   }
 ]
