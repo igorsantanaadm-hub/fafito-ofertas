@@ -397,5 +397,68 @@
       "_score": 40,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-6894efc1071901eb48fcef2a",
+    "nome": "Lenço Umedecido Bebê Recém Nascido - Leve 4 Pague 3 - Bem Bá",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6894efc1071901eb48fcef2a",
+      "productName": "Lenço Umedecido Bebê Recém Nascido - Leve 4 Pague 3 - Bem Básico",
+      "priceMin": 2499000,
+      "priceDiscountRate": 0.3244,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/DkZtcSThGNep",
+      "productLink": "https://www.drogasmil.com.br/lenco-umedecido-bebe-recem-nascido-leve-4-pague-3-bem-basico/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/174942/7898655870405_1.jpg?v=637598839594400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 60,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-6894efc8071901eb48fcf002",
+    "nome": "Lenço Umedecido Infantil Hidratação Nutrição 4x48 192un com ",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6894efc8071901eb48fcf002",
+      "productName": "Lenço Umedecido Infantil Hidratação Nutrição 4x48 192un com Karité Hidratação 8h Huggies",
+      "priceMin": 2999000,
+      "priceDiscountRate": 0.3751,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uh6rra7LNmw9",
+      "productLink": "https://www.drogasmil.com.br/lenco-umedecido-huggies-supreme-care-c-192-unidades/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/262219/_0.jpg?v=639167142475630000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 60,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-688a5f0c99cf150e8ce75b11",
+    "nome": "Fralda Pampers Confort Sec G 60 Unidades",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-688a5f0c99cf150e8ce75b11",
+      "productName": "Fralda Pampers Confort Sec G 60 Unidades",
+      "priceMin": 9990000,
+      "priceDiscountRate": 0.2065,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/jB5dqWtiI490",
+      "productLink": "https://www.promofarma.com.br/fralda-pampers-confort-sec-g-60-unidades-1071210/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/198001/17547659.webp?v=639150462858800000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "baby"
+    }
   }
 ]
