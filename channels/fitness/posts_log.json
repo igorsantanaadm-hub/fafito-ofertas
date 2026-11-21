@@ -292,5 +292,26 @@
       "_score": 40,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-695bc1ce92cb117565566519",
+    "nome": "Nutri Whey Protein Pouch 900g Baunilha Integralmédica",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-695bc1ce92cb117565566519",
+      "productName": "Nutri Whey Protein Pouch 900g Baunilha Integralmédica",
+      "priceMin": 7885000,
+      "priceDiscountRate": 0.2825,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/wjR5qxLKeHKz",
+      "productLink": "https://www.drogariarosario.com.br/nutri-whey-protein-pouch-900g-176l5n8388e1647617658388g1648rx1/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/315644/Baunilha.png?v=639167163744500000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 40,
+      "_canal": "fitness"
+    }
   }
 ]
