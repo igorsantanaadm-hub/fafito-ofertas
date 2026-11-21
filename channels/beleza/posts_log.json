@@ -446,5 +446,68 @@
       "_score": 60,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-688a5f0c99cf150e8ce75b10",
+    "nome": "Shampoo Cetoconazol 100ml Cimed",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-688a5f0c99cf150e8ce75b10",
+      "productName": "Shampoo Cetoconazol 100ml Cimed",
+      "priceMin": 2390000,
+      "priceDiscountRate": 0.2916,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GeiUK3E7NJmD",
+      "productLink": "https://www.promofarma.com.br/shampoo-cetoconazol-100ml-cimed-1031979/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/170869/large-637172098680842134-173286_2.png?v=638267768444900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6ababe40b97676eae90ec2f4",
+    "nome": "Kit Shampoo 250ml e Condicionador 150ml - Bio Extratus",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ababe40b97676eae90ec2f4",
+      "productName": "Kit Shampoo 250ml e Condicionador 150ml - Bio Extratus",
+      "priceMin": 2939000,
+      "priceDiscountRate": 0.2828,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ccSmBxuDmxZ1",
+      "productLink": "https://www.drogasmil.com.br/kit-shampoo-250ml-e-condicionador-150ml-bio-extratus-equilibrio-cabelos-mistos-zrom/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/368066/img-0.webp?v=639201774114100000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 40,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6ababe15b97676eae90ebb97",
+    "nome": "Creme Hidratante Nivea Creme Lata 56g",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6ababe15b97676eae90ebb97",
+      "productName": "Creme Hidratante Nivea Creme Lata 56g",
+      "priceMin": 1799000,
+      "priceDiscountRate": 0.2728,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ladfFdEMC6a4",
+      "productLink": "https://www.drogasmil.com.br/creme-nivea-56g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/287149/78906617-NIVEACremeHidratanteLata56g-1.jpg?v=638961535636330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
+      "_score": 40,
+      "_canal": "beleza"
+    }
   }
 ]
