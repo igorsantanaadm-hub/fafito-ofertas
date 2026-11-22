@@ -460,5 +460,68 @@
       "_score": 40,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-68794ecee85a67d4453ae3ee",
+    "nome": "Instrumento Musical Infantil Patrulha Canina - Trompete",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68794ecee85a67d4453ae3ee",
+      "productName": "Instrumento Musical Infantil Patrulha Canina - Trompete",
+      "priceMin": 1499000,
+      "priceDiscountRate": 0.5002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/r1Wu38pmcC1u",
+      "productLink": "https://www.candide.com.br/instrumento-musical-infantil-patrulha-canina-trompete-1917/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1389912/1917_0-.jpg?v=639294806657400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 100,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-68794ecee85a67d4453ae3f1",
+    "nome": "Instrumento Musical Infantil Hello Kitty - Saxofone",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68794ecee85a67d4453ae3f1",
+      "productName": "Instrumento Musical Infantil Hello Kitty - Saxofone",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AA3fDjqalItl",
+      "productLink": "https://www.candide.com.br/instrumento-musical-infantil-hello-kitty-saxofone-5918/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1431282/5918_0-.jpg?v=639294806621430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 100,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-68794ecee85a67d4453ae3f3",
+    "nome": "Instrumento Musical Infantil Hello Kitty - Trompete",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-68794ecee85a67d4453ae3f3",
+      "productName": "Instrumento Musical Infantil Hello Kitty - Trompete",
+      "priceMin": 1499000,
+      "priceDiscountRate": 0.5002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/5o46X1cIh0Ra",
+      "productLink": "https://www.candide.com.br/instrumento-musical-infantil-hello-kitty-trompete-5920/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1389630/5920_0-.jpg?v=639294806591470000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 100,
+      "_canal": "baby"
+    }
   }
 ]
