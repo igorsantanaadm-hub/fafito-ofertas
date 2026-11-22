@@ -915,5 +915,68 @@
       "_score": 60,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9adb",
+    "nome": "Ventilador Cadence Preto VTR409 - 220 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9adb",
+      "productName": "Ventilador Cadence Preto VTR409 - 220 Volts",
+      "priceMin": 11800000,
+      "priceDiscountRate": 0.6068,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CtpSfZrp7IMK",
+      "productLink": "https://www.friopecas.com.br/ventilador-de-mesa-40cm-cadence-vtr409-preto-220v/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/206787/Ventilador-Cadence-Preto.jpg?v=638724769401430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9ad9",
+    "nome": "Ventilador Cadence Preto e Laranja VTR478 - 220 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9ad9",
+      "productName": "Ventilador Cadence Preto e Laranja VTR478 - 220 Volts",
+      "priceMin": 10800000,
+      "priceDiscountRate": 0.654,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/DupK0ySGzkfH",
+      "productLink": "https://www.friopecas.com.br/ventilador-de-mesa-40cm-cadence-preto-e-laranja-vtr478-220v/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/206821/Ventilador-Cadence-Preto-VTR478.jpg?v=638724768355170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9ada",
+    "nome": "Ventilador de Mesa 40cm Cadence VTR470 Preto 220 Volts",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9ada",
+      "productName": "Ventilador de Mesa 40cm Cadence VTR470 Preto 220 Volts",
+      "priceMin": 12800000,
+      "priceDiscountRate": 0.59,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/EuQnzsEo82RL",
+      "productLink": "https://www.friopecas.com.br/ventilador-de-mesa-40cm-cadence-vtr470-preto-220v/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/239589/Ventilador-Cadence-Preto-VTR470.jpg.jpg?v=638724740176170000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "casa"
+    }
   }
 ]
