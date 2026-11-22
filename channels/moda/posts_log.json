@@ -631,5 +631,68 @@
       "_score": 40,
       "_canal": "moda"
     }
+  },
+  {
+    "itemId": "lmd-693b2eac7c5e746f626caeb5",
+    "nome": "Bolsa p Couro Alcas - Tangerina",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-693b2eac7c5e746f626caeb5",
+      "productName": "Bolsa p Couro Alcas - Tangerina",
+      "priceMin": 11990000,
+      "priceDiscountRate": 0.3686,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/eEsajxVZEzbW",
+      "productLink": "https://www.soulier.com.br/bolsa-p-couro-alcas-04-01-0203-0514/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/406311/04010203_0514_01-BOLSA-P-COURO-ALCAS.jpg?v=639165489825770000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 60,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6a62200122d51be16ed650b5",
+    "nome": "Mochila Compacta Esportiva Yins - Rosa",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a62200122d51be16ed650b5",
+      "productName": "Mochila Compacta Esportiva Yins - Rosa",
+      "priceMin": 4361000,
+      "priceDiscountRate": 0.272,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0D3k5Wha637H",
+      "productLink": "https://www.lojaodosesportes.com.br/mochila-compacta-esportiva-yins-ys29244?parceiro=8445&#38;variant_id=1223",
+      "imagem": "https://images.tcdn.com.br/img/img_prod/1376235/mochila_compacta_esportiva_yins_841_variacao_1223_1_7301f4e0bf6005dc0359ed1d9c9a9f4d.jpg",
+      "fonte": "lomadee",
+      "_lomadee_org": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "_score": 40,
+      "_canal": "moda"
+    }
+  },
+  {
+    "itemId": "lmd-6a9ac7eb1582b1e4ba1c4535",
+    "nome": "Mochila Lona Basica - Capim Limao",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-6a9ac7eb1582b1e4ba1c4535",
+      "productName": "Mochila Lona Basica - Capim Limao",
+      "priceMin": 18990000,
+      "priceDiscountRate": 0.2964,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/zaDy8ONX20In",
+      "productLink": "https://www.soulier.com.br/mochila-lona-basica-04-17-0248-0590/p",
+      "imagem": "https://soulier.vteximg.com.br/arquivos/ids/411693/04170248_0590_01-MOCHILA-LONA-BASICA.jpg?v=639252556337070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "_score": 40,
+      "_canal": "moda"
+    }
   }
 ]
