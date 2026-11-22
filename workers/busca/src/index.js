@@ -1,0 +1,140 @@
+// @fafitobuscabot — o usuário escreve o que procura e recebe as melhores
+// ofertas com link de afiliado. Roda no Cloudflare Workers (plano grátis).
+//
+// O Telegram chama POST /webhook a cada mensagem (cabeçalho com o segredo
+// conferido abaixo). A resposta 200 sai na hora e a busca continua em
+// segundo plano (ctx.waitUntil), para o Telegram não reenviar a mensagem.
+
+import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./busca.js";
+import { enviar, editar, tg } from "./telegram.js";
+import { html, reais } from "./texto.js";
+
+const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
+const BUSCAS_POR_HORA = 10;     // por usuário, contra abuso
+
+const BOAS_VINDAS =
+  "👋 Oi! Eu sou o <b>Fafito Busca</b>.\n\n" +
+  "Me diga o que você procura e eu trago as melhores ofertas com desconto agora.\n\n" +
+  "Exemplos:\n• <code>fone bluetooth</code>\n• <code>air fryer</code>\n• <code>ração golden</code>\n\n" +
+  "/ajuda mostra os comandos.";
+
+const AJUDA =
+  "🔎 <b>Como usar</b>\n\n" +
+  "Escreva o nome do produto, por exemplo <code>tênis de corrida</code>, ou use <code>/buscar tênis de corrida</code>.\n\n" +
+  "Eu mostro até 5 ofertas por vez, da maior para a menor porcentagem de desconto. " +
+  "Toque em <b>Ver mais</b> para as próximas.\n\n" +
+  "Dica: termos mais específicos trazem resultados melhores (<code>fone jbl</code> em vez de <code>fone</code>).";
+
+const RODAPE = "\n<i>Preços e estoque podem mudar a qualquer momento. Os links são de afiliado: " +
+  "você paga o mesmo e ajuda o Fafito a continuar 💛</i>";
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (request.method !== "POST" || url.pathname !== "/webhook") {
+      return new Response("Fafito Busca no ar", { status: 200 });
+    }
+    if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
+      return new Response("forbidden", { status: 403 });
+    }
+    const update = await request.json().catch(() => null);
+    if (update) ctx.waitUntil(tratar(update, env).catch((e) => console.log("[Erro]", e?.stack || e)));
+    return new Response("ok");
+  },
+};
+
+export async function tratar(update, env) {
+  const orcamento = { restante: LIMITE_EXTERNO };
+  if (update.callback_query) return verMais(update.callback_query, env, orcamento);
+
+  const msg = update.message;
+  if (!msg?.text || msg.chat?.type !== "private") return; // só conversa privada
+  const texto = msg.text.trim();
+  const chatId = msg.chat.id;
+
+  if (/^\/start\b/i.test(texto)) return enviar(env, orcamento, chatId, BOAS_VINDAS);
+  if (/^\/ajuda\b|^\/help\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
+
+  const termo = /^\/buscar\b/i.test(texto) ? texto.replace(/^\/buscar(@\w+)?/i, "").trim() : texto;
+  if (texto.startsWith("/") && !/^\/buscar\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
+  if (termoNormalizado(termo).length < 2) {
+    return enviar(env, orcamento, chatId, "Me diga o que você procura, por exemplo: <code>/buscar air fryer</code>");
+  }
+  return buscar(env, orcamento, chatId, msg.from?.id ?? chatId, termo);
+}
+
+async function buscar(env, orcamento, chatId, userId, termo) {
+  const umaHora = Date.now() - 3600 * 1000;
+  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM buscas WHERE user_id = ? AND criado > ?")
+    .bind(userId, umaHora).first();
+  if (n >= BUSCAS_POR_HORA) {
+    return enviar(env, orcamento, chatId, "⏳ Você fez muitas buscas na última hora. Tente de novo daqui a pouco.");
+  }
+
+  const aviso = await enviar(env, orcamento, chatId, `🔎 Buscando ofertas de <b>${html(termo)}</b>...`);
+  const mensagemId = aviso?.result?.message_id;
+
+  let ofertas;
+  try {
+    ofertas = await obterOfertas(env, orcamento, termo);
+  } catch (e) {
+    console.log("[Busca] erro:", e?.message || e);
+    return responder(env, orcamento, chatId, mensagemId,
+      "😕 Não consegui buscar agora. Tente de novo em alguns minutos.");
+  }
+
+  const { itens, proximo } = await paginaComLinks(env, orcamento, ofertas, 0);
+  const registro = await env.DB.prepare("INSERT INTO buscas (user_id, termo, resultados, criado) VALUES (?, ?, ?, ?)")
+    .bind(userId, termoNormalizado(termo), itens.length, Date.now()).run();
+  const buscaId = registro?.meta?.last_row_id;
+
+  if (!itens.length) {
+    return responder(env, orcamento, chatId, mensagemId,
+      `😕 Não achei ofertas com desconto para <b>${html(termo)}</b> agora.\n\n` +
+      "Tente outro termo, mais simples ou mais específico (ex.: a marca do produto).");
+  }
+  return responder(env, orcamento, chatId, mensagemId,
+    montarLista(`🔎 <b>Ofertas para "${html(termo)}"</b>`, itens, 1), botoesMais(buscaId, proximo));
+}
+
+async function verMais(cq, env, orcamento) {
+  const [tipo, buscaId, inicio] = String(cq.data || "").split(":");
+  await tg(env, orcamento, "answerCallbackQuery", { callback_query_id: cq.id });
+  if (tipo !== "m") return;
+  const chatId = cq.message?.chat?.id;
+  const busca = await env.DB.prepare("SELECT termo FROM buscas WHERE id = ? AND user_id = ?")
+    .bind(Number(buscaId), cq.from.id).first();
+  if (!busca || !chatId) return;
+
+  const ofertas = await obterOfertas(env, orcamento, busca.termo);
+  const pos = Number(inicio) || 0;
+  const { itens, proximo } = await paginaComLinks(env, orcamento, ofertas, pos);
+  if (!itens.length) return enviar(env, orcamento, chatId, `Essas eram todas as ofertas de <b>${html(busca.termo)}</b> por agora.`);
+  // tira o botão da mensagem anterior, para não ficar dois "Ver mais"
+  await tg(env, orcamento, "editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id });
+  return enviar(env, orcamento, chatId,
+    montarLista(`🔎 <b>Mais ofertas de "${html(busca.termo)}"</b>`, itens, 1), botoesMais(Number(buscaId), proximo));
+}
+
+function responder(env, orcamento, chatId, mensagemId, texto, botoes) {
+  return mensagemId
+    ? editar(env, orcamento, chatId, mensagemId, texto, botoes)
+    : enviar(env, orcamento, chatId, texto, botoes);
+}
+
+export function montarLista(titulo, itens, primeiro = 1) {
+  const linhas = itens.map((p, k) => {
+    const pct = Math.round(p.desconto * 100);
+    return `<b>${primeiro + k}.</b> ${html(p.nome.slice(0, 80))}\n` +
+      `<s>${reais(p.original)}</s> → <b>${reais(p.preco)}</b> (-${pct}%)\n` +
+      `🛒 <a href="${html(p.link)}">Ver oferta</a>`;
+  });
+  return `${titulo}\n\n${linhas.join("\n\n")}\n${RODAPE}`;
+}
+
+function botoesMais(buscaId, proximo) {
+  if (proximo === null || proximo === undefined || !buscaId) return undefined;
+  return [[{ text: `Ver mais ▶`, callback_data: `m:${buscaId}:${proximo}` }]];
+}
+
+export { POR_PAGINA };
