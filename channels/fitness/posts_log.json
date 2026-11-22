@@ -313,5 +313,26 @@
       "_score": 40,
       "_canal": "fitness"
     }
+  },
+  {
+    "itemId": "lmd-6851c163cd2fe4fb974f9b65",
+    "nome": "Bicicleta Free Action Aro 26 Eden V-Brake Preta",
+    "score": 100,
+    "produto_data": {
+      "itemId": "lmd-6851c163cd2fe4fb974f9b65",
+      "productName": "Bicicleta Free Action Aro 26 Eden V-Brake Preta",
+      "priceMin": 64800000,
+      "priceDiscountRate": 0.5639,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/jrW87xoYYScX",
+      "productLink": "https://www.friopecas.com.br/bicicleta-free-action-aro-26-preta-eden-v-brake-preta-/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/204445/Bicicleta-Free-Action-Aro-26-Preta-Masc-XS26-Eden-V-Brake.jpg?v=638647952694930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 100,
+      "_canal": "fitness"
+    }
   }
 ]
