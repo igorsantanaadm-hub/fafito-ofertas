@@ -523,5 +523,68 @@
       "_score": 100,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-68f640b317c7d7974ebb4c85",
+    "nome": "Vestido de Frutinhas para Bebê (Roxo) Quimby",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-68f640b317c7d7974ebb4c85",
+      "productName": "Vestido de Frutinhas para Bebê (Roxo) Quimby",
+      "priceMin": 5694000,
+      "priceDiscountRate": 0.4,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/hjUJftLKeuc2",
+      "productLink": "https://www.vestis.com.br/vestido-de-frutinhas-para-bebe-roxo-quimby-art-34567_ab2365/p",
+      "imagem": "https://vestis.vteximg.com.br/arquivos/ids/457213/vestido-de-frutinhas-para-bebe-roxo-quimby.jpg?v=638905536282200000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6877a08a-be27-4b5d-844e-db4689a58256",
+      "_score": 80,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-688a5f0c99cf150e8ce75b12",
+    "nome": "Fralda Pampers Confort Sec Xg 58 Unidades",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-688a5f0c99cf150e8ce75b12",
+      "productName": "Fralda Pampers Confort Sec Xg 58 Unidades",
+      "priceMin": 9990000,
+      "priceDiscountRate": 0.2065,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/COgXANRkdOCz",
+      "productLink": "https://www.promofarma.com.br/fralda-pampers-confort-sec-xg-58-unidades-1071213/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/198046/17547807.webp?v=639150480162330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "baby"
+    }
+  },
+  {
+    "itemId": "lmd-688a5f0c99cf150e8ce75b13",
+    "nome": "Fralda Pampers Confort Sec Xxg 56 Unidades",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-688a5f0c99cf150e8ce75b13",
+      "productName": "Fralda Pampers Confort Sec Xxg 56 Unidades",
+      "priceMin": 9990000,
+      "priceDiscountRate": 0.2065,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/AB0ImjtHzpkP",
+      "productLink": "https://www.promofarma.com.br/fralda-pampers-confort-sec-xxg-56-unidades-1071214/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/198056/17547815.webp?v=639150482092900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 40,
+      "_canal": "baby"
+    }
   }
 ]
