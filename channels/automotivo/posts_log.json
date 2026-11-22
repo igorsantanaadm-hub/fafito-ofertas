@@ -341,5 +341,26 @@
       "_score": 40,
       "_canal": "automotivo"
     }
+  },
+  {
+    "itemId": "lmd-686d65705a25501bfcd19a08",
+    "nome": "Kit de Ferramentas SO381 38 Peças Solden",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-686d65705a25501bfcd19a08",
+      "productName": "Kit de Ferramentas SO381 38 Peças Solden",
+      "priceMin": 4999000,
+      "priceDiscountRate": 0.2621,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/DwUJeN4kes4M",
+      "productLink": "https://www.ferramentaskennedy.com.br/kit-p-celular-so381-38pcs371091/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/294470/SO381.jpg?v=638696173072400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "automotivo"
+    }
   }
 ]
