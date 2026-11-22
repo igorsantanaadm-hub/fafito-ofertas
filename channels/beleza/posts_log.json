@@ -572,5 +572,47 @@
       "_score": 60,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6b01fd1d694c4a04caf7b658",
+    "nome": "Shampoo Anticaspa Head & Shoulders Anticoceira - 650ml",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6b01fd1d694c4a04caf7b658",
+      "productName": "Shampoo Anticaspa Head & Shoulders Anticoceira - 650ml",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.4218,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/yjWMcPq66nLm",
+      "productLink": "https://www.drogariarosario.com.br/shampoo-anticaspa-head-shoulders-anticoceira-650ml-/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/298661/f2a0ebd7-7b21-400d-a517-b430cd8b7e0c.jpg?v=639167146857070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 80,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-693b2ebd7c5e746f626cbffe",
+    "nome": "Creme Hidratante Corporal Hidrat Ureia 10% - Nº 21 - 500g",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-693b2ebd7c5e746f626cbffe",
+      "productName": "Creme Hidratante Corporal Hidrat Ureia 10% - Nº 21 - 500g",
+      "priceMin": 4999000,
+      "priceDiscountRate": 0.2858,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/vIKfeBSdMtf8",
+      "productLink": "https://www.drogariarosario.com.br/hidrat-ureia-10--locao-n21-500g/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/205410/Ureia-frasco-formato-ecommerce.png?v=638128369256470000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 40,
+      "_canal": "beleza"
+    }
   }
 ]
