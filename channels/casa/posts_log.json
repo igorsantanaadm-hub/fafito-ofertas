@@ -852,5 +852,68 @@
       "_score": 100,
       "_canal": "casa"
     }
+  },
+  {
+    "itemId": "lmd-6941aa1f59d95dd0f698975b",
+    "nome": "Toalha de Rosto Avulsa Doppia Passione",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa1f59d95dd0f698975b",
+      "productName": "Toalha de Rosto Avulsa Doppia Passione",
+      "priceMin": 5110000,
+      "priceDiscountRate": 0.3085,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/SpBLQjbyjTdV",
+      "productLink": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-doppia-trussardi.html?codbar=188777075017",
+      "imagem": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-doppia-trussardi.html?codbar=188777075017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa1f59d95dd0f69898a1",
+    "nome": "Toalha de Rosto Avulsa Maggiore Marinho",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa1f59d95dd0f69898a1",
+      "productName": "Toalha de Rosto Avulsa Maggiore Marinho",
+      "priceMin": 10493000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/PWhPmpp8XYAF",
+      "productLink": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-maggiore-trussardi.html?codbar=223030907017",
+      "imagem": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-maggiore-trussardi.html?codbar=223030907017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
+  },
+  {
+    "itemId": "lmd-6941aa2059d95dd0f69899f3",
+    "nome": "Toalha de Rosto Avulsa Lorenzi Coralli",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6941aa2059d95dd0f69899f3",
+      "productName": "Toalha de Rosto Avulsa Lorenzi Coralli",
+      "priceMin": 5943000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/W8ubZPGVmGjS",
+      "productLink": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-lorenzi-trussardi.html?codbar=241917279017",
+      "imagem": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-lorenzi-trussardi.html?codbar=241917279017",
+      "fonte": "lomadee",
+      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "_score": 60,
+      "_canal": "casa"
+    }
   }
 ]
