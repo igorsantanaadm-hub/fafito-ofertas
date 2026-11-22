@@ -108,14 +108,21 @@ def _votos(texto: str, n: int, quem: str) -> list | None:
 
 
 def _post(quem: str, url: str, headers: dict, corpo: dict, espera_429: bool, prazo: int = 60):
-    """POST com uma nova tentativa no 429 por minuto. Devolve a resposta ou None."""
+    """POST com uma nova tentativa no 429 por minuto e no 500/503 (sobrecarga). Devolve a resposta ou None."""
     for tentativa in range(2):
         try:
             resp = requests.post(url, headers=headers, json=corpo, timeout=prazo)
         except Exception as e:
             print(f"[Classificador] {quem}: erro de rede: {e}")
             return None
-        if resp.status_code != 429 or tentativa or not espera_429:
+        if tentativa:
+            break
+        if resp.status_code in (500, 503):
+            # "high demand": pico passageiro no Google, costuma passar em segundos
+            print(f"[Classificador] {quem} respondeu {resp.status_code} (sobrecarga) — tentando de novo em 10s")
+            time.sleep(10)
+            continue
+        if resp.status_code != 429 or not espera_429:
             break
         motivo = _motivo_429(resp)
         if "PerDay" in motivo:  # cota diária: esperar não adianta, passa para a reserva

@@ -1,0 +1,14 @@
+# Deploy pelo workflow .github/workflows/deploy-busca.yml (não precisa rodar à mão).
+# O database_id é preenchido no deploy: o workflow cria o banco na primeira vez.
+name = "fafito-busca"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fafito-busca"
+database_id = "__D1_ID__"
+
+[observability]
+enabled = true

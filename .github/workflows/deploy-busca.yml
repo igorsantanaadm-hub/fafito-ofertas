@@ -1,0 +1,124 @@
+name: Deploy do bot de busca (Cloudflare)
+
+# Publica o @fafitobuscabot (workers/busca) no Cloudflare Workers.
+# Roda sozinho quando o código do bot muda na main, ou à mão (Run workflow).
+#
+# Secrets necessários (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   token com "Edit Cloudflare Workers" + D1 Edit
+#   CLOUDFLARE_ACCOUNT_ID  Account ID do painel do Cloudflare
+#   BUSCA_BOT_TOKEN        token do @fafitobuscabot (BotFather)
+#   LOMADEE_SOURCE_ID      chave da Lomadee (a mesma dos canais)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/busca/**"
+      - ".github/workflows/deploy-busca.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-busca
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/busca
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}
+      LOMADEE_API_KEY: ${{ secrets.LOMADEE_SOURCE_ID }}
+      WRANGLER: npx --yes wrangler@4.156.0
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Conferir secrets
+        run: |
+          faltam=""
+          for s in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID BUSCA_BOT_TOKEN LOMADEE_API_KEY; do
+            [ -n "${!s}" ] || faltam="$faltam $s"
+          done
+          if [ -n "$faltam" ]; then
+            echo "::error::Faltam secrets no repositório:$faltam (LOMADEE_API_KEY vem do secret LOMADEE_SOURCE_ID)"
+            exit 1
+          fi
+
+      - name: Testes
+        run: npm test
+
+      - name: Banco D1 (cria na primeira vez e atualiza as tabelas)
+        run: |
+          achar_id() {
+            $WRANGLER d1 list --json | python3 -c "
+          import json, sys
+          texto = sys.stdin.read()
+          for d in json.loads(texto[texto.find('['):] or '[]'):
+              if d.get('name') == 'fafito-busca':
+                  print(d.get('uuid') or d.get('id') or d.get('database_id') or '')
+                  break"
+          }
+          id=$(achar_id)
+          if [ -z "$id" ]; then
+            echo "Criando o banco fafito-busca..."
+            $WRANGLER d1 create fafito-busca
+            id=$(achar_id)
+          fi
+          [ -n "$id" ] || { echo "::error::Não consegui criar/achar o banco D1 (o token tem permissão D1 Edit?)"; exit 1; }
+          sed -i "s/__D1_ID__/$id/" wrangler.toml
+          $WRANGLER d1 execute fafito-busca --remote --file schema.sql
+
+      - name: Publicar o Worker
+        id: deploy
+        run: |
+          saida=$($WRANGLER deploy 2>&1) || { echo "$saida"; exit 1; }
+          echo "$saida"
+          url=$(echo "$saida" | grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -1)
+          if [ -z "$url" ]; then
+            echo "::error::Sem endereço workers.dev. Abra Workers & Pages no painel do Cloudflare e escolha um subdomínio."
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Gravar secrets no Worker
+        run: |
+          python3 - > secrets.json <<'EOF'
+          import hashlib, json, os
+          token = os.environ["BUSCA_BOT_TOKEN"]
+          print(json.dumps({
+              "BUSCA_BOT_TOKEN": token,
+              "LOMADEE_API_KEY": os.environ["LOMADEE_API_KEY"],
+              # segredo do webhook derivado do token: o Telegram manda no cabeçalho de cada chamada
+              "WEBHOOK_SECRET": hashlib.sha256(token.encode()).hexdigest()[:40],
+          }))
+          EOF
+          $WRANGLER secret bulk secrets.json
+          rm -f secrets.json
+
+      - name: Apontar o webhook do Telegram para o Worker
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          segredo=$(printf '%s' "$BUSCA_BOT_TOKEN" | sha256sum | cut -c1-40)
+          echo "::add-mask::$segredo"
+          api="https://api.telegram.org/bot${BUSCA_BOT_TOKEN}"
+          resp=$(curl -s -X POST "$api/setWebhook" \
+            --data-urlencode "url=${URL}/webhook" \
+            --data-urlencode "secret_token=${segredo}" \
+            --data-urlencode 'allowed_updates=["message","callback_query"]')
+          echo "setWebhook: $resp"
+          echo "$resp" | grep -q '"ok":true' || { echo "::error::O Telegram recusou o webhook (o BUSCA_BOT_TOKEN está certo?)"; exit 1; }
+          curl -s -X POST "$api/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[
+            {"command":"buscar","description":"Buscar ofertas (ex.: /buscar air fryer)"},
+            {"command":"ajuda","description":"Como usar"}]}' > /dev/null
+          echo "Bot no ar: ${URL}"
