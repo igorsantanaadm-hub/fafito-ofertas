@@ -614,5 +614,68 @@
       "_score": 40,
       "_canal": "beleza"
     }
+  },
+  {
+    "itemId": "lmd-6abc06a76456192e9580f3dd",
+    "nome": "Sérum Facial Vitamina C Ultra Antioxidante 30ml Simple Organ",
+    "score": 80,
+    "produto_data": {
+      "itemId": "lmd-6abc06a76456192e9580f3dd",
+      "productName": "Sérum Facial Vitamina C Ultra Antioxidante 30ml Simple Organic",
+      "priceMin": 4194000,
+      "priceDiscountRate": 0.4,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BqmEQ3NT5e2d",
+      "productLink": "https://www.drogariarosario.com.br/vitamina-c-facial-ultra-serum-simple-organic-caixa-30ml-conta-gotas/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/329817/optimized-0.jpg?v=639105820302330000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 80,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-6af1c8ad4edf110f2a05b1bf",
+    "nome": "Sérum Facial Dermacitá Cúrcuma 30ml",
+    "score": 60,
+    "produto_data": {
+      "itemId": "lmd-6af1c8ad4edf110f2a05b1bf",
+      "productName": "Sérum Facial Dermacitá Cúrcuma 30ml",
+      "priceMin": 1990000,
+      "priceDiscountRate": 0.3344,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/WfPeExlkxFMA",
+      "productLink": "https://www.promofarma.com.br/serum-facial-dermacita-curcuma-30ml-1111314/p",
+      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/171610/Serum-Curcuma.png?v=638374030304130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "_score": 60,
+      "_canal": "beleza"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e937c5e746f626c9c36",
+    "nome": "Kit Protetor Solar FPS 50 Sundown Praia e Piscina 200ml + 12",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-693b2e937c5e746f626c9c36",
+      "productName": "Kit Protetor Solar FPS 50 Sundown Praia e Piscina 200ml + 120ml Loção Resistente à Água",
+      "priceMin": 4959000,
+      "priceDiscountRate": 0.2597,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/vyz0YBFfvNmt",
+      "productLink": "https://www.drogariarosario.com.br/sundown-fps50-200ml-grt-sdw-fps50-120ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/321234/81585fb9-df99-42ad-8cec-9afc8b70e16e.jpg?v=639167146769730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 40,
+      "_canal": "beleza"
+    }
   }
 ]
