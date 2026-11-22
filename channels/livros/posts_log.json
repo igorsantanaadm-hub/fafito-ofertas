@@ -502,5 +502,26 @@
       "_score": 40,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-692f21ef7c5e746f626c5264",
+    "nome": "Livro Toque e sinta Brincando na Selva - Ciranda Cultural",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-692f21ef7c5e746f626c5264",
+      "productName": "Livro Toque e sinta Brincando na Selva - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.225,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Zlk3S7fb07wX",
+      "productLink": "https://www.toymania.com.br/livro-brincando-na-selva-toque-a-barriguinha/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1011011/Livro-Toque-e-sinta-Brincando-na-Selva---Ciranda-Cultural-0.jpg?v=638948510698400000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 40,
+      "_canal": "livros"
+    }
   }
 ]
