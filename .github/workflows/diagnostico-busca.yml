@@ -1,0 +1,45 @@
+name: Diagnóstico do bot de busca (só leitura)
+
+# Mostra o que o @fafitobuscabot guardou no banco D1: buscas feitas, ofertas
+# encontradas por termo, links que falharam e lojas. Não muda nada.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Consultar o banco D1
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          conta, token = os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
+          base = f"https://api.cloudflare.com/client/v4/accounts/{conta}/d1/database"
+
+          def pedir(url, corpo=None):
+              req = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo else None,
+                                           headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+              return json.load(urllib.request.urlopen(req))
+
+          banco = next(d for d in pedir(f"{base}?name=fafito-busca")["result"] if d["name"] == "fafito-busca")
+          consultas = {
+              "Últimas buscas": "SELECT id, user_id % 1000 AS usuario, termo, resultados, datetime(criado/1000,'unixepoch') AS quando FROM buscas ORDER BY id DESC LIMIT 20",
+              "Ofertas guardadas por termo": "SELECT termo, json_array_length(produtos) AS ofertas, substr(produtos, 1, 300) AS amostra FROM cache_busca ORDER BY criado DESC LIMIT 15",
+              "Links (vazio = falhou)": "SELECT CASE WHEN link = '' THEN 'falhou' ELSE 'ok' END AS situacao, COUNT(*) AS n FROM links GROUP BY 1",
+              "Últimos links": "SELECT produto_id, substr(link, 1, 60) AS link FROM links ORDER BY criado DESC LIMIT 15",
+              "Lojas": "SELECT org, ativa, nome FROM lojas ORDER BY criado DESC LIMIT 30",
+          }
+          for titulo, sql in consultas.items():
+              r = pedir(f"{base}/{banco['uuid']}/query", {"sql": sql})
+              linhas = r["result"][0]["results"]
+              print(f"\n===== {titulo} ({len(linhas)})")
+              for l in linhas:
+                  print("  " + json.dumps(l, ensure_ascii=False))
+          EOF
