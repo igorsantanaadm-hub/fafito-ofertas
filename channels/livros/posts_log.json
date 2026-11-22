@@ -523,5 +523,47 @@
       "_score": 40,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-686d65845a25501bfcd19da2",
+    "nome": "Bomba Caneta 2.5” 11 Estágios 1/3hp 220V Matsuyama",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-686d65845a25501bfcd19da2",
+      "productName": "Bomba Caneta 2.5” 11 Estágios 1/3hp 220V Matsuyama",
+      "priceMin": 62777000,
+      "priceDiscountRate": 0.2018,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/f8pKDqIF3CHQ",
+      "productLink": "https://www.ferramentaskennedy.com.br/bomba-caneta-25-11-estagios-13hp-220v-matsuyama/p",
+      "imagem": "https://fken.vteximg.com.br/arquivos/ids/281570/bomba-caneta-25-11-estagios-13hp-220v-matsuyama.jpg?v=638555617016930000",
+      "fonte": "lomadee",
+      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "_score": 40,
+      "_canal": "livros"
+    }
+  },
+  {
+    "itemId": "lmd-693b2e987c5e746f626ca0de",
+    "nome": "Glargilin 100UI/ml Solução Injetável 3ml 1 Caneta - Biomm",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-693b2e987c5e746f626ca0de",
+      "productName": "Glargilin 100UI/ml Solução Injetável 3ml 1 Caneta - Biomm",
+      "priceMin": 6590000,
+      "priceDiscountRate": 0.2499,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/byzgn6PmbjzE",
+      "productLink": "https://www.drogariarosario.com.br/glargilin-100ui-carp-3ml/p",
+      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/272028/Imagem_Caneta.png?v=639104319834530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
+      "_score": 40,
+      "_canal": "livros"
+    }
   }
 ]
