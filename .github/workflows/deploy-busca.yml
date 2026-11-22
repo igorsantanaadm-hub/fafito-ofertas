@@ -57,13 +57,27 @@ jobs:
       - name: Testes
         run: npm test
 
+      - name: Conferir o token do Cloudflare
+        run: |
+          # mostra a conta e as permissões que o token enxerga (ajuda a achar erro de permissão)
+          $WRANGLER whoami || { echo "::error::O CLOUDFLARE_API_TOKEN foi recusado. Crie o token de novo e atualize o secret."; exit 1; }
+
       - name: Banco D1 (cria na primeira vez e atualiza as tabelas)
         run: |
           achar_id() {
-            $WRANGLER d1 list --json | python3 -c "
+            if ! saida=$($WRANGLER d1 list --json 2>&1); then
+              echo "$saida" >&2
+              echo "::error::O Cloudflare recusou acesso ao D1. O token precisa da permissão Account → D1 → Edit, e o CLOUDFLARE_ACCOUNT_ID precisa ser da mesma conta do token." >&2
+              return 1
+            fi
+            echo "$saida" | python3 -c "
           import json, sys
           texto = sys.stdin.read()
-          for d in json.loads(texto[texto.find('['):] or '[]'):
+          try:
+              bancos = json.loads(texto[texto.find('['):])
+          except ValueError:
+              sys.exit('Resposta inesperada do wrangler d1 list: ' + texto[:500])
+          for d in bancos:
               if d.get('name') == 'fafito-busca':
                   print(d.get('uuid') or d.get('id') or d.get('database_id') or '')
                   break"
@@ -74,7 +88,7 @@ jobs:
             $WRANGLER d1 create fafito-busca
             id=$(achar_id)
           fi
-          [ -n "$id" ] || { echo "::error::Não consegui criar/achar o banco D1 (o token tem permissão D1 Edit?)"; exit 1; }
+          [ -n "$id" ] || { echo "::error::Não consegui achar o banco D1 fafito-busca depois de criar"; exit 1; }
           sed -i "s/__D1_ID__/$id/" wrangler.toml
           $WRANGLER d1 execute fafito-busca --remote --file schema.sql
 
