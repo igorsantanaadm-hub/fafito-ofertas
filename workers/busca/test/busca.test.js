@@ -46,6 +46,7 @@ const CATALOGO = [
   item("8", "Fone Bluetooth Lenovo LP40", 60, 120, "loja-desativada"),
 ];
 
+const CATALOGO_ORIGINAL = [...CATALOGO];
 let chamadas, enviados;
 
 function fetchFalso(url, opcoes = {}) {
@@ -79,6 +80,7 @@ function fetchFalso(url, opcoes = {}) {
 
 let env;
 beforeEach(() => {
+  CATALOGO.splice(0, CATALOGO.length, ...CATALOGO_ORIGINAL);
   chamadas = [];
   enviados = [];
   globalThis.fetch = async (url, op) => fetchFalso(url, op);
@@ -194,4 +196,23 @@ test("lista escapa HTML do nome", () => {
   const t = montarLista("T", [{ nome: "Fone <b>X</b> & Y", preco: 10, original: 20, desconto: 0.5, link: "https://a?b=1&c=2" }]);
   assert.ok(t.includes("Fone &lt;b&gt;X&lt;/b&gt; &amp; Y"));
   assert.ok(t.includes('href="https://a?b=1&amp;c=2"'));
+});
+
+test("saudação responde com boas-vindas, sem buscar", async () => {
+  for (const oi of ["oi", "Oi!", "olá", "Bom dia", "boa noite."]) {
+    await tratar(mensagem(oi), env);
+    assert.match(enviados.at(-1).corpo.text, /Fafito Busca/, oi);
+  }
+  assert.ok(!chamadas.some((u) => u.includes("lomadee")), "não chamou a Lomadee");
+  await tratar(mensagem("oi fone bluetooth"), env); // tem mais que saudação: busca
+  assert.ok(chamadas.some((u) => u.includes("lomadee")));
+});
+
+test("sem link em nenhuma oferta: diz que a loja não está disponível e sugere termos que deram certo", async () => {
+  await tratar(mensagem("fone bluetooth"), env); // dá resultado: vira sugestão
+  CATALOGO.splice(0, CATALOGO.length, item("z1", "Tênis Nike Downshifter", 60, 100, "loja-desativada"));
+  await tratar(mensagem("tenis nike"), env);
+  const texto = enviados.at(-1).corpo.text;
+  assert.match(texto, /nenhuma de loja parceira/);
+  assert.match(texto, /Outras pessoas acharam ofertas com: <code>fone bluetooth<\/code>/);
 });

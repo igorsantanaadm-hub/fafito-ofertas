@@ -7,7 +7,7 @@
 
 import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./busca.js";
 import { enviar, editar, tg } from "./telegram.js";
-import { html, reais } from "./texto.js";
+import { html, reais, normalizar } from "./texto.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
 const BUSCAS_POR_HORA = 10;     // por usuário, contra abuso
@@ -24,6 +24,9 @@ const AJUDA =
   "Eu mostro até 5 ofertas por vez, da maior para a menor porcentagem de desconto. " +
   "Toque em <b>Ver mais</b> para as próximas.\n\n" +
   "Dica: termos mais específicos trazem resultados melhores (<code>fone jbl</code> em vez de <code>fone</code>).";
+
+// "oi", "olá!", "bom dia" etc. respondem com as boas-vindas em vez de virar busca
+const SAUDACAO = /^(oi+|ola|opa|eai|e ai|hey|hello|hi|bom dia|boa tarde|boa noite|tudo bem|menu|inicio|comecar)[\s!.?,]*$/;
 
 const RODAPE = "\n<i>Preços e estoque podem mudar a qualquer momento. Os links são de afiliado: " +
   "você paga o mesmo e ajuda o Fafito a continuar 💛</i>";
@@ -52,7 +55,7 @@ export async function tratar(update, env) {
   const texto = msg.text.trim();
   const chatId = msg.chat.id;
 
-  if (/^\/start\b/i.test(texto)) return enviar(env, orcamento, chatId, BOAS_VINDAS);
+  if (/^\/start\b/i.test(texto) || SAUDACAO.test(normalizar(texto))) return enviar(env, orcamento, chatId, BOAS_VINDAS);
   if (/^\/ajuda\b|^\/help\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
 
   const termo = /^\/buscar\b/i.test(texto) ? texto.replace(/^\/buscar(@\w+)?/i, "").trim() : texto;
@@ -89,9 +92,11 @@ async function buscar(env, orcamento, chatId, userId, termo) {
   const buscaId = registro?.meta?.last_row_id;
 
   if (!itens.length) {
+    const motivo = ofertas.length
+      ? `😕 Achei ofertas de <b>${html(termo)}</b>, mas nenhuma de loja parceira disponível agora.`
+      : `😕 Não achei ofertas com desconto para <b>${html(termo)}</b> agora.`;
     return responder(env, orcamento, chatId, mensagemId,
-      `😕 Não achei ofertas com desconto para <b>${html(termo)}</b> agora.\n\n` +
-      "Tente outro termo, mais simples ou mais específico (ex.: a marca do produto).");
+      `${motivo}\n\nTente outro termo, mais simples ou com a marca do produto.${await sugestoes(env)}`);
   }
   return responder(env, orcamento, chatId, mensagemId,
     montarLista(`🔎 <b>Ofertas para "${html(termo)}"</b>`, itens, 1), botoesMais(buscaId, proximo));
@@ -114,6 +119,15 @@ async function verMais(cq, env, orcamento) {
   await tg(env, orcamento, "editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id });
   return enviar(env, orcamento, chatId,
     montarLista(`🔎 <b>Mais ofertas de "${html(busca.termo)}"</b>`, itens, 1), botoesMais(Number(buscaId), proximo));
+}
+
+/** Termos que deram resultado nos últimos 3 dias, para o usuário não ficar sem saída. */
+async function sugestoes(env) {
+  const { results } = await env.DB.prepare(
+    "SELECT termo, COUNT(*) AS n FROM buscas WHERE resultados > 0 AND criado > ? GROUP BY termo ORDER BY n DESC, MAX(criado) DESC LIMIT 4",
+  ).bind(Date.now() - 3 * 24 * 3600 * 1000).all();
+  if (!results?.length) return "";
+  return "\n\n💡 Outras pessoas acharam ofertas com: " + results.map((r) => `<code>${html(r.termo)}</code>`).join(", ");
 }
 
 function responder(env, orcamento, chatId, mensagemId, texto, botoes) {
