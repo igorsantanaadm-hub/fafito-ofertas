@@ -42,6 +42,20 @@ termos_aliexpress:
   - makeup sponge
   - hair clips
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 660103  # Makeup
+  - 3306  # Skin Care
+  - 200001168  # Hair Care & Styling
+  - 200001147  # Nail Art & Tools
+  - 202236816  # Perfume
+  - 200001221  # Fragrances & Deodorants
+  - 660302  # Shaving & Hair Removal
+  - 100000616  # Skin Care Tool
+  - 201169002  # Beauty Equipment
+  - 200165142  # Personal Care Appliances
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

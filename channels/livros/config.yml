@@ -41,6 +41,12 @@ termos_aliexpress:
   - fountain pen
   - desk organizer
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 202228412  # Books & Cultural Merchandise
+  - 21  # Office & School Supplies
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

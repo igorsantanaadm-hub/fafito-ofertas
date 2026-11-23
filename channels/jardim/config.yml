@@ -41,6 +41,14 @@ termos_aliexpress:
   - plant stand
   - drip irrigation
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 125  # Garden Supplies
+  - 12503  # Garden Tools
+  - 150401  # Outdoor Lighting
+  - 12504  # Garden Landscaping & Decking
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

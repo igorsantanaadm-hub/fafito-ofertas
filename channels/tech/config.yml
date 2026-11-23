@@ -42,6 +42,14 @@ termos_aliexpress:
   - led strip smart
   - game controller
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 44  # Consumer Electronics
+  - 7  # Computer & Office
+  - 202192403  # Phones & Telecommunications Accessories
+  - 509  # Phones & Telecommunications
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

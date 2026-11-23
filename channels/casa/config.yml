@@ -42,6 +42,19 @@ termos_aliexpress:
   - bed sheet
   - towel
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 3710  # Home Decor
+  - 1541  # Home Storage & Organization
+  - 405  # Home Textile
+  - 200000920  # Kitchen,Dining & Bar
+  - 200033149  # Household Merchandises
+  - 100000041  # Kitchen Appliances
+  - 100000038  # Cleaning Appliances
+  - 1504  # Indoor Lighting
+  - 200066142  # Bathroom Fixture
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

@@ -41,6 +41,14 @@ termos_aliexpress:
   - running shoes
   - sports bra
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 100005371  # Fitness & Body Building
+  - 201768104  # Sports Shoes,Clothing&Accessories
+  - 200003500  # Cycling
+  - 200003274  # Sportswears
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

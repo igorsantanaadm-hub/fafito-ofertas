@@ -7,15 +7,17 @@ link de afiliado (promotion_link), então não precisa gerar link à parte.
 
 Cada execução faz, para o canal:
   1. aliexpress.affiliate.product.query — 3 termos em rodízio (mais vendidos primeiro)
-  2. aliexpress.affiliate.hotproduct.query — 1 termo, produtos de comissão maior
-  3. aliexpress.affiliate.featuredpromo.products.get — 1 promoção oficial do
-     AliExpress (11.11, Black Friday...), só quando o canal tem categorias
+  2. aliexpress.affiliate.hotproduct.query — 1 termo, comissão maior (só com aliexpress_hot)
+  3. aliexpress.affiliate.featuredpromo.products.get — 1 promoção oficial
+     (Black Friday, Cyber Monday, enviados do Brasil), só quando o canal tem categorias
 
 Opções do config.yml do canal (todas opcionais):
   termos_aliexpress          termos próprios (em inglês o buscador acha mais)
   aliexpress_categorias      IDs de categoria do AliExpress (ver diagnostico_aliexpress.py)
   aliexpress_preco_minimo    abaixo disso não posta (padrão R$ 15: bugiganga rende centavos)
-  aliexpress_entrega_dias    só produtos que chegam em até N dias (3, 5, 7 ou 10)
+  aliexpress_entrega_dias    3, 5, 7 ou 10 — no diagnóstico de 23/11 não mudou o resultado
+  aliexpress_hot             true liga os hot products (a conta ainda não tem permissão)
+  aliexpress_promocoes       trechos de nome das promoções aceitas (padrão: PROMOCOES_PADRAO)
 
 Secrets: ALIEXPRESS_APP_KEY, ALIEXPRESS_APP_SECRET e ALIEXPRESS_TRACKING_ID.
 """
@@ -38,6 +40,9 @@ POR_PAGINA = 50
 PRECO_MINIMO_PADRAO = 15.0
 # Desconto acima disso costuma ser preço "de" inflado
 DESCONTO_MAXIMO_CONFIAVEL = 0.85
+# Promoções oficiais aceitas (trecho do nome). "ShipFromBR" = enviado do Brasil,
+# chega rápido. A lista da API tem promoções de dezenas de países (UK, US, Polônia...).
+PROMOCOES_PADRAO = ["Black/Super Friday", "Cyber Monday", "ShipFromBR"]
 
 # Parâmetros que toda busca de produto leva
 _BASE = dict(ship_to_country="BR", target_currency="BRL", target_language="PT")
@@ -159,6 +164,8 @@ def _opcoes(cfg: dict | None) -> dict:
         "categorias": ",".join(str(c) for c in categorias),
         "preco_minimo": float(cfg.get("aliexpress_preco_minimo", PRECO_MINIMO_PADRAO)),
         "entrega_dias": cfg.get("aliexpress_entrega_dias"),
+        "hot": bool(cfg.get("aliexpress_hot", False)),
+        "promocoes": cfg.get("aliexpress_promocoes") or PROMOCOES_PADRAO,
     }
 
 
@@ -204,18 +211,22 @@ def buscar_produtos_aliexpress(termos: list, cfg: dict | None = None) -> list:
         except Exception as e:
             print(f"[AliExpress] Erro ao buscar '{termo}': {e}")
 
-    # 2. Hot products (comissão maior), 1 termo
-    termo_hot = escolhidos[0]
-    try:
-        juntar(buscar(termo_hot, "aliexpress.affiliate.hotproduct.query"),
-               f"comissão alta '{termo_hot}'", termo_hot)
-    except Exception as e:
-        print(f"[AliExpress] Hot products indisponível: {e}")
+    # 2. Hot products (comissão maior), 1 termo. Desligado por padrão: no
+    # diagnóstico de 23/11 a conta respondeu "InsufficientPermission" para ele.
+    if op["hot"]:
+        termo_hot = escolhidos[0]
+        try:
+            juntar(buscar(termo_hot, "aliexpress.affiliate.hotproduct.query"),
+                   f"comissão alta '{termo_hot}'", termo_hot)
+        except Exception as e:
+            print(f"[AliExpress] Hot products indisponível: {e}")
 
-    # 3. Promoção oficial em destaque, só com categoria (sem ela traz qualquer nicho)
+    # 3. Promoção oficial em destaque, só com categoria (sem ela traz qualquer nicho).
+    # Só as promoções que servem para o Brasil (a lista tem dezenas de outros países).
     if op["categorias"]:
         try:
-            promos = [p for p in listar_promocoes() if p.get("promo_name")]
+            promos = [p for p in listar_promocoes() if p.get("promo_name")
+                      and any(x.lower() in p["promo_name"].lower() for x in op["promocoes"])]
             if promos:
                 promo = escolher_termos(promos, 1)[0]
                 nome = promo["promo_name"]

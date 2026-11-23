@@ -41,6 +41,13 @@ termos_aliexpress:
   - tool set
   - socket wrench set
 
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 34  # Automobiles, Parts & Accessories
+  - 1420  # Tools
+  - 201355758  # Motorcycle Equipments & Parts
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.
