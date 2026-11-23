@@ -586,5 +586,26 @@
       "_score": 40,
       "_canal": "baby"
     }
+  },
+  {
+    "itemId": "lmd-68794ecee85a67d4453ae3f4",
+    "nome": "Instrumento Musical Infantil Hello Kitty - Violão",
+    "score": 40,
+    "produto_data": {
+      "itemId": "lmd-68794ecee85a67d4453ae3f4",
+      "productName": "Instrumento Musical Infantil Hello Kitty - Violão",
+      "priceMin": 2999000,
+      "priceDiscountRate": 0.2501,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/EYkRSvnTMJAE",
+      "productLink": "https://www.candide.com.br/instrumento-musical-infantil-hello-kitty-violo-5921/p",
+      "imagem": "https://candide.vteximg.com.br/arquivos/ids/1389625/5921_0-.jpg?v=639294806589130000",
+      "fonte": "lomadee",
+      "_lomadee_org": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "_score": 40,
+      "_canal": "baby"
+    }
   }
 ]
