@@ -331,7 +331,8 @@ def run_geral(cfg: dict, log_path: Path):
                 cfg_filial = yaml.safe_load(f) or {}
             recusados = cfg_filial.get("recusados") or []
             # @ público do canal de nicho: vira o convite no rodapé do repost
-            convites[filial] = convite_nicho(cfg_filial.get("link_publico") or "")
+            convites[filial] = convite_nicho(cfg_filial.get("link_publico") or "",
+                                            cfg_filial.get("channel_name") or filial)
 
         for entry in log_filial:
             item_id = str(entry.get("itemId", ""))

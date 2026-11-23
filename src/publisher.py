@@ -34,15 +34,19 @@ def _rodape(canal: str) -> str:
     return f"\n\n_{_esc(texto)}_" if texto else ""
 
 
-def convite_nicho(link_publico: str) -> str:
+def convite_nicho(link_publico: str, nome_canal: str = "") -> str:
     """Rodapé do repost no canal geral: chama para o canal de nicho de origem.
-    Aceita '@canal' ou 'https://t.me/canal'. Vazio → sem convite."""
-    link = (link_publico or "").strip()
+    Aceita '@canal', 'https://t.me/canal' ou o convite de canal privado
+    'https://t.me/+XXXX' (vira link clicável com o nome do canal). Vazio → sem convite."""
+    link = (link_publico or "").strip().rstrip("/")
     if not link:
         return ""
-    if not link.startswith("@"):
-        link = "@" + link.rstrip("/").rsplit("/", 1)[-1]
-    return f"\n\n{_esc('Mais ofertas assim no 👉 ' + link)}"
+    fim = link.rsplit("/", 1)[-1]
+    if fim.startswith("+"):  # canal privado: não tem @, só o link de convite
+        url = "https://t.me/" + fim
+        texto = _esc(nome_canal or "nosso canal")
+        return f"\n\n{_esc('Mais ofertas assim no 👉 ')}[{texto}]({url})"
+    return f"\n\n{_esc('Mais ofertas assim no 👉 @' + fim.lstrip('@'))}"
 
 
 def _esc(text: str) -> str:
