@@ -20,7 +20,7 @@ termos:
   - pulseira smartwatch
   - relógio mondaine
   - apple watch
-  - relógio infantil
+  - relógio dourado
   - caixa para relógios
 
 # Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
@@ -37,7 +37,7 @@ termos_aliexpress:
   - digital watch
   - smart band
   - watch strap leather
-  - kids smartwatch
+  - titanium watch
   - mechanical watch
   - watch winder
 
@@ -60,6 +60,17 @@ recusados:
   - brinquedo
   # revisão de 19/11: marca de brinquedo
   - divirta-se
+  # 23/11: nada infantil neste canal (relógio de criança vai para o Bebê)
+  - infantil
+  - criança
+  - kids
+  - menino
+  - menina
+  - garoto
+  - garota
+  - bebê
+  - estudante
+  - child
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

@@ -17,7 +17,7 @@ termos:
   - óculos masculino
   - óculos esportivo
   - óculos luz azul
-  - óculos infantil
+  - óculos espelhado
   - estojo óculos
   - lente de contato
   - óculos retrô
@@ -37,7 +37,7 @@ termos_aliexpress:
   - glasses case
   - cat eye sunglasses
   - photochromic glasses
-  - kids sunglasses
+  - polarized clip on
   - retro sunglasses
   - glasses chain
 
@@ -70,6 +70,16 @@ recusados:
   - mergulho
   - snorkel
   - divirta-se
+  # 23/11: nada infantil neste canal
+  - infantil
+  - criança
+  - kids
+  - menino
+  - menina
+  - garoto
+  - garota
+  - bebê
+  - child
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
