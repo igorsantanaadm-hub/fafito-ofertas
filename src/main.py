@@ -23,7 +23,7 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto
 from classificador import classificar
-from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal
+from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal, convite_nicho
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -312,6 +312,7 @@ def run_geral(cfg: dict, log_path: Path):
     ja_postados_geral = {str(p["itemId"]) for p in log_geral}
 
     candidatos = []
+    convites = {}  # filial → rodapé "Mais ofertas assim no 👉 @canal"
 
     for filial in filiais:
         log_filial_path = PROJECT_ROOT / f"channels/{filial}/posts_log.json"
@@ -327,7 +328,10 @@ def run_geral(cfg: dict, log_path: Path):
         cfg_filial_path = PROJECT_ROOT / f"channels/{filial}/config.yml"
         if cfg_filial_path.exists():
             with open(cfg_filial_path, encoding="utf-8") as f:
-                recusados = (yaml.safe_load(f) or {}).get("recusados") or []
+                cfg_filial = yaml.safe_load(f) or {}
+            recusados = cfg_filial.get("recusados") or []
+            # @ público do canal de nicho: vira o convite no rodapé do repost
+            convites[filial] = convite_nicho(cfg_filial.get("link_publico") or "")
 
         for entry in log_filial:
             item_id = str(entry.get("itemId", ""))
@@ -343,6 +347,7 @@ def run_geral(cfg: dict, log_path: Path):
                 print(f"[Geral] Recusado por '{termo}' ({filial}): {nome[:50]}")
                 continue
 
+            entry["_filial"] = filial
             candidatos.append(entry)
 
     if not candidatos:
@@ -374,7 +379,7 @@ def run_geral(cfg: dict, log_path: Path):
             print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
             continue
         try:
-            postar(canal_geral, formatar_mensagem(p))
+            postar(canal_geral, formatar_mensagem(p) + convites.get(entry["_filial"], ""))
         except ErroDoCanal as e:
             falhas.append(str(e))
             print(f"[Geral] ERRO: {e} — parando esta execução")

@@ -34,6 +34,17 @@ def _rodape(canal: str) -> str:
     return f"\n\n_{_esc(texto)}_" if texto else ""
 
 
+def convite_nicho(link_publico: str) -> str:
+    """Rodapé do repost no canal geral: chama para o canal de nicho de origem.
+    Aceita '@canal' ou 'https://t.me/canal'. Vazio → sem convite."""
+    link = (link_publico or "").strip()
+    if not link:
+        return ""
+    if not link.startswith("@"):
+        link = "@" + link.rstrip("/").rsplit("/", 1)[-1]
+    return f"\n\n{_esc('Mais ofertas assim no 👉 ' + link)}"
+
+
 def _esc(text: str) -> str:
     """Escapa caracteres especiais do MarkdownV2 do Telegram."""
     for ch in r"\_*[]()~`>#+-=|{}.!":

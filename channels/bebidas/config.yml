@@ -1,6 +1,9 @@
 channel_name: "Bebidas"
 # t.me/c/4341033071 → ID do canal no bot (o bot precisa ser administrador do canal)
 telegram_channel: "-1004341033071"
+# @ público do canal (ex.: "@fafito_casa"). Preenchido, o canal geral põe
+# "Mais ofertas assim no 👉 @..." nos reposts deste canal. Vazio: sem convite.
+link_publico: ""
 shopee_category_id:   # vazio: não busca na Shopee (preencher quando a API for aprovada)
 min_discount_pct: 20
 min_rating: 4.3

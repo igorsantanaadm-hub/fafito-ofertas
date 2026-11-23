@@ -1,5 +1,8 @@
 channel_name: "Moda & Estilo"
 telegram_channel: "-1004322738101"
+# @ público do canal (ex.: "@fafito_casa"). Preenchido, o canal geral põe
+# "Mais ofertas assim no 👉 @..." nos reposts deste canal. Vazio: sem convite.
+link_publico: ""
 shopee_category_id: 10010
 min_discount_pct: 25
 min_rating: 4.3

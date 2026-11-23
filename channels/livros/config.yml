@@ -1,5 +1,8 @@
 channel_name: "Livros e Papelaria"
 telegram_channel: "-1004457918884"
+# @ público do canal (ex.: "@fafito_casa"). Preenchido, o canal geral põe
+# "Mais ofertas assim no 👉 @..." nos reposts deste canal. Vazio: sem convite.
+link_publico: ""
 min_discount_pct: 20
 min_rating: 4.3
 max_posts_per_run: 3
