@@ -24,6 +24,24 @@ termos:
   - desodorante
   - esmalte
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - makeup brush set
+  - hair dryer brush
+  - hair straightener
+  - nail art
+  - lip gloss
+  - skin care serum
+  - eyelash curler
+  - facial cleansing brush
+  - hair curler
+  - makeup organizer
+  - gel nail polish
+  - electric shaver
+  - manicure set
+  - makeup sponge
+  - hair clips
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

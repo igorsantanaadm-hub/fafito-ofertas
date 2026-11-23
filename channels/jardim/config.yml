@@ -23,6 +23,24 @@ termos:
   - ombrelone
   - rede de descanso
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - garden hose
+  - solar garden lights
+  - garden tools
+  - plant pots
+  - watering can
+  - pruning shears
+  - grass trimmer
+  - garden sprinkler
+  - seeds
+  - garden gloves
+  - outdoor lights
+  - hammock
+  - bbq grill tools
+  - plant stand
+  - drip irrigation
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

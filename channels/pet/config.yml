@@ -24,6 +24,24 @@ termos:
   - antipulgas
   - fonte para gato
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - dog toys
+  - cat toys
+  - cat scratcher
+  - pet bed
+  - dog collar
+  - dog harness
+  - pet water fountain
+  - pet grooming brush
+  - cat litter box
+  - pet feeder automatic
+  - dog leash
+  - pet clothes
+  - aquarium
+  - bird cage
+  - pet hair remover
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

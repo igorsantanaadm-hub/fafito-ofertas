@@ -146,7 +146,7 @@ def run(canal: str, mock: bool = False):
         produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
         produtos_lmd = buscar_produtos_lomadee(canal, termos=cfg.get("termos"))
         # AliExpress: o canal pode ter termos próprios (termos_aliexpress), senão usa os mesmos
-        produtos_ali = buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [])
+        produtos_ali = buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [], cfg)
         produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | ML: {len(produtos_ml)} | "
               f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)}")
@@ -220,12 +220,21 @@ def run(canal: str, mock: bool = False):
     canal_bloqueado = False
     sem_link = 0
     repetidos = 0
+    # Variedade: no máximo max_por_termo produtos da mesma busca por execução
+    # (evita três acessórios de Apple Watch seguidos)
+    max_por_termo = cfg.get("max_por_termo", 1)
+    por_termo = {}
+    mesma_busca = 0
     for p in candidatos:
         if len(selecionados) >= cfg["max_posts_per_run"]:
             break
         chave = chave_produto(p.get("productName", ""))
         if chave in nomes_postados:
             repetidos += 1
+            continue
+        termo = p.get("_termo")
+        if termo and por_termo.get(termo, 0) >= max_por_termo:
+            mesma_busca += 1
             continue
 
         # Lomadee: o link rastreado é gerado só para o que vai ser postado
@@ -258,6 +267,8 @@ def run(canal: str, mock: bool = False):
 
         selecionados.append(p)
         nomes_postados.add(chave)
+        if termo:
+            por_termo[termo] = por_termo.get(termo, 0) + 1
         log.append({
             "itemId": str(p["itemId"]),
             "nome": p["productName"][:60],
@@ -270,6 +281,9 @@ def run(canal: str, mock: bool = False):
               f"já postado (outra loja ou execução anterior)")
     if sem_link:
         print(f"[{cfg['channel_name']}] {sem_link} candidato(s) pulado(s) por falta de link de afiliado")
+    if mesma_busca:
+        print(f"[{cfg['channel_name']}] {mesma_busca} candidato(s) pulado(s) para variar "
+              f"(máximo {max_por_termo} por termo de busca)")
 
     # Cupons e ofertas das lojas (Lomadee): até max_campanhas_per_run por execução
     if not mock and not canal_bloqueado and cfg.get("max_campanhas_per_run", 1) > 0:

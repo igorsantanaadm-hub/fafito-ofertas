@@ -24,6 +24,24 @@ termos:
   - echo dot
   - console
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - wireless earbuds
+  - smartwatch
+  - power bank
+  - mechanical keyboard
+  - gaming mouse
+  - usb c charger
+  - bluetooth speaker
+  - ssd nvme
+  - webcam
+  - tablet
+  - security camera wifi
+  - usb hub
+  - phone holder
+  - led strip smart
+  - game controller
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

@@ -23,6 +23,24 @@ termos:
   - óculos retrô
   - óculos de sol redondo
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - sunglasses polarized
+  - sunglasses women
+  - sunglasses men
+  - blue light glasses
+  - eyeglasses frame
+  - sports sunglasses
+  - aviator sunglasses
+  - reading glasses
+  - round sunglasses
+  - glasses case
+  - cat eye sunglasses
+  - photochromic glasses
+  - kids sunglasses
+  - retro sunglasses
+  - glasses chain
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

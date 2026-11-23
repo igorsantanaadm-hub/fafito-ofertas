@@ -23,6 +23,24 @@ termos:
   - marca texto
   - livro de receitas
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - notebook stationery
+  - gel pens
+  - planner 2027
+  - pencil case
+  - highlighter
+  - sticky notes
+  - kindle case
+  - bookmark
+  - book light
+  - washi tape
+  - colored pencils
+  - watercolor paint
+  - sketchbook
+  - fountain pen
+  - desk organizer
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

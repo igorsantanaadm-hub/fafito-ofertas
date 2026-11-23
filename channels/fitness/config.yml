@@ -23,6 +23,24 @@ termos:
   - camiseta dry fit
   - suplemento
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - resistance bands
+  - yoga mat
+  - dumbbells
+  - jump rope
+  - gym gloves
+  - shaker bottle
+  - fitness tracker
+  - massage gun
+  - ab roller
+  - leggings women gym
+  - gym bag
+  - knee support
+  - pull up bar
+  - running shoes
+  - sports bra
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

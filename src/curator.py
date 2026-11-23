@@ -115,6 +115,20 @@ def calcular_score(p: dict) -> int:
         if frete:
             pontos += 10
 
+    # Comissão de afiliado em % (só o AliExpress informa): entre dois produtos
+    # parecidos, fica à frente o que paga mais
+    comissao = p.get("comissao")
+    if comissao is not None:
+        possivel += 10
+        if comissao >= 10:
+            pontos += 10
+        elif comissao >= 7:
+            pontos += 7
+        elif comissao >= 4:
+            pontos += 4
+        else:
+            pontos += 2
+
     return round(pontos * 100 / possivel)
 
 

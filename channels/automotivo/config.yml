@@ -23,6 +23,24 @@ termos:
   - furadeira
   - jogo de ferramentas
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - car phone holder
+  - car vacuum cleaner
+  - dash cam
+  - car charger
+  - tire inflator
+  - car seat cover
+  - car led lights
+  - obd2 scanner
+  - car organizer
+  - carplay adapter
+  - car wax
+  - jump starter
+  - cordless drill
+  - tool set
+  - socket wrench set
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

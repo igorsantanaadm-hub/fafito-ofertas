@@ -23,6 +23,24 @@ termos:
   - relógio infantil
   - caixa para relógios
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - men watch
+  - women watch
+  - smartwatch
+  - automatic watch
+  - quartz watch
+  - apple watch band
+  - watch box
+  - sports watch
+  - luxury watch
+  - digital watch
+  - smart band
+  - watch strap leather
+  - kids smartwatch
+  - mechanical watch
+  - watch winder
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.
