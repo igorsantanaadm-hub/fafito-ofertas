@@ -5,6 +5,8 @@ telegram_channel: "-1004316191192"
 # Configurações de curadoria para o repost:
 min_score_repost: 85       # só reposta produtos de alta pontuação
 max_posts_per_run: 5       # pode postar mais pois agrega vários canais
+max_por_filial: 1          # no máximo 1 produto de cada canal por execução (variedade)
+janela_filial: 12          # só os 12 posts mais recentes de cada canal (preço ainda vale)
 canais_filiais:
   - tech
   - pet

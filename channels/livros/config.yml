@@ -74,6 +74,14 @@ recusados:
   - maquiagem
   - óculos
   - ferramentas
+  # revisão de 23/11: "caneta" de insulina e bomba d'água "Bomba Caneta"
+  - bomba
+  - insulina
+  - injetável
+  - seringa
+  - ui/ml
+  - glicose
+  - aplicador
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

@@ -11,6 +11,7 @@ import os
 import sys
 import json
 import yaml
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Garante que o diretório src está no path para imports relativos
@@ -21,7 +22,7 @@ from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada)
 from aliexpress_fetch import buscar_produtos_aliexpress
-from curator import selecionar_top, termo_recusado, chave_produto
+from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
 from classificador import classificar
 from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal
 
@@ -54,6 +55,30 @@ def filtrar_nicho(canal: str, nome_canal: str, candidatos: list, nomes_postados:
     return [p for p in candidatos if id(p) not in barrados]
 
 
+def _agora() -> str:
+    """Hora do post no log (UTC, ISO), para regras por tempo como a dos cupons."""
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def intercalar_fontes(candidatos: list) -> list:
+    """
+    Alterna as fontes (AliExpress, Lomadee...) mantendo a ordem de score dentro
+    de cada uma; começa pela fonte com o melhor candidato. O AliExpress anuncia
+    sempre 50%+ de desconto e informa nota e vendas, então ganhava todas as
+    vagas e as lojas brasileiras da Lomadee sumiam dos canais.
+    """
+    grupos = {}
+    for p in candidatos:
+        grupos.setdefault(p.get("fonte") or "?", []).append(p)
+    filas = sorted(grupos.values(), key=lambda g: -g[0].get("_score", 0))
+    saida = []
+    for i in range(max((len(g) for g in filas), default=0)):
+        for g in filas:
+            if i < len(g):
+                saida.append(g[i])
+    return saida
+
+
 def _eh_produto_teste(entry: dict) -> bool:
     """Produtos mockados (links shope.ee/mock) que foram postados no primeiro dia."""
     dados = entry.get("produto_data") or {}
@@ -83,12 +108,19 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
     # 10%OFF" da Iodice): também pula pelo nome já postado no canal
     nomes_postados = {str(e.get("nome", "")).strip().lower()
                       for e in log if str(e.get("itemId", "")).startswith("cmp-")}
+    # E a mesma loja manda o mesmo cupom com outro título ("Black Friday: 10% OFF..."
+    # e "Cupom 10% OFF..." da Lauri Esporte): um cupom por loja a cada N dias
+    lojas_recentes = lojas_com_cupom_recente(log, cfg.get("dias_entre_cupons_loja", 3))
     postadas = 0
     for c in campanhas:
         if postadas >= limite:
             break
         nome = str(c.get("name", ""))[:60].strip().lower()
         if nome in nomes_postados:
+            continue
+        loja = str(c.get("_loja", "")).strip().lower()
+        if loja and loja in lojas_recentes:
+            print(f"[Campanhas] Pulando '{str(c.get('name', ''))[:40]}': {c.get('_loja')} já teve cupom nos últimos dias")
             continue
         link = gerar_link_campanha(c)
         if not link:
@@ -97,14 +129,42 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
         print(f"Postado (campanha): {str(c.get('name', ''))[:50]}")
         postadas += 1
         nomes_postados.add(nome)
+        if loja:
+            lojas_recentes.add(loja)
         log.append({
             "itemId": f"cmp-{c.get('id')}",
             "nome": str(c.get("name", ""))[:60],
             "loja": c.get("_loja", ""),
             "link": link,  # para conferir depois se o link abre
             "score": 0,  # campanhas não entram no repost do canal geral
+            "postado_em": _agora(),
         })
     return postadas
+
+
+# Cupons antigos no log não têm data: conta como recente se estiver entre os
+# últimos N registros (cerca de 3 dias de posts de um canal)
+REGISTROS_SEM_DATA_RECENTES = 30
+
+
+def lojas_com_cupom_recente(log: list, dias: float) -> set:
+    """Lojas (minúsculas) que tiveram cupom postado no canal nos últimos `dias`."""
+    limite = datetime.now(timezone.utc) - timedelta(days=dias)
+    lojas = set()
+    for pos, e in enumerate(log):
+        if not str(e.get("itemId", "")).startswith("cmp-") or not e.get("loja"):
+            continue
+        quando = e.get("postado_em")
+        if quando:
+            try:
+                recente = datetime.fromisoformat(quando) >= limite
+            except ValueError:
+                recente = False
+        else:
+            recente = pos >= len(log) - REGISTROS_SEM_DATA_RECENTES
+        if recente:
+            lojas.add(str(e["loja"]).strip().lower())
+    return lojas
 
 
 def run(canal: str, mock: bool = False):
@@ -209,11 +269,17 @@ def run(canal: str, mock: bool = False):
     # também pula pelo nome, contra os últimos 200 posts do canal e os desta execução
     nomes_postados = {chave_produto(e.get("nome", "")) for e in log
                       if not str(e.get("itemId", "")).startswith("cmp-")}
+    # ...e por palavras em comum, sem depender da ordem (curator.parecido)
+    palavras_postadas = [palavras_produto(e.get("nome", "")) for e in log
+                         if not str(e.get("itemId", "")).startswith("cmp-")]
 
     # IA de nicho: pega o que as palavras não pegam ("Rejunte Marrom Café" em Bebidas).
     # Não roda no --mock (produtos falsos e gasto de cota à toa).
     if candidatos and not mock:
         candidatos = filtrar_nicho(canal, cfg["channel_name"], candidatos, nomes_postados)
+
+    # Uma fonte de cada vez (AliExpress, Lomadee, AliExpress...), cada uma do melhor para o pior
+    candidatos = intercalar_fontes(candidatos)
 
     selecionados = []
     falhas = []
@@ -229,7 +295,8 @@ def run(canal: str, mock: bool = False):
         if len(selecionados) >= cfg["max_posts_per_run"]:
             break
         chave = chave_produto(p.get("productName", ""))
-        if chave in nomes_postados:
+        palavras = palavras_produto(p.get("productName", ""))
+        if chave in nomes_postados or parecido(palavras, palavras_postadas):
             repetidos += 1
             continue
         termo = p.get("_termo")
@@ -267,18 +334,20 @@ def run(canal: str, mock: bool = False):
 
         selecionados.append(p)
         nomes_postados.add(chave)
+        palavras_postadas.append(palavras)
         if termo:
             por_termo[termo] = por_termo.get(termo, 0) + 1
         log.append({
             "itemId": str(p["itemId"]),
             "nome": p["productName"][:60],
             "score": p.get("_score", 0),
+            "postado_em": _agora(),
             "produto_data": p,  # salva dados completos para repost no canal geral
         })
 
     if repetidos:
-        print(f"[{cfg['channel_name']}] {repetidos} candidato(s) pulado(s): mesmo produto "
-              f"já postado (outra loja ou execução anterior)")
+        print(f"[{cfg['channel_name']}] {repetidos} candidato(s) pulado(s): mesmo produto ou "
+              f"quase igual já postado (outra loja, cor, voltagem ou execução anterior)")
     if sem_link:
         print(f"[{cfg['channel_name']}] {sem_link} candidato(s) pulado(s) por falta de link de afiliado")
     if mesma_busca:
@@ -320,6 +389,12 @@ def run_geral(cfg: dict, log_path: Path):
     min_score = cfg.get("min_score_repost", 85)
     max_posts = cfg.get("max_posts_per_run", 5)
     filiais = cfg.get("canais_filiais", [])
+    # Variedade: até max_por_filial produtos de cada canal por execução, só dos
+    # janela_filial posts mais recentes de cada um (o resto já saiu há dias e o
+    # preço pode ter mudado). Antes saíam 3 itens de Apple Watch numa rodada e
+    # ventiladores de ontem, porque o empate em score 100 favorecia os mais antigos.
+    max_por_filial = cfg.get("max_por_filial", 1)
+    janela = cfg.get("janela_filial", 12)
 
     # Carrega log do canal geral para evitar repetições
     log_geral = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
@@ -337,13 +412,17 @@ def run_geral(cfg: dict, log_path: Path):
 
         # Termos recusados do canal de origem: o histórico tem posts de antes
         # da lista existir (ex.: "Panela de Pressão" na Tech)
-        recusados = []
+        # e as palavras exigidas ("Creme Hidratante" que saiu no Óculos antes da lista)
+        cfg_filial = {}
         cfg_filial_path = PROJECT_ROOT / f"channels/{filial}/config.yml"
         if cfg_filial_path.exists():
             with open(cfg_filial_path, encoding="utf-8") as f:
-                recusados = (yaml.safe_load(f) or {}).get("recusados") or []
+                cfg_filial = yaml.safe_load(f) or {}
+        recusados = cfg_filial.get("recusados") or []
+        exigidos = cfg_filial.get("exigidos") or []
 
-        for entry in log_filial:
+        recentes = [e for e in log_filial if not str(e.get("itemId", "")).startswith("cmp-")][-janela:]
+        for recencia, entry in enumerate(reversed(recentes)):  # 0 = post mais novo do canal
             item_id = str(entry.get("itemId", ""))
             score = entry.get("score", 0)
 
@@ -356,25 +435,42 @@ def run_geral(cfg: dict, log_path: Path):
             if termo:
                 print(f"[Geral] Recusado por '{termo}' ({filial}): {nome[:50]}")
                 continue
+            if exigidos and not termo_recusado(nome, exigidos):
+                print(f"[Geral] Sem palavra do nicho ({filial}): {nome[:50]}")
+                continue
 
-            candidatos.append(entry)
+            candidatos.append((entry, filial, recencia))
 
     if not candidatos:
         print("[Geral] Nenhum produto dos filiais atingiu o score minimo para repost")
         return
 
-    # Ordena por score decrescente e pega os top N, sem repetir o mesmo produto
-    # (vendido por lojas diferentes ou postado em dois canais)
-    candidatos.sort(key=lambda x: x.get("score", 0), reverse=True)
+    # Ordem: primeiro os canais que apareceram menos nos últimos posts do Geral
+    # (rodízio), depois score, depois o mais recente. Sem repetir o mesmo produto
+    # ou um quase igual (outra loja, outro canal, 127V/220V).
+    uso = {}
+    for e in log_geral[-15:]:
+        if e.get("canal"):
+            uso[e["canal"]] = uso.get(e["canal"], 0) + 1
+    candidatos.sort(key=lambda c: (uso.get(c[1], 0), -c[0].get("score", 0), c[2]))
     nomes_geral = {chave_produto(e.get("nome", "")) for e in log_geral}
+    palavras_geral = [palavras_produto(e.get("nome", "")) for e in log_geral]
     selecionados = []
-    for entry in candidatos:
+    por_filial = {}
+    for entry, filial, _ in candidatos:
         if len(selecionados) >= max_posts:
             break
+        if por_filial.get(filial, 0) >= max_por_filial:
+            continue
+        nome = (entry.get("produto_data") or {}).get("productName") or entry.get("nome", "")
         chave = chave_produto(entry.get("nome", ""))
-        if chave in nomes_geral:
+        palavras = palavras_produto(nome)
+        if chave in nomes_geral or parecido(palavras, palavras_geral):
             continue
         nomes_geral.add(chave)
+        palavras_geral.append(palavras)
+        por_filial[filial] = por_filial.get(filial, 0) + 1
+        entry = dict(entry, _filial=filial)
         selecionados.append(entry)
 
     print(f"[Geral] {len(selecionados)} produto(s) selecionados para repost")
@@ -404,6 +500,8 @@ def run_geral(cfg: dict, log_path: Path):
             "itemId": str(entry.get("itemId", "")),
             "nome": entry.get("nome", ""),
             "score": entry.get("score", 0),
+            "canal": entry.get("_filial", ""),
+            "postado_em": _agora(),
         })
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
