@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from shopee_fetch import fetch_products, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
-                           buscar_campanhas, gerar_link_campanha, loja_bloqueada)
+                           buscar_campanhas, gerar_link_campanha, loja_bloqueada,
+                           eh_livraria)
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
 from classificador import classificar
@@ -215,6 +216,14 @@ def run(canal: str, mock: bool = False):
     extras = cfg.get("lojas_bloqueadas") or []
     produtos = [p for p in produtos if str(p["itemId"]) not in postados_ids
                 and not loja_bloqueada(p.get("productLink", ""), extras)]
+    # Livraria só no canal Livros: o título do livro engana a busca e os filtros
+    # ("Os Sete Relógios" em Relógios, "A Carteira" em Moda, "Café" em Bebidas)
+    if canal != "livros":
+        livros = [p for p in produtos if eh_livraria(p.get("productLink", ""))]
+        if livros:
+            produtos = [p for p in produtos if not eh_livraria(p.get("productLink", ""))]
+            print(f"[{cfg['channel_name']}] Livraria fora do canal Livros ({len(livros)}): "
+                  f"{'; '.join(p.get('productName', '')[:30] for p in livros[:4])}")
     # Termos recusados do canal (config.yml → recusados): produto fora do nicho
     # que a busca da Lomadee devolve por ser solta (ex.: "Porta Perfume com
     # Boneca" em Beleza, "Aquecedor de Água a Gás" em Bebidas)
@@ -273,13 +282,15 @@ def run(canal: str, mock: bool = False):
     palavras_postadas = [palavras_produto(e.get("nome", "")) for e in log
                          if not str(e.get("itemId", "")).startswith("cmp-")]
 
+    # Uma fonte de cada vez (AliExpress, Lomadee, AliExpress...), cada uma do melhor para o pior.
+    # Antes da IA: ela avalia os primeiros da lista, que precisam ser os que vão sair
+    # (em 23/11 a Lomadee entrou sem passar pela IA e postou livros "Cama De Gato" no Pet).
+    candidatos = intercalar_fontes(candidatos)
+
     # IA de nicho: pega o que as palavras não pegam ("Rejunte Marrom Café" em Bebidas).
     # Não roda no --mock (produtos falsos e gasto de cota à toa).
     if candidatos and not mock:
         candidatos = filtrar_nicho(canal, cfg["channel_name"], candidatos, nomes_postados)
-
-    # Uma fonte de cada vez (AliExpress, Lomadee, AliExpress...), cada uma do melhor para o pior
-    candidatos = intercalar_fontes(candidatos)
 
     selecionados = []
     falhas = []
@@ -434,6 +445,10 @@ def run_geral(cfg: dict, log_path: Path):
             termo = termo_recusado(nome, recusados)
             if termo:
                 print(f"[Geral] Recusado por '{termo}' ({filial}): {nome[:50]}")
+                continue
+            link = (entry.get("produto_data") or {}).get("productLink", "")
+            if filial != "livros" and eh_livraria(link):
+                print(f"[Geral] Livraria fora do canal Livros ({filial}): {nome[:50]}")
                 continue
             if exigidos and not termo_recusado(nome, exigidos):
                 print(f"[Geral] Sem palavra do nicho ({filial}): {nome[:50]}")

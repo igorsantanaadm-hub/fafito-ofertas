@@ -196,6 +196,13 @@ def _melhor_preco(item: dict):
     return melhor
 
 
+def eh_livraria(url: str) -> bool:
+    """True se o link é de livraria (ex.: livrariascuritiba.com.br). Livro com
+    título de nicho ("Cama De Gato", "Os Sete Relógios") só serve no canal Livros."""
+    dominio = re.sub(r"^https?://(www\.)?", "", str(url or "").lower()).split("/")[0]
+    return "livraria" in dominio
+
+
 def loja_bloqueada(url: str, extras: list | None = None) -> bool:
     """True se o domínio do link está na lista de lojas bloqueadas."""
     dominio = re.sub(r"^https?://(www\.)?", "", str(url or "").lower()).split("/")[0]
