@@ -87,6 +87,13 @@ recusados:
   - cabelo
   - depilatória
   - depilação
+  # revisão de 25/11: "Óleo Extraordinário L'Oréal Paris Elseve"
+  - elseve
+  - l'oréal
+  - loreal
+  - extraordinário
+  - corporal
+  - facial
   # revisão de 19/11: "moto" pegava Motorola Moto G; "multimídia" pegava projetor
   - smartphone
   - moto g
