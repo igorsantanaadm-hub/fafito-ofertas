@@ -25,7 +25,8 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
 from classificador import classificar
-from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal, convite_nicho
+from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
+                       imagem_oferta, ErroDoCanal, convite_nicho)
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -325,11 +326,12 @@ def run(canal: str, mock: bool = False):
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
 
         try:
-            texto = formatar_mensagem(p)
             if mock:
-                print(f"\n--- PREVIEW (mock) ---\n{texto}\n---")
+                texto = formatar_mensagem(p, botao=True)
+                print(f"\n--- PREVIEW (mock) ---\nfoto: {imagem_oferta(p) or '(sem foto)'}\n"
+                      f"{texto}\n[🛒 PEGAR OFERTA] → {p.get('offerLink') or p.get('productLink', '')}\n---")
             else:
-                postar(cfg["telegram_channel"], texto)
+                postar_oferta(cfg["telegram_channel"], p)
                 print(f"Postado: {p['productName'][:50]}")
         except ErroDoCanal as e:
             # O canal não aceita posts do bot: os próximos também falhariam
@@ -503,7 +505,7 @@ def run_geral(cfg: dict, log_path: Path):
             print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
             continue
         try:
-            postar(canal_geral, formatar_mensagem(p) + convites.get(entry["_filial"], ""))
+            postar_oferta(canal_geral, p, extra=convites.get(entry["_filial"], ""))
         except ErroDoCanal as e:
             falhas.append(str(e))
             print(f"[Geral] ERRO: {e} — parando esta execução")
