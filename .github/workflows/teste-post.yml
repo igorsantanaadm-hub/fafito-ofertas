@@ -10,9 +10,6 @@ on:
         required: false
         default: 'casa livros tech'
         type: string
-  push:
-    branches: [ccr-b20fefec-rtl34a]
-    paths: [.github/workflows/teste-post.yml, src/teste_post.py]
 
 jobs:
   teste:
