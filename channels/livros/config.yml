@@ -26,6 +26,30 @@ termos:
   - marca texto
   - livro de receitas
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - notebook stationery
+  - gel pens
+  - planner 2027
+  - pencil case
+  - highlighter
+  - sticky notes
+  - kindle case
+  - bookmark
+  - book light
+  - washi tape
+  - colored pencils
+  - watercolor paint
+  - sketchbook
+  - fountain pen
+  - desk organizer
+
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 202228412  # Books & Cultural Merchandise
+  - 21  # Office & School Supplies
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.
@@ -53,6 +77,14 @@ recusados:
   - maquiagem
   - óculos
   - ferramentas
+  # revisão de 23/11: "caneta" de insulina e bomba d'água "Bomba Caneta"
+  - bomba
+  - insulina
+  - injetável
+  - seringa
+  - ui/ml
+  - glicose
+  - aplicador
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

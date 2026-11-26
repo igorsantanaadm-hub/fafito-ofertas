@@ -26,6 +26,30 @@ termos:
   - tapete de atividades
   - brinquedo infantil
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - baby toys
+  - baby teether
+  - baby bottle
+  - baby monitor
+  - baby carrier
+  - baby clothes
+  - baby bath
+  - pacifier
+  - baby blanket
+  - kids toys educational
+  - baby shoes
+  - diaper bag
+  - baby nail clipper
+  - baby sleeping bag
+  - montessori toys
+
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 1501  # Mother & Kids
+  - 100001698  # Baby & Toddler Toys
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
 # produtos fora do nicho; o log mostra o que cada termo barrou.

@@ -42,6 +42,29 @@ def chave_produto(nome: str) -> str:
     return " ".join(palavras)[:45]
 
 
+def palavras_produto(nome: str) -> frozenset:
+    """Palavras do nome (60 primeiros caracteres, como no posts_log.json), sem
+    acento, ligações e cores. A ordem não importa."""
+    texto = _normalizar_nome(str(nome or "")[:60])
+    texto = re.sub(r"[^a-z0-9 ]+", " ", texto)
+    return frozenset(w for w in texto.split() if w not in _PALAVRAS_IGNORADAS)
+
+
+def parecido(palavras: frozenset, conhecidos, limite: float = 0.6) -> bool:
+    """
+    True se o nome divide pelo menos `limite` das palavras (Jaccard) com algum
+    dos conhecidos. Pega o mesmo produto com as palavras em outra ordem
+    ("Tênis de Corrida Masculino Marathon" / "Tênis de Corrida Marathon
+    Masculino") e a versão 127V/220V do mesmo modelo.
+    """
+    if len(palavras) < 2:
+        return False
+    for outro in conhecidos:
+        if outro and len(palavras & outro) / len(palavras | outro) >= limite:
+            return True
+    return False
+
+
 def termo_recusado(nome: str, recusados: list) -> str:
     """
     Devolve o primeiro termo da lista `recusados` (do config.yml do canal)
@@ -114,6 +137,20 @@ def calcular_score(p: dict) -> int:
         possivel += 10
         if frete:
             pontos += 10
+
+    # Comissão de afiliado em % (só o AliExpress informa): entre dois produtos
+    # parecidos, fica à frente o que paga mais
+    comissao = p.get("comissao")
+    if comissao is not None:
+        possivel += 10
+        if comissao >= 10:
+            pontos += 10
+        elif comissao >= 7:
+            pontos += 7
+        elif comissao >= 4:
+            pontos += 4
+        else:
+            pontos += 2
 
     return round(pontos * 100 / possivel)
 

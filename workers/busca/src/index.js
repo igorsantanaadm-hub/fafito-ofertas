@@ -1,5 +1,5 @@
 // @fafitobuscabot — o usuário escreve o que procura e recebe as melhores
-// ofertas com link de afiliado. Roda no Cloudflare Workers (plano grátis).
+// ofertas com link de afiliado (Lomadee e AliExpress). Roda no Cloudflare Workers (plano grátis).
 //
 // O Telegram chama POST /webhook a cada mensagem (cabeçalho com o segredo
 // conferido abaixo). A resposta 200 sai na hora e a busca continua em
@@ -139,7 +139,8 @@ function responder(env, orcamento, chatId, mensagemId, texto, botoes) {
 export function montarLista(titulo, itens, primeiro = 1) {
   const linhas = itens.map((p, k) => {
     const pct = Math.round(p.desconto * 100);
-    return `<b>${primeiro + k}.</b> ${html(p.nome.slice(0, 80))}\n` +
+    const loja = p.loja ? ` <i>· ${html(p.loja)}</i>` : "";
+    return `<b>${primeiro + k}.</b> ${html(p.nome.slice(0, 80))}${loja}\n` +
       `<s>${reais(p.original)}</s> → <b>${reais(p.preco)}</b> (-${pct}%)\n` +
       `🛒 <a href="${html(p.link)}">Ver oferta</a>`;
   });

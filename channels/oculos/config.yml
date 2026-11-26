@@ -20,11 +20,34 @@ termos:
   - óculos masculino
   - óculos esportivo
   - óculos luz azul
-  - óculos infantil
+  - óculos espelhado
   - estojo óculos
   - lente de contato
   - óculos retrô
   - óculos de sol redondo
+
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - sunglasses polarized
+  - sunglasses women
+  - sunglasses men
+  - blue light glasses
+  - eyeglasses frame
+  - sports sunglasses
+  - aviator sunglasses
+  - reading glasses
+  - round sunglasses
+  - glasses case
+  - cat eye sunglasses
+  - photochromic glasses
+  - polarized clip on
+  - retro sunglasses
+  - glasses chain
+
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 200000440  # Eyewear & Accessories
 
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
@@ -50,6 +73,16 @@ recusados:
   - mergulho
   - snorkel
   - divirta-se
+  # 23/11: nada infantil neste canal
+  - infantil
+  - criança
+  - kids
+  - menino
+  - menina
+  - garoto
+  - garota
+  - bebê
+  - child
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.

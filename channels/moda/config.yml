@@ -27,6 +27,34 @@ termos:
   - boné
   - roupa infantil
 
+# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
+termos_aliexpress:
+  - women dress
+  - men t shirt
+  - sneakers men
+  - women handbag
+  - backpack
+  - men watch
+  - women sandals
+  - jeans
+  - hoodie
+  - wallet men
+  - sunglasses
+  - jewelry women
+  - baseball cap
+  - socks
+  - belt
+
+# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
+# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
+aliexpress_categorias:
+  - 200000345  # Women's Clothing
+  - 200000343  # Men's Clothing
+  - 322  # Shoes
+  - 1524  # Luggage & Bags
+  - 36  # Jewelry & Accessories
+  - 200000297  # Apparel Accessories
+
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
 # traz produtos fora do nicho; o log mostra o que cada termo barrou.

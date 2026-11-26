@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 
 import { combina, palavrasDaBusca, reais, chaveProduto } from "../src/texto.js";
 import { numero, normalizarProduto } from "../src/lomadee.js";
+import { md5, assinar, normalizarItem } from "../src/aliexpress.js";
 import { tratar, montarLista } from "../src/index.js";
 
 // ------------------------------------------------------------ D1 falso
@@ -49,6 +50,15 @@ const CATALOGO = [
 const CATALOGO_ORIGINAL = [...CATALOGO];
 let chamadas, enviados;
 
+// AliExpress: produto já vem com promotion_link
+const ali = (id, nome, preco, de, aprovacao = "96.0%") => ({
+  product_id: id, product_title: nome, target_sale_price: String(preco), target_original_price: String(de),
+  evaluate_rate: aprovacao, promotion_link: `https://s.click.aliexpress.com/e/_${id}`,
+  product_detail_url: `https://pt.aliexpress.com/item/${id}.html`,
+});
+let CATALOGO_ALI = [];
+let ultimaChamadaAli = null;
+
 function fetchFalso(url, opcoes = {}) {
   url = String(url);
   chamadas.push(url);
@@ -70,6 +80,11 @@ function fetchFalso(url, opcoes = {}) {
     if (url.endsWith("/6")) return new Response("<title>Oops! Página não encontrada</title>", { status: 404 });
     return new Response('<title>Produto</title><script type="application/ld+json">{"@type": "Product"}</script>');
   }
+  if (url.startsWith("https://api-sg.aliexpress.com/sync")) {
+    ultimaChamadaAli = { query: new URL(url).searchParams, corpo: new URLSearchParams(opcoes.body) };
+    return json({ aliexpress_affiliate_product_query_response: { resp_result: { resp_code: 200,
+      result: { products: { product: CATALOGO_ALI } } } } });
+  }
   if (url.startsWith("https://api.telegram.org/")) {
     const metodo = url.split("/").pop();
     enviados.push({ metodo, corpo: JSON.parse(opcoes.body) });
@@ -81,6 +96,8 @@ function fetchFalso(url, opcoes = {}) {
 let env;
 beforeEach(() => {
   CATALOGO.splice(0, CATALOGO.length, ...CATALOGO_ORIGINAL);
+  CATALOGO_ALI = [];
+  ultimaChamadaAli = null;
   chamadas = [];
   enviados = [];
   globalThis.fetch = async (url, op) => fetchFalso(url, op);
@@ -206,6 +223,73 @@ test("saudação responde com boas-vindas, sem buscar", async () => {
   assert.ok(!chamadas.some((u) => u.includes("lomadee")), "não chamou a Lomadee");
   await tratar(mensagem("oi fone bluetooth"), env); // tem mais que saudação: busca
   assert.ok(chamadas.some((u) => u.includes("lomadee")));
+});
+
+// ------------------------------------------------------------ AliExpress
+test("MD5 e assinatura iguais às do SDK oficial (e do aliexpress_fetch.py)", () => {
+  assert.equal(md5(""), "d41d8cd98f00b204e9800998ecf8427e");
+  assert.equal(md5("abc"), "900150983cd24fb0d6963f7d28e17f72");
+  assert.equal(md5("ação"), "ce762a2c8073e0b6ad5d9bc99283af67");
+  assert.equal(md5("a".repeat(200)).length, 32);
+  assert.equal(assinar("s", { b: "2", a: "1" }), "5EE29085AF57D942F21F1C5BA3C2A90A");
+});
+
+test("normalizarItem: sem desconto, desconto irreal e mal avaliado ficam de fora", () => {
+  assert.equal(normalizarItem(ali(1, "A", 50, 50)), null);
+  assert.equal(normalizarItem(ali(1, "A", 5, 100)), null);
+  assert.equal(normalizarItem(ali(1, "A", 50, 100, "80.0%")), null);
+  const p = normalizarItem(ali(1, "Fone Bluetooth X", 50, 100));
+  assert.equal(p.link, "https://s.click.aliexpress.com/e/_1");
+  assert.equal(p.desconto, 0.5);
+  assert.equal(p.loja, "AliExpress");
+});
+
+test("sem as chaves do AliExpress: busca só na Lomadee", async () => {
+  CATALOGO_ALI = [ali(900, "Fone Bluetooth AliExpress", 50, 100)];
+  await tratar(mensagem("fone bluetooth"), env);
+  assert.ok(!chamadas.some((u) => u.includes("aliexpress")));
+  assert.ok(!enviados.at(-1).corpo.text.includes("AliExpress"));
+});
+
+test("com AliExpress: intercala as fontes, link pronto sem gastar chamada e marca a loja", async () => {
+  Object.assign(env, { ALIEXPRESS_APP_KEY: "123", ALIEXPRESS_APP_SECRET: "seg", ALIEXPRESS_TRACKING_ID: "fafito" });
+  CATALOGO_ALI = [
+    ali(901, "Fone Bluetooth Lenovo XT80", 40, 100),   // 60%: o melhor do AliExpress
+    ali(902, "Fone Bluetooth QCY Ali", 60, 100),       // 40%
+    ali(903, "Capa de Celular", 10, 50),               // não tem "fone"
+  ];
+  await tratar(mensagem("fone bluetooth"), env);
+
+  // 1 chamada ao AliExpress, assinada, com tracking_id e envio para o Brasil
+  assert.equal(chamadas.filter((u) => u.includes("aliexpress.com/sync")).length, 1);
+  const { query, corpo } = ultimaChamadaAli;
+  assert.equal(corpo.get("tracking_id"), "fafito");
+  assert.equal(corpo.get("ship_to_country"), "BR");
+  const params = Object.fromEntries([...query].filter(([k]) => k !== "sign").concat([...corpo]));
+  assert.equal(query.get("sign"), assinar("seg", params));
+
+  const texto = enviados.at(-1).corpo.text;
+  assert.ok(texto.includes("https://s.click.aliexpress.com/e/_901"), "link do AliExpress direto");
+  assert.ok(texto.includes("Lenovo XT80 <i>· AliExpress</i>"), "marca a loja");
+  assert.ok(!texto.includes("Capa de Celular"));
+  // intercalado: Lomadee 50% (página 404, cai) · Ali Lenovo 60% · Lomadee Lenovo LP40 (loja
+  // desativada, cai) · Ali QCY 40% · Lomadee QCY 34% · Lomadee JBL 33%
+  const ordem = ["Lenovo XT80", "QCY Ali", "QCY T13", "JBL Tune"].map((n) => texto.indexOf(n));
+  assert.ok(ordem.every((i) => i >= 0));
+  assert.deepEqual([...ordem].sort((a, b) => a - b), ordem);
+  // nenhum encurtador da Lomadee foi pedido para produto do AliExpress
+  assert.ok(!chamadas.some((u) => u.includes("shortener") && u.includes("901")));
+});
+
+test("AliExpress fora do ar: segue só com a Lomadee", async () => {
+  Object.assign(env, { ALIEXPRESS_APP_KEY: "123", ALIEXPRESS_APP_SECRET: "seg", ALIEXPRESS_TRACKING_ID: "fafito" });
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, op) => (String(url).includes("aliexpress")
+    ? (chamadas.push(String(url)), new Response("erro", { status: 500 }))
+    : fetchFalso(url, op));
+  await tratar(mensagem("fone bluetooth"), env);
+  globalThis.fetch = original;
+  assert.ok(enviados.at(-1).corpo.text.includes("QCY"));
 });
 
 test("sem link em nenhuma oferta: diz que a loja não está disponível e sugere termos que deram certo", async () => {
