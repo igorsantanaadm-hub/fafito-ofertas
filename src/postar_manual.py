@@ -3,7 +3,7 @@ postar_manual.py — Posta uma oferta escolhida à mão (Amazon, Shopee ou link 
 
 Usado pelo workflow "Postar oferta manual" (aba Actions → Run workflow).
 Os campos chegam por variáveis de ambiente:
-    CANAL         tech, pet, beleza, casa, moda, bebidas ou geral
+    CANAL         tech, pet, beleza, casa, moda, fitness, livros, baby, relogios, jardim ou geral
     LINK          link do produto (Amazon) ou link de afiliado pronto (Shopee etc.)
     NOME          nome do produto como vai aparecer no post
     PRECO         preço atual ("199,90")
@@ -32,7 +32,7 @@ from publisher import formatar_mensagem, postar_oferta
 PROJECT_ROOT = Path(__file__).parent.parent
 AMAZON_TAG = os.getenv("AMAZON_TAG") or "fafito-20"
 BRASILIA = timezone(timedelta(hours=-3))
-CANAIS = ("tech", "pet", "beleza", "casa", "moda", "bebidas",
+CANAIS = ("tech", "pet", "beleza", "casa", "moda",
           "fitness", "livros", "baby", "relogios", "jardim", "geral")
 
 

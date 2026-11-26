@@ -10,7 +10,7 @@ on:
         description: 'Canal'
         required: true
         type: choice
-        options: [tech, pet, beleza, casa, moda, bebidas, fitness, livros, baby, relogios, jardim, geral]
+        options: [tech, pet, beleza, casa, moda, fitness, livros, baby, relogios, jardim, geral]
       link:
         description: 'Link (Amazon: link do produto; Shopee/outras: link de afiliado pronto)'
         required: true
@@ -65,7 +65,7 @@ jobs:
           PRECO_ANTIGO: ${{ inputs.preco_antigo }}
           IMAGEM: ${{ inputs.imagem }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional: chamada e sinopse (redator.py)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # chamada do post (redator.py)
 
       - name: Salvar log de posts no repositório
         run: |

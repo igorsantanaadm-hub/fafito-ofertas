@@ -10,5 +10,5 @@
       abaixo do nome do livro).
 
 ## Redator (chamada e sinopse com IA)
-- [ ] Criar o secret `ANTHROPIC_API_KEY` no GitHub (Settings → Secrets and variables → Actions).
-      Sem ele os posts saem normais, sem chamada nem sinopse.
+- [x] Usa o Gemini grátis (mesma GEMINI_API_KEY do classificador). Sem a chave,
+      os posts saem normais, sem chamada nem sinopse.

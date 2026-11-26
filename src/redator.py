@@ -1,18 +1,20 @@
 """
-redator.py — Chamada com personalidade (e sinopse, no canal Livros) escrita pelo Claude.
+redator.py — Chamada com personalidade (e sinopse, no canal Livros) escrita por IA.
 
 Uma linha curta e divertida antes do nome do produto, no estilo dos canais
 grandes ("ESSE VAI FICAR DE HERANÇA", "AIR FRYER DE 5L CABE TUDO").
 No canal Livros, também uma sinopse de 2-3 linhas quando o modelo conhece o livro.
 
-Precisa do secret ANTHROPIC_API_KEY. Sem ele, ou se a chamada falhar, devolve {}
-e o post sai normal, sem chamada: o redator nunca impede uma oferta de sair.
+Usa o Gemini do Google no plano gratuito, com a mesma GEMINI_API_KEY do
+classificador. Sem a chave, ou se a chamada falhar, devolve {} e o post sai
+normal, sem chamada: o redator nunca impede uma oferta de sair.
 """
 
 import json
 import os
+import re
 
-MODELO = "claude-haiku-5-5"  # barato; para textos melhores: "claude-opus-5-5"
+from classificador import GEMINI_MODELO, _post
 
 SISTEMA = """Você escreve para o Fafito Ofertas, canais de promoções no Telegram.
 Para cada produto, escreva uma CHAMADA: uma frase curta (até 45 caracteres), em
@@ -34,56 +36,33 @@ conhece de fato esse livro pelo título e autor; se não tiver certeza de qual l
 ou se for livro infantil de atividades/colorir, devolva sinopse vazia. Em qualquer
 outro canal, sinopse sempre vazia."""
 
-FORMATO = {
-    "type": "json_schema",
-    "schema": {
-        "type": "object",
-        "properties": {
-            "chamada": {"type": "string"},
-            "sinopse": {"type": "string"},
-        },
-        "required": ["chamada", "sinopse"],
-        "additionalProperties": False,
-    },
-}
-
-
 def ativo() -> bool:
-    return bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
+    return bool(os.getenv("GEMINI_API_KEY", "").strip())
 
 
 def escrever(p: dict, canal: str | None) -> dict:
     """{"chamada": "...", "sinopse": "..."} para o produto; {} sem chave ou em erro."""
     if not ativo():
         return {}
-    try:
-        import anthropic
-    except ImportError:
-        print("[Redator] pacote anthropic não instalado — post sem chamada")
-        return {}
-
     nome = (p.get("productName") or "")[:200]
-    pedido = f"Canal: {canal or 'geral'}\nProduto: {nome}"
-    try:
-        client = anthropic.Anthropic(max_retries=2, timeout=60)
-        resp = client.messages.create(
-            model=MODELO,
-            max_tokens=4000,
-            output_config={"effort": "low", "format": FORMATO},
-            system=SISTEMA,
-            messages=[{"role": "user", "content": pedido}],
-        )
-    except anthropic.APIError as e:
-        print(f"[Redator] Erro na API, post sai sem chamada: {e}")
+    pedido = (f"{SISTEMA}\n\nResponda só com JSON no formato "
+              f'{{"chamada": "...", "sinopse": "..."}}.\n\nCanal: {canal or "geral"}\nProduto: {nome}')
+    resp = _post(
+        "Redator Gemini",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
+        {"x-goog-api-key": os.getenv("GEMINI_API_KEY", ""), "Content-Type": "application/json"},
+        {"contents": [{"parts": [{"text": pedido}]}],
+         "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
+        espera_429=False,  # cota por minuto estourada: o post sai sem chamada, sem atrasar
+        prazo=60,
+    )
+    if resp is None:
         return {}
-
-    if resp.stop_reason != "end_turn":
-        print(f"[Redator] Sem chamada ({resp.stop_reason}): {nome[:50]}")
-        return {}
-    texto = next((b.text for b in resp.content if b.type == "text"), "")
     try:
-        dados = json.loads(texto)
-    except ValueError:
+        texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+        dados = json.loads(re.search(r"\{.*\}", texto, re.S).group(0))
+    except Exception as e:
+        print(f"[Redator] Resposta inesperada ({e}) — post sem chamada")
         return {}
 
     chamada = " ".join(str(dados.get("chamada", "")).split())[:60].upper()
