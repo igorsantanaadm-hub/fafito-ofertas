@@ -94,8 +94,14 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     precos = (f"De: ~{original_str}~\nPor: *{preco_str}* \\({desconto}% OFF\\)"
               if desconto > 0 else f"Por: *{preco_str}*")
 
+    # Chamada e sinopse escritas pelo redator (redator.py), quando houver
+    chamada = f"*{_esc(p['_chamada'])}*\n\n" if p.get("_chamada") else ""
+    sinopse = f"📖 {_esc(p['_sinopse'])}\n\n" if p.get("_sinopse") else ""
+
     return (
+        f"{chamada}"
         f"🔥 *{nome}*\n\n"
+        f"{sinopse}"
         f"{precos}\n\n"
         f"{info}\n\n"
         + ("" if botao else f"[COMPRAR AGORA]({link})\n\n")

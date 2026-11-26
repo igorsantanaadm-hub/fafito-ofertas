@@ -26,6 +26,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 from curator import calcular_score, chave_produto
+import redator
 from publisher import formatar_mensagem, postar_oferta
 
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -135,6 +136,11 @@ def main():
     imagem = os.getenv("IMAGEM", "").strip()
     if imagem:
         p["imagem"] = imagem
+    texto_ia = redator.escrever(p, canal)
+    if texto_ia.get("chamada"):
+        p["_chamada"] = texto_ia["chamada"]
+    if texto_ia.get("sinopse"):
+        p["_sinopse"] = texto_ia["sinopse"]
     texto = texto_post(p)
     print(f"Link: {p['offerLink']}\nFoto: {imagem or '(sem foto)'}\n--- post ---\n{texto}\n------------")
     postar_oferta(cfg["telegram_channel"], p)

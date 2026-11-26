@@ -36,6 +36,7 @@ jobs:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional: chamada e sinopse (redator.py)
           ML_AFFILIATE_ID: ${{ secrets.ML_AFFILIATE_ID }}
           LOMADEE_SOURCE_ID: ${{ secrets.LOMADEE_SOURCE_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

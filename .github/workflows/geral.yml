@@ -36,6 +36,7 @@ jobs:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional: chamada e sinopse (redator.py)
 
       - name: Salvar log de posts no repositório
         # salva mesmo se algum post falhou: o que já saiu não pode ser postado de novo

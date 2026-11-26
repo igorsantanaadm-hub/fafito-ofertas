@@ -65,6 +65,7 @@ jobs:
           PRECO_ANTIGO: ${{ inputs.preco_antigo }}
           IMAGEM: ${{ inputs.imagem }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional: chamada e sinopse (redator.py)
 
       - name: Salvar log de posts no repositório
         run: |

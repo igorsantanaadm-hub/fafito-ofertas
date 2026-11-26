@@ -25,6 +25,7 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
 from classificador import classificar
+import redator
 from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
                        imagem_oferta, ErroDoCanal, convite_nicho)
 
@@ -329,6 +330,12 @@ def run(canal: str, mock: bool = False):
                 continue
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
+        # Chamada (e sinopse no Livros) do redator: fica no produto_data e o geral reaproveita
+        texto_ia = redator.escrever(p, canal)
+        if texto_ia.get("chamada"):
+            p["_chamada"] = texto_ia["chamada"]
+        if texto_ia.get("sinopse"):
+            p["_sinopse"] = texto_ia["sinopse"]
 
         try:
             if mock:
