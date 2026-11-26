@@ -24,6 +24,8 @@ def ultima_oferta(canal: str) -> dict | None:
     for entry in reversed(log):
         p = entry.get("produto_data")
         if p and p.get("productName") and (p.get("offerLink") or p.get("productLink")):
+            if canal == "livros" and "livro" not in p["productName"].lower():
+                continue  # o histórico antigo tem papelaria; o teste quer um livro (sinopse)
             return dict(p, _canal=canal)
     return None
 
