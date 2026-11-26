@@ -12,7 +12,7 @@ e o post sai normal, sem chamada: o redator nunca impede uma oferta de sair.
 import json
 import os
 
-MODELO = "claude-opus-5-5"
+MODELO = "claude-haiku-5-5"  # barato; para textos melhores: "claude-opus-5-5"
 
 SISTEMA = """Você escreve para o Fafito Ofertas, canais de promoções no Telegram.
 Para cada produto, escreva uma CHAMADA: uma frase curta (até 45 caracteres), em
@@ -66,11 +66,9 @@ def escrever(p: dict, canal: str | None) -> dict:
     pedido = f"Canal: {canal or 'geral'}\nProduto: {nome}"
     try:
         client = anthropic.Anthropic(max_retries=2, timeout=60)
-        resp = client.beta.messages.create(
+        resp = client.messages.create(
             model=MODELO,
             max_tokens=4000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
             output_config={"effort": "low", "format": FORMATO},
             system=SISTEMA,
             messages=[{"role": "user", "content": pedido}],
