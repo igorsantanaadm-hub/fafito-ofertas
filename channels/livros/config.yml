@@ -1,4 +1,4 @@
-channel_name: "Livros e Papelaria"
+channel_name: "Livros"
 telegram_channel: "-1004457918884"
 # @ público ("@fafito_casa") ou link de convite ("https://t.me/+..."). Preenchido, o geral põe
 # "Mais ofertas assim no 👉 @..." nos reposts deste canal. Vazio: sem convite.
@@ -17,38 +17,17 @@ termos:
   - kindle
   - hq quadrinhos
   - livro de colorir
-  - agenda 2027
-  - caderno
-  - caneta
+  - livro suspense
   - livro autoajuda
   - livro romance
   - bíblia
-  - marca texto
+  - livro fantasia
+  - biografia
+  - livro juvenil
   - livro de receitas
 
-# Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
-termos_aliexpress:
-  - notebook stationery
-  - gel pens
-  - planner 2027
-  - pencil case
-  - highlighter
-  - sticky notes
-  - kindle case
-  - bookmark
-  - book light
-  - washi tape
-  - colored pencils
-  - watercolor paint
-  - sketchbook
-  - fountain pen
-  - desk organizer
-
-# Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
-# A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
-aliexpress_categorias:
-  - 202228412  # Books & Cultural Merchandise
-  - 21  # Office & School Supplies
+# AliExpress desligado: lá quase só tem papelaria e livro em inglês/chinês.
+aliexpress: false
 
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca é solta e traz
@@ -85,6 +64,25 @@ recusados:
   - ui/ml
   - glicose
   - aplicador
+  # 26/11: canal só de livros, nada de papelaria (vale mesmo com "livro" no nome,
+  # ex.: "espiral livro bobina caderno", "Livro + caneta")
+  - caneta
+  - lápis
+  - lapiseira
+  - marca texto
+  - marcador
+  - estojo
+  - espiral
+  - folhas soltas
+  - recarga
+  - planner
+  - planejador
+  - agenda
+  - calendário
+  - organizador
+  - post-it
+  - fichário
+  - sketchbook
 
 # Palavras exigidas: o nome do produto precisa ter pelo menos uma (sem acento,
 # palavra inteira, aceita plural). Barra o que a busca traz por engano.
@@ -97,21 +95,11 @@ exigidos:
   - quadrinhos
   - gibi
   - kindle
-  - caderno
-  - agenda
-  - planner
-  - caneta
-  - lápis
-  - lapiseira
-  - marca texto
-  - papelaria
   - bíblia
   - dicionário
   - colorir
-  - estojo
-  - fichário
-  - post-it
-  - bloco
+# Livraria (domínio com "livraria") passa sem palavra exigida: livro com título
+# sem "livro" no nome ("O Caderno dos Meus Pecados", "Torto Arado").
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima).
@@ -122,6 +110,3 @@ categorias_campanha:
   - book
   - livros
   - livraria
-  - papelaria
-  - stationery
-  - office

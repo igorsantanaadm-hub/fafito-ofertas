@@ -208,7 +208,9 @@ def run(canal: str, mock: bool = False):
         produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
         produtos_lmd = buscar_produtos_lomadee(canal, termos=cfg.get("termos"))
         # AliExpress: o canal pode ter termos próprios (termos_aliexpress), senão usa os mesmos
-        produtos_ali = buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [], cfg)
+        # aliexpress: false no config.yml desliga a fonte no canal (ex.: Livros)
+        produtos_ali = (buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [], cfg)
+                        if cfg.get("aliexpress", True) else [])
         produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | ML: {len(produtos_ml)} | "
               f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)}")
@@ -247,9 +249,12 @@ def run(canal: str, mock: bool = False):
     # com uma palavra parecida ("relógio automático" → "Fogão Automático").
     exigidos = cfg.get("exigidos") or []
     if exigidos:
-        fora = [p.get("productName", "") for p in produtos
-                if not termo_recusado(p.get("productName", ""), exigidos)]
-        produtos = [p for p in produtos if termo_recusado(p.get("productName", ""), exigidos)]
+        def tem_nicho(p):
+            # No canal Livros, o que vem de livraria é livro mesmo sem "livro" no título
+            return bool(termo_recusado(p.get("productName", ""), exigidos)) or \
+                (canal == "livros" and eh_livraria(p.get("productLink", "")))
+        fora = [p.get("productName", "") for p in produtos if not tem_nicho(p)]
+        produtos = [p for p in produtos if tem_nicho(p)]
         if fora:
             print(f"[{cfg['channel_name']}] Sem palavra do nicho ({len(fora)}): "
                   f"{'; '.join(n[:40] for n in fora[:4])}")
@@ -456,7 +461,8 @@ def run_geral(cfg: dict, log_path: Path):
             if filial != "livros" and eh_livraria(link):
                 print(f"[Geral] Livraria fora do canal Livros ({filial}): {nome[:50]}")
                 continue
-            if exigidos and not termo_recusado(nome, exigidos):
+            if exigidos and not termo_recusado(nome, exigidos) and \
+                    not (filial == "livros" and eh_livraria(link)):
                 print(f"[Geral] Sem palavra do nicho ({filial}): {nome[:50]}")
                 continue
 

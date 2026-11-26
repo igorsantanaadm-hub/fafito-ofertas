@@ -38,7 +38,8 @@ DESCRICAO = {
     "moda": "roupas, calçados, bolsas e acessórios de vestuário",
     "bebidas": "bebidas: vinho, cerveja, destilados, café, chá, água e acessórios de bar",
     "fitness": "academia, exercício, esporte, ciclismo (bicicleta adulta, aro 26/29) e suplemento esportivo",
-    "livros": "livros, quadrinhos e papelaria",
+    "livros": "livros, mangás, HQs/quadrinhos, bíblias e leitores digitais (Kindle); "
+              "NÃO é do nicho: papelaria (caneta, lápis, caderno, agenda, planner, estojo, marca-texto)",
     "baby": "bebê e infância: fralda, mamadeira, enxoval, brinquedo infantil",
     "automotivo": "carro e moto (acessórios, peças, som, limpeza) e ferramentas elétricas e manuais "
                   "(furadeira, parafusadeira, esmerilhadeira, lixadeira, politriz, jogo de chaves)",
