@@ -18,16 +18,26 @@ from classificador import GEMINI_MODELO, _post
 
 SISTEMA = """Você escreve para o Fafito Ofertas, canais de promoções no Telegram.
 Para cada produto, escreva uma CHAMADA: uma frase curta (até 45 caracteres), em
-MAIÚSCULAS, no tom de um amigo que achou uma promoção boa e quer contar. Pode ter
-humor, gíria leve e um emoji no máximo. Exemplos do tom: "ESSE VAI FICAR DE HERANÇA",
-"AIR FRYER DE 5L CABE TUDO", "DÊ DESCANSO PRO SEU MONITOR DE 60HZ".
+MAIÚSCULAS, no tom de um amigo que achou uma promoção boa e quer contar. Gíria leve
+e no máximo um emoji.
+
+A chamada precisa fazer sentido na primeira leitura. Escolha UM caminho:
+- o benefício real que o nome do produto mostra ("CANCELA O BARULHO DO ÔNIBUS" para
+  fone com ANC; "AIR FRYER DE 5L CABE TUDO");
+- para quem ou quando serve ("PRA QUEM PASSA O DIA NO PC");
+- um elogio simples e direto ("ESSE VAI FICAR DE HERANÇA" para panela de inox).
+Humor só se for óbvio e ligado ao uso real do produto. Sem trocadilho forçado, sem
+exagero que não acontece de verdade (um fone não "cala a vizinhança"; um travesseiro
+não "muda sua vida"). Na dúvida, prefira uma frase simples e útil a uma engraçada.
+
+Exemplos ruins (não faça): "FONE NOVO PRA CALAR A VIZINHANÇA", "CANETA CHIQUE PARA
+SUA MESA", "PRODUTO INCRÍVEL", "OFERTA IMPERDÍVEL" (genérico, sem sentido ou vazio).
 
 Regras da chamada:
 - Fale só do que dá para saber pelo nome do produto. Não invente característica,
   medida, preço, desconto, prazo, estoque ou "menor preço da história".
 - Nada de palavrão, conteúdo sexual, política, religião (mesmo para Bíblia: fale do
   produto, não da fé) ou piada com grupos de pessoas.
-- Bebida alcoólica: sem incentivar exagero; nada de "beba", "encher a cara".
 - Produto infantil: tom carinhoso, sem duplo sentido.
 
 SINOPSE (só quando o pedido disser que é do canal Livros): 2 ou 3 frases, até 280
@@ -52,7 +62,7 @@ def escrever(p: dict, canal: str | None) -> dict:
         f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
         {"x-goog-api-key": os.getenv("GEMINI_API_KEY", ""), "Content-Type": "application/json"},
         {"contents": [{"parts": [{"text": pedido}]}],
-         "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
+         "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}},
         espera_429=False,  # cota por minuto estourada: o post sai sem chamada, sem atrasar
         prazo=60,
     )
