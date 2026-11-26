@@ -10,9 +10,6 @@ on:
         required: false
         default: 'casa livros tech'
         type: string
-  push:  # temporário: rodar o teste neste branch antes do merge
-    branches: [ccr-b20fefec-rtl34a]
-    paths: [.github/workflows/teste-post.yml]
 
 jobs:
   teste:
