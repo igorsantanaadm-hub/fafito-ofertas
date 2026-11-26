@@ -1,0 +1,32 @@
+name: Teste do formato de post
+
+# Posta 1 oferta de cada canal escolhido no chat de alertas (não nos canais),
+# com foto, botão e chamada do Gemini. Não salva histórico.
+on:
+  workflow_dispatch:
+    inputs:
+      canais:
+        description: 'Canais (separados por espaço)'
+        required: false
+        default: 'casa livros tech'
+        type: string
+  push:
+    branches: [ccr-b20fefec-rtl34a]
+    paths: [.github/workflows/teste-post.yml, src/teste_post.py]
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Postar teste no chat de alertas
+        run: python src/teste_post.py $CANAIS
+        env:
+          CANAIS: ${{ inputs.canais || 'casa livros tech' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TESTE_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
