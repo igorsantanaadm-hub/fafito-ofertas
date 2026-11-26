@@ -6,5 +6,5 @@
       `recusados` de `channels/livros/config.yml` e ajustar o classificador e os casos de
       teste (`tests/controle_nicho.py` hoje marca "Marca Texto Stabilo", "Agenda 2027",
       "Planner", "Lápis de Cor" e "Estojo" como do nicho).
-- [ ] Incluir a **sinopse** do livro no post (já decidido; os detalhes de como
-      gerar a sinopse não estão registrados no repositório).
+- [ ] Incluir a **sinopse** do livro nos posts do canal livros (curta, 2-3 linhas,
+      abaixo do nome do livro).
