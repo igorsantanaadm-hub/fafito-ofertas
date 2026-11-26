@@ -34,8 +34,12 @@ DESCRICAO = {
     "pet": "produtos para cachorro, gato, peixes de aquário, pássaros e outros animais de estimação",
     "beleza": "cosméticos, perfumaria, cuidados com pele e cabelo, barbear e depilação "
               "(barbeador, aparador de pelos, depilador)",
-    "casa": "utilidades domésticas, cozinha, cama mesa e banho, decoração",
-    "moda": "roupas, calçados, bolsas e acessórios de vestuário",
+    "casa": "utilidades domésticas, cozinha, cama mesa e banho, decoração, jardinagem e área externa "
+            "(plantas, mangueira, churrasqueira, iluminação solar), acessórios de bar e café "
+            "(taça, copo, abridor, moedor; não a bebida alcoólica em si) e ferramentas "
+            "(furadeira, parafusadeira, jogo de chaves); não peças ou acessórios de carro",
+    "moda": "roupas, calçados, bolsas, acessórios de vestuário, joias, óculos de sol e de grau "
+            "e relógios de pulso (adulto, nada infantil)",
     "bebidas": "bebidas: vinho, cerveja, destilados, café, chá, água e acessórios de bar",
     "fitness": "academia, exercício, esporte, ciclismo (bicicleta adulta, aro 26/29) e suplemento esportivo",
     "livros": "livros, quadrinhos e papelaria",

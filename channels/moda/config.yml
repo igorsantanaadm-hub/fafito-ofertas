@@ -1,12 +1,13 @@
-channel_name: "Moda & Estilo"
+channel_name: "Moda & Acessórios"
 telegram_channel: "-1004322738101"
 shopee_category_id: 10010
 min_discount_pct: 25
 min_rating: 4.3
-max_posts_per_run: 3
+max_posts_per_run: 4
 min_score: 70
 
-# Termos de busca na Lomadee: cada execução usa 5, em rodízio (15 = todos 1x por dia)
+# Termos de busca na Lomadee: cada execução usa 5, em rodízio.
+# 26/11: recebeu os canais Óculos e Relógios (desligados)
 termos:
   - tênis
   - camiseta
@@ -18,11 +19,16 @@ termos:
   - moletom
   - sandália
   - bermuda
-  - relógio
-  - óculos de sol
   - carteira
   - boné
-  - roupa infantil
+  - relógio masculino
+  - relógio feminino
+  - relógio casio
+  - relógio orient
+  - óculos de sol
+  - óculos polarizado
+  - armação óculos de grau
+  - óculos ray-ban
 
 # Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
 termos_aliexpress:
@@ -31,16 +37,23 @@ termos_aliexpress:
   - sneakers men
   - women handbag
   - backpack
-  - men watch
   - women sandals
   - jeans
   - hoodie
   - wallet men
-  - sunglasses
   - jewelry women
   - baseball cap
-  - socks
   - belt
+  - men watch
+  - women watch
+  - automatic watch
+  - luxury watch
+  - watch strap leather
+  - sunglasses polarized
+  - sunglasses women
+  - sunglasses men
+  - blue light glasses
+  - eyeglasses frame
 
 # Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
 # A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
@@ -51,6 +64,8 @@ aliexpress_categorias:
   - 1524  # Luggage & Bags
   - 36  # Jewelry & Accessories
   - 200000297  # Apparel Accessories
+  - 200000440  # Eyewear & Accessories (era do canal Óculos)
+  - 1511  # Watches (era do canal Relógios)
 
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
@@ -72,7 +87,11 @@ recusados:
   - bolsa de água
   - carteira escolar
   - pet
-  - mergulho
+  # 26/11: só equipamento de mergulho (relógio de mergulho é do canal)
+  - óculos de mergulho
+  - máscara de mergulho
+  - roupa de mergulho
+  - nadadeira
   - divirta-se
   # revisão de 19/11: "roupa infantil" trazia Playset Peppa Pig Guarda-Roupa
   - guarda-roupa
@@ -81,6 +100,26 @@ recusados:
   - hasbro
   - brinquedo
   - boneco
+  # 26/11: herdados de Óculos e Relógios (nada infantil, óculos de proteção, relógio de parede)
+  - infantil
+  - criança
+  - kids
+  - child
+  - menino
+  - menina
+  - realidade virtual
+  - vr
+  - óculos de segurança
+  - epi
+  - solda
+  - snorkel
+  - pelúcia
+  - câmera
+  - objetiva
+  - parede
+  - despertador
+  - cozinha
+  - relógio de ponto
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)
@@ -97,3 +136,14 @@ categorias_campanha:
   - acessórios
   - acessorios
   - esporte
+  - eyewear
+  - sunglasses
+  - óculos
+  - oculos
+  - ótica
+  - otica
+  - watches
+  - relógios
+  - relogios
+  - joias
+  - jewelry

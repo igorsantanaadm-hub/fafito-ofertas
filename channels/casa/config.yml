@@ -1,13 +1,14 @@
-channel_name: "Casa & Decoração"
+channel_name: "Casa, Cozinha & Jardim"
 telegram_channel: "-1004458279577"
 shopee_category_id: 11003
 min_discount_pct: 25
 min_rating: 4.3
-max_posts_per_run: 3
+max_posts_per_run: 4
 min_score: 70
 
 # Termos de busca na Lomadee: cada execução usa 5, em rodízio (15 = todos 1x por dia)
 termos:
+  # 26/11: recebeu os canais Jardim, Bebidas (acessórios de bar e café) e as ferramentas do Automotivo
   - panela
   - jogo de panelas
   - air fryer
@@ -23,6 +24,16 @@ termos:
   - ventilador
   - utensílios cozinha
   - decoração
+  - vaso de planta
+  - mangueira jardim
+  - churrasqueira
+  - cadeira de jardim
+  - luminária solar jardim
+  - taça de vinho
+  - moedor de café
+  - furadeira
+  - parafusadeira
+  - jogo de ferramentas
 
 # Termos para o AliExpress, em inglês (o buscador deles acha mais). 3 por execução, em rodízio.
 termos_aliexpress:
@@ -41,6 +52,18 @@ termos_aliexpress:
   - night light
   - bed sheet
   - towel
+  - solar garden lights
+  - garden tools
+  - plant pots
+  - drip irrigation
+  - pruning shears
+  - wine glasses
+  - cocktail shaker
+  - coffee grinder
+  - french press
+  - cordless drill
+  - tool set
+  - socket wrench set
 
 # Categorias do AliExpress (ids do diagnóstico de 23/11): a busca fica dentro delas.
 # A 1ª também é usada nas promoções oficiais (Black Friday, enviados do Brasil).
@@ -54,6 +77,10 @@ aliexpress_categorias:
   - 100000038  # Cleaning Appliances
   - 1504  # Indoor Lighting
   - 200066142  # Bathroom Fixture
+  - 125  # Garden Supplies (era do canal Jardim)
+  - 12503  # Garden Tools
+  - 150401  # Outdoor Lighting
+  - 1420  # Tools (era do Automotivo)
 
 # Termos recusados: produto cujo nome tem um destes termos não é postado
 # (sem acento, palavra inteira, aceita plural). A busca da Lomadee é solta e
@@ -76,6 +103,42 @@ recusados:
   - veicular
   - carro
   - divirta-se
+  # 26/11: herdados de Jardim, Bebidas e Automotivo (sem peça de carro, roupa, cosmético ou suplemento)
+  - pneu
+  - moto
+  - miniatura
+  - hot wheels
+  - carrinho de controle remoto
+  - protetor solar
+  - fps
+  - bronzeador
+  - whey
+  - suplemento
+  - mg
+  - vestido
+  - blusa
+  - camiseta
+  - camisa
+  - saia
+  - calça
+  - sapato
+  - sandália
+  - tênis
+  - pijama
+  - esmalte
+  - batom
+  - perfume
+  - unha
+  - cutícula
+  - shampoo
+  - condicionador
+  - smartphone
+  - moto g
+  # bebida alcoólica não (só taça, copo, abridor); a IA também recusa a bebida em si
+  - long neck
+  - destilado
+  - uísque
+  - whisky 1l
 
 # Cupons e ofertas das lojas: posta a campanha se alguma categoria dela contém
 # um destes textos (ou se o nome/descrição cita um dos termos acima)
@@ -93,3 +156,9 @@ categorias_campanha:
   - móveis
   - moveis
   - cozinha
+  - garden
+  - jardim
+  - jardinagem
+  - outdoor
+  - tools
+  - ferramentas
