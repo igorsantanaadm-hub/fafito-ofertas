@@ -25,7 +25,9 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
 from aliexpress_fetch import buscar_produtos_aliexpress
 from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
 from classificador import classificar
-from publisher import formatar_mensagem, formatar_campanha, postar, ErroDoCanal
+import redator
+from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
+                       imagem_oferta, ErroDoCanal, convite_nicho)
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -207,7 +209,9 @@ def run(canal: str, mock: bool = False):
         produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
         produtos_lmd = buscar_produtos_lomadee(canal, termos=cfg.get("termos"))
         # AliExpress: o canal pode ter termos próprios (termos_aliexpress), senão usa os mesmos
-        produtos_ali = buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [], cfg)
+        # aliexpress: false no config.yml desliga a fonte no canal (ex.: Livros)
+        produtos_ali = (buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [], cfg)
+                        if cfg.get("aliexpress", True) else [])
         produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | ML: {len(produtos_ml)} | "
               f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)}")
@@ -246,9 +250,12 @@ def run(canal: str, mock: bool = False):
     # com uma palavra parecida ("relógio automático" → "Fogão Automático").
     exigidos = cfg.get("exigidos") or []
     if exigidos:
-        fora = [p.get("productName", "") for p in produtos
-                if not termo_recusado(p.get("productName", ""), exigidos)]
-        produtos = [p for p in produtos if termo_recusado(p.get("productName", ""), exigidos)]
+        def tem_nicho(p):
+            # No canal Livros, o que vem de livraria é livro mesmo sem "livro" no título
+            return bool(termo_recusado(p.get("productName", ""), exigidos)) or \
+                (canal == "livros" and eh_livraria(p.get("productLink", "")))
+        fora = [p.get("productName", "") for p in produtos if not tem_nicho(p)]
+        produtos = [p for p in produtos if tem_nicho(p)]
         if fora:
             print(f"[{cfg['channel_name']}] Sem palavra do nicho ({len(fora)}): "
                   f"{'; '.join(n[:40] for n in fora[:4])}")
@@ -323,13 +330,20 @@ def run(canal: str, mock: bool = False):
                 continue
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
+        # Chamada (e sinopse no Livros) do redator: fica no produto_data e o geral reaproveita
+        texto_ia = redator.escrever(p, canal)
+        if texto_ia.get("chamada"):
+            p["_chamada"] = texto_ia["chamada"]
+        if texto_ia.get("sinopse"):
+            p["_sinopse"] = texto_ia["sinopse"]
 
         try:
-            texto = formatar_mensagem(p)
             if mock:
-                print(f"\n--- PREVIEW (mock) ---\n{texto}\n---")
+                texto = formatar_mensagem(p, botao=True)
+                print(f"\n--- PREVIEW (mock) ---\nfoto: {imagem_oferta(p) or '(sem foto)'}\n"
+                      f"{texto}\n[🛒 PEGAR OFERTA] → {p.get('offerLink') or p.get('productLink', '')}\n---")
             else:
-                postar(cfg["telegram_channel"], texto)
+                postar_oferta(cfg["telegram_channel"], p)
                 print(f"Postado: {p['productName'][:50]}")
         except ErroDoCanal as e:
             # O canal não aceita posts do bot: os próximos também falhariam
@@ -412,6 +426,7 @@ def run_geral(cfg: dict, log_path: Path):
     ja_postados_geral = {str(p["itemId"]) for p in log_geral}
 
     candidatos = []
+    convites = {}  # filial → rodapé "Mais ofertas assim no 👉 @canal"
 
     for filial in filiais:
         log_filial_path = PROJECT_ROOT / f"channels/{filial}/posts_log.json"
@@ -431,6 +446,9 @@ def run_geral(cfg: dict, log_path: Path):
                 cfg_filial = yaml.safe_load(f) or {}
         recusados = cfg_filial.get("recusados") or []
         exigidos = cfg_filial.get("exigidos") or []
+        # @ público do canal de nicho: vira o convite no rodapé do repost
+        convites[filial] = convite_nicho(cfg_filial.get("link_publico") or "",
+                                        cfg_filial.get("channel_name") or filial)
 
         recentes = [e for e in log_filial if not str(e.get("itemId", "")).startswith("cmp-")][-janela:]
         for recencia, entry in enumerate(reversed(recentes)):  # 0 = post mais novo do canal
@@ -450,7 +468,8 @@ def run_geral(cfg: dict, log_path: Path):
             if filial != "livros" and eh_livraria(link):
                 print(f"[Geral] Livraria fora do canal Livros ({filial}): {nome[:50]}")
                 continue
-            if exigidos and not termo_recusado(nome, exigidos):
+            if exigidos and not termo_recusado(nome, exigidos) and \
+                    not (filial == "livros" and eh_livraria(link)):
                 print(f"[Geral] Sem palavra do nicho ({filial}): {nome[:50]}")
                 continue
 
@@ -499,7 +518,7 @@ def run_geral(cfg: dict, log_path: Path):
             print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
             continue
         try:
-            postar(canal_geral, formatar_mensagem(p))
+            postar_oferta(canal_geral, p, extra=convites.get(entry["_filial"], ""))
         except ErroDoCanal as e:
             falhas.append(str(e))
             print(f"[Geral] ERRO: {e} — parando esta execução")

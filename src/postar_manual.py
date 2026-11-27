@@ -3,7 +3,7 @@ postar_manual.py — Posta uma oferta escolhida à mão (Amazon, Shopee ou link 
 
 Usado pelo workflow "Postar oferta manual" (aba Actions → Run workflow).
 Os campos chegam por variáveis de ambiente:
-    CANAL         tech, pet, beleza, casa, moda, bebidas ou geral
+    CANAL         tech, pet, beleza, casa, moda, fitness, livros, baby, relogios, jardim ou geral
     LINK          link do produto (Amazon) ou link de afiliado pronto (Shopee etc.)
     NOME          nome do produto como vai aparecer no post
     PRECO         preço atual ("199,90")
@@ -26,13 +26,14 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 from curator import calcular_score, chave_produto
-from publisher import formatar_mensagem, postar
+import redator
+from publisher import formatar_mensagem, postar_oferta
 
 PROJECT_ROOT = Path(__file__).parent.parent
 AMAZON_TAG = os.getenv("AMAZON_TAG") or "fafito-20"
 BRASILIA = timezone(timedelta(hours=-3))
-CANAIS = ("tech", "pet", "beleza", "casa", "moda", "bebidas",
-          "fitness", "livros", "baby", "automotivo", "oculos", "relogios", "jardim", "geral")
+CANAIS = ("tech", "pet", "beleza", "casa", "moda",
+          "fitness", "livros", "baby", "relogios", "jardim", "geral")
 
 
 def preco_reais(texto: str) -> float:
@@ -109,7 +110,7 @@ def texto_post(p: dict, agora: datetime | None = None) -> str:
     # Preço digitado à mão: o post mostra quando foi conferido (também no repost do Geral)
     agora = (agora or datetime.now(timezone.utc)).astimezone(BRASILIA)
     p["_preco_em"] = f"{agora:%d/%m} às {agora:%H:%M}"
-    return formatar_mensagem(p)
+    return formatar_mensagem(p, botao=True)
 
 
 def main():
@@ -131,9 +132,18 @@ def main():
         print(f"Já postado neste canal recentemente: {p['productName'][:60]} — nada a fazer")
         return
 
+    # Foto opcional: link da imagem do produto (clique com o botão direito → copiar endereço da imagem)
+    imagem = os.getenv("IMAGEM", "").strip()
+    if imagem:
+        p["imagem"] = imagem
+    texto_ia = redator.escrever(p, canal)
+    if texto_ia.get("chamada"):
+        p["_chamada"] = texto_ia["chamada"]
+    if texto_ia.get("sinopse"):
+        p["_sinopse"] = texto_ia["sinopse"]
     texto = texto_post(p)
-    print(f"Link: {p['offerLink']}\n--- post ---\n{texto}\n------------")
-    postar(cfg["telegram_channel"], texto)
+    print(f"Link: {p['offerLink']}\nFoto: {imagem or '(sem foto)'}\n--- post ---\n{texto}\n------------")
+    postar_oferta(cfg["telegram_channel"], p)
     print(f"Postado em {cfg['channel_name']}: {p['productName'][:60]}")
 
     log.append({"itemId": p["itemId"], "nome": p["productName"][:60],

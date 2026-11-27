@@ -10,7 +10,7 @@ on:
         description: 'Canal'
         required: true
         type: choice
-        options: [tech, pet, beleza, casa, moda, bebidas, fitness, livros, baby, automotivo, oculos, relogios, jardim, geral]
+        options: [tech, pet, beleza, casa, moda, fitness, livros, baby, relogios, jardim, geral]
       link:
         description: 'Link (Amazon: link do produto; Shopee/outras: link de afiliado pronto)'
         required: true
@@ -25,6 +25,10 @@ on:
         type: string
       preco_antigo:
         description: 'Preço antigo "De" (opcional, ex.: 299,90)'
+        required: false
+        type: string
+      imagem:
+        description: 'Foto (opcional): endereço da imagem do produto (botão direito na foto → Copiar endereço da imagem)'
         required: false
         type: string
 
@@ -59,7 +63,9 @@ jobs:
           NOME: ${{ inputs.nome }}
           PRECO: ${{ inputs.preco }}
           PRECO_ANTIGO: ${{ inputs.preco_antigo }}
+          IMAGEM: ${{ inputs.imagem }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # chamada do post (redator.py)
 
       - name: Salvar log de posts no repositório
         run: |
