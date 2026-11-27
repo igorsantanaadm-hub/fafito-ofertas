@@ -57,6 +57,9 @@ aliexpress_categorias:
 # produtos fora do nicho; o log mostra o que cada termo barrou.
 recusados:
   - genérico
+  # 27/11: remédio de ressaca entrou como "suplemento"
+  - engov
+  - ressaca
   - boneca
   - boneco
   - brinquedo
