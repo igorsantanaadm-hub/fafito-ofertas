@@ -42,15 +42,11 @@ def main():
         if not p:
             print(f"[{canal}] sem oferta no histórico")
             continue
-        for chave in ("_chamada", "_sinopse"):
+        for chave in ("_chamada", "_sinopse", "_nome"):
             p.pop(chave, None)
-        texto_ia = redator.escrever(p, canal)
-        if texto_ia.get("chamada"):
-            p["_chamada"] = texto_ia["chamada"]
-        if texto_ia.get("sinopse"):
-            p["_sinopse"] = texto_ia["sinopse"]
+        redator.aplicar(p, canal)
         print(f"[{canal}] {p['productName'][:60]}\n  foto: {imagem_oferta(p) or '(sem foto)'}"
-              f"\n  chamada: {p.get('_chamada', '(nenhuma)')}\n  sinopse: {p.get('_sinopse', '(nenhuma)')}")
+              f"\n  nome: {p.get('_nome', '(original)')}\n  chamada: {p.get('_chamada', '(nenhuma)')}\n  sinopse: {p.get('_sinopse', '(nenhuma)')}")
         try:
             r = postar_oferta(chat, p)
             tipo = "foto" if (r.get("result") or {}).get("photo") else "texto"

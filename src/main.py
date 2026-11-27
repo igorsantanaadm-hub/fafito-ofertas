@@ -331,11 +331,7 @@ def run(canal: str, mock: bool = False):
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
         # Chamada (e sinopse no Livros) do redator: fica no produto_data e o geral reaproveita
-        texto_ia = redator.escrever(p, canal)
-        if texto_ia.get("chamada"):
-            p["_chamada"] = texto_ia["chamada"]
-        if texto_ia.get("sinopse"):
-            p["_sinopse"] = texto_ia["sinopse"]
+        redator.aplicar(p, canal)
 
         try:
             if mock:

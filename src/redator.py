@@ -33,12 +33,22 @@ não "muda sua vida"). Na dúvida, prefira uma frase simples e útil a uma engra
 Exemplos ruins (não faça): "FONE NOVO PRA CALAR A VIZINHANÇA", "CANETA CHIQUE PARA
 SUA MESA", "PRODUTO INCRÍVEL", "OFERTA IMPERDÍVEL" (genérico, sem sentido ou vazio).
 
+Emoji: só um que combine com o produto e com o uso dele (abridor de lata → 🥫, não 🍻;
+bandeja de banheiro → 🛁, não 🛋️). Não troque o cômodo, o uso ou o público do produto
+(bandeja de banheiro não vira "penteadeira"). Se nenhum emoji combinar, não use emoji.
+
 Regras da chamada:
 - Fale só do que dá para saber pelo nome do produto. Não invente característica,
   medida, preço, desconto, prazo, estoque ou "menor preço da história".
 - Nada de palavrão, conteúdo sexual, política, religião (mesmo para Bíblia: fale do
   produto, não da fé) ou piada com grupos de pessoas.
 - Produto infantil: tom carinhoso, sem duplo sentido.
+
+NOME: o nome do produto reescrito em português claro, até 55 caracteres, como numa
+vitrine de loja brasileira ("Abridor de Latas de Inox", "Bandeja de Silicone para
+Banheiro", "Fone Bluetooth QCY MeloBuds Pro com ANC"). Mantenha marca, modelo e medidas
+que estiverem no nome original; corte palavras repetidas, frases de anúncio e
+especificações longas. Não invente nada que não esteja no nome original.
 
 SINOPSE (só quando o pedido disser que é do canal Livros): 2 ou 3 frases, até 280
 caracteres, sem spoiler do final, contando do que o livro trata. Só escreva se você
@@ -56,7 +66,7 @@ def escrever(p: dict, canal: str | None) -> dict:
         return {}
     nome = (p.get("productName") or "")[:200]
     pedido = (f"{SISTEMA}\n\nResponda só com JSON no formato "
-              f'{{"chamada": "...", "sinopse": "..."}}.\n\nCanal: {canal or "geral"}\nProduto: {nome}')
+              f'{{"nome": "...", "chamada": "...", "sinopse": "..."}}.\n\nCanal: {canal or "geral"}\nProduto: {nome}')
     resp = _post(
         "Redator Gemini",
         f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
@@ -77,5 +87,18 @@ def escrever(p: dict, canal: str | None) -> dict:
 
     chamada = " ".join(str(dados.get("chamada", "")).split())[:60].upper()
     sinopse = " ".join(str(dados.get("sinopse", "")).split())[:320] if canal == "livros" else ""
-    print(f"[Redator] {chamada or '(sem chamada)'} — {nome[:40]}")
-    return {k: v for k, v in (("chamada", chamada), ("sinopse", sinopse)) if v}
+    nome_limpo = " ".join(str(dados.get("nome", "")).split())[:60]
+    print(f"[Redator] {chamada or '(sem chamada)'} | {nome_limpo or '(nome original)'} — {nome[:40]}")
+    return {k: v for k, v in (("chamada", chamada), ("sinopse", sinopse), ("nome", nome_limpo)) if v}
+
+
+def aplicar(p: dict, canal: str | None) -> None:
+    """Escreve chamada/sinopse/nome limpo no produto (campos _chamada, _sinopse, _nome)."""
+    texto_ia = escrever(p, canal)
+    # Nome reescrito só no AliExpress (título traduzido por máquina); as lojas
+    # nacionais e o posta-manual já mandam nomes bons
+    if p.get("fonte") != "aliexpress":
+        texto_ia.pop("nome", None)
+    for chave in ("chamada", "sinopse", "nome"):
+        if texto_ia.get(chave):
+            p["_" + chave] = texto_ia[chave]
