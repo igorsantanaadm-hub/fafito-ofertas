@@ -14,7 +14,7 @@ import json
 import os
 import re
 
-from classificador import GEMINI_MODELO, _post
+from classificador import GEMINI_MODELO, GEMINI_RESERVA, _post
 
 SISTEMA = """Você escreve para o Fafito Ofertas, canais de promoções no Telegram.
 Para cada produto, escreva uma CHAMADA: uma frase curta (até 45 caracteres), em
@@ -43,6 +43,7 @@ Regras da chamada:
 - Nada de palavrão, conteúdo sexual, política, religião (mesmo para Bíblia: fale do
   produto, não da fé) ou piada com grupos de pessoas.
 - Produto infantil: tom carinhoso, sem duplo sentido.
+- Sem piada com bebida alcoólica, ressaca ou remédio (nada de 🍻 fora de produto de bar).
 
 NOME: o nome do produto reescrito em português claro, até 55 caracteres, como numa
 vitrine de loja brasileira ("Abridor de Latas de Inox", "Bandeja de Silicone para
@@ -67,15 +68,20 @@ def escrever(p: dict, canal: str | None) -> dict:
     nome = (p.get("productName") or "")[:200]
     pedido = (f"{SISTEMA}\n\nResponda só com JSON no formato "
               f'{{"nome": "...", "chamada": "...", "sinopse": "..."}}.\n\nCanal: {canal or "geral"}\nProduto: {nome}')
-    resp = _post(
-        "Redator Gemini",
-        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
-        {"x-goog-api-key": os.getenv("GEMINI_API_KEY", ""), "Content-Type": "application/json"},
-        {"contents": [{"parts": [{"text": pedido}]}],
-         "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}},
-        espera_429=False,  # cota por minuto estourada: o post sai sem chamada, sem atrasar
-        prazo=60,
-    )
+    resp = None
+    # Modelo reserva (mesma chave, cota separada) quando o principal está sobrecarregado
+    for modelo in (GEMINI_MODELO, GEMINI_RESERVA):
+        resp = _post(
+            f"Redator Gemini ({modelo})",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+            {"x-goog-api-key": os.getenv("GEMINI_API_KEY", ""), "Content-Type": "application/json"},
+            {"contents": [{"parts": [{"text": pedido}]}],
+             "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}},
+            espera_429=False,  # cota por minuto estourada: tenta a reserva, sem atrasar
+            prazo=60 if "lite" in modelo else 120,
+        )
+        if resp is not None:
+            break
     if resp is None:
         return {}
     try:
