@@ -1583,5 +1583,77 @@
       "_chamada": "PARA LER O CLÁSSICO EM HQ 🐉",
       "_sinopse": "Bilbo Bolseiro é levado inesperadamente por Gandalf e um grupo de anões para uma aventura épica em busca de um tesouro guardado pelo temível dragão Smaug. No caminho, ele descobre um misterioso anel mágico."
     }
+  },
+  {
+    "itemId": "lmd-6b0489322fc811261f849a75",
+    "nome": "Biografia Do Abismo",
+    "score": 100,
+    "postado_em": "2026-11-27T20:37:41+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489322fc811261f849a75",
+      "productName": "Biografia Do Abismo",
+      "priceMin": 2390000,
+      "priceDiscountRate": 0.601,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uMmvGp8b9dyY",
+      "productLink": "https://www.livrariascuritiba.com.br/biografia-do-abismo-lv510343/p?idsku=488101",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2162899_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA LER E ENTENDER O BRASIL 📚",
+      "_sinopse": "Uma investigaçao profunda sobre a polarizaçao política e social no Brasil contemporâneo. O livro analisa os caminhos que levaram o país a um estado de divisão extrema, refletindo sobre o impacto do ódio e da falta de Diálogo na demácracia."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489312fc811261f849827",
+    "nome": "Aleister Crowley - A Biografia De Um Mago",
+    "score": 100,
+    "postado_em": "2026-11-27T20:37:45+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489312fc811261f849827",
+      "productName": "Aleister Crowley - A Biografia De Um Mago",
+      "priceMin": 3750000,
+      "priceDiscountRate": 0.5,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/sBfNCiaOVLDN",
+      "productLink": "https://www.livrariascuritiba.com.br/aleister-crowley---a-biografia-de-um-mago-lv506588/p?idsku=483493",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2151277_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA QUEM CURTE MISTÉRIO 📖",
+      "_sinopse": "Conheça a trajetória fascinante de Aleister Crowley, um dos ocultistas mais controversos e influentes da história moderna. A biografia mergulha em sua vida, obra e no impacto duradouro de suas ideias no esoterismo mundial."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489342fc811261f849cdd",
+    "nome": "Eric Carr - A Biografia - Edição Limitada De Colecionador",
+    "score": 100,
+    "postado_em": "2026-11-27T20:37:49+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489342fc811261f849cdd",
+      "productName": "Eric Carr - A Biografia - Edição Limitada De Colecionador",
+      "priceMin": 6750000,
+      "priceDiscountRate": 0.5497,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/sbP6uQLHtY84",
+      "productLink": "https://www.livrariascuritiba.com.br/eric-carr---a-biografia---edicao-limitada-de-colecionador-lv514081/p?idsku=492723",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2173268_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PRA QUEM CURTE A HISTÓRIA DO KISS 🎸",
+      "_sinopse": "Uma biografia detalhada sobre a vida e a carreira de Eric Carr, o inesquecível baterista que marcou sua trajetória na banda Kiss."
+    }
   }
 ]
