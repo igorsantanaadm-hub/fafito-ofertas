@@ -10,6 +10,7 @@ Os campos chegam por variáveis de ambiente:
     PRECO_ANTIGO  preço "de" (opcional; sem ele o post sai sem desconto)
 
 Amazon: o link vira https://www.amazon.com.br/dp/<ASIN>?tag=fafito-20.
+Mercado Livre: o link do produto ganha ?matt_word=fafito&matt_tool=65165545.
 Outras lojas: o link é postado como veio (gere antes no painel de afiliado).
 """
 
@@ -27,6 +28,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent))
 from curator import calcular_score, chave_produto
 import redator
+from ml_fetch import link_afiliado_ml
 from publisher import formatar_mensagem, postar_oferta
 
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -61,6 +63,11 @@ def _expandir(url: str) -> str:
         return url
 
 
+def _eh_mercadolivre(url: str) -> bool:
+    host = re.sub(r"^https?://", "", url.lower()).split("/")[0]
+    return host.endswith("mercadolivre.com.br") and host != "meli.la"
+
+
 def link_amazon(url: str) -> str:
     """Link limpo do produto com a tag de afiliado: amazon.com.br/dp/<ASIN>?tag=..."""
     if re.match(r"^https?://(amzn\.to|a\.co)/", url, re.I):
@@ -84,7 +91,10 @@ def montar_produto(canal: str, link: str, nome: str, preco: float, preco_antigo:
         raise ValueError("o preço antigo é menor que o preço atual")
 
     amazon = _eh_amazon(link)
-    link_final = link_amazon(link) if amazon else link.strip()
+    ml = not amazon and _eh_mercadolivre(link)
+    # Amazon e Mercado Livre: a etiqueta de afiliado entra sozinha. Outras lojas
+    # (e links meli.la já gerados no painel): o link é postado como veio.
+    link_final = link_amazon(link) if amazon else link_afiliado_ml(link.strip()) if ml else link.strip()
     desconto = (preco_antigo - preco) / preco_antigo if preco_antigo > preco else 0.0
     ident = re.search(r"/dp/([A-Z0-9]{10})", link_final)
     item_id = (f"amz-{ident.group(1)}" if ident
@@ -99,7 +109,7 @@ def montar_produto(canal: str, link: str, nome: str, preco: float, preco_antigo:
         "freeShipping": None,
         "offerLink": link_final,
         "productLink": link_final,
-        "fonte": "amazon" if amazon else "manual",
+        "fonte": "amazon" if amazon else "mercadolivre" if ml else "manual",
         "_canal": canal if canal != "geral" else None,
     }
     p["_score"] = calcular_score(p)
