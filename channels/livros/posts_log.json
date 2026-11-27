@@ -1655,5 +1655,75 @@
       "_chamada": "PRA QUEM CURTE A HISTÓRIA DO KISS 🎸",
       "_sinopse": "Uma biografia detalhada sobre a vida e a carreira de Eric Carr, o inesquecível baterista que marcou sua trajetória na banda Kiss."
     }
+  },
+  {
+    "itemId": "lmd-6b0489302fc811261f8496f5",
+    "nome": "Meu Primeiro Livro De Profissões",
+    "score": 100,
+    "postado_em": "2026-11-27T22:39:26+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489302fc811261f8496f5",
+      "productName": "Meu Primeiro Livro De Profissões",
+      "priceMin": 1080000,
+      "priceDiscountRate": 0.55,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BNCX7FMiHwXL",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-primeiro-livro-de-profissoes-lv504812/p?idsku=479623",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2135837_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA OS PEQUENOS CONHECEREM O FUTURO 📚"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489302fc811261f8496f1",
+    "nome": "Livro De Quebra-Cabeças - Noé",
+    "score": 100,
+    "postado_em": "2026-11-27T22:39:30+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489302fc811261f8496f1",
+      "productName": "Livro De Quebra-Cabeças - Noé",
+      "priceMin": 1620000,
+      "priceDiscountRate": 0.55,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/8wKMfD2QKkzw",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-de-quebra-cabecas---noe-lv504803/p?idsku=479614",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2156693_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA OS DIAS DE CHUVA 🌧️"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489302fc811261f8496f2",
+    "nome": "Livro De Quebra-Cabeças - Três Porquinhos",
+    "score": 100,
+    "postado_em": "2026-11-27T22:39:35+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489302fc811261f8496f2",
+      "productName": "Livro De Quebra-Cabeças - Três Porquinhos",
+      "priceMin": 1800000,
+      "priceDiscountRate": 0.5,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uIUlkLp8ivJx",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-de-quebra-cabecas---tres-porquinhos-lv504804/p?idsku=479615",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2156694_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA AS CRIANÇAS BRINCAREM 🧩",
+      "_sinopse": "Um livro interativo que traz a clássica história dos Três Porquinhos acompanhada de quebra-cabeças divertidos. As crianças podem montar as cenas enquanto acompanham a leitura da fábula tradicional."
+    }
   }
 ]
