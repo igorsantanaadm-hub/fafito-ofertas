@@ -1440,5 +1440,76 @@
       "_canal": "livros",
       "_chamada": "PARA CRIAR SUA HISTÓRIA 🦖"
     }
+  },
+  {
+    "itemId": "lmd-6b0489412fc811261f84af6c",
+    "nome": "Livro De Histórias Lightyear",
+    "score": 85,
+    "postado_em": "2026-11-27T15:40:29+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489412fc811261f84af6c",
+      "productName": "Livro De Histórias Lightyear",
+      "priceMin": 1920000,
+      "priceDiscountRate": 0.4499,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/2uTw5tSIsbMg",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-de-historias-lightyear-lv533899/p?idsku=517345",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2212186_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 85,
+      "_canal": "livros",
+      "_chamada": "PARA OS FÃS DE AVENTURA 🚀",
+      "_sinopse": "Acompanhe a emocionante jornada espacial do patrulheiro espacial mais famoso do comando estelar. Uma história cheia de ação e amizade inspirada no filme da Pixar."
+    }
+  },
+  {
+    "itemId": "lmd-6b04894e2fc811261f84bfd7",
+    "nome": "Hq De Briga 1",
+    "score": 71,
+    "postado_em": "2026-11-27T15:40:33+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04894e2fc811261f84bfd7",
+      "productName": "Hq De Briga 1",
+      "priceMin": 4190000,
+      "priceDiscountRate": 0.3005,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/6veftpLZJNYf",
+      "productLink": "https://www.livrariascuritiba.com.br/hq-de-briga-1-lv544266/p?idsku=530415",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2233738_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER DE UMA SÉRIE NOVA 📚",
+      "_sinopse": "Uma história em quadrinhos repleta de ação e pancadaria que explora combates intensos e eletrizantes. O primeiro volume apresenta os personagens e o início de disputas implacáveis que prometem prender a atenção do leitor do começo ao fim."
+    }
+  },
+  {
+    "itemId": "lmd-6b04893e2fc811261f84ab55",
+    "nome": "Bíblia Em Quadrinhos",
+    "score": 71,
+    "postado_em": "2026-11-27T15:40:39+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893e2fc811261f84ab55",
+      "productName": "Bíblia Em Quadrinhos",
+      "priceMin": 6990000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/DSNbNSr78Bcq",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-em-quadrinhos-lv530878/p?idsku=513361",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2206091_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "HISTÓRIAS BÍBLICAS EM ILUSTRAÇÕES 📖"
+    }
   }
 ]
