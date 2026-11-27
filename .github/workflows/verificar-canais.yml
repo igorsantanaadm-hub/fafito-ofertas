@@ -4,9 +4,6 @@ name: Verificar canais (só leitura)
 # e se o bot é administrador nos dois. Não posta nada.
 on:
   workflow_dispatch:
-  push:  # temporário: rodar neste branch
-    branches: [ccr-b20fefec-rtl34a]
-    paths: [.github/workflows/verificar-canais.yml, src/verificar_canais.py]
 
 jobs:
   verificar:
