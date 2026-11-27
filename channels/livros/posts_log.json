@@ -1511,5 +1511,77 @@
       "_canal": "livros",
       "_chamada": "HISTÓRIAS BÍBLICAS EM ILUSTRAÇÕES 📖"
     }
+  },
+  {
+    "itemId": "lmd-6b0489312fc811261f849898",
+    "nome": "Super Kit Quadrinhos Disney",
+    "score": 71,
+    "postado_em": "2026-11-27T18:30:18+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489312fc811261f849898",
+      "productName": "Super Kit Quadrinhos Disney",
+      "priceMin": 1620000,
+      "priceDiscountRate": 0.3494,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/etUzqMKi4Lek",
+      "productLink": "https://www.livrariascuritiba.com.br/super-kit-quadrinhos-disney-lv507317/p?idsku=484272",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2153560_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER O DIA TODO 📚",
+      "_sinopse": "Uma seleção imperdível com histórias clássicas dos personagens mais amados dos quadrinhos Disney. Diversão garantida para colecionadores e leitores de todas as idades."
+    }
+  },
+  {
+    "itemId": "lmd-6b04892c2fc811261f8491a4",
+    "nome": "Dom Quixote Em Quadrinhos",
+    "score": 71,
+    "postado_em": "2026-11-27T18:30:22+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892c2fc811261f8491a4",
+      "productName": "Dom Quixote Em Quadrinhos",
+      "priceMin": 6860000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/a1UIkwrNs0WU",
+      "productLink": "https://www.livrariascuritiba.com.br/dom-quixote-em-quadrinhos-lv494150/p?idsku=464734",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2057166_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER OS CLÁSSICOS MAIS FÁCIL 📚",
+      "_sinopse": "A clássica história do cavaleiro sonhador e seu fiel escudeiro Sancho Pança adaptada para a linguagem dos quadrinhos. Acompanhe as aventuras e desventuras de Dom Quixote ao confundir moinhos de vento com gigantes."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489482fc811261f84b807",
+    "nome": "O Hobbit Em Quadrinhos",
+    "score": 71,
+    "postado_em": "2026-11-27T18:30:26+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489482fc811261f84b807",
+      "productName": "O Hobbit Em Quadrinhos",
+      "priceMin": 6990000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/O2OOT3OCpcHh",
+      "productLink": "https://www.livrariascuritiba.com.br/o-hobbit-em-quadrinhos-lv539492/p?idsku=523873",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2222883_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER O CLÁSSICO EM HQ 🐉",
+      "_sinopse": "Bilbo Bolseiro é levado inesperadamente por Gandalf e um grupo de anões para uma aventura épica em busca de um tesouro guardado pelo temível dragão Smaug. No caminho, ele descobre um misterioso anel mágico."
+    }
   }
 ]
