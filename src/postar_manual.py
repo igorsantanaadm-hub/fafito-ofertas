@@ -10,6 +10,7 @@ Os campos chegam por variáveis de ambiente:
     PRECO_ANTIGO  preço "de" (opcional; sem ele o post sai sem desconto)
 
 Amazon: o link vira https://www.amazon.com.br/dp/<ASIN>?tag=fafito-20.
+Mercado Livre: o link do produto ganha ?matt_word=fafito&matt_tool=65165545.
 Outras lojas: o link é postado como veio (gere antes no painel de afiliado).
 """
 
@@ -26,7 +27,9 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 from curator import calcular_score, chave_produto
-from publisher import formatar_mensagem, postar
+import redator
+from ml_fetch import link_afiliado_ml
+from publisher import formatar_mensagem, postar_oferta
 
 PROJECT_ROOT = Path(__file__).parent.parent
 AMAZON_TAG = os.getenv("AMAZON_TAG") or "fafito-20"
@@ -59,6 +62,11 @@ def _expandir(url: str) -> str:
         return url
 
 
+def _eh_mercadolivre(url: str) -> bool:
+    host = re.sub(r"^https?://", "", url.lower()).split("/")[0]
+    return host.endswith("mercadolivre.com.br") and host != "meli.la"
+
+
 def link_amazon(url: str) -> str:
     """Link limpo do produto com a tag de afiliado: amazon.com.br/dp/<ASIN>?tag=..."""
     if re.match(r"^https?://(amzn\.to|a\.co)/", url, re.I):
@@ -82,7 +90,10 @@ def montar_produto(canal: str, link: str, nome: str, preco: float, preco_antigo:
         raise ValueError("o preço antigo é menor que o preço atual")
 
     amazon = _eh_amazon(link)
-    link_final = link_amazon(link) if amazon else link.strip()
+    ml = not amazon and _eh_mercadolivre(link)
+    # Amazon e Mercado Livre: a etiqueta de afiliado entra sozinha. Outras lojas
+    # (e links meli.la já gerados no painel): o link é postado como veio.
+    link_final = link_amazon(link) if amazon else link_afiliado_ml(link.strip()) if ml else link.strip()
     desconto = (preco_antigo - preco) / preco_antigo if preco_antigo > preco else 0.0
     ident = re.search(r"/dp/([A-Z0-9]{10})", link_final)
     item_id = (f"amz-{ident.group(1)}" if ident
@@ -97,7 +108,7 @@ def montar_produto(canal: str, link: str, nome: str, preco: float, preco_antigo:
         "freeShipping": None,
         "offerLink": link_final,
         "productLink": link_final,
-        "fonte": "amazon" if amazon else "manual",
+        "fonte": "amazon" if amazon else "mercadolivre" if ml else "manual",
         "_canal": canal if canal != "geral" else None,
     }
     p["_score"] = calcular_score(p)
@@ -108,7 +119,7 @@ def texto_post(p: dict, agora: datetime | None = None) -> str:
     # Preço digitado à mão: o post mostra quando foi conferido (também no repost do Geral)
     agora = (agora or datetime.now(timezone.utc)).astimezone(BRASILIA)
     p["_preco_em"] = f"{agora:%d/%m} às {agora:%H:%M}"
-    return formatar_mensagem(p)
+    return formatar_mensagem(p, botao=True)
 
 
 def main():
@@ -130,9 +141,14 @@ def main():
         print(f"Já postado neste canal recentemente: {p['productName'][:60]} — nada a fazer")
         return
 
+    # Foto opcional: link da imagem do produto (clique com o botão direito → copiar endereço da imagem)
+    imagem = os.getenv("IMAGEM", "").strip()
+    if imagem:
+        p["imagem"] = imagem
+    redator.aplicar(p, canal)
     texto = texto_post(p)
-    print(f"Link: {p['offerLink']}\n--- post ---\n{texto}\n------------")
-    postar(cfg["telegram_channel"], texto)
+    print(f"Link: {p['offerLink']}\nFoto: {imagem or '(sem foto)'}\n--- post ---\n{texto}\n------------")
+    postar_oferta(cfg["telegram_channel"], p)
     print(f"Postado em {cfg['channel_name']}: {p['productName'][:60]}")
 
     log.append({"itemId": p["itemId"], "nome": p["productName"][:60],

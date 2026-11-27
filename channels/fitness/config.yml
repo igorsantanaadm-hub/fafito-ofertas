@@ -1,5 +1,8 @@
 channel_name: "Fitness"
 telegram_channel: "-1003787809098"
+# @ público ("@fafito_casa") ou link de convite ("https://t.me/+..."). Preenchido, o geral põe
+# "Mais ofertas assim no 👉 @..." nos reposts deste canal. Vazio: sem convite.
+link_publico: "@fafitofit"
 min_discount_pct: 25
 min_rating: 4.3
 max_posts_per_run: 3
@@ -54,6 +57,9 @@ aliexpress_categorias:
 # produtos fora do nicho; o log mostra o que cada termo barrou.
 recusados:
   - genérico
+  # 27/11: remédio de ressaca entrou como "suplemento"
+  - engov
+  - ressaca
   - boneca
   - boneco
   - brinquedo

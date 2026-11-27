@@ -34,6 +34,21 @@ def _rodape(canal: str) -> str:
     return f"\n\n_{_esc(texto)}_" if texto else ""
 
 
+def convite_nicho(link_publico: str, nome_canal: str = "") -> str:
+    """Rodapé do repost no canal geral: chama para o canal de nicho de origem.
+    Aceita '@canal', 'https://t.me/canal' ou o convite de canal privado
+    'https://t.me/+XXXX' (vira link clicável com o nome do canal). Vazio → sem convite."""
+    link = (link_publico or "").strip().rstrip("/")
+    if not link:
+        return ""
+    fim = link.rsplit("/", 1)[-1]
+    if fim.startswith("+"):  # canal privado: não tem @, só o link de convite
+        url = "https://t.me/" + fim
+        texto = _esc(nome_canal or "nosso canal")
+        return f"\n\n{_esc('Mais ofertas assim no 👉 ')}[{texto}]({url})"
+    return f"\n\n{_esc('Mais ofertas assim no 👉 @' + fim.lstrip('@'))}"
+
+
 def _esc(text: str) -> str:
     """Escapa caracteres especiais do MarkdownV2 do Telegram."""
     for ch in r"\_*[]()~`>#+-=|{}.!":
@@ -41,15 +56,29 @@ def _esc(text: str) -> str:
     return text
 
 
-def formatar_mensagem(p: dict) -> str:
-    """Formata a mensagem de oferta para o Telegram com Markdown."""
-    nome = _esc(p["productName"][:60])
+def link_oferta(p: dict) -> str:
+    return p.get("offerLink") or p.get("productLink", "")
+
+
+def imagem_oferta(p: dict) -> str:
+    """URL da foto do produto (Lomadee/AliExpress/ML: "imagem"; Shopee: "imageUrl")."""
+    url = (p.get("imagem") or p.get("imageUrl") or "").strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    return url if url.startswith(("http://", "https://")) and "example.com" not in url else ""
+
+
+def formatar_mensagem(p: dict, botao: bool = False) -> str:
+    """Formata a mensagem de oferta para o Telegram com Markdown.
+    botao=True: sem o link no texto (ele vai no botão "PEGAR OFERTA" abaixo do post)."""
+    # Nome reescrito pelo redator (títulos do AliExpress vêm traduzidos por máquina)
+    nome = _esc((p.get("_nome") or p["productName"])[:60])
     preco = p["priceMin"] / 100_000
     desconto = int(p.get("priceDiscountRate", 0) * 100)
     preco_original = preco / (1 - p["priceDiscountRate"]) if p.get("priceDiscountRate") else preco
     frete = "Frete grátis ✅" if p.get("freeShipping") else "Ver frete"
     rating = p.get("ratingStar")
-    link = p.get("offerLink") or p.get("productLink", "")
+    link = link_oferta(p)
 
     preco_str = _esc(f"R$ {preco:.2f}")
     original_str = _esc(f"R$ {preco_original:.2f}")
@@ -66,12 +95,18 @@ def formatar_mensagem(p: dict) -> str:
     precos = (f"De: ~{original_str}~\nPor: *{preco_str}* \\({desconto}% OFF\\)"
               if desconto > 0 else f"Por: *{preco_str}*")
 
+    # Chamada e sinopse escritas pelo redator (redator.py), quando houver
+    chamada = f"*{_esc(p['_chamada'])}*\n\n" if p.get("_chamada") else ""
+    sinopse = f"📖 {_esc(p['_sinopse'])}\n\n" if p.get("_sinopse") else ""
+
     return (
+        f"{chamada}"
         f"🔥 *{nome}*\n\n"
+        f"{sinopse}"
         f"{precos}\n\n"
         f"{info}\n\n"
-        f"[COMPRAR AGORA]({link})\n\n"
-        f"{hashtags}"
+        + ("" if botao else f"[COMPRAR AGORA]({link})\n\n")
+        + f"{hashtags}"
         f"{_rodape(p.get('_canal'))}"
     )
 
@@ -123,23 +158,61 @@ def _motivo(resp) -> str:
         return (resp.text or "")[:300]
 
 
-def postar(channel_id: str, texto: str) -> dict:
+BOTAO_OFERTA = "🛒 PEGAR OFERTA"
+LIMITE_LEGENDA = 1024  # o Telegram não aceita legenda de foto maior que isso
+
+
+def postar(channel_id: str, texto: str, botao_url: str = "") -> dict:
     """
-    Posta uma mensagem no canal Telegram via Bot API.
-    Se o Telegram pedir para esperar (429), espera e tenta mais uma vez.
-    Em erro, levanta RuntimeError com o motivo que o Telegram deu.
+    Posta uma mensagem de texto no canal Telegram via Bot API.
+    botao_url: põe o botão "🛒 PEGAR OFERTA" abaixo da mensagem.
+    """
+    payload = {
+        "chat_id": channel_id,
+        "text": texto,
+        "parse_mode": "MarkdownV2",
+        "disable_web_page_preview": False,
+    }
+    if botao_url:
+        payload["reply_markup"] = _teclado(botao_url)
+    return _enviar("sendMessage", channel_id, payload)
+
+
+def postar_oferta(channel_id: str, p: dict, extra: str = "") -> dict:
+    """
+    Posta a oferta com a foto do produto, o texto como legenda e o botão
+    "🛒 PEGAR OFERTA". Sem foto, legenda longa demais ou foto recusada pelo
+    Telegram (link quebrado, formato inválido): posta só o texto, com o botão.
+    extra: texto já escapado acrescentado ao final (ex.: convite do canal geral).
+    """
+    link = link_oferta(p)
+    texto = formatar_mensagem(p, botao=bool(link)) + extra
+    foto = imagem_oferta(p)
+    if foto and len(texto) <= LIMITE_LEGENDA:
+        payload = {"chat_id": channel_id, "photo": foto, "caption": texto,
+                   "parse_mode": "MarkdownV2"}
+        if link:
+            payload["reply_markup"] = _teclado(link)
+        try:
+            return _enviar("sendPhoto", channel_id, payload)
+        except ErroDoCanal:
+            raise
+        except RuntimeError as e:
+            print(f"[Telegram] Foto recusada, postando só o texto: {e}")
+    return postar(channel_id, texto, botao_url=link)
+
+
+def _teclado(url: str) -> dict:
+    return {"inline_keyboard": [[{"text": BOTAO_OFERTA, "url": url}]]}
+
+
+def _enviar(metodo: str, channel_id: str, payload: dict) -> dict:
+    """
+    Chama a Bot API. Se o Telegram pedir para esperar (429), espera e tenta mais uma vez.
+    Em erro, levanta RuntimeError (ou ErroDoCanal) com o motivo que o Telegram deu.
     """
     for tentativa in range(2):
-        resp = requests.post(
-            f"{TG_API}/sendMessage",
-            json={
-                "chat_id": channel_id,
-                "text": texto,
-                "parse_mode": "MarkdownV2",
-                "disable_web_page_preview": False,
-            },
-            timeout=30,
-        )
+        resp = requests.post(f"{TG_API}/{metodo}", json=payload, timeout=30)
         if resp.status_code == 429 and tentativa == 0:
             try:
                 espera = int(resp.json().get("parameters", {}).get("retry_after", 5))

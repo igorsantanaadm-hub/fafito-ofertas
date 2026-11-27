@@ -5,6 +5,10 @@ on:
     - cron: '30 11 * * *'    # 8h30 horário de Brasília (UTC-3)
     - cron: '30 17 * * *'    # 14h30 horário de Brasília (UTC-3)
     - cron: '30 0 * * *'    # 21h30 horário de Brasília (UTC-3)
+    - cron: '30 14 27 11 *'    # Black Friday 27/11: 11h30 de Brasília (só hoje)
+    - cron: '30 19 27 11 *'    # Black Friday 27/11: 16h30 de Brasília (só hoje)
+    - cron: '30 21 27 11 *'    # Black Friday 27/11: 18h30 de Brasília (só hoje)
+    - cron: '30 2 28 11 *'    # Black Friday 27/11: 23h30 de Brasília (só hoje)
   workflow_dispatch:
 
 # Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro
@@ -38,6 +42,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ML_AFFILIATE_ID: ${{ secrets.ML_AFFILIATE_ID }}
           LOMADEE_SOURCE_ID: ${{ secrets.LOMADEE_SOURCE_ID }}
+          AMAZON_CLIENT_ID: ${{ secrets.AMAZON_CLIENT_ID }}  # Creators API (quando liberar)
+          AMAZON_CLIENT_SECRET: ${{ secrets.AMAZON_CLIENT_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}  # opcional, reserva do classificador
           ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}

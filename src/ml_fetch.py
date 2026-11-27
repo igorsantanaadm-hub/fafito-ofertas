@@ -21,7 +21,10 @@ import requests
 import time
 
 ML_API = "https://api.mercadolibre.com"
-ML_AFFILIATE_ID = os.getenv("ML_AFFILIATE_ID", "")  # ex: igor-santana20
+# Afiliado do Mercado Livre: etiqueta (matt_word) e código da conta (matt_tool),
+# conferidos em 26-27/11 pelo link meli.la do painel e por um clique de teste.
+ML_MATT_WORD = os.getenv("ML_MATT_WORD") or "fafito"
+ML_MATT_TOOL = os.getenv("ML_MATT_TOOL") or "65165545"
 
 # Mapeamento canal → categoria MLB
 CANAL_PARA_CATEGORIA = {
@@ -126,11 +129,14 @@ def _normalizar_item(item: dict, canal: str) -> dict | None:
     }
 
 
-def _gerar_link_afiliado(url: str) -> str:
-    """Adiciona parâmetros de afiliado ao link do ML."""
+def link_afiliado_ml(url: str) -> str:
+    """Link do produto sem os parâmetros de rastreio da navegação, com a etiqueta
+    de afiliado: ...?matt_word=fafito&matt_tool=65165545 (clique contou no painel em 27/11)."""
     if not url:
         return url
-    if ML_AFFILIATE_ID:
-        sep = "&" if "?" in url else "?"
-        return f"{url}{sep}matt_tool=87716985&matt_word=&partner_id={ML_AFFILIATE_ID}"
-    return url
+    base = url.split("#")[0].split("?")[0]
+    return f"{base}?matt_word={ML_MATT_WORD}&matt_tool={ML_MATT_TOOL}"
+
+
+def _gerar_link_afiliado(url: str) -> str:
+    return link_afiliado_ml(url)

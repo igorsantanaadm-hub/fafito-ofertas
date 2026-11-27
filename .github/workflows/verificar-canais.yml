@@ -1,0 +1,19 @@
+name: Verificar canais (só leitura)
+
+# Mostra, para cada canal, o chat para onde o robô posta e o @ público,
+# e se o bot é administrador nos dois. Não posta nada.
+on:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python src/verificar_canais.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
