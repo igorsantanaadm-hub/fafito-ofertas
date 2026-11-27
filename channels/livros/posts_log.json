@@ -1369,5 +1369,76 @@
       "_score": 100,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-6b04895c2fc811261f84d211",
+    "nome": "Box Belo Desastre",
+    "score": 100,
+    "postado_em": "2026-11-27T12:46:24+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04895c2fc811261f84d211",
+      "productName": "Box Belo Desastre",
+      "priceMin": 7590000,
+      "priceDiscountRate": 0.6003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/SRI5MS8e3RWp",
+      "productLink": "https://www.livrariascuritiba.com.br/box-belo-desastre-lv554599/p?idsku=542003",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2254165_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA LER ROMANCE SEM PARAR 📚",
+      "_sinopse": "Abby Abernathy é a certinha que tenta fugir do passado, e Travis Maddox é o lutador tatuado que atrai confusão. Entre apostas e sentimentos intensos, a vida dos dois vira de cabeça para baixo de um jeito irresistível."
+    }
+  },
+  {
+    "itemId": "lmd-6b04892d2fc811261f8492a3",
+    "nome": "Aprenda A Desenhar Mangá 2",
+    "score": 100,
+    "postado_em": "2026-11-27T12:46:28+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892d2fc811261f8492a3",
+      "productName": "Aprenda A Desenhar Mangá 2",
+      "priceMin": 2940000,
+      "priceDiscountRate": 0.5092,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/wPi01K7pjSP9",
+      "productLink": "https://www.livrariascuritiba.com.br/aprenda-a-desenhar-manga-2-lv497170/p?idsku=468122",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2095280_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA APRENDER A DESENHAR MAIS 📚",
+      "_sinopse": "Este livro continua ensinando técnicas práticas e dicas essenciais para quem quer dominar a arte de desenhar mangás. Explore novos estilos, aperfeiçoe traços de personagens e avance nas suas habilidades artísticas passo a passo."
+    }
+  },
+  {
+    "itemId": "lmd-6b04893b2fc811261f84a766",
+    "nome": "Crie E Cole O Seu Mangá! Dinossauros",
+    "score": 100,
+    "postado_em": "2026-11-27T12:46:32+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893b2fc811261f84a766",
+      "productName": "Crie E Cole O Seu Mangá! Dinossauros",
+      "priceMin": 700000,
+      "priceDiscountRate": 0.6482,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/uLpZTOpEXnvh",
+      "productLink": "https://www.livrariascuritiba.com.br/crie-e-cole-o-seu-manga--dinossauros-lv527003/p?idsku=508970",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2198780_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA CRIAR SUA HISTÓRIA 🦖"
+    }
   }
 ]
