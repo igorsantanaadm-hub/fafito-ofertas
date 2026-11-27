@@ -6,6 +6,7 @@ do link_publico (mesmas informações). Mostra quando os dois são canais difere
 """
 
 import os
+import time
 from pathlib import Path
 
 import requests
@@ -16,12 +17,22 @@ RAIZ = Path(__file__).parent.parent
 PUBLICOS = {"geral": "@fafitoofertas"}  # o geral não tem link_publico no config
 
 
+def _get(metodo: str, **params) -> dict:
+    for _ in range(3):  # a conexão com o Telegram às vezes cai no meio
+        try:
+            return requests.get(f"{TG}/{metodo}", params=params, timeout=20).json()
+        except requests.RequestException as e:
+            erro = e
+            time.sleep(3)
+    return {"ok": False, "description": f"falha de rede: {erro}"}
+
+
 def info(chat: str, bot_id: int) -> str:
-    r = requests.get(f"{TG}/getChat", params={"chat_id": chat}, timeout=20).json()
+    r = _get("getChat", chat_id=chat)
     if not r.get("ok"):
         return f"ERRO: {r.get('description')}"
     c = r["result"]
-    m = requests.get(f"{TG}/getChatMember", params={"chat_id": chat, "user_id": bot_id}, timeout=20).json()
+    m = _get("getChatMember", chat_id=chat, user_id=bot_id)
     status = m.get("result", {}).get("status", m.get("description"))
     pode = m.get("result", {}).get("can_post_messages")
     return (f"id={c['id']} título='{c.get('title')}' @={c.get('username') or '(privado)'} "
@@ -29,7 +40,7 @@ def info(chat: str, bot_id: int) -> str:
 
 
 def main():
-    bot_id = requests.get(f"{TG}/getMe", timeout=20).json()["result"]["id"]
+    bot_id = _get("getMe")["result"]["id"]
     for cfg_path in sorted(RAIZ.glob("channels/*/config.yml")):
         canal = cfg_path.parent.name
         cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}

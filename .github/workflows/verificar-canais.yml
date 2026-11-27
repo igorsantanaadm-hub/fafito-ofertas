@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:  # temporário: rodar neste branch
     branches: [ccr-b20fefec-rtl34a]
-    paths: [.github/workflows/verificar-canais.yml]
+    paths: [.github/workflows/verificar-canais.yml, src/verificar_canais.py]
 
 jobs:
   verificar:
