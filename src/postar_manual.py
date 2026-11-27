@@ -136,11 +136,7 @@ def main():
     imagem = os.getenv("IMAGEM", "").strip()
     if imagem:
         p["imagem"] = imagem
-    texto_ia = redator.escrever(p, canal)
-    if texto_ia.get("chamada"):
-        p["_chamada"] = texto_ia["chamada"]
-    if texto_ia.get("sinopse"):
-        p["_sinopse"] = texto_ia["sinopse"]
+    redator.aplicar(p, canal)
     texto = texto_post(p)
     print(f"Link: {p['offerLink']}\nFoto: {imagem or '(sem foto)'}\n--- post ---\n{texto}\n------------")
     postar_oferta(cfg["telegram_channel"], p)

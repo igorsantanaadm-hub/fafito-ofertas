@@ -71,7 +71,8 @@ def imagem_oferta(p: dict) -> str:
 def formatar_mensagem(p: dict, botao: bool = False) -> str:
     """Formata a mensagem de oferta para o Telegram com Markdown.
     botao=True: sem o link no texto (ele vai no botão "PEGAR OFERTA" abaixo do post)."""
-    nome = _esc(p["productName"][:60])
+    # Nome reescrito pelo redator (títulos do AliExpress vêm traduzidos por máquina)
+    nome = _esc((p.get("_nome") or p["productName"])[:60])
     preco = p["priceMin"] / 100_000
     desconto = int(p.get("priceDiscountRate", 0) * 100)
     preco_original = preco / (1 - p["priceDiscountRate"]) if p.get("priceDiscountRate") else preco

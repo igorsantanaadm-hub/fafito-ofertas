@@ -87,6 +87,7 @@ def calcular_score(p: dict) -> int:
     - Avaliacao (25 pts)
     - Volume de vendas (20 pts)
     - Frete gratis (10 pts)
+    - Loja nacional (15 pts; AliExpress ganha 5)
 
     Quando a fonte nao informa um criterio (valor None, ex.: Lomadee nao
     informa avaliacao, vendas nem frete), ele sai da conta e a nota e
@@ -151,6 +152,11 @@ def calcular_score(p: dict) -> int:
             pontos += 4
         else:
             pontos += 2
+
+    # Loja nacional (entrega rápida, sem taxa de importação) vende mais que o
+    # importado barato: AliExpress ganha só parte dos pontos (ajuste de 27/11)
+    possivel += 15
+    pontos += 5 if p.get("fonte") == "aliexpress" else 15
 
     return round(pontos * 100 / possivel)
 
