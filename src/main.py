@@ -23,6 +23,7 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada,
                            eh_livraria)
 from aliexpress_fetch import buscar_produtos_aliexpress
+from amazon_fetch import buscar_produtos_amazon
 from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
 from classificador import classificar
 import redator
@@ -212,9 +213,11 @@ def run(canal: str, mock: bool = False):
         # aliexpress: false no config.yml desliga a fonte no canal (ex.: Livros)
         produtos_ali = (buscar_produtos_aliexpress(cfg.get("termos_aliexpress") or cfg.get("termos") or [], cfg)
                         if cfg.get("aliexpress", True) else [])
-        produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali
+        # Amazon (Creators API): só roda com AMAZON_CLIENT_ID/SECRET
+        produtos_amz = buscar_produtos_amazon(cfg.get("termos") or [], cfg)
+        produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali + produtos_amz
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | ML: {len(produtos_ml)} | "
-              f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)}")
+              f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)} | Amazon: {len(produtos_amz)}")
 
     # Filtra ja postados e lojas bloqueadas no config.yml do canal
     extras = cfg.get("lojas_bloqueadas") or []
@@ -330,6 +333,10 @@ def run(canal: str, mock: bool = False):
                 continue
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
+        if p.get("fonte") == "amazon":
+            # Política da Amazon: preço mostrado com data e hora em que foi conferido
+            agora = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=-3)))
+            p["_preco_em"] = f"{agora:%d/%m} às {agora:%H:%M}"
         # Chamada (e sinopse no Livros) do redator: fica no produto_data e o geral reaproveita
         redator.aplicar(p, canal)
 
