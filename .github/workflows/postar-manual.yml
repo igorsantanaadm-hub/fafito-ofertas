@@ -2,6 +2,7 @@ name: Postar oferta manual
 
 # Aba Actions → "Postar oferta manual" → Run workflow → preencha os campos.
 # Amazon: cole o link do produto (a tag fafito-20 entra sozinha).
+# Mercado Livre: cole o link do produto (a etiqueta fafito entra sozinha).
 # Shopee e outras lojas: cole o link de afiliado já gerado no painel da loja.
 on:
   workflow_dispatch:
@@ -12,7 +13,7 @@ on:
         type: choice
         options: [tech, pet, beleza, casa, moda, fitness, livros, baby, relogios, geral]
       link:
-        description: 'Link (Amazon: link do produto; Shopee/outras: link de afiliado pronto)'
+        description: 'Link (Amazon ou Mercado Livre: link do produto; Shopee/outras: link de afiliado pronto)'
         required: true
         type: string
       nome:
