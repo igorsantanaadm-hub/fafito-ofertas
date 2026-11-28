@@ -5,10 +5,6 @@ on:
     - cron: '0 12 * * *'    # 9h00 horário de Brasília (UTC-3)
     - cron: '0 15 * * *'    # 12h00 horário de Brasília (UTC-3)
     - cron: '0 22 * * *'    # 19h00 horário de Brasília (UTC-3)
-    - cron: '0 14 27 11 *'    # Black Friday 27/11: 11h00 de Brasília (só hoje)
-    - cron: '0 19 27 11 *'    # Black Friday 27/11: 16h00 de Brasília (só hoje)
-    - cron: '0 21 27 11 *'    # Black Friday 27/11: 18h00 de Brasília (só hoje)
-    - cron: '0 2 28 11 *'    # Black Friday 27/11: 23h00 de Brasília (só hoje)
   workflow_dispatch:          # permite rodar manualmente pelo GitHub
 
 # Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro
