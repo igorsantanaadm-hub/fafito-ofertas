@@ -2,6 +2,18 @@ import re
 import unicodedata
 
 
+def envio_nacional(p: dict) -> bool | None:
+    """True: sai do Brasil (lojas nacionais e AliExpress da promoção ShipFromBR).
+    False: AliExpress importado. None: fonte que não dá para saber (Shopee, manual).
+    A busca do AliExpress não informa de onde envia; só a promoção ShipFromBR garante."""
+    fonte = p.get("fonte")
+    if fonte == "aliexpress":
+        return "shipfrombr" in str(p.get("_termo") or "").lower()
+    if fonte in ("lomadee", "amazon", "mercadolivre"):
+        return True
+    return None
+
+
 def _normalizar_nome(texto: str) -> str:
     """Minúsculas, sem acento, hífen vira espaço e número colado em letra se
     separa ("20mg" → "20 mg"), para comparar palavra por palavra."""
@@ -155,8 +167,9 @@ def calcular_score(p: dict) -> int:
 
     # Loja nacional (entrega rápida, sem taxa de importação) vende mais que o
     # importado barato: AliExpress ganha só parte dos pontos (ajuste de 27/11)
+    # AliExpress enviado do Brasil (promoção ShipFromBR) conta como nacional
     possivel += 15
-    pontos += 5 if p.get("fonte") == "aliexpress" else 15
+    pontos += 5 if envio_nacional(p) is False else 15
 
     return round(pontos * 100 / possivel)
 

@@ -8,6 +8,8 @@ min_discount_pct: 25
 min_rating: 4.3
 max_posts_per_run: 4
 min_score: 70
+# AliExpress abaixo disso não posta (padrão R$ 15): no Moda saía bugiganga de R$ 15-25
+aliexpress_preco_minimo: 35
 
 # Termos de busca na Lomadee: cada execução usa 5, em rodízio.
 # 26/11: recebeu os canais Óculos e Relógios (desligados)

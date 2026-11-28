@@ -2,6 +2,8 @@ import os
 import time
 import requests
 
+from curator import envio_nacional
+
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
@@ -82,8 +84,11 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
 
     preco_str = _esc(f"R$ {preco:.2f}")
     original_str = _esc(f"R$ {preco_original:.2f}")
-    # Só mostra a nota quando a fonte informa (a Lomadee não informa)
-    info = frete if rating is None else f"{frete} \\| ⭐ {_esc(str(rating))}/5"
+    # De onde sai (nacional chega rápido e sem taxa de importação) e a nota,
+    # só quando a fonte informa (a Lomadee não informa)
+    envio = {True: "🇧🇷 Envio nacional", False: "📦 Envio internacional"}.get(envio_nacional(p))
+    partes = [envio, frete] + ([f"⭐ {_esc(str(rating))}/5"] if rating is not None else [])
+    info = " \\| ".join(x for x in partes if x)
 
     tags = HASHTAGS.get(p.get("_canal"), ["oferta"])
     hashtags = " ".join(f"\\#{t}" for t in tags)
