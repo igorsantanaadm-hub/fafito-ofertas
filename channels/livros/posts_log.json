@@ -1725,5 +1725,77 @@
       "_chamada": "PARA AS CRIANÇAS BRINCAREM 🧩",
       "_sinopse": "Um livro interativo que traz a clássica história dos Três Porquinhos acompanhada de quebra-cabeças divertidos. As crianças podem montar as cenas enquanto acompanham a leitura da fábula tradicional."
     }
+  },
+  {
+    "itemId": "lmd-6b04893a2fc811261f84a583",
+    "nome": "Meu Primeiro Livro De Qc: Alimentos",
+    "score": 100,
+    "postado_em": "2026-11-28T02:02:10+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893a2fc811261f84a583",
+      "productName": "Meu Primeiro Livro De Qc: Alimentos",
+      "priceMin": 1840000,
+      "priceDiscountRate": 0.5388,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BRfG63a7Te4H",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-primeiro-livro-de-qc--alimentos-lv525070/p?idsku=505624",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2193504_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA OS PEQUENOS CONHECEREM OS ALIMENTOS 🍎",
+      "_sinopse": "Um livro interativo e colorido, ideal para os menorzinhos começarem a descobrir e nomear os alimentos do dia a dia de forma divertida e educativa."
+    }
+  },
+  {
+    "itemId": "lmd-6b04893e2fc811261f84ab79",
+    "nome": "Bíblia Sagrada",
+    "score": 71,
+    "postado_em": "2026-11-28T02:02:14+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893e2fc811261f84ab79",
+      "productName": "Bíblia Sagrada",
+      "priceMin": 5590000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ge0socK7ZzHp",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-sagrada-lv531006/p?idsku=513506",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2206290_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "EDIÇÃO ESPECIAL PARA ESTUDO 📖",
+      "_sinopse": "Edição que reúne os textos sagrados tradicionais utilizados para leitura diária, oração e momentos de reflexão espiritual."
+    }
+  },
+  {
+    "itemId": "lmd-6b04891e2fc811261f847e37",
+    "nome": "Mulheres Na Bíblia",
+    "score": 71,
+    "postado_em": "2026-11-28T02:02:18+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04891e2fc811261f847e37",
+      "productName": "Mulheres Na Bíblia",
+      "priceMin": 3840000,
+      "priceDiscountRate": 0.3005,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/8XFhZ4ChrWAZ",
+      "productLink": "https://www.livrariascuritiba.com.br/mulheres-na-biblia-lv273496/p?idsku=242483",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2031322_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "CONHEÇA ESSAS HISTÓRIAS 📖",
+      "_sinopse": "Uma obra que explora a vida, a fé e o impacto de figuras femininas fundamentais nas narrativas bíblicas. O livro analisa o contexto histórico e os desafios enfrentados por essas mulheres, oferecendo uma leitura reflexiva e inspiradora sobre suas jornadas espirituais."
+    }
   }
 ]
