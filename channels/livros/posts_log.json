@@ -1867,5 +1867,76 @@
       "_canal": "livros",
       "_chamada": "PARA QUEM AMA DESENHAR"
     }
+  },
+  {
+    "itemId": "lmd-6b04893d2fc811261f84aa35",
+    "nome": "Desenhe E Crie Seu Próprio Mangá",
+    "score": 85,
+    "postado_em": "2026-11-28T12:36:43+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893d2fc811261f84aa35",
+      "productName": "Desenhe E Crie Seu Próprio Mangá",
+      "priceMin": 3290000,
+      "priceDiscountRate": 0.4508,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/v4f39I7r1tdz",
+      "productLink": "https://www.livrariascuritiba.com.br/desenhe-e-crie-seu-proprio-manga-lv529828/p?idsku=512198",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2204158_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 85,
+      "_canal": "livros",
+      "_chamada": "PARA CRIAR SEUS PRÓPRIOS DESENHOS 🎨",
+      "_sinopse": "Um guia prático para quem quer aprender a desenhar no estilo mangá. O livro ensina técnicas passo a passo para criar personagens, expressões e cenas de ação, ideal para iniciantes que sonham em criar suas próprias histórias em quadrinhos."
+    }
+  },
+  {
+    "itemId": "lmd-6b04892f2fc811261f849646",
+    "nome": "Livro Mágico",
+    "score": 71,
+    "postado_em": "2026-11-28T12:36:47+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892f2fc811261f849646",
+      "productName": "Livro Mágico",
+      "priceMin": 5590000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/308KNn8X7rmm",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-magico-lv503707/p?idsku=478220",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2135289_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA OS PEQUENOS SE DIVERTIR"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489212fc811261f848285",
+    "nome": "O Livro Gato",
+    "score": 71,
+    "postado_em": "2026-11-28T12:36:49+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489212fc811261f848285",
+      "productName": "O Livro Gato",
+      "priceMin": 4400000,
+      "priceDiscountRate": 0.3005,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/geceKTgQRmhA",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-gato-lv426592/p?idsku=350831",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1770265_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PERFEITO PARA QUEM AMA GATOS 🐱",
+      "_sinopse": "Uma obra encantadora que explora o comportamento, a história e a relação fascinante entre humanos e felinos. Repleto de curiosidades e ilustrações, é uma leitura leve e cativante para todos os apaixonados por esses animais independentes e cheios de personalidade."
+    }
   }
 ]
