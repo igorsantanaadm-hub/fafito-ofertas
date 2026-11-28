@@ -1797,5 +1797,75 @@
       "_chamada": "CONHEÇA ESSAS HISTÓRIAS 📖",
       "_sinopse": "Uma obra que explora a vida, a fé e o impacto de figuras femininas fundamentais nas narrativas bíblicas. O livro analisa o contexto histórico e os desafios enfrentados por essas mulheres, oferecendo uma leitura reflexiva e inspiradora sobre suas jornadas espirituais."
     }
+  },
+  {
+    "itemId": "lmd-6b0489392fc811261f84a40f",
+    "nome": "Bíblia Infantil Livro Quebra-Cabeça",
+    "score": 100,
+    "postado_em": "2026-11-28T03:37:13+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489392fc811261f84a40f",
+      "productName": "Bíblia Infantil Livro Quebra-Cabeça",
+      "priceMin": 1520000,
+      "priceDiscountRate": 0.62,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/MLYRHH5lT4O6",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-infantil-livro-quebra-cabeca-lv523874/p?idsku=503928",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2190761_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "LIVRO DIVERTIDO PRA CRIANÇADA 🧩"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489222fc811261f8483ae",
+    "nome": "Gastrokid O Livro Da Gastronomia Infantil",
+    "score": 100,
+    "postado_em": "2026-11-28T03:37:17+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489222fc811261f8483ae",
+      "productName": "Gastrokid O Livro Da Gastronomia Infantil",
+      "priceMin": 2780000,
+      "priceDiscountRate": 0.8,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/cLpL6oUDWjzk",
+      "productLink": "https://www.livrariascuritiba.com.br/gastrokid-o-livro-da-gastronomia-infantil-lv283839/p?idsku=44576",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1524730_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 100,
+      "_canal": "livros",
+      "_chamada": "PARA FAZER LANCHES DIVERTIDOS 📖",
+      "_sinopse": "Um guia prático e divertido voltado para a introdução alimentar e culinária infantil. Apresenta receitas saudáveis e fáceis de preparar, pensadas para agradar o paladar das crianças e tornar a rotina na cozinha mais leve e saborosa para toda a família."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489392fc811261f84a3c8",
+    "nome": "365 Atividades De Mangá",
+    "score": 85,
+    "postado_em": "2026-11-28T03:37:20+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489392fc811261f84a3c8",
+      "productName": "365 Atividades De Mangá",
+      "priceMin": 1640000,
+      "priceDiscountRate": 0.4515,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/5ZwhVQsGuM0F",
+      "productLink": "https://www.livrariascuritiba.com.br/365-atividades-de-manga-lv523463/p?idsku=503424",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2190048_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 85,
+      "_canal": "livros",
+      "_chamada": "PARA QUEM AMA DESENHAR"
+    }
   }
 ]
