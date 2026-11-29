@@ -2010,5 +2010,77 @@
       "_chamada": "PARA FÃS DE GRAVITY FALLS 📖",
       "_sinopse": "Mabel, Dipper e os moradores de Gravity Falls enfrentam a maior ameaça de suas vidas quando Bill Cipher toma conta da cidade. Em formato de quadrinhos, esta aventura traz momentos divertidos e muita ação para salvar o universo."
     }
+  },
+  {
+    "itemId": "lmd-6b0489242fc811261f8485c9",
+    "nome": "Pequeninos - Bíblia Infantil",
+    "score": 71,
+    "postado_em": "2026-11-29T01:57:06+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489242fc811261f8485c9",
+      "productName": "Pequeninos - Bíblia Infantil",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/iVe0Ci1bmLXd",
+      "productLink": "https://www.livrariascuritiba.com.br/pequeninos---biblia-infantil-lv452673/p?idsku=384517",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1872454_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA AS PRIMEIRAS HISTÓRIAS 📖",
+      "_sinopse": "Uma introdução carinhosa às histórias clássicas da Bíblia, feita especialmente para crianças pequenas. Com ilustrações coloridas e textos curtos, apresenta valores importantes de forma simples e acessível para os primeiros anos de leitura."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489222fc811261f8483e9",
+    "nome": "Bíblia Para Meninos",
+    "score": 71,
+    "postado_em": "2026-11-29T01:57:14+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489222fc811261f8483e9",
+      "productName": "Bíblia Para Meninos",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/yozIeVoA88F5",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-para-meninos-lv438402/p?idsku=364695",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1773569_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER ANTES DE DORMIR 📖",
+      "_sinopse": "Uma edição especial da Bíblia voltada para o público infantil masculino, trazendo histórias sagradas de forma acessível, envolvente e ilustrada para incentivar a leitura desde cedo."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489222fc811261f8483e8",
+    "nome": "Bíblia Para Meninas",
+    "score": 71,
+    "postado_em": "2026-11-29T01:57:18+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489222fc811261f8483e8",
+      "productName": "Bíblia Para Meninas",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/kkzlZb7MFcIy",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-para-meninas-lv438399/p?idsku=364692",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1788418_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "UM LIVRO LINDO PRA ELA 📖",
+      "_sinopse": "Uma edição especial e ilustrada da Bíblia voltada para o público infantil feminino, com histórias sagradas adaptadas e mensagens edificantes para inspirar o dia a dia das meninas."
+    }
   }
 ]
