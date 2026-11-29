@@ -2082,5 +2082,74 @@
       "_chamada": "UM LIVRO LINDO PRA ELA 📖",
       "_sinopse": "Uma edição especial e ilustrada da Bíblia voltada para o público infantil feminino, com histórias sagradas adaptadas e mensagens edificantes para inspirar o dia a dia das meninas."
     }
+  },
+  {
+    "itemId": "lmd-6b04892d2fc811261f8492c5",
+    "nome": "Livro Do Desassossego",
+    "score": 71,
+    "postado_em": "2026-11-29T12:37:53+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892d2fc811261f8492c5",
+      "productName": "Livro Do Desassossego",
+      "priceMin": 8110000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/7vFLo0hAxgKb",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-do-desassossego-lv497500/p?idsku=468371",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2096127_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER AOS POUCOS 📖",
+      "_sinopse": "Uma obra-prima fragmentada que retrata a melancolia, os pensamentos e as observações cotidianas de Bernardo Soares, semi-heterônimo de Fernando Pessoa. Um mergulho profundo na mente de um modesto guarda-livros em Lisboa."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489492fc811261f84b8a8",
+    "nome": "Livro Mania: Unicórnios",
+    "score": 71,
+    "postado_em": "2026-11-29T12:37:57+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489492fc811261f84b8a8",
+      "productName": "Livro Mania: Unicórnios",
+      "priceMin": 2090000,
+      "priceDiscountRate": 0.301,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/QGpCAJpopNJg",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-mania--unicornios-lv539939/p?idsku=524472",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2223777_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA COLORIR 🦄"
+    }
+  },
+  {
+    "itemId": "lmd-6b04894a2fc811261f84b918",
+    "nome": "Livro Brilhante: Fadas",
+    "score": 71,
+    "postado_em": "2026-11-29T12:38:01+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04894a2fc811261f84b918",
+      "productName": "Livro Brilhante: Fadas",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/MaghQHzZmdk0",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-brilhante--fadas-lv540237/p?idsku=524771",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2231252_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros"
+    }
   }
 ]
