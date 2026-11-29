@@ -2151,5 +2151,76 @@
       "_score": 71,
       "_canal": "livros"
     }
+  },
+  {
+    "itemId": "lmd-6b0489312fc811261f849928",
+    "nome": "O Mundo De Sofia Em Quadrinhos",
+    "score": 71,
+    "postado_em": "2026-11-29T18:25:49+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489312fc811261f849928",
+      "productName": "O Mundo De Sofia Em Quadrinhos",
+      "priceMin": 8390000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/VCLM7VREK04k",
+      "productLink": "https://www.livrariascuritiba.com.br/o-mundo-de-sofia-em-quadrinhos-lv508027/p?idsku=485230",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2152991_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "FILOSOFIA EM HISTÓRIA EM QUADRINHOS 📚",
+      "_sinopse": "Sofia recebe cartas misteriosas que a instigam a questionar o mundo ao seu redor, embarcando em uma jornada fascinante pela história da filosofia ocidental."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489392fc811261f84a40e",
+    "nome": "Looney Tunes Revista Em Quadrinhos 5",
+    "score": 71,
+    "postado_em": "2026-11-29T18:25:53+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489392fc811261f84a40e",
+      "productName": "Looney Tunes Revista Em Quadrinhos 5",
+      "priceMin": 560000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CyKDI7SPAg11",
+      "productLink": "https://www.livrariascuritiba.com.br/looney-tunes-revista-em-quadrinhos-5-lv523856/p?idsku=503908",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2190751_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER COM OS FILHOS 🐰"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489402fc811261f84ae63",
+    "nome": "Os Últimos Quadrinhos Da Terra 1",
+    "score": 71,
+    "postado_em": "2026-11-29T18:25:56+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489402fc811261f84ae63",
+      "productName": "Os Últimos Quadrinhos Da Terra 1",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/XkEZhGkTxoNW",
+      "productLink": "https://www.livrariascuritiba.com.br/os-ultimos-quadrinhos-da-terra-1-lv533174/p?idsku=516458",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2210947_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "NOVO LIVRO PRA LER RÁPIDO 📖",
+      "_sinopse": "Jack Sullivan e seus amigos enfrentam zumbis e monstros em um mundo pós-apocalíptico, transformando a casa na árvore em uma fortaleza e usando muita criatividade para sobreviver às criaturas que dominaram a sua cidade."
+    }
   }
 ]
