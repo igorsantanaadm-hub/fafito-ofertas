@@ -6,7 +6,7 @@ narracao.py — Voz do vídeo das ofertas (mesmo esquema do Jararaca).
 2. Reserva: edge-tts (voz do Edge, grátis, sem chave; endpoint não documentado).
 3. Se as duas falharem: None, e o vídeo sai sem voz.
 
-O roteiro é montado aqui (sem gastar outra chamada de IA): chamada do redator,
+O roteiro é montado aqui (sem gastar outra chamada de IA), sem ler a chamada:
 nome curto, "de X por Y", desconto e "link na bio".
 """
 
@@ -49,11 +49,11 @@ def _nome_curto(nome: str, palavras: int = 6) -> str:
 
 def roteiro(p: dict) -> str:
     from video_oferta import sem_emoji
-    chamada = sem_emoji(p.get("_chamada") or "").strip().rstrip("!.")
+    # A chamada (texto acima da foto) não é lida: a voz começa pelo produto
     nome = _nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""))
     preco = p["priceMin"] / 100_000
     desc = p.get("priceDiscountRate") or 0
-    partes = [chamada.capitalize() + "!" if chamada else "Olha esse achado!"]
+    partes = []
     if 0 < desc < 1:
         de = round(preco / (1 - desc))
         partes.append(f"{nome}, de {de} por só {_reais_falado(preco)}, {round(desc * 100)} por cento off!")
