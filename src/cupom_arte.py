@@ -193,11 +193,19 @@ def _desenhar(c: dict, validade: str, assinatura: str) -> bytes:
     return saida.getvalue()
 
 
-def _mascote():
+def _mascote_original():
     """O Fafito (da cabeça à cintura) com fundo transparente; None se faltar o arquivo."""
+    if Image is None:
+        return None
     try:
-        m = Image.open(MASCOTE).convert("RGBA")
+        return Image.open(MASCOTE).convert("RGBA")
     except OSError:
+        return None
+
+
+def _mascote():
+    m = _mascote_original()
+    if m is None:
         return None
     return m.resize((round(m.width * ALTURA_MASCOTE / m.height), ALTURA_MASCOTE), Image.LANCZOS)
 

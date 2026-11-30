@@ -1,0 +1,75 @@
+name: Vídeos para TikTok e Shorts
+
+# Gera o vídeo vertical das melhores ofertas postadas e manda no chat de alertas,
+# com a legenda pronta. Os vídeos também ficam para baixar em "Artifacts" da execução.
+on:
+  schedule:
+    - cron: '30 16 * * *'    # 13h30 horário de Brasília (depois da rodada das 12h45)
+    - cron: '30 23 * * *'    # 20h30 horário de Brasília (depois da rodada das 19h45)
+  workflow_dispatch:
+    inputs:
+      quantidade:
+        description: 'Quantos vídeos'
+        required: false
+        default: '2'
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar dependências
+        run: pip install -r requirements.txt imageio-ffmpeg==0.6.0
+
+      - name: Gerar e mandar os vídeos
+        run: python src/videos.py "${{ inputs.quantidade || '2' }}"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          VIDEOS_DIR: videos
+
+      - name: Guardar os vídeos para baixar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: videos/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Salvar o histórico de vídeos
+        run: |
+          git config user.email "bot@fafito-ofertas"
+          git config user.name "Fafito Ofertas Bot"
+          [ -f channels/videos_log.json ] && git add channels/videos_log.json || true
+          git diff --cached --quiet || git commit -m "log: vídeos $(date +%Y-%m-%d-%H%M)"
+          for tentativa in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "Push recusado (tentativa $tentativa), tentando de novo..."
+            sleep $((tentativa * 5 + RANDOM % 5))
+          done
+          exit 1
+
+      - name: Avisar erro no Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$ALERT_CHAT_ID" ]; then exit 0; fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${ALERT_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Fafito: o workflow '${{ github.workflow }}' falhou. Log: ${RUN_URL}" > /dev/null
