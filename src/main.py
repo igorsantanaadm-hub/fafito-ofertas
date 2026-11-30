@@ -29,9 +29,10 @@ from classificador import classificar
 import redator
 from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
                        imagem_oferta, ErroDoCanal, convite_nicho, postar_com_arte,
-                       formatar_lembrete, _validade)
+                       formatar_lembrete, _validade, link_oferta)
 import cupom_arte
 import vip
+import buffer_redes
 
 BRT = timezone(timedelta(hours=-3))
 
@@ -235,6 +236,17 @@ def lojas_com_cupom_recente(log: list, dias: float) -> set:
     return lojas
 
 
+def postar_no_x(p: dict, canal: str) -> None:
+    """Oferta com foto e texto no X pelo Buffer. Nunca para a execução: o X é extra."""
+    try:
+        from videos import textos_redes, encurtar  # chamada, nome, preço, link curto e hashtags
+        res = buffer_redes.publicar_foto(imagem_oferta(p), textos_redes(p, canal, encurtar(link_oferta(p)))["curto"])
+        for rede, ok, det in res:
+            print(f"[X] {'publicado' if ok else 'ERRO: ' + str(det)} ({rede}): {p.get('productName', '')[:40]}")
+    except Exception as e:
+        print(f"[X] Erro, seguindo só com o Telegram: {e}")
+
+
 def run(canal: str, mock: bool = False):
     cfg_path = PROJECT_ROOT / f"channels/{canal}/config.yml"
     log_path = PROJECT_ROOT / f"channels/{canal}/posts_log.json"
@@ -368,6 +380,10 @@ def run(canal: str, mock: bool = False):
 
     selecionados = []
     falhas = []
+    # X (Twitter) pelo Buffer: até x_posts_per_run por execução (config.yml, padrão 1).
+    # Desliga com X_OFERTAS=nao ou sem BUFFER_API_KEY.
+    x_restantes = (cfg.get("x_posts_per_run", 1)
+                   if buffer_redes.ativo() and os.getenv("X_OFERTAS", "sim").lower() != "nao" else 0)
     canal_bloqueado = False
     sem_link = 0
     repetidos = 0
@@ -412,6 +428,9 @@ def run(canal: str, mock: bool = False):
             else:
                 postar_oferta(cfg["telegram_channel"], p)
                 print(f"Postado: {p['productName'][:50]}")
+                if x_restantes > 0:
+                    x_restantes -= 1
+                    postar_no_x(p, canal)
         except ErroDoCanal as e:
             # O canal não aceita posts do bot: os próximos também falhariam
             falhas.append(str(e))

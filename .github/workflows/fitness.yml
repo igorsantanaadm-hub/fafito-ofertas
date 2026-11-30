@@ -50,6 +50,7 @@ jobs:
           ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
           ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
           ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}  # X: 1 oferta com foto por execução (x_posts_per_run)
 
       - name: Salvar log de posts no repositório
         # salva mesmo se algum post falhou: o que já saiu não pode ser postado de novo
