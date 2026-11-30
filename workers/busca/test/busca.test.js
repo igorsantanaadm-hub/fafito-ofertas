@@ -176,7 +176,9 @@ test("Ver mais continua de onde parou e tira o botão da mensagem anterior", asy
   assert.ok(metodos.includes("answerCallbackQuery") && metodos.includes("editMessageReplyMarkup"));
   const segunda = enviados.at(-1).corpo;
   assert.equal((segunda.text.match(/Ver oferta/g) || []).length, 3);
-  assert.equal(segunda.reply_markup, undefined, "acabou: sem botão");
+  // acabou: sem "Ver mais", só o "🔔 Me avise"
+  const botoes = segunda.reply_markup.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(botoes.every((d) => d.startsWith("v:")), "acabou: sem Ver mais");
 });
 
 test("Ver mais de outro usuário é ignorado", async () => {

@@ -31,6 +31,7 @@ from publisher import (formatar_mensagem, formatar_campanha, postar, postar_ofer
                        imagem_oferta, ErroDoCanal, convite_nicho, postar_com_arte,
                        formatar_lembrete, _validade)
 import cupom_arte
+import vip
 
 BRT = timezone(timedelta(hours=-3))
 
@@ -175,9 +176,13 @@ def _ja_acabou(fim: str) -> bool:
     return bool(d and d <= datetime.now(timezone.utc))
 
 
+# @ da marca nas redes (Instagram, TikTok, X): a arte circula fora do Telegram
+ARROBA_MARCA = "@fafitoofertas"
+
+
 def _assinatura(cfg: dict) -> str:
-    """Rodapé da arte: 'Fafito Ofertas · @fafitocasa' (só com @ público)."""
-    arroba = str(cfg.get("link_publico") or "").strip()
+    """Rodapé da arte: 'Fafito Ofertas · @fafitoofertas' (config arroba_arte troca o @)."""
+    arroba = str(cfg.get("arroba_arte") or ARROBA_MARCA).strip()
     return f"Fafito Ofertas · {arroba}" if arroba.startswith("@") else "Fafito Ofertas"
 
 
@@ -440,6 +445,10 @@ def run(canal: str, mock: bool = False):
     if mesma_busca:
         print(f"[{cfg['channel_name']}] {mesma_busca} candidato(s) pulado(s) para variar "
               f"(máximo {max_por_termo} por termo de busca)")
+
+    # Pedidos VIP: o @fafitobuscabot avisa no privado quem pediu um destes produtos
+    if not mock and selecionados:
+        vip.avisar(selecionados, cfg)
 
     # Cupons e ofertas das lojas (Lomadee): até max_campanhas_per_run por execução
     if not mock and not canal_bloqueado and cfg.get("max_campanhas_per_run", 1) > 0:

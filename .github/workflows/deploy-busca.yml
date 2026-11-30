@@ -144,5 +144,7 @@ jobs:
           echo "$resp" | grep -q '"ok":true' || { echo "::error::O Telegram recusou o webhook (o BUSCA_BOT_TOKEN está certo?)"; exit 1; }
           curl -s -X POST "$api/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[
             {"command":"buscar","description":"Buscar ofertas (ex.: /buscar air fryer)"},
+            {"command":"avisar","description":"Me avise quando tiver (ex.: /avisar air fryer até 300)"},
+            {"command":"pedidos","description":"Ver e cancelar meus avisos"},
             {"command":"ajuda","description":"Como usar"}]}' > /dev/null
           echo "Bot no ar: ${URL}"

@@ -8,6 +8,7 @@
 import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./busca.js";
 import { enviar, editar, tg } from "./telegram.js";
 import { html, reais, normalizar } from "./texto.js";
+import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
 const BUSCAS_POR_HORA = 10;     // por usuário, contra abuso
@@ -16,6 +17,7 @@ const BOAS_VINDAS =
   "👋 Oi! Eu sou o <b>Fafito Busca</b>.\n\n" +
   "Me diga o que você procura e eu trago as melhores ofertas com desconto agora.\n\n" +
   "Exemplos:\n• <code>fone bluetooth</code>\n• <code>air fryer</code>\n• <code>ração golden</code>\n\n" +
+  "🔔 Quer ser avisado quando aparecer? <code>/avisar air fryer até 300</code>\n\n" +
   "/ajuda mostra os comandos.";
 
 const AJUDA =
@@ -23,7 +25,9 @@ const AJUDA =
   "Escreva o nome do produto, por exemplo <code>tênis de corrida</code>, ou use <code>/buscar tênis de corrida</code>.\n\n" +
   "Eu mostro até 5 ofertas por vez, da maior para a menor porcentagem de desconto. " +
   "Toque em <b>Ver mais</b> para as próximas.\n\n" +
-  "Dica: termos mais específicos trazem resultados melhores (<code>fone jbl</code> em vez de <code>fone</code>).";
+  "Dica: termos mais específicos trazem resultados melhores (<code>fone jbl</code> em vez de <code>fone</code>).\n\n" +
+  "🔔 <code>/avisar fone jbl até 200</code>: eu aviso quando um canal do Fafito postar.\n" +
+  "/pedidos mostra e cancela os seus avisos.";
 
 // "oi", "olá!", "bom dia" etc. respondem com as boas-vindas em vez de virar busca
 const SAUDACAO = /^(oi+|ola|opa|eai|e ai|hey|hello|hi|bom dia|boa tarde|boa noite|tudo bem|menu|inicio|comecar)[\s!.?,]*$/;
@@ -34,6 +38,7 @@ const RODAPE = "\n<i>Preços e estoque podem mudar a qualquer momento. Os links 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/vip") return vip(request, env);
     if (request.method !== "POST" || url.pathname !== "/webhook") {
       return new Response("Fafito Busca no ar", { status: 200 });
     }
@@ -46,6 +51,17 @@ export default {
   },
 };
 
+/** POST /vip: os bots dos canais mandam as ofertas que acabaram de postar. */
+export async function vip(request, env) {
+  if (!env.WEBHOOK_SECRET || request.headers.get("X-Fafito-Secret") !== env.WEBHOOK_SECRET) {
+    return new Response("forbidden", { status: 403 });
+  }
+  const corpo = await request.json().catch(() => null);
+  if (!Array.isArray(corpo?.ofertas)) return new Response("ofertas?", { status: 400 });
+  const r = await receberOfertas(env, { restante: LIMITE_EXTERNO }, corpo.ofertas);
+  return Response.json(r);
+}
+
 export async function tratar(update, env) {
   const orcamento = { restante: LIMITE_EXTERNO };
   if (update.callback_query) return verMais(update.callback_query, env, orcamento);
@@ -57,13 +73,19 @@ export async function tratar(update, env) {
 
   if (/^\/start\b/i.test(texto) || SAUDACAO.test(normalizar(texto))) return enviar(env, orcamento, chatId, BOAS_VINDAS);
   if (/^\/ajuda\b|^\/help\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
+  const userId = msg.from?.id ?? chatId;
+  if (/^\/avisar\b/i.test(texto)) {
+    const { termo, precoMax } = lerPedido(texto);
+    return termo ? criarPedido(env, orcamento, chatId, userId, termo, precoMax) : enviar(env, orcamento, chatId, COMO_PEDIR);
+  }
+  if (/^\/pedidos\b/i.test(texto)) return listarPedidos(env, orcamento, chatId, userId);
 
   const termo = /^\/buscar\b/i.test(texto) ? texto.replace(/^\/buscar(@\w+)?/i, "").trim() : texto;
   if (texto.startsWith("/") && !/^\/buscar\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
   if (termoNormalizado(termo).length < 2) {
     return enviar(env, orcamento, chatId, "Me diga o que você procura, por exemplo: <code>/buscar air fryer</code>");
   }
-  return buscar(env, orcamento, chatId, msg.from?.id ?? chatId, termo);
+  return buscar(env, orcamento, chatId, userId, termo);
 }
 
 async function buscar(env, orcamento, chatId, userId, termo) {
@@ -96,7 +118,8 @@ async function buscar(env, orcamento, chatId, userId, termo) {
       ? `😕 Achei ofertas de <b>${html(termo)}</b>, mas nenhuma de loja parceira disponível agora.`
       : `😕 Não achei ofertas com desconto para <b>${html(termo)}</b> agora.`;
     return responder(env, orcamento, chatId, mensagemId,
-      `${motivo}\n\nTente outro termo, mais simples ou com a marca do produto.${await sugestoes(env)}`);
+      `${motivo}\n\nTente outro termo, mais simples ou com a marca do produto.${await sugestoes(env)}`,
+      botaoAvisar(buscaId));
   }
   return responder(env, orcamento, chatId, mensagemId,
     montarLista(`🔎 <b>Ofertas para "${html(termo)}"</b>`, itens, 1), botoesMais(buscaId, proximo));
@@ -105,8 +128,17 @@ async function buscar(env, orcamento, chatId, userId, termo) {
 async function verMais(cq, env, orcamento) {
   const [tipo, buscaId, inicio] = String(cq.data || "").split(":");
   await tg(env, orcamento, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (tipo !== "m") return;
   const chatId = cq.message?.chat?.id;
+  if (!chatId) return;
+  if (tipo === "x") return cancelarPedido(env, orcamento, chatId, cq.from.id, Number(buscaId));
+  if (tipo === "v") {
+    // "🔔 Me avise": o termo da busca vira pedido
+    const b = await env.DB.prepare("SELECT termo FROM buscas WHERE id = ? AND user_id = ?")
+      .bind(Number(buscaId), cq.from.id).first();
+    if (b) await criarPedido(env, orcamento, chatId, cq.from.id, b.termo, null);
+    return;
+  }
+  if (tipo !== "m") return;
   const busca = await env.DB.prepare("SELECT termo FROM buscas WHERE id = ? AND user_id = ?")
     .bind(Number(buscaId), cq.from.id).first();
   if (!busca || !chatId) return;
@@ -148,8 +180,14 @@ export function montarLista(titulo, itens, primeiro = 1) {
 }
 
 function botoesMais(buscaId, proximo) {
-  if (proximo === null || proximo === undefined || !buscaId) return undefined;
-  return [[{ text: `Ver mais ▶`, callback_data: `m:${buscaId}:${proximo}` }]];
+  if (!buscaId) return undefined;
+  const linhas = proximo === null || proximo === undefined
+    ? [] : [[{ text: `Ver mais ▶`, callback_data: `m:${buscaId}:${proximo}` }]];
+  return [...linhas, ...botaoAvisar(buscaId)];
+}
+
+function botaoAvisar(buscaId) {
+  return buscaId ? [[{ text: "🔔 Me avise de novas ofertas", callback_data: `v:${buscaId}` }]] : undefined;
 }
 
 export { POR_PAGINA };
