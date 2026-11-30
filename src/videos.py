@@ -148,7 +148,7 @@ def main():
             continue
         texto = legenda(p, canal)
         print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{texto}\n")
-        # TikTok / X / YouTube pelo Buffer (com BUFFER_API_KEY e PUBLICAR_REDES diferente de "nao")
+        # TikTok / X / YouTube / Instagram (Reels) pelo Buffer (com BUFFER_API_KEY e PUBLICAR_REDES diferente de "nao")
         resultado = ""
         if buffer_redes.ativo() and os.getenv("PUBLICAR_REDES", "sim").lower() != "nao":
             url = subir_video(arquivo)

@@ -45,7 +45,7 @@ jobs:
           ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # voz (Gemini TTS); reserva: edge-tts
           BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público do vídeo (Worker do bot de busca)
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # TikTok / X / YouTube pelo Buffer (sem ela, só o Telegram)
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # TikTok / X / YouTube / Instagram pelo Buffer (sem ela, só o Telegram)
           PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
           VIDEOS_DIR: videos
 

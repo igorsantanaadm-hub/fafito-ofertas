@@ -1,6 +1,6 @@
 """
 buffer_redes.py — Publica nas redes pelo Buffer: o vídeo da oferta no TikTok, X e
-YouTube (videos.py) e o post de oferta com foto e texto no X (main.py, publicar_foto)
+YouTube e Reels do Instagram (videos.py) e o post de oferta com foto e texto no X (main.py, publicar_foto)
 (mesma API do Jararaca: GraphQL em https://api.buffer.com, chave pessoal).
 
 - Secret BUFFER_API_KEY (Buffer → Settings → API; copie o valor inteiro na hora,
@@ -17,7 +17,7 @@ import re
 import requests
 
 API = "https://api.buffer.com"
-REDES = {"tiktok": 2200, "twitter": 280, "youtube": 5000}  # limite de texto de cada rede
+REDES = {"tiktok": 2200, "twitter": 280, "youtube": 5000, "instagram": 2200}  # limite de texto de cada rede
 CRIAR = ("mutation Criar($input: CreatePostInput!) { createPost(input: $input) { __typename"
          " ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }")
 
@@ -89,6 +89,10 @@ def montar(canal: dict, video_url: str, textos: dict, tipo: str = "video") -> di
     titulo = textos["titulo"]
     if servico == "tiktok":
         entrada["metadata"] = {"tiktok": {"title": _cortar(titulo, 90)}}
+    if servico == "instagram":
+        # vídeo vira Reels (e aparece no feed); foto vira post comum
+        entrada["metadata"] = {"instagram": {"type": "reel" if tipo == "video" else "post",
+                                             "shouldShareToFeed": True}}
     if servico == "youtube":
         entrada["metadata"] = {"youtube": {"title": _cortar(titulo.replace("<", "").replace(">", ""), 100),
                                            "privacy": "public", "madeForKids": False,
