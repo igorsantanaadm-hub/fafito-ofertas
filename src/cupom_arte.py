@@ -12,6 +12,7 @@ só em texto, como antes.
 import hashlib
 import io
 import re
+from pathlib import Path
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -19,6 +20,8 @@ except ImportError:  # Pillow fora do requirements: cupom sai só em texto
     Image = None
 
 LADO = 1080
+MASCOTE = Path(__file__).resolve().parent.parent / "assets" / "fafito.png"
+ALTURA_MASCOTE = 300
 MARGEM = 80
 
 # Cores de fundo (todas escuras o bastante para texto branco)
@@ -128,9 +131,14 @@ def _desenhar(c: dict, validade: str, assinatura: str) -> bytes:
     d = ImageDraw.Draw(img)
     util = LADO - 2 * MARGEM
 
-    # Faixa de baixo mais escura com a assinatura
+    # Faixa de baixo mais escura com a assinatura; o Fafito no canto direito
     d.rectangle([0, LADO - 130, LADO, LADO], fill=_escurecer(cor, 0.6))
-    _centro(d, LADO - 92, assinatura, _fonte(44), "#FFFFFFCC")
+    mascote = _mascote()
+    if mascote:
+        img.paste(mascote, (LADO - mascote.width - 20, LADO - mascote.height), mascote)
+        d.text((MARGEM - 20, LADO - 92), assinatura, font=_ajustar(d, assinatura, 44, 640, 30), fill="#FFFFFFCC")
+    else:
+        _centro(d, LADO - 92, assinatura, _fonte(44), "#FFFFFFCC")
 
     # Etiqueta "CUPOM" / "OFERTA" no topo
     rotulo = "CUPOM" if eh_cupom else "OFERTA"
@@ -183,6 +191,15 @@ def _desenhar(c: dict, validade: str, assinatura: str) -> bytes:
     saida = io.BytesIO()
     img.save(saida, "PNG", optimize=True)
     return saida.getvalue()
+
+
+def _mascote():
+    """O Fafito (da cabeça à cintura) com fundo transparente; None se faltar o arquivo."""
+    try:
+        m = Image.open(MASCOTE).convert("RGBA")
+    except OSError:
+        return None
+    return m.resize((round(m.width * ALTURA_MASCOTE / m.height), ALTURA_MASCOTE), Image.LANCZOS)
 
 
 def _tracejado(d, caixa, traco: int = 22, vao: int = 14, cor="white", largura: int = 5):
