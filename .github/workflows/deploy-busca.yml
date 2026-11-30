@@ -97,6 +97,30 @@ jobs:
           sed -i "s/__D1_ID__/$id/" wrangler.toml
           $WRANGLER d1 execute fafito-busca --remote --file schema.sql
 
+      - name: KV dos vídeos (cria na primeira vez)
+        run: |
+          achar_kv() {
+            $WRANGLER kv namespace list 2>/dev/null | python3 -c "
+          import json, sys
+          texto = sys.stdin.read()
+          try:
+              lista = json.loads(texto[texto.find('['):])
+          except ValueError:
+              sys.exit(0)
+          for n in lista:
+              if str(n.get('title', '')).endswith('fafito-midia'):
+                  print(n.get('id', ''))
+                  break"
+          }
+          id=$(achar_kv)
+          if [ -z "$id" ]; then
+            echo "Criando o KV fafito-midia..."
+            $WRANGLER kv namespace create fafito-midia || { echo "::error::O Cloudflare recusou criar o KV. O token precisa da permissão Account → Workers KV Storage → Edit."; exit 1; }
+            id=$(achar_kv)
+          fi
+          [ -n "$id" ] || { echo "::error::Não achei o KV fafito-midia depois de criar"; exit 1; }
+          sed -i "s/__KV_ID__/$id/" wrangler.toml
+
       - name: Publicar o Worker
         id: deploy
         run: |

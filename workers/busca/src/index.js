@@ -8,6 +8,7 @@
 import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./busca.js";
 import { enviar, editar, tg } from "./telegram.js";
 import { html, reais, normalizar } from "./texto.js";
+import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
@@ -39,6 +40,13 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/vip") return vip(request, env);
+    if (request.method === "POST" && url.pathname === "/curto") return criarCurto(request, env);
+    if (url.pathname.startsWith("/ir/")) return seguirCurto(env, url.pathname.slice(4));
+    if (url.pathname.startsWith("/midia/")) {
+      const nome = url.pathname.slice("/midia/".length);
+      if (request.method === "PUT") return guardarMidia(request, env, nome);
+      if (request.method === "GET" || request.method === "HEAD") return entregarMidia(request, env, nome);
+    }
     if (request.method !== "POST" || url.pathname !== "/webhook") {
       return new Response("Fafito Busca no ar", { status: 200 });
     }

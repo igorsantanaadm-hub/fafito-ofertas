@@ -20,10 +20,21 @@ def _token() -> str:
     return os.getenv("BUSCA_BOT_TOKEN", "").strip()
 
 
-def _endereco_worker(token: str) -> str:
+def worker() -> tuple[str, str] | None:
+    """(endereço base do Worker do bot de busca, senha) — None sem token ou sem webhook."""
+    token = _token()
+    if not token:
+        return None
     resp = requests.get(f"https://api.telegram.org/bot{token}/getWebhookInfo", timeout=15)
     url = (resp.json().get("result") or {}).get("url", "")
-    return url[: -len("/webhook")] + "/vip" if url.endswith("/webhook") else ""
+    if not url.endswith("/webhook"):
+        return None
+    return url[: -len("/webhook")], hashlib.sha256(token.encode()).hexdigest()[:40]
+
+
+def _endereco_worker(token: str) -> str:
+    w = worker()
+    return w[0] + "/vip" if w else ""
 
 
 def _link_canal(cfg: dict) -> str:

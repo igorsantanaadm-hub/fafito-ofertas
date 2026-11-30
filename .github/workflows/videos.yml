@@ -1,7 +1,7 @@
 name: Vídeos para TikTok e Shorts
 
-# Gera o vídeo vertical das melhores ofertas postadas e manda no chat de alertas,
-# com a legenda pronta. Os vídeos também ficam para baixar em "Artifacts" da execução.
+# Gera o vídeo vertical narrado das melhores ofertas postadas, publica no TikTok e no X
+# pelo Buffer (canais com "fafito" no nome) e manda no chat de alertas com o resultado. Os vídeos também ficam para baixar em "Artifacts" da execução.
 on:
   schedule:
     - cron: '30 16 * * *'    # 13h30 horário de Brasília (depois da rodada das 12h45)
@@ -12,6 +12,11 @@ on:
         description: 'Quantos vídeos'
         required: false
         default: '2'
+        type: string
+      publicar:
+        description: 'Publicar no TikTok/X pelo Buffer (sim/nao)'
+        required: false
+        default: 'sim'
         type: string
 
 concurrency:
@@ -31,13 +36,17 @@ jobs:
         with:
           python-version: '3.11'
       - name: Instalar dependências
-        run: pip install -r requirements.txt imageio-ffmpeg==0.6.0
+        run: pip install -r requirements.txt imageio-ffmpeg==0.6.0 edge-tts==7.2.0
 
       - name: Gerar e mandar os vídeos
         run: python src/videos.py "${{ inputs.quantidade || '2' }}"
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # voz (Gemini TTS); reserva: edge-tts
+          BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público do vídeo (Worker do bot de busca)
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # TikTok / X / YouTube pelo Buffer (sem ela, só o Telegram)
+          PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
           VIDEOS_DIR: videos
 
       - name: Guardar os vídeos para baixar

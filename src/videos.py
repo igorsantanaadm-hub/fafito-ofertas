@@ -19,6 +19,12 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import re
+
+import requests
+
+import buffer_redes
+import vip
 from publisher import HASHTAGS, _enviar, link_oferta
 from video_oferta import gerar_video, sem_emoji, _reais
 
@@ -85,6 +91,45 @@ def legenda(p: dict, canal: str) -> str:
     return "\n".join(linhas)
 
 
+def textos_redes(p: dict, canal: str, link: str = "") -> dict:
+    """legenda (TikTok/YouTube), curto com o link da oferta (X: link clicável) e título."""
+    preco = p["priceMin"] / 100_000
+    desc = p.get("priceDiscountRate") or 0
+    nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
+    chamada = (p.get("_chamada") or "").strip()
+    pct = f" (-{round(desc * 100)}%)" if 0 < desc < 1 else ""
+    curto = f"{chamada}\n\n{nome[:90]}\nPor {_reais(preco)}{pct}\n\n👉 {link or link_oferta(p)}\n\n#ofertas #fafitoofertas"
+    titulo = f"{nome[:60]} por {_reais(preco)}{pct}"
+    return {"legenda": legenda(p, canal), "curto": curto.strip(), "titulo": titulo}
+
+
+def encurtar(url: str) -> str:
+    """Link curto do Worker (/ir/...) para o X, que corta o texto em 280; o original se falhar."""
+    w = vip.worker() if url else None
+    if not w:
+        return url
+    try:
+        resp = requests.post(f"{w[0]}/curto", json={"url": url}, timeout=30, headers={"X-Fafito-Secret": w[1]})
+        return (resp.json().get("url") or url) if resp.status_code < 400 else url
+    except Exception:
+        return url
+
+
+def subir_video(arquivo: Path) -> str:
+    """Guarda o MP4 no Worker (7 dias) e devolve o link público; "" se não der."""
+    w = vip.worker()
+    if not w:
+        print("[Vídeos] Sem BUSCA_BOT_TOKEN/webhook: não dá para gerar o link público do vídeo")
+        return ""
+    nome = re.sub(r"[^a-z0-9._-]", "-", arquivo.name.lower())
+    resp = requests.put(f"{w[0]}/midia/{nome}", data=arquivo.read_bytes(), timeout=120,
+                        headers={"X-Fafito-Secret": w[1], "Content-Type": "video/mp4"})
+    if resp.status_code >= 400:
+        print(f"[Vídeos] Worker recusou o vídeo ({resp.status_code}): {resp.text[:200]}")
+        return ""
+    return resp.json().get("url", "")
+
+
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     chat = os.getenv("ALERT_CHAT_ID", "").strip()
@@ -103,9 +148,18 @@ def main():
             continue
         texto = legenda(p, canal)
         print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{texto}\n")
+        # TikTok / X / YouTube pelo Buffer (com BUFFER_API_KEY e PUBLICAR_REDES diferente de "nao")
+        resultado = ""
+        if buffer_redes.ativo() and os.getenv("PUBLICAR_REDES", "sim").lower() != "nao":
+            url = subir_video(arquivo)
+            res = buffer_redes.publicar(url, textos_redes(p, canal, encurtar(link_oferta(p)))) if url else [("buffer", False, "sem link público")]
+            resultado = "\n".join(f"{'✅' if ok else '❌'} {rede}: {'publicado' if ok else det}" for rede, ok, det in res)
+            print(f"[Vídeos] Buffer:\n{resultado}")
+
         if chat:
-            # legenda para copiar + o link da oferta (só para você conferir)
-            cap = f"{texto}\n\n— oferta: {link_oferta(p)}"[:1024]
+            # resultado nas redes + legenda para copiar + o link da oferta (só para você conferir)
+            cap = (f"{resultado}\n\n" if resultado else "") + f"{texto}\n\n— oferta: {link_oferta(p)}"
+            cap = cap[:1024]
             with open(arquivo, "rb") as f:
                 _enviar("sendVideo", chat,
                         {"chat_id": chat, "caption": cap, "supports_streaming": "true",

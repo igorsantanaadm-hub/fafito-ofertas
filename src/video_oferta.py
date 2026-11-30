@@ -13,6 +13,7 @@ mudo, que algumas redes exigem). ffmpeg: o do sistema ou o do pacote imageio-ffm
 
 import io
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -87,7 +88,8 @@ def baixar_foto(p: dict) -> Image.Image | None:
 class Cena:
     """Camadas que não mudam (fundo, cartão, textos), desenhadas uma vez só."""
 
-    def __init__(self, p: dict, foto: Image.Image | None, canal: str):
+    def __init__(self, p: dict, foto: Image.Image | None, canal: str, duracao: float = DURACAO):
+        self.duracao = duracao
         cor = CORES_CANAL.get(canal, "#C2410C")
         self.fundo = self._degrade(_rgb(cor, 1.15), _rgb(cor, 0.55))
         self.preco = p["priceMin"] / 100_000
@@ -189,7 +191,7 @@ class Cena:
 
         # cartão cresce e depois aproxima devagar (Ken Burns)
         e = _entrada(t, 0.35, 0.55)
-        zoom = 1 + 0.035 * max(0.0, (t - 1.0) / (DURACAO - 1.0))
+        zoom = 1 + 0.035 * max(0.0, (t - 1.0) / (self.duracao - 1.0))
         colar(self.cartao, L / 2, CARTAO_Y, escala=(0.55 + 0.45 * e) * zoom, alfa=min(1, e * 1.5))
 
         # selo de desconto: entra girando e pulsa
@@ -226,17 +228,29 @@ class Cena:
         return q
 
 
-def gerar_video(p: dict, saida: str, canal: str, foto: Image.Image | None = None) -> bool:
-    """Grava o MP4 em `saida`. False se o ffmpeg falhar."""
-    cena = Cena(p, foto if foto is not None else baixar_foto(p), canal)
-    cmd = [_ffmpeg(), "-y", "-loglevel", "error",
+def gerar_video(p: dict, saida: str, canal: str, foto: Image.Image | None = None,
+                narrar: bool = True) -> bool:
+    """Grava o MP4 em `saida`, com narração (narracao.py) quando der. False se o ffmpeg falhar."""
+    ffmpeg = _ffmpeg()
+    voz = None
+    if narrar:
+        import narracao
+        voz = narracao.narrar(p, os.path.dirname(os.path.abspath(saida)), ffmpeg)
+    duracao = max(DURACAO, voz[1] + 1.2) if voz else DURACAO
+    cena = Cena(p, foto if foto is not None else baixar_foto(p), canal, duracao)
+    audio = (["-i", voz[0]] if voz else
+             ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+    cmd = [ffmpeg, "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{A}", "-r", str(FPS), "-i", "-",
-           "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-           "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", saida]
+           *audio,
+           # a voz entra 0,4 s depois do início (dá tempo da chamada aparecer) e o fim é completado com silêncio
+           "-af", "adelay=400:all=1,apad", "-t", f"{duracao:.2f}",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+           "-movflags", "+faststart", saida]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
-        for i in range(int(DURACAO * FPS)):
+        for i in range(int(duracao * FPS)):
             proc.stdin.write(cena.quadro(i / FPS).convert("RGB").tobytes())
     finally:
         proc.stdin.close()

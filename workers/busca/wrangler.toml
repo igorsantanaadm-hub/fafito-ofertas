@@ -12,3 +12,8 @@ database_id = "__D1_ID__"
 
 [observability]
 enabled = true
+
+# Vídeos das ofertas com link público para o Buffer (7 dias). O id é preenchido no deploy.
+[[kv_namespaces]]
+binding = "MIDIA"
+id = "__KV_ID__"
