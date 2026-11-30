@@ -86,7 +86,7 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     original_str = _esc(f"R$ {preco_original:.2f}")
     # De onde sai (nacional chega rápido e sem taxa de importação) e a nota,
     # só quando a fonte informa (a Lomadee não informa)
-    envio = {True: "🇧🇷 Envio nacional", False: "📦 Envio internacional"}.get(envio_nacional(p))
+    envio = {True: "🇧🇷 Envio nacional", False: "📦✈️ Envio internacional"}.get(envio_nacional(p))
     partes = [envio, frete] + ([f"⭐ {_esc(str(rating))}/5"] if rating is not None else [])
     info = " \\| ".join(x for x in partes if x)
 
