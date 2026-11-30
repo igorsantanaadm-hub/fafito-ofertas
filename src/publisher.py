@@ -146,6 +146,19 @@ def formatar_campanha(c: dict, link: str, canal: str) -> str:
     return "\n\n".join(linhas) + f"\n\n[{botao}]({link})\n\n{tags}{_rodape(canal)}"
 
 
+def formatar_lembrete(e: dict, canal: str, hora: str) -> str:
+    """Aviso de último dia de um cupom já postado (radar de cupons). e = registro do log."""
+    loja = _esc(e.get("loja") or "")
+    titulo = _esc(str(e.get("nome") or "")[:80])
+    codigo = str(e.get("codigo", "")).replace("\\", "").replace("`", "")
+    tags = " ".join(f"\\#{t}" for t in HASHTAGS.get(canal, ["oferta"]))
+    linhas = [f"⏰ *ÚLTIMO DIA* do cupom{' ' + loja if loja else ''}",
+              f"*{titulo}*",
+              f"Código: `{codigo}`",
+              _esc(f"Vale só até hoje às {hora}.")]
+    return "\n\n".join(linhas) + f"\n\n[USAR CUPOM]({e.get('link', '')})\n\n{tags}{_rodape(canal)}"
+
+
 class ErroDoCanal(RuntimeError):
     """O Telegram recusou por causa do canal (bot fora dele, sem permissão, ID errado):
     nenhum outro post desta execução vai passar, então não adianta continuar."""
@@ -207,17 +220,38 @@ def postar_oferta(channel_id: str, p: dict, extra: str = "") -> dict:
     return postar(channel_id, texto, botao_url=link)
 
 
+def postar_com_arte(channel_id: str, texto: str, png: bytes | None) -> dict:
+    """
+    Posta o cupom com a imagem gerada (cupom_arte.py) e o texto como legenda.
+    Sem imagem, legenda longa demais ou imagem recusada: posta só o texto.
+    """
+    if png and len(texto) <= LIMITE_LEGENDA:
+        dados = {"chat_id": channel_id, "caption": texto, "parse_mode": "MarkdownV2"}
+        try:
+            return _enviar("sendPhoto", channel_id, dados,
+                           arquivos={"photo": ("cupom.png", png, "image/png")})
+        except ErroDoCanal:
+            raise
+        except RuntimeError as e:
+            print(f"[Telegram] Arte do cupom recusada, postando só o texto: {e}")
+    return postar(channel_id, texto)
+
+
 def _teclado(url: str) -> dict:
     return {"inline_keyboard": [[{"text": BOTAO_OFERTA, "url": url}]]}
 
 
-def _enviar(metodo: str, channel_id: str, payload: dict) -> dict:
+def _enviar(metodo: str, channel_id: str, payload: dict, arquivos: dict | None = None) -> dict:
     """
     Chama a Bot API. Se o Telegram pedir para esperar (429), espera e tenta mais uma vez.
     Em erro, levanta RuntimeError (ou ErroDoCanal) com o motivo que o Telegram deu.
+    arquivos: envio de arquivo (multipart); aí o payload vai como campos do formulário.
     """
     for tentativa in range(2):
-        resp = requests.post(f"{TG_API}/{metodo}", json=payload, timeout=30)
+        if arquivos:
+            resp = requests.post(f"{TG_API}/{metodo}", data=payload, files=arquivos, timeout=60)
+        else:
+            resp = requests.post(f"{TG_API}/{metodo}", json=payload, timeout=30)
         if resp.status_code == 429 and tentativa == 0:
             try:
                 espera = int(resp.json().get("parameters", {}).get("retry_after", 5))

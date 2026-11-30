@@ -28,7 +28,11 @@ from curator import selecionar_top, termo_recusado, chave_produto, palavras_prod
 from classificador import classificar
 import redator
 from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
-                       imagem_oferta, ErroDoCanal, convite_nicho)
+                       imagem_oferta, ErroDoCanal, convite_nicho, postar_com_arte,
+                       formatar_lembrete, _validade)
+import cupom_arte
+
+BRT = timezone(timedelta(hours=-3))
 
 # Raiz do projeto (um nível acima de src/)
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -122,6 +126,11 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
         nome = str(c.get("name", ""))[:60].strip().lower()
         if nome in nomes_postados:
             continue
+        # Radar: a Lomadee lista como "no prazo" campanha que já acabou (fuso, atraso)
+        fim = (c.get("period") or {}).get("endAt") or ""
+        if _ja_acabou(fim):
+            print(f"[Campanhas] Pulando '{str(c.get('name', ''))[:40]}': venceu em {fim}")
+            continue
         loja = str(c.get("_loja", "")).strip().lower()
         if loja and loja in lojas_recentes:
             print(f"[Campanhas] Pulando '{str(c.get('name', ''))[:40]}': {c.get('_loja')} já teve cupom nos últimos dias")
@@ -129,8 +138,10 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
         link = gerar_link_campanha(c)
         if not link:
             continue
-        postar(cfg["telegram_channel"], formatar_campanha(c, link, canal))
-        print(f"Postado (campanha): {str(c.get('name', ''))[:50]}")
+        texto = formatar_campanha(c, link, canal)
+        png = cupom_arte.gerar(c, _validade(fim), _assinatura(cfg)) if cfg.get("arte_cupom", True) else None
+        postar_com_arte(cfg["telegram_channel"], texto, png)
+        print(f"Postado (campanha{', com arte' if png else ''}): {str(c.get('name', ''))[:50]}")
         postadas += 1
         nomes_postados.add(nome)
         if loja:
@@ -142,8 +153,56 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
             "link": link,  # para conferir depois se o link abre
             "score": 0,  # campanhas não entram no repost do canal geral
             "postado_em": _agora(),
+            # radar de cupons: aviso no último dia
+            "tipo": c.get("type", ""),
+            "codigo": str(c.get("code") or "") if c.get("type") == "GenericCoupon" else "",
+            "fim": fim,
         })
     return postadas
+
+
+def _data(texto: str):
+    """ISO da Lomadee ('2026-11-30T23:59:59Z' ou com fuso) → datetime com fuso; None se vazio/torto."""
+    try:
+        d = datetime.fromisoformat(str(texto).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=BRT)
+
+
+def _ja_acabou(fim: str) -> bool:
+    d = _data(fim) if fim else None
+    return bool(d and d <= datetime.now(timezone.utc))
+
+
+def _assinatura(cfg: dict) -> str:
+    """Rodapé da arte: 'Fafito Ofertas · @fafitocasa' (só com @ público)."""
+    arroba = str(cfg.get("link_publico") or "").strip()
+    return f"Fafito Ofertas · {arroba}" if arroba.startswith("@") else "Fafito Ofertas"
+
+
+def lembrar_ultimo_dia(cfg: dict, canal: str, log: list) -> int:
+    """
+    Radar de cupons: no último dia de um cupom já postado no canal (postado antes
+    de hoje), posta um aviso curto "⏰ ÚLTIMO DIA". Um aviso por execução e por cupom.
+    """
+    agora = datetime.now(BRT)
+    for e in reversed(log):
+        if (not str(e.get("itemId", "")).startswith("cmp-") or not e.get("codigo")
+                or not e.get("link") or e.get("lembrete_em")):
+            continue
+        fim, postado = _data(e.get("fim") or ""), _data(e.get("postado_em") or "")
+        if not fim or not postado:
+            continue
+        fim = fim.astimezone(BRT)
+        if fim.date() != agora.date() or fim <= agora or postado.astimezone(BRT).date() == agora.date():
+            continue
+        hora = "23h59" if (fim.hour, fim.minute) >= (23, 58) else f"{fim:%Hh%M}"
+        postar(cfg["telegram_channel"], formatar_lembrete(e, canal, hora))
+        e["lembrete_em"] = _agora()
+        print(f"Postado (último dia do cupom): {e.get('nome', '')[:50]}")
+        return 1
+    return 0
 
 
 # Cupons antigos no log não têm data: conta como recente se estiver entre os
@@ -389,6 +448,11 @@ def run(canal: str, mock: bool = False):
         except Exception as e:
             # cupom é extra: um erro aqui não pode impedir de salvar os produtos postados
             print(f"[Campanhas] Erro, seguindo sem cupons: {e}")
+        if cfg.get("lembrete_ultimo_dia", True):
+            try:
+                lembrar_ultimo_dia(cfg, canal, log)
+            except Exception as e:
+                print(f"[Radar] Erro no aviso de último dia: {e}")
 
     # Mantém só os últimos 200 registros no log
     log_path.write_text(json.dumps(log[-200:], ensure_ascii=False, indent=2), encoding="utf-8")
