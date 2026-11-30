@@ -2222,5 +2222,75 @@
       "_chamada": "NOVO LIVRO PRA LER RÁPIDO 📖",
       "_sinopse": "Jack Sullivan e seus amigos enfrentam zumbis e monstros em um mundo pós-apocalíptico, transformando a casa na árvore em uma fortaleza e usando muita criatividade para sobreviver às criaturas que dominaram a sua cidade."
     }
+  },
+  {
+    "itemId": "lmd-6b0489322fc811261f8499d9",
+    "nome": "A Incrível Bíblia",
+    "score": 71,
+    "postado_em": "2026-11-30T02:06:55+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489322fc811261f8499d9",
+      "productName": "A Incrível Bíblia",
+      "priceMin": 9790000,
+      "priceDiscountRate": 0.3002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/DzxAtMYwcUhd",
+      "productLink": "https://www.livrariascuritiba.com.br/a-incrivel-biblia-lv509273/p?idsku=486648",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2157240_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "EDIÇÃO ESPECIAL PARA LEITURA 📖"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489362fc811261f849ffe",
+    "nome": "Bíblia Para Crianças",
+    "score": 71,
+    "postado_em": "2026-11-30T02:06:58+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489362fc811261f849ffe",
+      "productName": "Bíblia Para Crianças",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/X6dTLwhBk0Ut",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-para-criancas-lv518046/p?idsku=497622",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2180622_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "HISTÓRIAS BÍBLICAS PARA OS PQUENOS 📖"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489342fc811261f849df8",
+    "nome": "Bíblia Naa Gólgota",
+    "score": 71,
+    "postado_em": "2026-11-30T02:07:02+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489342fc811261f849df8",
+      "productName": "Bíblia Naa Gólgota",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0tbxZQWx5VPD",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-naa-golgota-lv515512/p?idsku=494396",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2176324_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "EDIÇÃO ESPECIAL PRA LEITURA 📖",
+      "_sinopse": "A Bíblia NAA Gólgota traz o texto sagrado na tradução Nova Almeida Atualizada, conhecida por sua clareza e fidelidade aos originais. Esta edição conta com recursos de estudo focados na mensagem da cruz, auxiliando na compreensão profunda das Escrituras."
+    }
   }
 ]
