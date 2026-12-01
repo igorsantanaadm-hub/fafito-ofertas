@@ -2292,5 +2292,75 @@
       "_chamada": "EDIÇÃO ESPECIAL PRA LEITURA 📖",
       "_sinopse": "A Bíblia NAA Gólgota traz o texto sagrado na tradução Nova Almeida Atualizada, conhecida por sua clareza e fidelidade aos originais. Esta edição conta com recursos de estudo focados na mensagem da cruz, auxiliando na compreensão profunda das Escrituras."
     }
+  },
+  {
+    "itemId": "lmd-6b0489512fc811261f84c2d5",
+    "nome": "Bíblia Naa Âncora",
+    "score": 71,
+    "postado_em": "2026-12-01T02:53:58+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489512fc811261f84c2d5",
+      "productName": "Bíblia Naa Âncora",
+      "priceMin": 7550000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/hpxVCdO4bM4P",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-naa-ancora-lv546147/p?idsku=532485",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2238297_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER COM CALMA 📖",
+      "_sinopse": "Uma edição da Bíblia com a tradução Nova Almeida Atualizada, ideal para o estudo diário e momentos de devoção pessoal. Traz texto claro e fiel aos originais, facilitando a leitura e a compreensão das Escrituras."
+    }
+  },
+  {
+    "itemId": "lmd-6b04895d2fc811261f84d320",
+    "nome": "Bíblia E Oração",
+    "score": 71,
+    "postado_em": "2026-12-01T02:54:02+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04895d2fc811261f84d320",
+      "productName": "Bíblia E Oração",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/NruXe0EcEWaz",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-e-oracao-lv554982/p?idsku=542473",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2254760_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA SEUS MOMENTOS DE FÉ"
+    }
+  },
+  {
+    "itemId": "lmd-6b04895a2fc811261f84cee6",
+    "nome": "Bíblia Chaveiro - Origem",
+    "score": 71,
+    "postado_em": "2026-12-01T02:54:07+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04895a2fc811261f84cee6",
+      "productName": "Bíblia Chaveiro - Origem",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/6DriLGlMVDSE",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-chaveiro---origem-lv553187/p?idsku=540214",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2251164_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PRA LEVAR PRA TODO LUGAR 📖"
+    }
   }
 ]
