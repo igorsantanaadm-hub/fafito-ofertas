@@ -4,14 +4,23 @@ name: Vídeos para TikTok e Shorts
 # pelo Buffer (canais com "fafito" no nome) e manda no chat de alertas com o resultado. Os vídeos também ficam para baixar em "Artifacts" da execução.
 on:
   schedule:
-    - cron: '30 16 * * *'    # 13h30 horário de Brasília (depois da rodada das 12h45)
-    - cron: '30 23 * * *'    # 20h30 horário de Brasília (depois da rodada das 19h45)
+    # 3 vídeos por dia (1 por vez), nos horários de mais movimento
+    - cron: '15 15 * * *'    # 12h15 horário de Brasília (almoço)
+    - cron: '0 21 * * *'     # 18h00 horário de Brasília (saída do trabalho)
+    - cron: '0 0 * * *'      # 21h00 horário de Brasília (noite)
+    # Top 5 da semana: domingo
+    - cron: '0 22 * * 0'     # domingo 19h00 horário de Brasília
   workflow_dispatch:
     inputs:
-      quantidade:
-        description: 'Quantos vídeos'
+      tipo:
+        description: 'oferta ou top5'
         required: false
-        default: '2'
+        default: 'oferta'
+        type: string
+      quantidade:
+        description: 'Quantos vídeos (só no tipo oferta)'
+        required: false
+        default: '1'
         type: string
       publicar:
         description: 'Publicar no TikTok/X pelo Buffer (sim/nao)'
@@ -39,7 +48,8 @@ jobs:
         run: pip install -r requirements.txt imageio-ffmpeg==0.6.0 edge-tts==7.2.0
 
       - name: Gerar e mandar os vídeos
-        run: python src/videos.py "${{ inputs.quantidade || '2' }}"
+        run: |
+          if [ "$TIPO" = "top5" ]; then python src/videos.py top5; else python src/videos.py "$QUANTIDADE"; fi
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
@@ -47,6 +57,9 @@ jobs:
           BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público do vídeo (Worker do bot de busca)
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # TikTok / X / YouTube pelo Buffer (sem ela, só o Telegram)
           PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
+          TIPO: ${{ github.event.schedule == '0 22 * * 0' && 'top5' || inputs.tipo || 'oferta' }}
+          QUANTIDADE: ${{ inputs.quantidade || '1' }}
+          FORCAR_TOP5: ${{ github.event_name == 'workflow_dispatch' && 'sim' || '' }}
           VIDEOS_DIR: videos
 
       - name: Guardar os vídeos para baixar

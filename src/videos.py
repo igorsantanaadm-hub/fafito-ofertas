@@ -131,7 +131,7 @@ def subir_video(arquivo: Path) -> str:
 
 
 def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     chat = os.getenv("ALERT_CHAT_ID", "").strip()
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
     feitos = {str(x.get("itemId")) for x in log}
@@ -148,27 +148,78 @@ def main():
             continue
         texto = legenda(p, canal)
         print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{texto}\n")
-        # TikTok / X / YouTube pelo Buffer (com BUFFER_API_KEY e PUBLICAR_REDES diferente de "nao")
-        resultado = ""
-        if buffer_redes.ativo() and os.getenv("PUBLICAR_REDES", "sim").lower() != "nao":
-            url = subir_video(arquivo)
-            res = buffer_redes.publicar(url, textos_redes(p, canal, encurtar(link_oferta(p)))) if url else [("buffer", False, "sem link público")]
-            resultado = "\n".join(f"{'✅' if ok else '❌'} {rede}: {'publicado' if ok else det}" for rede, ok, det in res)
-            print(f"[Vídeos] Buffer:\n{resultado}")
-
-        if chat:
-            # resultado nas redes + legenda para copiar + o link da oferta (só para você conferir)
-            cap = (f"{resultado}\n\n" if resultado else "") + f"{texto}\n\n— oferta: {link_oferta(p)}"
-            cap = cap[:1024]
-            with open(arquivo, "rb") as f:
-                _enviar("sendVideo", chat,
-                        {"chat_id": chat, "caption": cap, "supports_streaming": "true",
-                         "width": "1080", "height": "1920"},
-                        arquivos={"video": (arquivo.name, f.read(), "video/mp4")})
+        publicar_e_avisar(arquivo, lambda: textos_redes(p, canal, encurtar(link_oferta(p))),
+                          f"{texto}\n\n— oferta: {link_oferta(p)}", chat)
         log.append({"itemId": str(p["itemId"]), "canal": canal, "nome": p.get("productName", "")[:60],
                     "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     LOG.write_text(json.dumps(log[-300:], ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> None:
+    """TikTok / X / YouTube pelo Buffer (com BUFFER_API_KEY e PUBLICAR_REDES diferente de "nao")
+    e o vídeo no chat de alertas com o resultado. textos: função que devolve os textos das redes."""
+    resultado = ""
+    if buffer_redes.ativo() and os.getenv("PUBLICAR_REDES", "sim").lower() != "nao":
+        url = subir_video(arquivo)
+        res = buffer_redes.publicar(url, textos()) if url else [("buffer", False, "sem link público")]
+        resultado = "\n".join(f"{'✅' if ok else '❌'} {rede}: {'publicado' if ok else det}" for rede, ok, det in res)
+        print(f"[Vídeos] Buffer:\n{resultado}")
+    if chat:
+        cap = ((f"{resultado}\n\n" if resultado else "") + texto_alerta)[:1024]
+        with open(arquivo, "rb") as f:
+            _enviar("sendVideo", chat,
+                    {"chat_id": chat, "caption": cap, "supports_streaming": "true",
+                     "width": "1080", "height": "1920"},
+                    arquivos={"video": (arquivo.name, f.read(), "video/mp4")})
+
+
+def textos_top5(itens: list) -> dict:
+    """Legenda do Top 5 (TikTok/YouTube), texto curto (X, sem link: cada link é longo) e título."""
+    linhas, curtas = [], []
+    for i, (canal, p) in enumerate(itens):
+        pos = len(itens) - i
+        nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
+        preco = _reais(p["priceMin"] / 100_000)
+        pct = round((p.get("priceDiscountRate") or 0) * 100)
+        linhas.append(f"#{pos} {nome[:70]}: {preco} (-{pct}%)")
+        import narracao
+        curtas.append(f"{pos}. {narracao._nome_curto(nome, 4)[:30]}: {preco}")
+    hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m")
+    tags = "#achadinhos #ofertas #promocao #top5 #fafitoofertas"
+    legenda_ = ("🔥 TOP 5 ACHADOS DA SEMANA\n\n" + "\n".join(linhas[::-1]) +
+                f"\n\n🔗 Todos os links na bio: ofertas todo dia no Telegram\n"
+                f"Preços de {hoje}, sujeitos a alteração.\n\n{tags}")
+    curto = "🔥 TOP 5 da semana do Fafito\n\n" + "\n".join(curtas[::-1]) + "\n\nLinks no perfil 👆 #ofertas #fafitoofertas"
+    return {"legenda": legenda_, "curto": curto, "titulo": "Top 5 achados da semana"}
+
+
+def main_top5():
+    import top5
+    chat = os.getenv("ALERT_CHAT_ID", "").strip()
+    log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
+    ano, semana, _ = datetime.now(timezone.utc).isocalendar()
+    chave = f"top5-{ano}-{semana:02d}"
+    if chave in {str(x.get("itemId")) for x in log} and os.getenv("FORCAR_TOP5", "") != "sim":
+        print(f"[Top 5] {chave} já saiu nesta semana")
+        return
+    pasta = Path(os.getenv("VIDEOS_DIR") or tempfile.mkdtemp())
+    pasta.mkdir(parents=True, exist_ok=True)
+    arquivo = pasta / f"{chave}.mp4"
+    ok, itens = top5.gerar_top5(str(arquivo))
+    if not ok:
+        return
+    textos = textos_top5(itens)
+    links = "\n".join(f"#{len(itens) - i} {link_oferta(p)}" for i, (_, p) in enumerate(itens))
+    print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{textos['legenda']}\n")
+    publicar_e_avisar(arquivo, lambda: textos, f"{textos['legenda']}\n\n— links:\n{links}", chat)
+    log.append({"itemId": chave, "canal": "top5", "nome": "Top 5 da semana",
+                "itens": [str(p["itemId"]) for _, p in itens],
+                "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    LOG.write_text(json.dumps(log[-300:], ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "top5":
+        main_top5()
+    else:
+        main()

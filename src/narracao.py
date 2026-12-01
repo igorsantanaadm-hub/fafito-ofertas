@@ -114,8 +114,12 @@ def _edge(texto: str, destino_mp3: str, ffmpeg: str) -> float | None:
 
 def narrar(p: dict, pasta: str, ffmpeg: str) -> tuple[str, float] | None:
     """(arquivo de áudio, segundos) da narração da oferta, ou None (vídeo sem voz)."""
-    texto = roteiro(p)
     base = os.path.join(pasta, f"voz-{str(p.get('itemId', 'x')).replace('/', '_')}")
+    return falar(roteiro(p), base, ffmpeg)
+
+
+def falar(texto: str, base: str, ffmpeg: str) -> tuple[str, float] | None:
+    """Narra qualquer texto (Gemini, reserva edge-tts). base: caminho sem extensão."""
     seg = _gemini(texto, base + ".wav")
     if seg:
         print(f"[Voz] Gemini ({VOZ_GEMINI}) {seg:.1f}s: {texto}")
