@@ -2362,5 +2362,75 @@
       "_canal": "livros",
       "_chamada": "PRA LEVAR PRA TODO LUGAR 📖"
     }
+  },
+  {
+    "itemId": "lmd-6b04894a2fc811261f84b91c",
+    "nome": "Livro Brilhante: Unicórnios",
+    "score": 71,
+    "postado_em": "2026-12-01T13:40:33+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04894a2fc811261f84b91c",
+      "productName": "Livro Brilhante: Unicórnios",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/LZ11vrwSDIXO",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-brilhante--unicornios-lv540236/p?idsku=524763",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2231250_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA SE DIVERTIR 🦄"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489472fc811261f84b729",
+    "nome": "Livro Play: Princesas",
+    "score": 71,
+    "postado_em": "2026-12-01T13:40:37+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489472fc811261f84b729",
+      "productName": "Livro Play: Princesas",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ImYjaCbUOxd6",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-play--princesas-lv539048/p?idsku=523255",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2231241_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA OS PEQUENOS SE DIVERTIREM 👑"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489482fc811261f84b72b",
+    "nome": "Livro Play: Espaço",
+    "score": 71,
+    "postado_em": "2026-12-01T13:40:41+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489482fc811261f84b72b",
+      "productName": "Livro Play: Espaço",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/8wuWPg3qDnDU",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-play--espaco-lv539047/p?idsku=523234",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2231237_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA AS CRIANÇAS VIAJAREM NO ESPAÇO 🚀",
+      "_sinopse": "Um livro interativo que convida os pequenos a explorarem o universo, com páginas cheias de curiosidades sobre planetas, estrelas e viagens espaciais de forma muito divertida."
+    }
   }
 ]
