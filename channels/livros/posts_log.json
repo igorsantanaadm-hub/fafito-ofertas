@@ -2575,5 +2575,77 @@
       "_chamada": "PARA QUEM CURTE HISTÓRIA E MISTÉRIO 📖",
       "_sinopse": "Uma viagem fascinante pela história da criptografia, desde a antiguidade até a era digital. O livro explora como mensagens secretas, códigos e cifras mudaram o rumo de guerras, impérios e investigações ao longo dos séculos."
     }
+  },
+  {
+    "itemId": "lmd-6b04891e2fc811261f847e96",
+    "nome": "O Livro Das Semelhanças",
+    "score": 71,
+    "postado_em": "2026-12-02T13:38:05+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04891e2fc811261f847e96",
+      "productName": "O Livro Das Semelhanças",
+      "priceMin": 5100000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/f1ofyj2MEFH4",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-das-semelhancas-lv383684/p?idsku=249290",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1832051_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER COM CALMA 📖",
+      "_sinopse": "Uma obra poética que explora as conexões profundas entre as coisas, a memória e a experiência humana através da poesia sensível de Ana Martins Marques."
+    }
+  },
+  {
+    "itemId": "lmd-6b04891f2fc811261f847f2a",
+    "nome": "O Seminário - Livro 18",
+    "score": 71,
+    "postado_em": "2026-12-02T13:38:09+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04891f2fc811261f847f2a",
+      "productName": "O Seminário - Livro 18",
+      "priceMin": 6990000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/yVWgdt0Pgv9u",
+      "productLink": "https://www.livrariascuritiba.com.br/o-seminario---livro-18-lv244662/p?idsku=34498",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1847215_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "O CLASSICO DA PSICANALISE 📚",
+      "_sinopse": "Neste volume, Jacques Lacan aborda o ato analítico e a estrutura do discurso psicanalítico, discutindo a relação entre o analista, o analisando e o saber. A obra explora os fundamentos teóricos e práticos da psicanálise lacaniana."
+    }
+  },
+  {
+    "itemId": "lmd-6b04891e2fc811261f847dfe",
+    "nome": "O Seminário - Livro 16",
+    "score": 71,
+    "postado_em": "2026-12-02T13:38:14+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04891e2fc811261f847dfe",
+      "productName": "O Seminário - Livro 16",
+      "priceMin": 11540000,
+      "priceDiscountRate": 0.3002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GTpVbOW0IBXY",
+      "productLink": "https://www.livrariascuritiba.com.br/o-seminario---livro-16-lv226993/p?idsku=30656",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1847198_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA ESTUDAR PSICANÁLISE A FONDO 📚",
+      "_sinopse": "Neste décimo sexto volume de seu seminário, Jacques Lacan aborda o conceito de um outro ao Outro, explorando as relações entre o saber, a verdade e a lógica do fantasma na psicanálise."
+    }
   }
 ]
