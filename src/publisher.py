@@ -1,3 +1,5 @@
+import io
+import json
 import os
 import time
 import requests
@@ -216,8 +218,43 @@ def postar_oferta(channel_id: str, p: dict, extra: str = "") -> dict:
         except ErroDoCanal:
             raise
         except RuntimeError as e:
-            print(f"[Telegram] Foto recusada, postando só o texto: {e}")
+            print(f"[Telegram] Foto recusada pelo link ({e}) — enviando como arquivo JPG")
+        # O link às vezes entrega WebP com nome .png (AliExpress) e o Telegram recusa:
+        # baixa, converte para JPG e manda o arquivo
+        jpg = _foto_jpg(foto)
+        if jpg:
+            dados = {k: v for k, v in payload.items() if k != "photo"}
+            if link:
+                dados["reply_markup"] = json.dumps(_teclado(link))
+            try:
+                return _enviar("sendPhoto", channel_id, dados, arquivos={"photo": ("oferta.jpg", jpg, "image/jpeg")})
+            except ErroDoCanal:
+                raise
+            except RuntimeError as e:
+                print(f"[Telegram] Foto em arquivo também recusada, postando só o texto: {e}")
     return postar(channel_id, texto, botao_url=link)
+
+
+def _foto_jpg(url: str) -> bytes | None:
+    """Baixa a foto e devolve em JPG (até 1280 px); None se não der."""
+    try:
+        from PIL import Image
+        resp = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (FafitoOfertas)"})
+        resp.raise_for_status()
+        img = Image.open(io.BytesIO(resp.content))
+        if img.mode in ("RGBA", "LA", "P"):
+            fundo = Image.new("RGB", img.size, "white")
+            img = img.convert("RGBA")
+            fundo.paste(img, mask=img.getchannel("A"))
+            img = fundo
+        img = img.convert("RGB")
+        img.thumbnail((1280, 1280))
+        saida = io.BytesIO()
+        img.save(saida, "JPEG", quality=88)
+        return saida.getvalue()
+    except Exception as e:
+        print(f"[Telegram] Não consegui converter a foto ({e})")
+        return None
 
 
 def postar_com_arte(channel_id: str, texto: str, png: bytes | None) -> dict:

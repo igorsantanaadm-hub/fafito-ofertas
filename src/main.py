@@ -478,6 +478,9 @@ def _encerrar_com_falhas(falhas: list):
         print(f"\n{len(falhas)} post(s) recusado(s):")
         for f in falhas:
             print(f"  - {f}")
+        # o alerta do Telegram (passo "Avisar erro") manda este motivo junto, sem precisar abrir o log
+        motivo = "\n".join(f"- {f}" for f in falhas)[:1500]
+        (PROJECT_ROOT / "falhas.txt").write_text(motivo, encoding="utf-8")
         sys.exit(1)
 
 

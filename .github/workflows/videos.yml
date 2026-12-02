@@ -92,6 +92,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -z "$ALERT_CHAT_ID" ]; then exit 0; fi
+          # motivo gravado pelo bot (falhas.txt): vai junto no alerta, sem precisar abrir o log
+          MOTIVO=""
+          if [ -s falhas.txt ]; then MOTIVO="$(printf '\n\nMotivo:\n%s' "$(head -c 1500 falhas.txt)")"; fi
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${ALERT_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Fafito: o workflow '${{ github.workflow }}' falhou. Log: ${RUN_URL}" > /dev/null
+            --data-urlencode "text=⚠️ Fafito: o workflow '${{ github.workflow }}' falhou. Log: ${RUN_URL}${MOTIVO}" > /dev/null
