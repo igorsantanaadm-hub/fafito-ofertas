@@ -2504,5 +2504,76 @@
       "_chamada": "PRA QUEM AMA O IRMÃO DO JOREL 🍮",
       "_sinopse": "Mergulhe nas confusões e na nostalgia da família mais excêntrica da TV brasileira. Nesta aventura em quadrinhos, o foco total vai para a sobremesa mais desejada e disputada da casa."
     }
+  },
+  {
+    "itemId": "lmd-6b0489482fc811261f84b72c",
+    "nome": "Livro Play: Emoções",
+    "score": 71,
+    "postado_em": "2026-12-02T03:04:56+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489482fc811261f84b72c",
+      "productName": "Livro Play: Emoções",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/MtPWIJJuN4pe",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-play--emocoes-lv539046/p?idsku=523232",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2231235_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA AJUDAR A ENTENDER OS SENTIMENTOS 📖",
+      "_sinopse": "Um livro interativo que ajuda as crianças a reconhecerem e lidarem com diferentes emoções do dia a dia de forma leve e divertida."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489482fc811261f84b72e",
+    "nome": "Livro Play: Sílabas",
+    "score": 71,
+    "postado_em": "2026-12-02T03:05:00+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489482fc811261f84b72e",
+      "productName": "Livro Play: Sílabas",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/8pZVoqDKabaM",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-play--silabas-lv539049/p?idsku=523254",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2231248_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA AS CRIANÇAS APRENDEREM BRINCANDO 📚"
+    }
+  },
+  {
+    "itemId": "lmd-6b04891d2fc811261f847c70",
+    "nome": "O Livro Dos Códigos",
+    "score": 71,
+    "postado_em": "2026-12-02T03:05:05+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04891d2fc811261f847c70",
+      "productName": "O Livro Dos Códigos",
+      "priceMin": 8390000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/bzqKVlfHTrRm",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-dos-codigos-lv064301/p?idsku=110321",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2170926_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA QUEM CURTE HISTÓRIA E MISTÉRIO 📖",
+      "_sinopse": "Uma viagem fascinante pela história da criptografia, desde a antiguidade até a era digital. O livro explora como mensagens secretas, códigos e cifras mudaram o rumo de guerras, impérios e investigações ao longo dos séculos."
+    }
   }
 ]
