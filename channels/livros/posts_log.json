@@ -2787,5 +2787,75 @@
       "_chamada": "PERFEITO PARA CRIANÇAS CURIOSAS 🧠",
       "_sinopse": "Uma obra fascinante que responde de forma simples e divertida às perguntas mais curiosas dos pequenos sobre o mundo ao redor. Ideal para estimular a leitura, a imaginação e o gosto pela descoberta nas crianças."
     }
+  },
+  {
+    "itemId": "lmd-6b0489232fc811261f848457",
+    "nome": "Meu Livro Da Fazenda",
+    "score": 71,
+    "postado_em": "2026-12-03T13:41:38+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489232fc811261f848457",
+      "productName": "Meu Livro Da Fazenda",
+      "priceMin": 5380000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/20UEEANmsZRB",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-livro-da-fazenda-lv442962/p?idsku=370660",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2134042_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LIVRO INFANTIL FOFO DEMAIS 🐄"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489252fc811261f848770",
+    "nome": "Meu Livro Dos Bichinhos",
+    "score": 71,
+    "postado_em": "2026-12-03T13:41:42+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489252fc811261f848770",
+      "productName": "Meu Livro Dos Bichinhos",
+      "priceMin": 5380000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Kemgrj49ZG0t",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-livro-dos-bichinhos-lv460202/p?idsku=395857",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1897270_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LIVRO FOFO PARA OS PEQUENOS 📚"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489262fc811261f84890c",
+    "nome": "O Livro Da Matemática",
+    "score": 71,
+    "postado_em": "2026-12-03T13:41:48+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489262fc811261f84890c",
+      "productName": "O Livro Da Matemática",
+      "priceMin": 6640000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GoIkcZps1M9U",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-da-matematica-lv466310/p?idsku=422828",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1944905_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA ENTENDER DE VEZ A MATEMÁTICA 📚",
+      "_sinopse": "Com explicações visuais e linguagem acessível, este livro explora as ideias fundamentais da matemática ao longo da história. É um guia fascinante para quem quer entender como os números moldam o nosso mundo, sem complicação."
+    }
   }
 ]
