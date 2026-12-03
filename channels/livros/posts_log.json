@@ -2716,5 +2716,76 @@
       "_canal": "livros",
       "_chamada": "PARA RELAXAR COLORINDO 🎨"
     }
+  },
+  {
+    "itemId": "lmd-6b0489282fc811261f848b6b",
+    "nome": "Dinossauros - Livro Com Joguinhos",
+    "score": 71,
+    "postado_em": "2026-12-03T03:19:19+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489282fc811261f848b6b",
+      "productName": "Dinossauros - Livro Com Joguinhos",
+      "priceMin": 6640000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ysCgGJ3p4GiG",
+      "productLink": "https://www.livrariascuritiba.com.br/dinossauros---livro-com-joguinhos-lv475267/p?idsku=433845",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2021947_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LIVRO DE JOGUINHOS DOS DINOS 🦖"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489282fc811261f848b91",
+    "nome": "Meu Livro Dos Opostos",
+    "score": 71,
+    "postado_em": "2026-12-03T03:19:23+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489282fc811261f848b91",
+      "productName": "Meu Livro Dos Opostos",
+      "priceMin": 5380000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0Q1NsvvVcG2V",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-livro-dos-opostos-lv476068/p?idsku=438330",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2134060_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LIVRINHO FOFO PARA OS PEQUENOS 📚",
+      "_sinopse": "Um livro encantador para introduzir os primeiros conceitos de opostos às crianças pequenas de forma lúdica, simples e divertida."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489282fc811261f848c90",
+    "nome": "O Livro Dos Porquês",
+    "score": 71,
+    "postado_em": "2026-12-03T03:19:27+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489282fc811261f848c90",
+      "productName": "O Livro Dos Porquês",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BqySLc8vFlsu",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-dos-porques-lv236556/p?idsku=72172",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2006501_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PERFEITO PARA CRIANÇAS CURIOSAS 🧠",
+      "_sinopse": "Uma obra fascinante que responde de forma simples e divertida às perguntas mais curiosas dos pequenos sobre o mundo ao redor. Ideal para estimular a leitura, a imaginação e o gosto pela descoberta nas crianças."
+    }
   }
 ]
