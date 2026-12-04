@@ -280,16 +280,29 @@ def _teclado(url: str) -> dict:
 
 def _enviar(metodo: str, channel_id: str, payload: dict, arquivos: dict | None = None) -> dict:
     """
-    Chama a Bot API. Se o Telegram pedir para esperar (429), espera e tenta mais uma vez.
+    Chama a Bot API. Se o Telegram pedir para esperar (429) ou derrubar a conexão,
+    espera e tenta de novo, até 3 tentativas ao todo.
     Em erro, levanta RuntimeError (ou ErroDoCanal) com o motivo que o Telegram deu.
     arquivos: envio de arquivo (multipart); aí o payload vai como campos do formulário.
     """
-    for tentativa in range(2):
-        if arquivos:
-            resp = requests.post(f"{TG_API}/{metodo}", data=payload, files=arquivos, timeout=60)
-        else:
-            resp = requests.post(f"{TG_API}/{metodo}", json=payload, timeout=30)
-        if resp.status_code == 429 and tentativa == 0:
+    tentativas = 3  # a primeira e mais duas
+    for tentativa in range(tentativas):
+        ultima = tentativa == tentativas - 1
+        try:
+            if arquivos:
+                resp = requests.post(f"{TG_API}/{metodo}", data=payload, files=arquivos, timeout=60)
+            else:
+                resp = requests.post(f"{TG_API}/{metodo}", json=payload, timeout=30)
+        except requests.ConnectionError as e:
+            # Conexão derrubada pelo Telegram ("Connection reset by peer"): costuma
+            # ser passageiro; espera um pouco e tenta de novo (3 s, depois 10 s)
+            if not ultima:
+                espera = 3 if tentativa == 0 else 10
+                print(f"[Telegram] Conexão caiu ({e}) — tentativa {tentativa + 2} de {tentativas} em {espera} s")
+                time.sleep(espera)
+                continue
+            raise
+        if resp.status_code == 429 and not ultima:
             try:
                 espera = int(resp.json().get("parameters", {}).get("retry_after", 5))
             except (ValueError, AttributeError):
