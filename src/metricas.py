@@ -19,7 +19,8 @@ Fontes (cada uma é independente: se uma falha, as outras seguem e a falha vira 
   - Buffer (BUFFER_API_KEY): números de cada post enviado nos canais com "fafito" no nome.
     O Buffer atualiza os números por 30 dias (X: 20, YouTube: 90) e leva ~24 h para mostrar o 1º número.
   - YouTube (YOUTUBE_API_KEY, opcional): inscritos do canal. Sem a chave, pula sem erro.
-  - Instagram (META_TOKEN, opcional): seguidores pela API da Meta. Sem o token, pula sem erro.
+  - Instagram (opcional): seguidores pela API da Meta, com IG_TOKEN + IG_USER_ID (como no Jararaca) ou com
+    META_TOKEN (acha a conta "fafito" sozinho). Sem nenhum dos dois, pula sem erro.
   - Lomadee (LOMADEE_SOURCE_ID ou LOMADEE_API_KEY): GET /affiliate/orders (precisa da permissão orders:read).
   - Shopee (SHOPEE_APP_ID/SECRET): consulta conversionReport da API de afiliados.
   - AliExpress (ALIEXPRESS_APP_KEY/SECRET): método aliexpress.affiliate.order.list.
@@ -56,7 +57,7 @@ REDE = {"tiktok": "tiktok", "twitter": "x", "youtube": "youtube"}  # nome do Buf
 # Nomes de segredos que nunca podem aparecer em log ou arquivo
 SEGREDOS = ["TELEGRAM_BOT_TOKEN", "BUFFER_API_KEY", "YOUTUBE_API_KEY", "LOMADEE_SOURCE_ID", "LOMADEE_API_KEY",
             "SHOPEE_APP_ID", "SHOPEE_APP_SECRET", "ALIEXPRESS_APP_KEY", "ALIEXPRESS_APP_SECRET",
-            "ALIEXPRESS_TRACKING_ID", "TELEGRAM_ALERT_CHAT_ID", "META_TOKEN"]
+            "ALIEXPRESS_TRACKING_ID", "TELEGRAM_ALERT_CHAT_ID", "META_TOKEN", "IG_TOKEN"]
 
 
 # ================================================================== regras puras (testáveis sem internet)
@@ -389,12 +390,36 @@ def contas_meta(paginas: list, filtro: str = "fafito") -> dict:
     return out
 
 
+def instagram_direto(agora: datetime, token: str, ig_id: str) -> dict:
+    """Seguidores pelo par IG_TOKEN + IG_USER_ID (o mesmo jeito do Jararaca). Token de Página (EAA...) responde
+    em graph.facebook.com; token do "Login do Instagram" (IGAA...) responde em graph.instagram.com."""
+    ultimo = "sem resposta"
+    for base in (META, "https://graph.instagram.com/v21.0"):
+        try:
+            r = requests.get(f"{base}/{ig_id}", timeout=30,
+                             params={"fields": "username,followers_count", "access_token": token})
+            j = r.json() if r.content else {}
+            if j.get("followers_count") is not None:
+                linha = linha_seguidores(agora, "instagram", j["followers_count"])
+                print(f"Instagram (@{j.get('username', '?')}): {linha['n']}")
+                return linha
+            ultimo = "Meta: " + str((j.get("error") or {}).get("message") or f"HTTP {r.status_code}")
+        except Exception as e:  # noqa: BLE001
+            ultimo = str(e)
+    linha = linha_seguidores(agora, "instagram", erro=_limpar(ultimo))
+    print("Instagram: " + linha["erro"])
+    return linha
+
+
 def coletar_meta(agora: datetime) -> list:
     """Seguidores do Instagram (e da Página do Facebook, se houver) do Fafito, pela API da Meta.
     Opcional: só com o secret META_TOKEN (token de usuário com acesso à Página ligada ao Instagram)."""
+    ig_token, ig_id = os.getenv("IG_TOKEN", "").strip(), os.getenv("IG_USER_ID", "").strip()
+    if ig_token and ig_id:
+        return [instagram_direto(agora, ig_token, ig_id)]
     token = os.getenv("META_TOKEN", "").strip()
     if not token:
-        print("Instagram: sem META_TOKEN, pulando os seguidores")
+        print("Instagram: sem IG_TOKEN/IG_USER_ID nem META_TOKEN, pulando os seguidores")
         return []
     try:
         r = requests.get(META + "/me/accounts", timeout=30, params={

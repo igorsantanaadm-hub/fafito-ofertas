@@ -64,7 +64,7 @@ O workflow **Métricas (só lê números)** roda todo dia às 23h37 (Brasília) 
 
 | Arquivo | O que tem |
 |---|---|
-| `seguidores.jsonl` | uma linha por rede e por dia: Telegram (soma dos 10 canais, com cada canal em `canais`), YouTube (secret opcional `YOUTUBE_API_KEY`) e Instagram (secret opcional `META_TOKEN`) |
+| `seguidores.jsonl` | uma linha por rede e por dia: Telegram (soma dos 10 canais, com cada canal em `canais`), YouTube (secret opcional `YOUTUBE_API_KEY`) e Instagram (secrets opcionais `IG_TOKEN` + `IG_USER_ID`, ou `META_TOKEN`) |
 | `metricas.jsonl` | visualizações, curtidas, comentários e compartilhamentos dos vídeos no TikTok, X e YouTube (pelo Buffer) |
 | `afiliados.jsonl` | pedidos e comissão dos últimos 30 dias na Lomadee, Shopee e AliExpress |
 

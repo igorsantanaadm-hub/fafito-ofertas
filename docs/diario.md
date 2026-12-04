@@ -13,3 +13,4 @@
 ## 04/12/2026 — 1º run das métricas
 - Run manual ok. Telegram: 2 membros em cada canal (20 no total). Buffer: 13 vídeos no TikTok e X (TikTok devolve 0 em tudo, mesmo com 96 h, igual ao Giro; X tem 1 a 2 views). Lomadee: 0 pedidos em 30 dias. Shopee: os secrets não existem neste repo.
 - AliExpress respondia "405 The result is empty" quando não há pedido: agora isso conta como 0 pedidos, não como erro.
+- Instagram também pelo par `IG_TOKEN` + `IG_USER_ID` (mesmos nomes do Jararaca). O repo do Fafito ainda não tem nenhum secret do Instagram.
