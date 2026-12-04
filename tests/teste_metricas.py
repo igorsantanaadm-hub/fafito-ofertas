@@ -99,6 +99,9 @@ ra = m.resumo_pedidos(ali + ali, "aliexpress", "a", "b", AGORA)  # repetido = 1 
 confere("aliexpress pedido único", ra["pedidos"], 1)
 confere("aliexpress comissão", ra["comissao"], 2.2)
 
+confere("aliexpress vazio não é erro", m.sem_pedidos_aliexpress(RuntimeError("405 The result is empty")), True)
+confere("aliexpress erro de verdade", m.sem_pedidos_aliexpress(RuntimeError("IncompleteSignature")), False)
+
 # --- os 10 canais do Telegram são encontrados
 canais = m.canais_telegram()
 confere("10 canais", len(canais), 10)

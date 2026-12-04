@@ -465,6 +465,11 @@ def _shopee(inicio: datetime, fim: datetime) -> list:
     return pedidos_shopee(nodes)
 
 
+def sem_pedidos_aliexpress(erro) -> bool:
+    """O AliExpress responde "405 The result is empty" quando não há pedido no período."""
+    return "result is empty" in str(erro).lower()
+
+
 ALI_STATUS = ["Payment Completed", "Buyer Confirmed Receipt", "Completed Settlement"]
 
 
@@ -480,7 +485,12 @@ def _aliexpress(inicio: datetime, fim: datetime) -> list:
                                 end_time=fim.strftime(fmt), status=status, page_no=pagina, page_size=50,
                                 fields="order_id,order_status,paid_amount,estimated_paid_commission,"
                                        "estimated_finished_commission,paid_time")
-            res = ali._resultado(corpo, "aliexpress_affiliate_order_list_response")
+            try:
+                res = ali._resultado(corpo, "aliexpress_affiliate_order_list_response")
+            except RuntimeError as e:
+                if sem_pedidos_aliexpress(e):
+                    break  # nenhum pedido neste status: não é erro
+                raise
             lote = pedidos_aliexpress(res)
             pedidos += lote
             if not lote or pagina >= int(res.get("total_page_no") or 1):

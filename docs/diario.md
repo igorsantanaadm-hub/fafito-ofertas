@@ -9,3 +9,7 @@
 ## 04/12/2026 — Instagram e formato dos seguidores
 - `seguidores.jsonl` agora segue o formato dos outros robôs (`{ data, dia, rede, n }`): a Central guarda 1 número por rede e por dia, então o Telegram vira a soma dos 10 canais (cada canal em `canais`; sem total se algum canal falhar).
 - Instagram (e Página do Facebook, se tiver "fafito" no nome) pela API da Meta com o secret opcional `META_TOKEN`; sem ele, pula sem erro.
+
+## 04/12/2026 — 1º run das métricas
+- Run manual ok. Telegram: 2 membros em cada canal (20 no total). Buffer: 13 vídeos no TikTok e X (TikTok devolve 0 em tudo, mesmo com 96 h, igual ao Giro; X tem 1 a 2 views). Lomadee: 0 pedidos em 30 dias. Shopee: os secrets não existem neste repo.
+- AliExpress respondia "405 The result is empty" quando não há pedido: agora isso conta como 0 pedidos, não como erro.
