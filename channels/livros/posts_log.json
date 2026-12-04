@@ -2996,5 +2996,76 @@
       "_canal": "livros",
       "_chamada": "LEVAR A BÍBLIA PRA TODO LUGAR 📖"
     }
+  },
+  {
+    "itemId": "lmd-6b0489302fc811261f849764",
+    "nome": "Fazenda - Livro Com Joguinhos",
+    "score": 71,
+    "postado_em": "2026-12-04T12:50:35+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489302fc811261f849764",
+      "productName": "Fazenda - Livro Com Joguinhos",
+      "priceMin": 6640000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/HUMMtS3ti05j",
+      "productLink": "https://www.livrariascuritiba.com.br/fazenda---livro-com-joguinhos-lv505542/p?idsku=482038",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2142960_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LIVRO COM JOGUINHOS DA FAZENDA 🚜"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489312fc811261f84986c",
+    "nome": "O Livro Do Crime",
+    "score": 71,
+    "postado_em": "2026-12-04T12:50:43+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489312fc811261f84986c",
+      "productName": "O Livro Do Crime",
+      "priceMin": 6640000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/NX2ohdl0JALl",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-do-crime-lv506941/p?idsku=483899",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2150985_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER E INVESTIGAR 🔍",
+      "_sinopse": "Uma imersão fascinante nos crimes mais famosos da história, analisando as investigações, os erros policiais e a psicologia dos criminosos que desafiaram a justiça. Descubra os detalhes dos casos reais que chocaram o mundo."
+    }
+  },
+  {
+    "itemId": "lmd-6b04892c2fc811261f8491aa",
+    "nome": "Livro Da Noite 1",
+    "score": 71,
+    "postado_em": "2026-12-04T12:50:48+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892c2fc811261f8491aa",
+      "productName": "Livro Da Noite 1",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/8ZiDdHu5dJrG",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-da-noite-1-lv493835/p?idsku=464870",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2055704_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PERFEITO PRA LER ANTES DE DORMIR 🌙",
+      "_sinopse": "Um suspense arrebatador que explora segredos sombrios e mistérios noturnos. A trama acompanha personagens cujas vidas se cruzam sob circunstâncias enigmáticas, revelando verdades inesperadas a cada capítulo."
+    }
   }
 ]
