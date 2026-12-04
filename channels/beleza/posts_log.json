@@ -2639,7 +2639,8 @@
     "postado_em": "2026-12-01T14:40:46+00:00",
     "tipo": "GenericCoupon",
     "codigo": "BEEPFRIDAYLOMADEE",
-    "fim": "2026-12-05T02:30:00.000Z"
+    "fim": "2026-12-05T02:30:00.000Z",
+    "lembrete_em": "2026-12-04T13:50:17+00:00"
   },
   {
     "itemId": "ali-1005011718096619",
@@ -3259,6 +3260,81 @@
       "_canal": "beleza",
       "_chamada": "PARA DAR UM UP NO ROSTO 🍊",
       "_nome": "Sérum Facial Vitamina C e Niacinamida"
+    }
+  },
+  {
+    "itemId": "ali-1005008660336362",
+    "nome": "Escova de sobrancelha, kit de preparação de cílios 11 em 1, ",
+    "score": 84,
+    "postado_em": "2026-12-04T13:50:07+00:00",
+    "produto_data": {
+      "itemId": "ali-1005008660336362",
+      "productName": "Escova de sobrancelha, kit de preparação de cílios 11 em 1, inclui modelador de cílios com separador",
+      "priceMin": 1689000,
+      "priceDiscountRate": 0.52,
+      "ratingStar": 4.9,
+      "sales": 2266,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4mWkFQzGyGDEVDGcXNPXO7Y2ajKy5Qn1qE5DpxmwxxQNeDXZdDQZPSnNQhpAqMs4qLk63zHPxoFiH5RiC9eRgKElMRnZBQ5blFgm3HA2Ee27jbCNBcFOUJvRtX5xIW6zvnKfD9lCGQpZscpxfnBi1yKWbMepu3b2XW7CO1HKuEHMKZl714Y2GZc9t0eVeYb0ay6jah1kI0h1kfoyEg2smEvmVsNZwWDg4uIUMdNLopcWvKR4FFJMfzV9QaooIs0aVG9QvibTCx0eQpmJ1faW268qKNtyV1M5hwwr93TEfMuGmKYR2DTwgHto73AdI916xqyttuWUv8Esd0jTbka5mBL21RJBrkg8ktygFLRv3joFHxbK7ZzYFlYMfZTDgEJDiTfcZP8vUZ6nCxJSU7aL6SsQDB7gZc7hMN7s5B1xx99RKarUsW8qqhqIb85JNCIV5wa3PrsryxpJeMqcz5oNjq5GYTXXrBUrBP4r4Al0WgobokyPciqcNJKKZoZ2Ey9bovGnROEv64eMUKPBjDzerjv1xYfg1Js5jgRaQw65pVCwblLHoo5u9JImxFizqHvSibIU7EEhEKY8X5yVtcm9L6kdlbJnsWMSmXjV1RzNjHo6EYtpMuiHxFO1J4eDoVIGNSpenz67th5DY9lYbB1oix0p83VEcQ0KNmiKWLeojE9wHwaKLWcxsH7wrL3ZeHHvqM3rTS9oW1iizJ",
+      "productLink": "https://pt.aliexpress.com/item/1005008660336362.html?pdp_npi=6%40dis%21BRL%2135.19%2116.89%21%21%2138.11%2118.29%21%4021013cc617963921835153939e116a%2112000046136040302%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sf46d41ff180d4cdaa6e5396e0520fbf3Z.jpg",
+      "fonte": "aliexpress",
+      "_termo": "eyelash curler",
+      "_score": 84,
+      "_canal": "beleza",
+      "_chamada": "PARA DEIXAR OS CÍLIOS PERFEITOS 👁️",
+      "_nome": "Kit 11 em 1 para Cílios e Sobrancelhas"
+    }
+  },
+  {
+    "itemId": "ali-1005005428499078",
+    "nome": "Esponjas de limpeza facial redondas comprimidas, escovas de ",
+    "score": 79,
+    "postado_em": "2026-12-04T13:50:10+00:00",
+    "produto_data": {
+      "itemId": "ali-1005005428499078",
+      "productName": "Esponjas de limpeza facial redondas comprimidas, escovas de limpeza, ferramentas de limpeza, removed",
+      "priceMin": 3118000,
+      "priceDiscountRate": 0.6922,
+      "ratingStar": 4.9,
+      "sales": 605,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EJMtoY2vhg9G6sSueqUBlzyUiBERSRHxmX5YVG6VJJcqyyKtzoWcI10yi9AL3vVpxWYZoAUoXGptdcZVqvShbHpiSYVHArycyQhqIi6DI5Laos6r59LipTmTouYZx64MiZIyWRt2aaevCcQhZYbxR7TmDV5NMOYquuuC0Gq1YwHQpA7OX4ZJoTJ1EzJ4aVl4P5UPZA8LanXaTD4vaFwrjyChNDYjNuZhpdFH2HreWhJkm499rqpISzBkQ2DTS9xLlRXGkuX4SSbYWY03nRUaw4rEAcZtdcwAMEZYuYGv8ofYpCcRITL8AKwBovfbmSa9HLa2ip7G7H52CqmERKt1owo0WjW0hLF3SvQSn2WU5yKlzlK6dPsdswN1KrcPdUXGFvWqh2fC06qsZ5Mojlc6vubQkVEWIzOhFD6b4CvSo5I2ubE6Mp6P6us2LdfOTU1JKWla6peeb7aBJ1190AqIyl6l6HNEzSg0nMGzRdDojHTtaApEJNgTtBCFqvST97fOEVC9DuH3ljffLGxIJsWfokBwkY96AI9omtHMNFAdAVmpmKbz7nuleSInt2EKgnI3dQMqvviVbtUoGlwNA5aidjiVZJYkLt2wPaLCN0ybE4IbWuy0nLyrX16vXHghNxBcGt9FTO3ylOnifHvvVDjbrzzPEpps6DBNjxY9kUx2RtsfF7Wfbh4WaMEMN7OccE3JjcfSCaeBJjNdW",
+      "productLink": "https://pt.aliexpress.com/item/1005005428499078.html?pdp_npi=6%40dis%21BRL%21101.31%2131.18%21%21%21109.73%2133.78%21%402140da8b17963921858945742e0f40%2112000041381573672%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S8f571638c46c485fa5af5e0d8e599080i.jpg",
+      "fonte": "aliexpress",
+      "_termo": "facial cleansing brush",
+      "_score": 79,
+      "_canal": "beleza",
+      "_chamada": "PRA LAVAR O ROSTO TODO DIA 🧖‍♀️",
+      "_nome": "Esponjas de Limpeza Facial Comprimidas"
+    }
+  },
+  {
+    "itemId": "ali-1005009582293795",
+    "nome": "Modelador de cabelo automático 32mm, rolo de cabelo cerâmico",
+    "score": 79,
+    "postado_em": "2026-12-04T13:50:12+00:00",
+    "produto_data": {
+      "itemId": "ali-1005009582293795",
+      "productName": "Modelador de cabelo automático 32mm, rolo de cabelo cerâmico rotativo automático, modelador de cabel",
+      "priceMin": 7059000,
+      "priceDiscountRate": 0.52,
+      "ratingStar": 4.9,
+      "sales": 928,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4mWlGXqn2hwag8nVacU0ksjnNvbitNLqiWO6bYjgAl6HLGkerC1QvrW9QC29nUnGaUcHV8X7WaFyWpC24GNnG0Vad4ZvkrAKqDPJU8fn6FjRe6dfnyfmZ6jvw06BrhyfbXNEevCkGNe3F3LGyOoTdN27s4FES0tGp52h8iWlWRVYQV61PMzVF5l3l2xIYbESfetMe8662N5EDAEvKoef3Nfn8vU9jgJg70zoEWkyT54Iei0WLaVFj1YZvDzMhZl6yC6VKw8UbwAHAiTVQAx5teuv68Rg62dTX9zHzjHLNgEG5qIyBWDM6E2wL0FijwQSX61XKNUaKZm20oqiCdqLxhL9XeS02nrEiDAJegkEOPE7GOFWiCfbJhXgJ6MXoNR2dTWGVRZOmLzTcHgPxOALKSeg1Rj34H0JKVbLxLPKkt9ZId032p7IqVvyxxATC443s37FHfzSBBKe4ajkQKtHBHwrBBdBt1I2TKclblu2M0qleuQmc1p54sWSig8wuNk6PZYDaflVNNf0XTBHCqJAVYn0ZVEVcL5eagXr2g4cr76rH5AWg4lczWWCpMOtnA09SEHp4i61vqQAYZJhlAVccEf1UnK33PqI25gwMD3V9eKHjaLqIeiRI6WjblO8FlpDUUTNfnOMBXT0cx5zwz2jx8wUbVOrCvx8UoVPSP0fUmWkHNh1pvegP8RmTb668TfQNQNN57UMJCBIh6",
+      "productLink": "https://pt.aliexpress.com/item/1005009582293795.html?pdp_npi=6%40dis%21BRL%21147.06%2170.59%21%21%21159.28%2176.46%21%4021013cc617963921883525603e0ed6%2112000049533462788%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sa7dc53f19f59400c86382d7c088957faf.jpg",
+      "fonte": "aliexpress",
+      "_termo": "hair curler",
+      "_score": 79,
+      "_canal": "beleza",
+      "_chamada": "FAZ CACHOS SOZINHO 💁‍♀️",
+      "_nome": "Modelador de Cabelo Automático 32mm Cerâmico"
     }
   }
 ]
