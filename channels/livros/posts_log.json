@@ -3067,5 +3067,74 @@
       "_chamada": "PERFEITO PRA LER ANTES DE DORMIR 🌙",
       "_sinopse": "Um suspense arrebatador que explora segredos sombrios e mistérios noturnos. A trama acompanha personagens cujas vidas se cruzam sob circunstâncias enigmáticas, revelando verdades inesperadas a cada capítulo."
     }
+  },
+  {
+    "itemId": "lmd-6b04893e2fc811261f84aba6",
+    "nome": "O Livro De Colorir Do Stitch",
+    "score": 71,
+    "postado_em": "2026-12-04T18:38:48+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893e2fc811261f84aba6",
+      "productName": "O Livro De Colorir Do Stitch",
+      "priceMin": 3490000,
+      "priceDiscountRate": 0.3006,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/XcT3rBzHRuK8",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-de-colorir-do-stitch-lv531060/p?idsku=513561",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2206342_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA COLORIR 🎨"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489422fc811261f84b1d9",
+    "nome": "Livro De Colorir E Atividades: Golfinho",
+    "score": 71,
+    "postado_em": "2026-12-04T18:39:03+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489422fc811261f84b1d9",
+      "productName": "Livro De Colorir E Atividades: Golfinho",
+      "priceMin": 1290000,
+      "priceDiscountRate": 0.3518,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/OmdbKrWsTMje",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-de-colorir-e-atividades--golfinho-lv535707/p?idsku=519450",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2215916_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA SE DIVERTIR 🐬"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489472fc811261f84b68e",
+    "nome": "Nossas Cores - Um Livro De Colorir",
+    "score": 71,
+    "postado_em": "2026-12-04T18:39:15+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489472fc811261f84b68e",
+      "productName": "Nossas Cores - Um Livro De Colorir",
+      "priceMin": 2090000,
+      "priceDiscountRate": 0.301,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/oWEJQrgB1EGE",
+      "productLink": "https://www.livrariascuritiba.com.br/nossas-cores---um-livro-de-colorir-lv538755/p?idsku=522968",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2220928_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA OS DIAS DE DESENHO 🖍️"
+    }
   }
 ]
