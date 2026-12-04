@@ -5,10 +5,6 @@ on:
     - cron: '45 12 * * *'    # 9h45 horário de Brasília (UTC-3)
     - cron: '45 15 * * *'    # 12h45 horário de Brasília (UTC-3)
     - cron: '45 22 * * *'    # 19h45 horário de Brasília (UTC-3)
-    - cron: '45 14 27 11 *'    # Black Friday 27/11: 11h45 de Brasília (só hoje)
-    - cron: '45 19 27 11 *'    # Black Friday 27/11: 16h45 de Brasília (só hoje)
-    - cron: '45 21 27 11 *'    # Black Friday 27/11: 18h45 de Brasília (só hoje)
-    - cron: '45 2 28 11 *'    # Black Friday 27/11: 23h45 de Brasília (só hoje)
   workflow_dispatch:
 
 # Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro
