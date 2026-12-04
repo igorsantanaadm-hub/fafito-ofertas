@@ -8,7 +8,8 @@ Grava três arquivos (uma linha JSON por leitura; o arquivo só cresce):
   dados/metricas.jsonl    vídeos publicados pelo Buffer (TikTok, X, YouTube), mesmo formato do Giro 60:
                           { data, id, rede, titulo, horas_no_ar, numeros: { visualizacoes, curtidas,
                             comentarios, compartilhamentos, alcance }, bruto }   ou  { ..., erro }
-  dados/seguidores.jsonl  membros/inscritos por dia: { data, rede, canal, n }   ou  { ..., erro }
+  dados/seguidores.jsonl  seguidores por rede e por dia, no formato de todos os robôs: { data, dia, rede, n }
+                          (telegram = soma dos 10 canais, com o número de cada um em "canais")  ou  { ..., erro }
   dados/afiliados.jsonl   pedidos e comissão dos últimos 30 dias, por loja:
                           { data, loja, de, ate, pedidos, vendas, comissao, por_status }   ou  { ..., erro }
 
@@ -18,6 +19,7 @@ Fontes (cada uma é independente: se uma falha, as outras seguem e a falha vira 
   - Buffer (BUFFER_API_KEY): números de cada post enviado nos canais com "fafito" no nome.
     O Buffer atualiza os números por 30 dias (X: 20, YouTube: 90) e leva ~24 h para mostrar o 1º número.
   - YouTube (YOUTUBE_API_KEY, opcional): inscritos do canal. Sem a chave, pula sem erro.
+  - Instagram (META_TOKEN, opcional): seguidores pela API da Meta. Sem o token, pula sem erro.
   - Lomadee (LOMADEE_SOURCE_ID ou LOMADEE_API_KEY): GET /affiliate/orders (precisa da permissão orders:read).
   - Shopee (SHOPEE_APP_ID/SECRET): consulta conversionReport da API de afiliados.
   - AliExpress (ALIEXPRESS_APP_KEY/SECRET): método aliexpress.affiliate.order.list.
@@ -54,7 +56,7 @@ REDE = {"tiktok": "tiktok", "twitter": "x", "youtube": "youtube"}  # nome do Buf
 # Nomes de segredos que nunca podem aparecer em log ou arquivo
 SEGREDOS = ["TELEGRAM_BOT_TOKEN", "BUFFER_API_KEY", "YOUTUBE_API_KEY", "LOMADEE_SOURCE_ID", "LOMADEE_API_KEY",
             "SHOPEE_APP_ID", "SHOPEE_APP_SECRET", "ALIEXPRESS_APP_KEY", "ALIEXPRESS_APP_SECRET",
-            "ALIEXPRESS_TRACKING_ID", "TELEGRAM_ALERT_CHAT_ID"]
+            "ALIEXPRESS_TRACKING_ID", "TELEGRAM_ALERT_CHAT_ID", "META_TOKEN"]
 
 
 # ================================================================== regras puras (testáveis sem internet)
@@ -304,11 +306,35 @@ def coletar_videos(agora: datetime, canais: list) -> list:
     return linhas
 
 
+def dia_br(agora: datetime) -> str:
+    """Data de Brasília (AAAA-MM-DD). Brasília não tem horário de verão desde 2019: UTC-3 fixo."""
+    return (agora - timedelta(hours=3)).date().isoformat()
+
+
+def linha_seguidores(agora: datetime, rede: str, n=None, erro: str = "", **extra) -> dict:
+    """Uma linha do seguidores.jsonl, no formato de todos os robôs: { data, dia, rede, n } (ou erro)."""
+    linha = {"data": agora.isoformat(), "dia": dia_br(agora), "rede": rede}
+    if n is not None and not erro:
+        linha["n"] = int(n)
+    if erro:
+        linha["erro"] = erro
+    linha.update(extra)
+    return linha
+
+
+def total_telegram(agora: datetime, por_canal: dict, erros: dict) -> dict:
+    """A Central guarda 1 número por rede e por dia: aqui vai a SOMA dos canais, e o número de cada
+    canal fica em "canais". Se algum canal falhou, não grava total (um total pela metade parece queda)."""
+    if erros:
+        return linha_seguidores(agora, "telegram", erro="sem número de " + ", ".join(
+            f"{c} ({e[:80]})" for c, e in sorted(erros.items())), canais=por_canal)
+    return linha_seguidores(agora, "telegram", sum(por_canal.values()), canais=por_canal)
+
+
 def coletar_telegram(agora: datetime) -> list:
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    linhas = []
+    por_canal, erros = {}, {}
     for canal, chat in canais_telegram():
-        linha = {"data": agora.isoformat(), "rede": "telegram", "canal": canal}
         try:
             if not token:
                 raise RuntimeError("sem TELEGRAM_BOT_TOKEN")
@@ -317,33 +343,75 @@ def coletar_telegram(agora: datetime) -> list:
             j = r.json() if r.content else {}
             if not j.get("ok"):
                 raise RuntimeError(j.get("description") or f"HTTP {r.status_code}")
-            linha["n"] = int(j["result"])
+            por_canal[canal] = int(j["result"])
         except Exception as e:  # noqa: BLE001 — um canal com problema não para os outros
-            linha["erro"] = _limpar(e)
-        print(f"Telegram {canal}: {linha.get('n', linha.get('erro'))}")
-        linhas.append(linha)
-    return linhas
+            erros[canal] = _limpar(e)
+        print(f"Telegram {canal}: {por_canal.get(canal, erros.get(canal))}")
+    return [total_telegram(agora, por_canal, erros)]
 
 
 def coletar_youtube(agora: datetime, canais: list) -> list:
     """Inscritos do canal do YouTube (YouTube Data API, chave grátis do Google). Opcional."""
     chave = os.getenv("YOUTUBE_API_KEY", "").strip()
     if not chave:
+        print("YouTube: sem YOUTUBE_API_KEY, pulando os inscritos")
         return []
     linhas = []
     for c in [c for c in canais if c.get("service") == "youtube" and c.get("serviceId")]:
-        linha = {"data": agora.isoformat(), "rede": "youtube", "canal": c.get("displayName") or c.get("name") or "fafito"}
         try:
             r = requests.get("https://www.googleapis.com/youtube/v3/channels", timeout=30,
                              params={"part": "statistics", "id": c["serviceId"], "key": chave})
             itens = (r.json() if r.content else {}).get("items") or []
             if r.status_code >= 400 or not itens:
                 raise RuntimeError(f"YouTube não devolveu o canal (HTTP {r.status_code})")
-            linha["n"] = int(itens[0]["statistics"].get("subscriberCount", 0))
+            linha = linha_seguidores(agora, "youtube", itens[0]["statistics"].get("subscriberCount", 0))
         except Exception as e:  # noqa: BLE001
-            linha["erro"] = _limpar(e)
+            linha = linha_seguidores(agora, "youtube", erro=_limpar(e))
         print(f"YouTube: {linha.get('n', linha.get('erro'))}")
         linhas.append(linha)
+    return linhas
+
+
+META = "https://graph.facebook.com/v21.0"
+
+
+def contas_meta(paginas: list, filtro: str = "fafito") -> dict:
+    """Resposta de /me/accounts → { instagram: n, facebook: n } só das contas com "fafito" no nome."""
+    out = {}
+    for pg in paginas or []:
+        ig = pg.get("instagram_business_account") or {}
+        if filtro in str(ig.get("username", "")).lower() and ig.get("followers_count") is not None:
+            out["instagram"] = int(ig["followers_count"])
+        if filtro in str(pg.get("name", "")).lower():
+            n = pg.get("followers_count") if pg.get("followers_count") is not None else pg.get("fan_count")
+            if n is not None:
+                out["facebook"] = int(n)
+    return out
+
+
+def coletar_meta(agora: datetime) -> list:
+    """Seguidores do Instagram (e da Página do Facebook, se houver) do Fafito, pela API da Meta.
+    Opcional: só com o secret META_TOKEN (token de usuário com acesso à Página ligada ao Instagram)."""
+    token = os.getenv("META_TOKEN", "").strip()
+    if not token:
+        print("Instagram: sem META_TOKEN, pulando os seguidores")
+        return []
+    try:
+        r = requests.get(META + "/me/accounts", timeout=30, params={
+            "access_token": token, "limit": 100,
+            "fields": "name,followers_count,fan_count,instagram_business_account{username,followers_count}"})
+        j = r.json() if r.content else {}
+        if j.get("error"):
+            raise RuntimeError("Meta: " + str(j["error"].get("message")))
+        achadas = contas_meta(j.get("data") or [])
+        if "instagram" not in achadas:
+            raise RuntimeError("o token não vê nenhum Instagram com 'fafito' no nome (a Página ligada a ele "
+                               "precisa estar no token)")
+        linhas = [linha_seguidores(agora, rede, n) for rede, n in sorted(achadas.items())]
+    except Exception as e:  # noqa: BLE001
+        linhas = [linha_seguidores(agora, "instagram", erro=_limpar(e))]
+    for l in linhas:
+        print(f"Meta {l['rede']}: {l.get('n', l.get('erro'))}")
     return linhas
 
 
@@ -456,6 +524,7 @@ def principal(pasta_falhas: Path = RAIZ) -> int:
     etapas = [
         (ARQ_SEGUIDORES, "Telegram", lambda: coletar_telegram(agora), True),
         (ARQ_SEGUIDORES, "YouTube", lambda: coletar_youtube(agora, canais), True),
+        (ARQ_SEGUIDORES, "Instagram", lambda: coletar_meta(agora), True),
         (ARQ_METRICAS, "Buffer (vídeos)", lambda: coletar_videos(agora, canais) if canais else [], True),
         (ARQ_AFILIADOS, "Afiliados", lambda: coletar_afiliados(agora), False),
     ]

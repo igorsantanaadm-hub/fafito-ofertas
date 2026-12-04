@@ -104,13 +104,24 @@ canais = m.canais_telegram()
 confere("10 canais", len(canais), 10)
 confere("ids começam com -100", all(c[1].startswith("-100") for c in canais), True)
 
+# --- seguidores no formato de todos os robôs (a Central guarda 1 número por rede e por dia)
+confere("dia de Brasília", m.dia_br(datetime(2026, 12, 5, 2, 37, tzinfo=timezone.utc)), "2026-12-04")
+tot = m.total_telegram(AGORA, {"tech": 10, "pet": 5}, {})
+confere("telegram soma", (tot["rede"], tot["n"], tot["dia"], tot["canais"]), ("telegram", 15, "2026-12-04", {"tech": 10, "pet": 5}))
+meio = m.total_telegram(AGORA, {"tech": 10}, {"pet": "chat not found"})
+confere("telegram pela metade não grava total", ("n" in meio, "pet" in meio["erro"]), (False, True))
+confere("meta: só contas fafito", m.contas_meta([
+    {"name": "Jararaca", "followers_count": 900, "instagram_business_account": {"username": "jararacacorp", "followers_count": 5000}},
+    {"name": "Fafito Ofertas", "fan_count": 12, "instagram_business_account": {"username": "fafito.ofertas", "followers_count": 340}}]),
+    {"instagram": 340, "facebook": 12})
+
 # --- execução completa sem chaves e sem internet: não chama a rede, grava erros e não vaza nada
 def sem_internet(*a, **k):
     raise AssertionError("o teste tentou usar a internet")
 
 
 requests.get = requests.post = sem_internet
-for nome in m.SEGREDOS + ["LOMADEE_API_KEY"]:
+for nome in m.SEGREDOS:
     os.environ.pop(nome, None)
 with tempfile.TemporaryDirectory() as tmp:
     m.ARQ_METRICAS, m.ARQ_SEGUIDORES, m.ARQ_AFILIADOS = (Path(tmp) / "metricas.jsonl", Path(tmp) / "seguidores.jsonl",
@@ -119,7 +130,8 @@ with tempfile.TemporaryDirectory() as tmp:
     seg = [json.loads(l) for l in m.ARQ_SEGUIDORES.read_text(encoding="utf-8").splitlines()]
     afi = [json.loads(l) for l in m.ARQ_AFILIADOS.read_text(encoding="utf-8").splitlines()]
     confere("sem token: avisa (código 1)", codigo, 1)
-    confere("sem token: 10 linhas com erro", sum(1 for l in seg if "sem TELEGRAM_BOT_TOKEN" in l.get("erro", "")), 10)
+    confere("sem token: 1 linha telegram com erro", [(l["rede"], "sem TELEGRAM_BOT_TOKEN" in l.get("erro", "")) for l in seg],
+            [("telegram", True)])
     confere("sem chaves: 3 lojas com erro", sorted(l["loja"] for l in afi if l.get("erro")),
             ["aliexpress", "lomadee", "shopee"])
     confere("falhas.txt escrito", (Path(tmp) / "falhas.txt").exists(), True)
