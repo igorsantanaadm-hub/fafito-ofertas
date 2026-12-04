@@ -1,0 +1,131 @@
+"""
+Testes da coleta de métricas (src/metricas.py). Rodam SEM internet e SEM chaves:
+  python tests/teste_metricas.py
+Se algum falhar, o workflow "Métricas" para antes de coletar.
+"""
+
+import json
+import os
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "src"))
+
+import requests  # noqa: E402
+
+import metricas as m  # noqa: E402
+
+AGORA = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
+falhas = []
+
+
+def confere(nome, obtido, esperado):
+    if obtido != esperado:
+        falhas.append(f"{nome}: esperava {esperado!r}, veio {obtido!r}")
+
+
+# --- segredos nunca aparecem no erro
+confere("apaga chave", m._limpar("erro com abc123segredo no meio", ["abc123segredo"]), "erro com ••• no meio")
+confere("apaga token do Telegram na URL",
+        m._limpar("HTTPSConnectionPool: /bot123:XYZ/getChatMemberCount falhou", []),
+        "HTTPSConnectionPool: /bot•••/getChatMemberCount falhou")
+confere("corta erro longo", len(m._limpar("x" * 1000, [])), 300)
+
+# --- métricas do Buffer viram nomes em português
+bruto = m.ler_metricas_buffer([{"type": "views", "name": "Views", "value": 120.0, "unit": "count"},
+                               {"type": "likes", "value": 7}, {"type": "comments", "value": 2},
+                               {"type": "shares", "value": 1}, {"type": "reach", "value": 90},
+                               {"type": "engagementRate", "value": 4.5, "unit": "percentage"},
+                               {"type": "lixo", "value": None}, "não é dict"])
+confere("lê métricas", bruto, {"views": 120, "likes": 7, "comments": 2, "shares": 1, "reach": 90, "engagementRate": 4.5})
+confere("normaliza", m.normalizar(bruto),
+        {"visualizacoes": 120, "curtidas": 7, "comentarios": 2, "compartilhamentos": 1, "alcance": 90})
+confere("X: impressões e reposts", m.normalizar({"impressions": 50, "reposts": 3, "reactions": 4}),
+        {"visualizacoes": 50, "compartilhamentos": 3, "curtidas": 4})
+confere("views vence impressions", m.normalizar({"impressions": 50, "views": 30})["visualizacoes"], 30)
+
+# --- linha do metricas.jsonl no formato do Giro 60
+post = {"id": "p1", "text": "🔥🔥 Fone Bluetooth JBL\nsó hoje", "sentAt": "2026-12-03T12:00:00Z",
+        "channelId": "c1", "metrics": [{"type": "views", "value": 10}]}
+linha = m.linha_video(post, {"service": "twitter"}, AGORA)
+confere("linha: rede x", linha["rede"], "x")
+confere("linha: título", linha["titulo"], "Fone Bluetooth JBL")
+confere("linha: horas no ar", linha["horas_no_ar"], 24)
+confere("linha: números", linha["numeros"], {"visualizacoes": 10})
+confere("linha: sem erro", "erro" in linha, False)
+sem = m.linha_video(dict(post, metrics=[]), {"service": "tiktok"}, AGORA)
+confere("post sem números vira erro", "ainda não tem números" in sem.get("erro", ""), True)
+confere("post sem números não tem 'numeros'", "numeros" in sem, False)
+json.dumps(linha)  # precisa virar JSON
+
+# --- janela de dias
+confere("recente", m.recente("2026-11-20T00:00:00Z", AGORA, 30), True)
+confere("velho", m.recente("2026-10-01T00:00:00Z", AGORA, 30), False)
+confere("agendado (futuro) não conta", m.recente("2026-12-05T00:00:00Z", AGORA, 30), False)
+confere("data inválida", m.recente("ontem", AGORA, 30), False)
+
+# --- consulta do Buffer: valores entre aspas, com e sem ordem/cursor
+q = m.consulta_posts("org1", ["c1", "c2"], None, True)
+confere("consulta tem canais", '["c1", "c2"]' in q, True)
+confere("consulta tem ordem", "sort:" in q, True)
+confere("consulta sem cursor", "after" in q, False)
+q2 = m.consulta_posts("org1", ["c1"], "abc", False)
+confere("consulta com cursor", 'after: "abc"' in q2, True)
+confere("consulta sem ordem", "sort:" in q2, False)
+
+# --- afiliados
+lom = m.pedidos_lomadee([{"orderId": "1", "commissionStatus": "approved", "value": 100, "commission": 5.5},
+                         {"orderId": "2", "status": "pending", "value": "50", "commission": "2,5"}])
+res = m.resumo_pedidos(lom, "lomadee", "2026-11-04", "2026-12-04", AGORA)
+confere("lomadee pedidos", res["pedidos"], 2)
+confere("lomadee comissão", res["comissao"], 8.0)
+confere("lomadee vendas", res["vendas"], 150.0)
+confere("lomadee status", res["por_status"], {"approved": 1, "pending": 1})
+
+sho = m.pedidos_shopee([{"conversionId": "c9", "totalCommission": "3.20", "orders": [
+    {"orderId": "A", "orderStatus": "PENDING", "items": [{"actualAmount": "40"}, {"actualAmount": "10"}]},
+    {"orderId": "B", "orderStatus": "COMPLETED", "items": [{"actualAmount": "20"}]}]}])
+rs = m.resumo_pedidos(sho, "shopee", "a", "b", AGORA)
+confere("shopee pedidos", rs["pedidos"], 2)
+confere("shopee comissão contada 1 vez por conversão", rs["comissao"], 3.2)
+confere("shopee vendas", rs["vendas"], 70.0)
+
+ali = m.pedidos_aliexpress({"orders": {"order": {"order_id": 7, "order_status": "Payment Completed",
+                                                 "paid_amount": "22.5", "estimated_paid_commission": "1.1"}}})
+ra = m.resumo_pedidos(ali + ali, "aliexpress", "a", "b", AGORA)  # repetido = 1 pedido com 2 itens
+confere("aliexpress pedido único", ra["pedidos"], 1)
+confere("aliexpress comissão", ra["comissao"], 2.2)
+
+# --- os 10 canais do Telegram são encontrados
+canais = m.canais_telegram()
+confere("10 canais", len(canais), 10)
+confere("ids começam com -100", all(c[1].startswith("-100") for c in canais), True)
+
+# --- execução completa sem chaves e sem internet: não chama a rede, grava erros e não vaza nada
+def sem_internet(*a, **k):
+    raise AssertionError("o teste tentou usar a internet")
+
+
+requests.get = requests.post = sem_internet
+for nome in m.SEGREDOS + ["LOMADEE_API_KEY"]:
+    os.environ.pop(nome, None)
+with tempfile.TemporaryDirectory() as tmp:
+    m.ARQ_METRICAS, m.ARQ_SEGUIDORES, m.ARQ_AFILIADOS = (Path(tmp) / "metricas.jsonl", Path(tmp) / "seguidores.jsonl",
+                                                       Path(tmp) / "afiliados.jsonl")
+    codigo = m.principal(pasta_falhas=Path(tmp))
+    seg = [json.loads(l) for l in m.ARQ_SEGUIDORES.read_text(encoding="utf-8").splitlines()]
+    afi = [json.loads(l) for l in m.ARQ_AFILIADOS.read_text(encoding="utf-8").splitlines()]
+    confere("sem token: avisa (código 1)", codigo, 1)
+    confere("sem token: 10 linhas com erro", sum(1 for l in seg if "sem TELEGRAM_BOT_TOKEN" in l.get("erro", "")), 10)
+    confere("sem chaves: 3 lojas com erro", sorted(l["loja"] for l in afi if l.get("erro")),
+            ["aliexpress", "lomadee", "shopee"])
+    confere("falhas.txt escrito", (Path(tmp) / "falhas.txt").exists(), True)
+    confere("sem Buffer: nada de vídeo", m.ARQ_METRICAS.exists(), False)
+
+if falhas:
+    print("❌ " + str(len(falhas)) + " teste(s) falharam:\n- " + "\n- ".join(falhas))
+    sys.exit(1)
+print("✅ testes de métricas ok")

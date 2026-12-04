@@ -57,3 +57,15 @@ python main.py tech
 ## Documentação
 
 Arquitetura completa: https://claude.ai/artifact/Wt5Lm5bNm4N7ee4v86AJBZ
+
+## Métricas (só leitura)
+
+O workflow **Métricas (só lê números)** roda todo dia às 23h37 (Brasília) e grava em `dados/`:
+
+| Arquivo | O que tem |
+|---|---|
+| `seguidores.jsonl` | membros de cada canal do Telegram (e inscritos do YouTube, se existir o secret opcional `YOUTUBE_API_KEY`) |
+| `metricas.jsonl` | visualizações, curtidas, comentários e compartilhamentos dos vídeos no TikTok, X e YouTube (pelo Buffer) |
+| `afiliados.jsonl` | pedidos e comissão dos últimos 30 dias na Lomadee, Shopee e AliExpress |
+
+Quando uma fonte não responde, a linha sai com o campo `erro` explicando o motivo. Testes: `python tests/teste_metricas.py`.
