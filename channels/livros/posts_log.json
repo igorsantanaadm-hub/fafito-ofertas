@@ -2926,5 +2926,75 @@
       "_canal": "livros",
       "_chamada": "PARA OS PIQUETUCHOS COLORIR 🖍️"
     }
+  },
+  {
+    "itemId": "lmd-6b0489202fc811261f848195",
+    "nome": "Bíblia Jovem - Youcat",
+    "score": 71,
+    "postado_em": "2026-12-04T02:55:30+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489202fc811261f848195",
+      "productName": "Bíblia Jovem - Youcat",
+      "priceMin": 4830000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/0QBH7PuKTIzY",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-jovem---youcat-lv418303/p?idsku=339937",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1786636_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PERFEITA PARA LEVAR PRA CATEQUESE 📖",
+      "_sinopse": "Uma edição da Bíblia voltada para os jovens, com linguagem acessível e textos de apoio que ajudam a entender a Palavra de Deus e a aplicá-la no dia a dia."
+    }
+  },
+  {
+    "itemId": "lmd-6b04895a2fc811261f84cee3",
+    "nome": "Bíblia Chaveiro - Mel",
+    "score": 71,
+    "postado_em": "2026-12-04T02:55:35+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04895a2fc811261f84cee3",
+      "productName": "Bíblia Chaveiro - Mel",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/s1US483BCajX",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-chaveiro---mel-lv553186/p?idsku=540216",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2251160_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PRA LEVAR SEMPRE COM VOCÊ 📖"
+    }
+  },
+  {
+    "itemId": "lmd-6b04895a2fc811261f84cee0",
+    "nome": "Bíblia Chaveiro - Cherry",
+    "score": 71,
+    "postado_em": "2026-12-04T02:55:39+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04895a2fc811261f84cee0",
+      "productName": "Bíblia Chaveiro - Cherry",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/Z2wxxvbRpo7s",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-chaveiro---cherry-lv553185/p?idsku=540210",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2251166_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LEVAR A BÍBLIA PRA TODO LUGAR 📖"
+    }
   }
 ]
