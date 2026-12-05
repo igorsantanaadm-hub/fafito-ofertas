@@ -1,15 +1,5 @@
 [
   {
-    "itemId": "lmd-6afa06084edf110f2a076267",
-    "nome": "Creme Hidratante Corporal Dexpantenol Bepantriz Derma 450g C",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6a9ad862245c596a967db355",
-    "nome": "Sérum Facial Regenerativo Dove 28ml Tratamento Hidratante",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c16bcd2fe4fb974f9ce7",
     "nome": "Panela de Fondue Philco 2,3 Litros Prata PPE03I – 220 Volts",
     "score": 100
@@ -1266,5 +1256,19 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-05T14:25:25+00:00"
+  },
+  {
+    "itemId": "ali-1005010037279539",
+    "nome": "Batom brilho labial fácil de colorir, à prova d'água, fácil ",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-05T17:21:34+00:00"
+  },
+  {
+    "itemId": "ali-1005013082537711",
+    "nome": "Carregador USB C PD 120W com 4 Portas, Carregamento Rápido 3",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-05T17:21:34+00:00"
   }
 ]
