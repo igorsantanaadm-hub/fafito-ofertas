@@ -3136,5 +3136,76 @@
       "_canal": "livros",
       "_chamada": "PARA OS DIAS DE DESENHO 🖍️"
     }
+  },
+  {
+    "itemId": "lmd-6b04891f2fc811261f847f96",
+    "nome": "A Bíblia Do Che",
+    "score": 71,
+    "postado_em": "2026-12-05T02:17:01+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04891f2fc811261f847f96",
+      "productName": "A Bíblia Do Che",
+      "priceMin": 5800000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/ttKxSeRVgHca",
+      "productLink": "https://www.livrariascuritiba.com.br/a-biblia-do-che-lv398803/p?idsku=295177",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1659182_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PRA QUEM CURTE LER SOBRE HISTÓRIA 📖"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489242fc811261f848580",
+    "nome": "Bíblia Infantil - Letras Grandes",
+    "score": 71,
+    "postado_em": "2026-12-05T02:17:08+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489242fc811261f848580",
+      "productName": "Bíblia Infantil - Letras Grandes",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/bac0phlMYHFi",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-infantil---letras-grandes-lv450888/p?idsku=382086",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1868407_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LEITURA FÁCIL PARA OS PEQUENOS 📖",
+      "_sinopse": "Uma edição especial voltada para o público infantil, trazendo histórias bíblicas clássicas com uma diagramação de letras grandes que facilita a leitura e o aprendizado das crianças."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489242fc811261f8485a9",
+    "nome": "Bíblia Sagrada Leitura Perfeita",
+    "score": 71,
+    "postado_em": "2026-12-05T02:17:15+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489242fc811261f8485a9",
+      "productName": "Bíblia Sagrada Leitura Perfeita",
+      "priceMin": 9790000,
+      "priceDiscountRate": 0.3002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/QCOCwy9Z9RJj",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-sagrada-leitura-perfeita-lv451936/p?idsku=383267",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1870115_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LETRA GRANDE PRA LER SEM FORÇAR 📖",
+      "_sinopse": "Uma edição voltada para facilitar a leitura diária das Escrituras, trazendo tradução fiel e um projeto gráfico confortável para os olhos. Ideal para o estudo pessoal e momentos de devoção."
+    }
   }
 ]
