@@ -1,20 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ac2201582b1e4ba1c41fd",
-    "nome": "Câmera de Vídeo Intelbras Wi-Fi Full HD Full Collor Branca I",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c14dcd2fe4fb974f9842",
-    "nome": "Caixa Acústica Philco Bluetooth Preta PCX20000 – Bivolt",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-687f9bf799cf150e8ce7338f",
-    "nome": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Pr",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6a99ba551582b1e4ba1c2a53",
     "nome": "Cama Montessoriana Viuva - Cinza",
     "score": 100
@@ -1258,5 +1243,26 @@
     "score": 93,
     "canal": "tech",
     "postado_em": "2026-12-04T17:29:43+00:00"
+  },
+  {
+    "itemId": "ali-1005010044181535",
+    "nome": "Kit profissional de cuidados com as unhas, 7-18 peças, aço i",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-05T00:19:27+00:00"
+  },
+  {
+    "itemId": "ali-1005010044074133",
+    "nome": "Tesoura de Poda Reta de 190mm em Aço Inoxidável com Cabo Ant",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-05T00:19:27+00:00"
+  },
+  {
+    "itemId": "ali-1005006678037591",
+    "nome": "Lenovo-Fones de Ouvido Esportivos Sem Fio com Microfone, Con",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-05T00:19:28+00:00"
   }
 ]
