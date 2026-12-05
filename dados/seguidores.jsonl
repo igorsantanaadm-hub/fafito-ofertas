@@ -5,3 +5,6 @@
 {"data": "2026-12-05T13:16:03+00:00", "dia": "2026-12-05", "rede": "telegram", "n": 20, "canais": {"baby": 2, "beleza": 2, "casa": 2, "fitness": 2, "geral": 2, "livros": 2, "moda": 2, "pet": 2, "relogios": 2, "tech": 2}}
 {"data": "2026-12-05T13:16:03+00:00", "dia": "2026-12-05", "rede": "facebook", "n": 0}
 {"data": "2026-12-05T13:16:03+00:00", "dia": "2026-12-05", "rede": "instagram", "n": 6}
+{"data": "2026-12-05T13:19:02+00:00", "dia": "2026-12-05", "rede": "telegram", "erro": "sem número de baby (('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))", "canais": {"beleza": 2, "casa": 2, "fitness": 2, "geral": 2, "livros": 2, "moda": 2, "pet": 2, "relogios": 2, "tech": 2}}
+{"data": "2026-12-05T13:19:02+00:00", "dia": "2026-12-05", "rede": "facebook", "n": 0}
+{"data": "2026-12-05T13:19:02+00:00", "dia": "2026-12-05", "rede": "instagram", "n": 6}
