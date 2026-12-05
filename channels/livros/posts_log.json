@@ -3207,5 +3207,75 @@
       "_chamada": "LETRA GRANDE PRA LER SEM FORÇAR 📖",
       "_sinopse": "Uma edição voltada para facilitar a leitura diária das Escrituras, trazendo tradução fiel e um projeto gráfico confortável para os olhos. Ideal para o estudo pessoal e momentos de devoção."
     }
+  },
+  {
+    "itemId": "lmd-6b04892d2fc811261f84926f",
+    "nome": "Meu Livro Mágico - Gamers",
+    "score": 71,
+    "postado_em": "2026-12-05T12:40:26+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892d2fc811261f84926f",
+      "productName": "Meu Livro Mágico - Gamers",
+      "priceMin": 4410000,
+      "priceDiscountRate": 0.3,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GP5mbZcu49JR",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-livro-magico---gamers-lv496590/p?idsku=467346",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2068479_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA QUE AMA JOGOS 🎮"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489322fc811261f849999",
+    "nome": "Meu Livro Divertido: Dinossauros",
+    "score": 71,
+    "postado_em": "2026-12-05T12:40:32+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489322fc811261f849999",
+      "productName": "Meu Livro Divertido: Dinossauros",
+      "priceMin": 2440000,
+      "priceDiscountRate": 0.3009,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/N8UwJAXrQWkv",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-livro-divertido--dinossauros-lv509024/p?idsku=486327",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2163229_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA SE DIVERTIR 🦖"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489292fc811261f848d3e",
+    "nome": "Livro De Orações Umbandistas",
+    "score": 71,
+    "postado_em": "2026-12-05T12:40:39+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489292fc811261f848d3e",
+      "productName": "Livro De Orações Umbandistas",
+      "priceMin": 2580000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/JwmYsQLu2B8d",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-de-oracoes-umbandistas-lv480929/p?idsku=448275",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1995722_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA SEU MOMENTO DE FÉ 🕯️",
+      "_sinopse": "Uma coletânea de preces e invocadores voltados à prática da umbanda, trazendo palavras de devoção e conexão espiritual para o dia a dia. Ideal para quem busca fortalecer sua espiritualidade e aprendizado sobre a religião."
+    }
   }
 ]
