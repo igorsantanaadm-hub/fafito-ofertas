@@ -432,7 +432,7 @@ def instagram_direto(agora: datetime, token: str, ig_id: str) -> dict:
 
 def coletar_meta(agora: datetime) -> list:
     """Seguidores do Instagram (e da Página do Facebook, se houver) do Fafito, pela API da Meta.
-    Opcional: só com o secret META_TOKEN (token de usuário com acesso à Página ligada ao Instagram)."""
+    Opcional: só com o secret META_TOKEN (token da Página do Fafito, que não vence, ou token de usuário)."""
     ig_token, ig_id = os.getenv("IG_TOKEN", "").strip(), os.getenv("IG_USER_ID", "").strip()
     if ig_token and ig_id:
         return [instagram_direto(agora, ig_token, ig_id)]
@@ -445,9 +445,18 @@ def coletar_meta(agora: datetime) -> list:
             "access_token": token, "limit": 100,
             "fields": "name,followers_count,fan_count,instagram_business_account{username,followers_count}"})
         j = r.json() if r.content else {}
+        paginas = j.get("data") or []
         if j.get("error"):
-            raise RuntimeError("Meta: " + str(j["error"].get("message")))
-        achadas = contas_meta(j.get("data") or [])
+            # token de PÁGINA (não vence, igual ao dos outros robôs) não responde a /me/accounts:
+            # aí o próprio /me é a Página do Fafito
+            r = requests.get(META + "/me", timeout=30, params={
+                "access_token": token,
+                "fields": "name,followers_count,fan_count,instagram_business_account{username,followers_count}"})
+            eu = r.json() if r.content else {}
+            if eu.get("error") or not eu.get("name"):
+                raise RuntimeError("Meta: " + str(j["error"].get("message")))
+            paginas = [eu]
+        achadas = contas_meta(paginas)
         if "instagram" not in achadas:
             raise RuntimeError("o token não vê nenhum Instagram com 'fafito' no nome (a Página ligada a ele "
                                "precisa estar no token)")
