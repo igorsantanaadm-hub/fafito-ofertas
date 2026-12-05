@@ -1,10 +1,5 @@
 [
   {
-    "itemId": "lmd-6a99ba551582b1e4ba1c2a53",
-    "nome": "Cama Montessoriana Viuva - Cinza",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6afa06084edf110f2a076267",
     "nome": "Creme Hidratante Corporal Dexpantenol Bepantriz Derma 450g C",
     "score": 100
@@ -1264,5 +1259,12 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-05T00:19:28+00:00"
+  },
+  {
+    "itemId": "ali-1005006677984952",
+    "nome": "Fone de ouvido gamer Choice Lenovo XT53 com display digital ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-05T14:25:25+00:00"
   }
 ]
