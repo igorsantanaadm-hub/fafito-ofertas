@@ -140,6 +140,13 @@ with tempfile.TemporaryDirectory() as tmp:
     confere("falhas.txt escrito", (Path(tmp) / "falhas.txt").exists(), True)
     confere("sem Buffer: nada de vídeo", m.ARQ_METRICAS.exists(), False)
 
+# --- YouTube sem Buffer (05/12): variável YOUTUBE_CANAL com id, @nome ou link
+confere("youtube: id do canal", m.params_canal_youtube("UCabcdefghijklmnopqrstuv"), {"id": "UCabcdefghijklmnopqrstuv"})
+confere("youtube: @nome", m.params_canal_youtube(" @fafitoofertas "), {"forHandle": "@fafitoofertas"})
+confere("youtube: nome sem @", m.params_canal_youtube("fafitoofertas"), {"forHandle": "@fafitoofertas"})
+confere("youtube: link", m.params_canal_youtube("https://www.youtube.com/@fafitoofertas"), {"forHandle": "@fafitoofertas"})
+confere("youtube: vazio", m.params_canal_youtube(""), {})
+
 if falhas:
     print("❌ " + str(len(falhas)) + " teste(s) falharam:\n- " + "\n- ".join(falhas))
     sys.exit(1)

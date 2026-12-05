@@ -36,6 +36,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}      # opcional: inscritos do YouTube
+          YOUTUBE_CANAL: ${{ vars.YOUTUBE_CANAL }}             # @nome ou id do canal (Variables), enquanto o YouTube não está no Buffer
           IG_TOKEN: ${{ secrets.IG_TOKEN }}                    # opcional: seguidores do Instagram (como no Jararaca)
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_TOKEN: ${{ secrets.META_TOKEN }}                # opcional: alternativa ao IG_TOKEN

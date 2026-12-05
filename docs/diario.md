@@ -14,3 +14,8 @@
 - Run manual ok. Telegram: 2 membros em cada canal (20 no total). Buffer: 13 vídeos no TikTok e X (TikTok devolve 0 em tudo, mesmo com 96 h, igual ao Giro; X tem 1 a 2 views). Lomadee: 0 pedidos em 30 dias. Shopee: os secrets não existem neste repo.
 - AliExpress respondia "405 The result is empty" quando não há pedido: agora isso conta como 0 pedidos, não como erro.
 - Instagram também pelo par `IG_TOKEN` + `IG_USER_ID` (mesmos nomes do Jararaca). O repo do Fafito ainda não tem nenhum secret do Instagram.
+
+## 05/12/2026 — Inscritos do YouTube sem depender do Buffer
+- O Igor cadastrou `YOUTUBE_API_KEY`, mas o canal do YouTube do Fafito não está no Buffer, então a coleta não sabia qual canal ler. Agora, sem canal no Buffer, usa a variável do repositório `YOUTUBE_CANAL` (@nome, link ou id UC…; não é segredo) com `forHandle` da YouTube Data API.
+- Instagram e Facebook: o código já existe; falta o secret `META_TOKEN` (ou `IG_TOKEN` + `IG_USER_ID`, que só dá o Instagram). Métricas por post dessas redes só quando o Fafito publicar nelas.
+- Ficam de fora: seguidores do TikTok (API oficial exige aprovação do app) e do X (API agora é paga por uso).

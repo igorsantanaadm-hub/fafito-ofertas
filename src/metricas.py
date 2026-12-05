@@ -351,6 +351,18 @@ def coletar_telegram(agora: datetime) -> list:
     return [total_telegram(agora, por_canal, erros)]
 
 
+def params_canal_youtube(texto: str) -> dict:
+    """Variável YOUTUBE_CANAL → parâmetro da YouTube Data API: id do canal (UC…) ou @nome (forHandle)."""
+    t = (texto or "").strip()
+    if t.startswith("https://") or t.startswith("http://"):
+        t = t.rstrip("/").split("/")[-1]
+    if re.fullmatch(r"UC[\w-]{22}", t):
+        return {"id": t}
+    if re.fullmatch(r"@?[\w.-]{3,30}", t):
+        return {"forHandle": t if t.startswith("@") else "@" + t}
+    return {}
+
+
 def coletar_youtube(agora: datetime, canais: list) -> list:
     """Inscritos do canal do YouTube (YouTube Data API, chave grátis do Google). Opcional."""
     chave = os.getenv("YOUTUBE_API_KEY", "").strip()
@@ -358,10 +370,17 @@ def coletar_youtube(agora: datetime, canais: list) -> list:
         print("YouTube: sem YOUTUBE_API_KEY, pulando os inscritos")
         return []
     linhas = []
-    for c in [c for c in canais if c.get("service") == "youtube" and c.get("serviceId")]:
+    alvos = [{"id": c["serviceId"]} for c in canais if c.get("service") == "youtube" and c.get("serviceId")]
+    if not alvos:
+        # 05/12: o YouTube do Fafito ainda não está no Buffer → usa a variável YOUTUBE_CANAL do repositório
+        # (Settings → Secrets and variables → Actions → aba Variables): id do canal (UC…) ou @nome
+        alvos = [p for p in [params_canal_youtube(os.getenv("YOUTUBE_CANAL", ""))] if p]
+    if not alvos:
+        print("YouTube: canal não está no Buffer nem na variável YOUTUBE_CANAL, pulando os inscritos")
+    for alvo in alvos:
         try:
             r = requests.get("https://www.googleapis.com/youtube/v3/channels", timeout=30,
-                             params={"part": "statistics", "id": c["serviceId"], "key": chave})
+                             params=dict(alvo, part="statistics", key=chave))
             itens = (r.json() if r.content else {}).get("items") or []
             if r.status_code >= 400 or not itens:
                 raise RuntimeError(f"YouTube não devolveu o canal (HTTP {r.status_code})")
