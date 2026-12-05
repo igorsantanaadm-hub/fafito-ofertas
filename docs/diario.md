@@ -22,3 +22,8 @@
 
 ## 05/12/2026 — META_TOKEN aceita token de Página
 - O `META_TOKEN` agora pode ser o token da Página do Fafito (o mesmo tipo dos outros robôs, que nunca vence). Antes só funcionava token de usuário (`/me/accounts`), que vence em 60 dias. Se `/me/accounts` recusar, lê o `/me` como a própria Página.
+
+## 05/12/2026 — Seguidores do Instagram e do Facebook ligados
+- PR #11 aprovado (merge): META_TOKEN aceita o token da Página do Fafito, que não vence. Segredo META_TOKEN gravado com o token da Página "Fafito Ofertas" (id 1495045990359356).
+- Problema: a 1ª rodada falhou porque o Instagram do Fafito não estava ligado à Página. Ligado em Configurações da Página → Instagram → Conectar conta.
+- Conferido: "Métricas (só lê números)" #4 passou; `dados/seguidores.jsonl` ganhou as linhas instagram (6) e facebook (0).
