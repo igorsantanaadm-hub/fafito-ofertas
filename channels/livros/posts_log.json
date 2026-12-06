@@ -3489,5 +3489,74 @@
       "_canal": "livros",
       "_chamada": "PERFEITO PARA OS PRIMEIROS PASSOS 📖"
     }
+  },
+  {
+    "itemId": "lmd-6b04893e2fc811261f84ab39",
+    "nome": "O Adorável Livro De Colorir Do Príncipe",
+    "score": 71,
+    "postado_em": "2026-12-06T18:25:38+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893e2fc811261f84ab39",
+      "productName": "O Adorável Livro De Colorir Do Príncipe",
+      "priceMin": 3490000,
+      "priceDiscountRate": 0.3006,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/iAkENQURLaI0",
+      "productLink": "https://www.livrariascuritiba.com.br/o-adoravel-livro-de-colorir-do-principe-lv530758/p?idsku=513229",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2205832_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA OS MOMENTOS DE ARTE 🎨"
+    }
+  },
+  {
+    "itemId": "lmd-6b04894b2fc811261f84ba60",
+    "nome": "A Festa Da Baratinha - Livro De Colorir",
+    "score": 71,
+    "postado_em": "2026-12-06T18:25:43+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04894b2fc811261f84ba60",
+      "productName": "A Festa Da Baratinha - Livro De Colorir",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/MOnyxuugyUJB",
+      "productLink": "https://www.livrariascuritiba.com.br/a-festa-da-baratinha---livro-de-colorir-lv540844/p?idsku=525794",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2226161_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA A CRIANÇADA COLORIR 🖍️"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489372fc811261f84a12c",
+    "nome": "As Aventuras De Mike - O Livro De Colorir",
+    "score": 71,
+    "postado_em": "2026-12-06T18:25:47+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489372fc811261f84a12c",
+      "productName": "As Aventuras De Mike - O Livro De Colorir",
+      "priceMin": 3000000,
+      "priceDiscountRate": 0.3007,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/MY6x1kSRrrtF",
+      "productLink": "https://www.livrariascuritiba.com.br/as-aventuras-de-mike---o-livro-de-colorir-lv519314/p?idsku=499143",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2183421_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA AS CRIANÇAS SE DIVERTIREM 🖍️"
+    }
   }
 ]
