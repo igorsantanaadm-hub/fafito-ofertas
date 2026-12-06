@@ -3418,5 +3418,76 @@
       "_chamada": "PARA AS MENINAS GUARDAREM NO CORAÇÃO 👑",
       "_sinopse": "Uma edição especial e devocional voltada para o público infantil feminino, trazendo mensagens e reflexões diárias com uma linguagem simples e carinhosa para incentivar a leitura desde cedo."
     }
+  },
+  {
+    "itemId": "lmd-6b04892e2fc811261f84945f",
+    "nome": "O Livro Do Direito",
+    "score": 71,
+    "postado_em": "2026-12-06T12:36:30+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892e2fc811261f84945f",
+      "productName": "O Livro Do Direito",
+      "priceMin": 6640000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/sUKijXhj1Ybd",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-do-direito-lv500390/p?idsku=473571",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2120352_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA ENTENDER O MUNDO JURÍDICO ⚖️",
+      "_sinopse": "Uma introdução acessível e abrangente aos principais conceitos, teorias e ramos do direito. O livro explora a evolução das leis, a justiça e o papel das normas na sociedade de forma didática e visual."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489352fc811261f849eba",
+    "nome": "O Livro Do Bill",
+    "score": 71,
+    "postado_em": "2026-12-06T12:36:34+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489352fc811261f849eba",
+      "productName": "O Livro Do Bill",
+      "priceMin": 11890000,
+      "priceDiscountRate": 0.3002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/6iZCXldW86wk",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-do-bill-lv516291/p?idsku=495541",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2199190_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "DO MESMO CRIADOR DE GRAVITY FALLS 📖",
+      "_sinopse": "Escrito pelo próprio vilão interdimensional Bill Cipher, este livro revela os segredos mais bizarros, piadas internas e a história secreta da estranha cidade de Gravity Falls."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489382fc811261f84a2f0",
+    "nome": "Meu Livro De Palavras",
+    "score": 71,
+    "postado_em": "2026-12-06T12:36:38+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489382fc811261f84a2f0",
+      "productName": "Meu Livro De Palavras",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/BqDDK0gFEj6p",
+      "productLink": "https://www.livrariascuritiba.com.br/meu-livro-de-palavras-lv522227/p?idsku=502159",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2187730_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PERFEITO PARA OS PRIMEIROS PASSOS 📖"
+    }
   }
 ]
