@@ -1,15 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c153cd2fe4fb974f98fb",
-    "nome": "Liquidificador Britania 600W 2,1 Litros 3 Velocidades Black ",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-693b2e8f7c5e746f626c9aca",
-    "nome": "Panela de Pressão Indução Brinox Pressure Antiaderente Ceram",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c160cd2fe4fb974f9aec",
     "nome": "Panela Wok Panelux 5 Litros 32cm Antiaderente com Tampa de V",
     "score": 100
@@ -1278,5 +1268,19 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-06T14:21:23+00:00"
+  },
+  {
+    "itemId": "ali-1005010759531551",
+    "nome": "HTMCK Chuveiro de mão com filtro e interruptor liga/desliga,",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-06T17:21:15+00:00"
+  },
+  {
+    "itemId": "ali-1005004656695206",
+    "nome": "Tribit portátil bluetooth alto-falante 90w stormbox explosão",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-06T17:21:16+00:00"
   }
 ]
