@@ -3346,5 +3346,77 @@
       "_canal": "livros",
       "_chamada": "PARA RELAXAR COLORINDO 🎨"
     }
+  },
+  {
+    "itemId": "lmd-6b0489242fc811261f8485cb",
+    "nome": "Pequeninos - Animaizinhos Da Bíblia",
+    "score": 71,
+    "postado_em": "2026-12-06T01:58:18+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489242fc811261f8485cb",
+      "productName": "Pequeninos - Animaizinhos Da Bíblia",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/CLQVsczXLYdS",
+      "productLink": "https://www.livrariascuritiba.com.br/pequeninos---animaizinhos-da-biblia-lv452692/p?idsku=384528",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1872464_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "LIVRINHO FOFO PARA OS PEQUENOS 📖",
+      "_sinopse": "Uma introdução carinhosa e ilustrada às histórias bíblicas com foco nos animais que participaram desses momentos. Ideal para prender a atenção das crianças bem pequenas com narrativas simples e mensagens suaves."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489242fc811261f8486b1",
+    "nome": "A Bíblia Da Garotada",
+    "score": 71,
+    "postado_em": "2026-12-06T01:58:21+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489242fc811261f8486b1",
+      "productName": "A Bíblia Da Garotada",
+      "priceMin": 2090000,
+      "priceDiscountRate": 0.301,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/rpopSOCHVdho",
+      "productLink": "https://www.livrariascuritiba.com.br/a-biblia-da-garotada-lv457966/p?idsku=392462",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1888917_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER COM OS FILHOS 📖",
+      "_sinopse": "Uma edição especial da Bíblia voltada para o público infanto-juvenil, com linguagem acessível e histórias ilustradas que tornam a leitura bíblica mais atraente e compreensível para os jovens leitores no dia a dia."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489202fc811261f84816d",
+    "nome": "Bíblia Devocional Da Princesinha",
+    "score": 71,
+    "postado_em": "2026-12-06T01:58:25+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489202fc811261f84816d",
+      "productName": "Bíblia Devocional Da Princesinha",
+      "priceMin": 5240000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/t3yVwZgKNWLS",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-devocional-da-princesinha-lv417402/p?idsku=339244",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1760851_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA AS MENINAS GUARDAREM NO CORAÇÃO 👑",
+      "_sinopse": "Uma edição especial e devocional voltada para o público infantil feminino, trazendo mensagens e reflexões diárias com uma linguagem simples e carinhosa para incentivar a leitura desde cedo."
+    }
   }
 ]
