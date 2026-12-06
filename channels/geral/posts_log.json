@@ -1,15 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c16bcd2fe4fb974f9ce7",
-    "nome": "Panela de Fondue Philco 2,3 Litros Prata PPE03I – 220 Volts",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9ae3",
-    "nome": "Panela de Pressão Panelux 4,5 Litros Antiaderente com Fecham",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c12fcd2fe4fb974f9512",
     "nome": "Liquidificador Britania 2,1 Litros Black 3 Velocidades Preto",
     "score": 100
@@ -1270,5 +1260,19 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-05T17:21:34+00:00"
+  },
+  {
+    "itemId": "ali-1005013255235887",
+    "nome": "Conjunto de ferramentas para fazer roscas em tubos de PVC, p",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-06T00:06:02+00:00"
+  },
+  {
+    "itemId": "ali-1005010037251642",
+    "nome": "Novo Alto-falante Bluetooth LED Sem Fio à Prova D'Água para ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-06T00:06:02+00:00"
   }
 ]
