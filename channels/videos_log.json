@@ -118,5 +118,18 @@
     "canal": "casa",
     "nome": "HTMCK Chuveiro de mão com filtro e interruptor liga/desliga,",
     "gerado_em": "2026-12-06T21:40:50+00:00"
+  },
+  {
+    "itemId": "top5-2026-49",
+    "canal": "top5",
+    "nome": "Top 5 da semana",
+    "itens": [
+      "ali-1005008317667305",
+      "ali-1005005374987898",
+      "ali-1005007258569612",
+      "ali-1005007348602662",
+      "ali-1005004656695206"
+    ],
+    "gerado_em": "2026-12-06T22:40:30+00:00"
   }
 ]
