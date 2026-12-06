@@ -1,15 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c12fcd2fe4fb974f9512",
-    "nome": "Liquidificador Britania 2,1 Litros Black 3 Velocidades Preto",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c153cd2fe4fb974f98f2",
-    "nome": "Liquidificador Philco 3 Litros 12 Velocidades Preto PH900 – ",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c153cd2fe4fb974f98fb",
     "nome": "Liquidificador Britania 600W 2,1 Litros 3 Velocidades Black ",
     "score": 100
@@ -1274,5 +1264,19 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-06T00:06:02+00:00"
+  },
+  {
+    "itemId": "ali-1005013393446172",
+    "nome": "Dispensador de sacos plásticos de rede cinza para montagem n",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-06T14:21:22+00:00"
+  },
+  {
+    "itemId": "ali-1005007469003552",
+    "nome": "Ulanzi A100 Microfone de lapela sem fio profissional 20M Áud",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-06T14:21:23+00:00"
   }
 ]
