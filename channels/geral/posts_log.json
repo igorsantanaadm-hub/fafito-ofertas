@@ -1,15 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c160cd2fe4fb974f9aec",
-    "nome": "Panela Wok Panelux 5 Litros 32cm Antiaderente com Tampa de V",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-693b2e8f7c5e746f626c9ae1",
-    "nome": "Panela de Pressão Indução Brinox Antiaderente Ceramic Life 4",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c160cd2fe4fb974f9af2",
     "nome": "Cafeteira Britânia CP30 30 Xícaras Preto Inox 220V",
     "score": 100
@@ -1282,5 +1272,19 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-06T17:21:16+00:00"
+  },
+  {
+    "itemId": "lmd-693b2e8f7c5e746f626c9aca",
+    "nome": "Panela de Pressão Indução Brinox Pressure Antiaderente Ceram",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-07T00:10:03+00:00"
+  },
+  {
+    "itemId": "ali-1005007174443966",
+    "nome": "Ulanzi UA12/UA20 Tubo de ar portátil 12W Luz de preenchiment",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-07T00:10:03+00:00"
   }
 ]
