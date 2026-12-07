@@ -95,7 +95,7 @@ SINONIMOS = {
     "curtidas": ["likes", "reactions", "favorites"],
     "comentarios": ["comments", "replies"],
     "compartilhamentos": ["shares", "reposts", "retweets"],
-    "salvamentos": ["saves"],
+    "salvamentos": ["saves", "saved"],
     "seguidores_ganhos": ["follows"],
 }
 
@@ -304,6 +304,95 @@ def coletar_videos(agora: datetime, canais: list) -> list:
         for p in posts_enviados(org, ids, agora):
             linhas.append(linha_video(p, por_id.get(p.get("channelId"), {}), agora))
     print(f"Buffer: {len(linhas)} post(s) dos últimos {DIAS_VIDEOS} dias")
+    return linhas
+
+
+# ------------------------------------------------------------------ Instagram e Facebook (desde 07/12/2026)
+# Os vídeos que saíram pela Meta guardam os ids em channels/videos_log.json → "meta": { instagram, facebook }.
+METRICAS_IG = ["views", "reach", "likes", "comments", "shares", "saved"]
+
+
+def ler_insights(resposta: dict) -> dict:
+    """Resposta de /insights ou /video_insights da Meta → { nome: valor } (valor em dict é somado,
+    ex.: reações por tipo; post_video_social_actions fica separado em comments/shares)."""
+    bruto = {}
+    for m in (resposta or {}).get("data") or []:
+        nome = m.get("name")
+        valores = m.get("values") or []
+        v = valores[0].get("value") if valores else (m.get("total_value") or {}).get("value")
+        if not nome or v is None:
+            continue
+        if nome == "post_video_social_actions" and isinstance(v, dict):
+            for chave, nosso in (("COMMENT", "comments"), ("SHARE", "shares")):
+                if _num(v.get(chave)) is not None:
+                    bruto[nosso] = _inteiro_se_der(_num(v[chave]))
+            continue
+        if isinstance(v, dict):
+            if nome == "post_video_likes_by_reaction_type":
+                bruto["reactions"] = _inteiro_se_der(sum(_num(x) or 0 for x in v.values()))
+            continue
+        if _num(v) is not None:
+            bruto[nome] = _inteiro_se_der(_num(v))
+    # Facebook Reels: as "visualizações" vêm como plays
+    for nome in ("fb_reels_total_plays", "blue_reels_play_count"):
+        if nome in bruto and "views" not in bruto:
+            bruto["views"] = bruto[nome]
+    return bruto
+
+
+def posts_meta(log: list, agora: datetime, dias: int = 14) -> list:
+    """Regra pura: dos vídeos do videos_log.json, os que saíram no Instagram/Facebook nos últimos `dias`."""
+    saida = []
+    for e in log or []:
+        if not isinstance(e.get("meta"), dict) or not recente(e.get("gerado_em", ""), agora, dias):
+            continue
+        for rede, post in e["meta"].items():
+            if rede in ("instagram", "facebook") and post:
+                saida.append({"id": str(e.get("itemId")), "rede": rede, "post": str(post),
+                              "titulo": str(e.get("nome") or "")[:90], "quando": e.get("gerado_em", "")})
+    return saida
+
+
+def coletar_posts_meta(agora: datetime) -> list:
+    """Números de cada Reel do Fafito no Instagram e no Facebook (precisa do META_TOKEN)."""
+    log_videos = RAIZ / "channels" / "videos_log.json"
+    lista = posts_meta(json.loads(log_videos.read_text(encoding="utf-8")) if log_videos.exists() else [], agora)
+    if not lista:
+        print("Meta (posts): nenhum vídeo publicado no Instagram/Facebook nos últimos 14 dias")
+        return []
+    if not os.getenv("META_TOKEN", "").strip():
+        print("Meta (posts): sem META_TOKEN, pulando")
+        return []
+    import meta_redes  # mesmo token e mesma API da publicação
+    linhas = []
+    for p in lista:
+        linha = {"data": agora.isoformat(), "id": p["id"], "rede": p["rede"], "post": p["post"],
+                 "titulo": p["titulo"], "horas_no_ar": horas_no_ar(p["quando"], agora)}
+        try:
+            tk = meta_redes.contas()["token"]
+            if p["rede"] == "instagram":
+                try:
+                    bruto = ler_insights(meta_redes.api(f"/{p['post']}/insights",
+                                                        {"metric": ",".join(METRICAS_IG)}, "GET", tk))
+                except RuntimeError:
+                    # nem toda métrica vale para todo post: pede uma a uma
+                    bruto = {}
+                    for nome in METRICAS_IG:
+                        try:
+                            bruto.update(ler_insights(meta_redes.api(f"/{p['post']}/insights",
+                                                                     {"metric": nome}, "GET", tk)))
+                        except RuntimeError:
+                            pass
+            else:
+                bruto = ler_insights(meta_redes.api(f"/{p['post']}/video_insights", {}, "GET", tk))
+            if not bruto:
+                raise RuntimeError("a Meta ainda não tem números deste post")
+            linha["numeros"] = normalizar(bruto)
+            linha["bruto"] = bruto
+        except Exception as e:  # noqa: BLE001
+            linha["erro"] = _limpar(e)[:300]
+        linhas.append(linha)
+    print(f"Meta (posts): {len(linhas)} leitura(s)")
     return linhas
 
 
@@ -589,6 +678,7 @@ def principal(pasta_falhas: Path = RAIZ) -> int:
         (ARQ_SEGUIDORES, "YouTube", lambda: coletar_youtube(agora, canais), True),
         (ARQ_SEGUIDORES, "Instagram", lambda: coletar_meta(agora), True),
         (ARQ_METRICAS, "Buffer (vídeos)", lambda: coletar_videos(agora, canais) if canais else [], True),
+        (ARQ_METRICAS, "Instagram/Facebook (vídeos)", lambda: coletar_posts_meta(agora), True),
         (ARQ_AFILIADOS, "Afiliados", lambda: coletar_afiliados(agora), False),
     ]
     for arquivo, nome, coletar, avisa in etapas:

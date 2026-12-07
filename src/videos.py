@@ -24,6 +24,7 @@ import re
 import requests
 
 import buffer_redes
+import meta_redes
 import vip
 from publisher import HASHTAGS, _enviar, link_oferta
 from video_oferta import gerar_video, sem_emoji, _reais
@@ -148,22 +149,36 @@ def main():
             continue
         texto = legenda(p, canal)
         print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{texto}\n")
-        publicar_e_avisar(arquivo, lambda: textos_redes(p, canal, encurtar(link_oferta(p))),
-                          f"{texto}\n\n— oferta: {link_oferta(p)}", chat)
-        log.append({"itemId": str(p["itemId"]), "canal": canal, "nome": p.get("productName", "")[:60],
-                    "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        ids_meta = publicar_e_avisar(arquivo, lambda: textos_redes(p, canal, encurtar(link_oferta(p))),
+                                     f"{texto}\n\n— oferta: {link_oferta(p)}", chat)
+        entrada = {"itemId": str(p["itemId"]), "canal": canal, "nome": p.get("productName", "")[:60],
+                   "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if ids_meta:
+            entrada["meta"] = ids_meta  # ids no Instagram/Facebook: a coleta de métricas lê daqui
+        log.append(entrada)
     LOG.write_text(json.dumps(log[-300:], ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> None:
-    """TikTok / X / YouTube pelo Buffer (com BUFFER_API_KEY e PUBLICAR_REDES diferente de "nao")
-    e o vídeo no chat de alertas com o resultado. textos: função que devolve os textos das redes."""
-    resultado = ""
-    if buffer_redes.ativo() and os.getenv("PUBLICAR_REDES", "sim").lower() != "nao":
+def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> dict:
+    """TikTok / X / YouTube pelo Buffer (com BUFFER_API_KEY) e Instagram / Facebook direto pela Meta
+    (com META_TOKEN, desde 07/12/2026), se PUBLICAR_REDES for diferente de "nao". Depois, o vídeo no
+    chat de alertas com o resultado. textos: função que devolve os textos das redes.
+    Devolve os ids do Instagram/Facebook ({ rede: id }), que a coleta de métricas usa."""
+    resultado, ids_meta = "", {}
+    publicar = os.getenv("PUBLICAR_REDES", "sim").lower() != "nao"
+    usa_buffer = publicar and buffer_redes.ativo()
+    usa_meta = publicar and meta_redes.ativo()
+    if usa_buffer or usa_meta:
         url = subir_video(arquivo)
-        res = buffer_redes.publicar(url, textos()) if url else [("buffer", False, "sem link público")]
+        res = []
+        if usa_buffer:
+            res += buffer_redes.publicar(url, textos()) if url else [("buffer", False, "sem link público")]
+        if usa_meta:
+            # Instagram/Facebook não dependem do link: sem ele, o vídeo vai como arquivo
+            r_meta, ids_meta = meta_redes.publicar(arquivo, url, textos())
+            res += r_meta
         resultado = "\n".join(f"{'✅' if ok else '❌'} {rede}: {'publicado' if ok else det}" for rede, ok, det in res)
-        print(f"[Vídeos] Buffer:\n{resultado}")
+        print(f"[Vídeos] Redes:\n{resultado}")
     if chat:
         cap = ((f"{resultado}\n\n" if resultado else "") + texto_alerta)[:1024]
         with open(arquivo, "rb") as f:
@@ -171,6 +186,7 @@ def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> No
                     {"chat_id": chat, "caption": cap, "supports_streaming": "true",
                      "width": "1080", "height": "1920"},
                     arquivos={"video": (arquivo.name, f.read(), "video/mp4")})
+    return ids_meta
 
 
 def textos_top5(itens: list) -> dict:
@@ -211,10 +227,13 @@ def main_top5():
     textos = textos_top5(itens)
     links = "\n".join(f"#{len(itens) - i} {link_oferta(p)}" for i, (_, p) in enumerate(itens))
     print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{textos['legenda']}\n")
-    publicar_e_avisar(arquivo, lambda: textos, f"{textos['legenda']}\n\n— links:\n{links}", chat)
-    log.append({"itemId": chave, "canal": "top5", "nome": "Top 5 da semana",
-                "itens": [str(p["itemId"]) for _, p in itens],
-                "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    ids_meta = publicar_e_avisar(arquivo, lambda: textos, f"{textos['legenda']}\n\n— links:\n{links}", chat)
+    entrada = {"itemId": chave, "canal": "top5", "nome": "Top 5 da semana",
+               "itens": [str(p["itemId"]) for _, p in itens],
+               "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if ids_meta:
+        entrada["meta"] = ids_meta  # ids no Instagram/Facebook: a coleta de métricas lê daqui
+    log.append(entrada)
     LOG.write_text(json.dumps(log[-300:], ensure_ascii=False, indent=2), encoding="utf-8")
 
 

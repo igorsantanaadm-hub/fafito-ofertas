@@ -1,7 +1,7 @@
 name: Vídeos para TikTok e Shorts
 
-# Gera o vídeo vertical narrado das melhores ofertas postadas, publica no TikTok e no X
-# pelo Buffer (canais com "fafito" no nome) e manda no chat de alertas com o resultado. Os vídeos também ficam para baixar em "Artifacts" da execução.
+# Gera o vídeo vertical narrado das melhores ofertas postadas, publica no TikTok, X e YouTube
+# pelo Buffer (canais com "fafito" no nome), no Instagram e no Facebook pela Meta e manda no chat de alertas com o resultado. Os vídeos também ficam para baixar em "Artifacts" da execução.
 on:
   schedule:
     # 3 vídeos por dia (1 por vez), nos horários de mais movimento
@@ -23,7 +23,7 @@ on:
         default: '1'
         type: string
       publicar:
-        description: 'Publicar no TikTok/X pelo Buffer (sim/nao)'
+        description: 'Publicar nas redes: TikTok/X/YouTube pelo Buffer e Instagram/Facebook pela Meta (sim/nao)'
         required: false
         default: 'sim'
         type: string
@@ -56,6 +56,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # voz (Gemini TTS); reserva: edge-tts
           BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público do vídeo (Worker do bot de busca)
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # TikTok / X / YouTube pelo Buffer (sem ela, só o Telegram)
+          META_TOKEN: ${{ secrets.META_TOKEN }}              # Instagram / Facebook direto pela Meta (desde 07/12/2026)
           PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
           TIPO: ${{ github.event.schedule == '0 22 * * 0' && 'top5' || inputs.tipo || 'oferta' }}
           QUANTIDADE: ${{ inputs.quantidade || '1' }}

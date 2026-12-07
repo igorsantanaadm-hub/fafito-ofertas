@@ -27,3 +27,9 @@
 - PR #11 aprovado (merge): META_TOKEN aceita o token da Página do Fafito, que não vence. Segredo META_TOKEN gravado com o token da Página "Fafito Ofertas" (id 1495045990359356).
 - Problema: a 1ª rodada falhou porque o Instagram do Fafito não estava ligado à Página. Ligado em Configurações da Página → Instagram → Conectar conta.
 - Conferido: "Métricas (só lê números)" #4 passou; `dados/seguidores.jsonl` ganhou as linhas instagram (6) e facebook (0).
+
+## 07/12/2026 — Vídeos também no Instagram e no Facebook (direto pela Meta)
+- Pedido do Igor: o Buffer grátis tem só 3 canais (TikTok, X e YouTube). Instagram e Facebook agora vão como Reel pelo novo `src/meta_redes.py`, o mesmo caminho dos outros robôs, sem gastar vaga no Buffer. Usa o `META_TOKEN` (token da Página) que já existia; `PUBLICAR_META=nao` desliga só essas duas.
+- O resultado aparece junto no aviso do Telegram (✅/❌ por rede) e os ids ficam em `channels/videos_log.json` → `meta`. A coleta diária (`metricas.py`) lê os números desses Reels e grava em `dados/metricas.jsonl` (rede instagram/facebook), que a Central já mostra.
+- A conferir no 1º vídeo: o token precisa das permissões de publicar (`instagram_content_publish` e `pages_manage_posts`). Se faltar, o aviso mostra "falta permissão de publicar" e as outras redes seguem normais.
+- O repo local tinha uma cópia antiga de `metricas.py` e `metricas.yml` (igual ao commit 937d1e7); guardada no `git stash` antes de atualizar.

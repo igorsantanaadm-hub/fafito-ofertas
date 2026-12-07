@@ -147,6 +147,38 @@ confere("youtube: nome sem @", m.params_canal_youtube("fafitoofertas"), {"forHan
 confere("youtube: link", m.params_canal_youtube("https://www.youtube.com/@fafitoofertas"), {"forHandle": "@fafitoofertas"})
 confere("youtube: vazio", m.params_canal_youtube(""), {})
 
+# --- Instagram e Facebook (07/12): ids no videos_log.json e leitura dos insights da Meta
+log_teste = [
+    {"itemId": "ali-1", "nome": "Vaso", "gerado_em": "2026-12-03T12:00:00+00:00",
+     "meta": {"instagram": "180", "facebook": "990"}},
+    {"itemId": "ali-2", "nome": "Velho", "gerado_em": "2026-11-01T12:00:00+00:00", "meta": {"instagram": "170"}},
+    {"itemId": "ali-3", "nome": "Sem meta", "gerado_em": "2026-12-03T12:00:00+00:00"},
+]
+confere("meta: só os recentes com id", [(p["id"], p["rede"], p["post"]) for p in m.posts_meta(log_teste, AGORA)],
+        [("ali-1", "instagram", "180"), ("ali-1", "facebook", "990")])
+ig = m.ler_insights({"data": [{"name": "views", "values": [{"value": 40}]}, {"name": "reach", "values": [{"value": 30}]},
+                              {"name": "likes", "values": [{"value": 3}]}, {"name": "saved", "values": [{"value": 1}]}]})
+confere("meta: insights do Instagram", m.normalizar(ig),
+        {"visualizacoes": 40, "alcance": 30, "curtidas": 3, "salvamentos": 1})
+fb = m.ler_insights({"data": [
+    {"name": "fb_reels_total_plays", "values": [{"value": 12}]},
+    {"name": "post_video_likes_by_reaction_type", "values": [{"value": {"REACTION_LIKE": 2, "REACTION_LOVE": 1}}]},
+    {"name": "post_video_social_actions", "values": [{"value": {"COMMENT": 4, "SHARE": 1}}]}]})
+confere("meta: insights do Facebook", m.normalizar(fb),
+        {"visualizacoes": 12, "curtidas": 3, "comentarios": 4, "compartilhamentos": 1})
+
+import meta_redes as mr  # noqa: E402
+pagina_ig = {"id": "1495", "name": "Fafito Ofertas", "instagram_business_account": {"id": "1784", "username": "fafitoofertas"}}
+confere("meta: token de Página", mr.escolher_pagina(pagina_ig, []),
+        {"pagina": "1495", "ig": "1784", "usuario_ig": "fafitoofertas", "token": ""})
+confere("meta: token de usuário acha a Página fafito",
+        (mr.escolher_pagina({"id": "u1"}, [{"id": "9", "name": "Jararaca"}, dict(pagina_ig, access_token="PG")]) or {}).get("token"),
+        "PG")
+confere("meta: sem Instagram ligado", mr.escolher_pagina({"id": "u1"}, [{"id": "9", "name": "Fafito"}]), None)
+confere("meta: legenda cortada em 2200", len(mr.cortar("a" * 3000)), 2200)
+os.environ.pop("META_TOKEN", None)
+confere("meta: sem token não publica", mr.publicar(Path("x.mp4"), "", {"legenda": "oi"}), ([], {}))
+
 if falhas:
     print("❌ " + str(len(falhas)) + " teste(s) falharam:\n- " + "\n- ".join(falhas))
     sys.exit(1)
