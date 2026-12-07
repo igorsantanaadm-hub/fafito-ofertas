@@ -3558,5 +3558,77 @@
       "_canal": "livros",
       "_chamada": "PARA AS CRIANÇAS SE DIVERTIREM 🖍️"
     }
+  },
+  {
+    "itemId": "lmd-6b0489232fc811261f84854f",
+    "nome": "Pequeninos - Minha Pequena Bíblia",
+    "score": 71,
+    "postado_em": "2026-12-07T02:03:45+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489232fc811261f84854f",
+      "productName": "Pequeninos - Minha Pequena Bíblia",
+      "priceMin": 1740000,
+      "priceDiscountRate": 0.3012,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/GcpcKQPup1pe",
+      "productLink": "https://www.livrariascuritiba.com.br/pequeninos---minha-pequena-biblia-lv449612/p?idsku=380349",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2163994_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "HISTÓRIAS BÍBLICAS PARA CRIANÇAS 📖",
+      "_sinopse": "Uma introdução carinhosa às histórias sagradas mais conhecidas, recontadas de forma simples e ilustrada especialmente para os primeiros anos de leitura das crianças."
+    }
+  },
+  {
+    "itemId": "lmd-6b04892f2fc811261f849647",
+    "nome": "Bíblia Clássica Do Tarot",
+    "score": 71,
+    "postado_em": "2026-12-07T02:03:49+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892f2fc811261f849647",
+      "productName": "Bíblia Clássica Do Tarot",
+      "priceMin": 8740000,
+      "priceDiscountRate": 0.3002,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/qSeSPeI8qQYu",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-classica-do-tarot-lv503706/p?idsku=478222",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2126762_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "GUIA COMPLETO DAS CARTAS 🔮",
+      "_sinopse": "Um guia abrangente para iniciantes e estudiosos entenderem a simbologia e a interpretação de cada lâmina do tarot. A obra explora a história, os arcanos maiores e menores, e métodos tradicionais de tiragem."
+    }
+  },
+  {
+    "itemId": "lmd-6b04892b2fc811261f849073",
+    "nome": "Bíblia Sagrada - Nvi - Provérbios",
+    "score": 71,
+    "postado_em": "2026-12-07T02:03:53+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892b2fc811261f849073",
+      "productName": "Bíblia Sagrada - Nvi - Provérbios",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/KHodHViFphaQ",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-sagrada---nvi---proverbios-lv490302/p?idsku=460940",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2114341_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER TODO DIA 📖",
+      "_sinopse": "Uma edição focada no livro de Provérbios, trazendo conselhos práticos e sabedoria atemporal para o dia a dia. A tradução Nova Versão Internacional facilita a leitura e o entendimento dos ensinamentos."
+    }
   }
 ]
