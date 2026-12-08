@@ -164,13 +164,12 @@ def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> di
     (com META_TOKEN, desde 07/12/2026), se PUBLICAR_REDES for diferente de "nao". Depois, o vídeo no
     chat de alertas com o resultado. textos: função que devolve os textos das redes.
     Devolve os ids do Instagram/Facebook ({ rede: id }), que a coleta de métricas usa."""
-    resultado, ids_meta = "", {}
+    resultado, ids_meta, res = "", {}, []
     publicar = os.getenv("PUBLICAR_REDES", "sim").lower() != "nao"
     usa_buffer = publicar and buffer_redes.ativo()
     usa_meta = publicar and meta_redes.ativo()
     if usa_buffer or usa_meta:
         url = subir_video(arquivo)
-        res = []
         if usa_buffer:
             res += buffer_redes.publicar(url, textos()) if url else [("buffer", False, "sem link público")]
         if usa_meta:
@@ -179,14 +178,32 @@ def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> di
             res += r_meta
         resultado = "\n".join(f"{'✅' if ok else '❌'} {rede}: {'publicado' if ok else det}" for rede, ok, det in res)
         print(f"[Vídeos] Redes:\n{resultado}")
-    if chat:
-        cap = ((f"{resultado}\n\n" if resultado else "") + texto_alerta)[:1024]
+    aviso = aviso_do_video(res, publicou=bool(usa_buffer or usa_meta))
+    if chat and aviso == "video":
+        # sem publicação automática (PUBLICAR_REDES=nao ou sem chaves): o vídeo vai ao chat para postar à mão
+        cap = texto_alerta[:1024]
         with open(arquivo, "rb") as f:
             _enviar("sendVideo", chat,
                     {"chat_id": chat, "caption": cap, "supports_streaming": "true",
                      "width": "1080", "height": "1920"},
                     arquivos={"video": (arquivo.name, f.read(), "video/mp4")})
+    elif chat and aviso:
+        # 08/12/2026: post novo que saiu certo não avisa mais; só chega alerta quando alguma rede falhou
+        _enviar("sendMessage", chat, {"chat_id": chat, "text": (aviso + "\n\n" + texto_alerta)[:4000],
+                                      "link_preview_options": {"is_disabled": True}})
     return ids_meta
+
+
+def aviso_do_video(res: list, publicou: bool) -> str:
+    """O que mandar ao chat de alertas depois de um vídeo (08/12/2026: só falha avisa).
+    "video" = mandar o próprio vídeo (não houve publicação automática); texto = alerta de falha; "" = nada."""
+    if not publicou:
+        return "video"
+    falhas = [(rede, det) for rede, ok, det in res if not ok]
+    if not falhas:
+        return ""
+    return "⚠️ Fafito — vídeo: " + ", ".join(rede for rede, _ in falhas) + " falhou:\n" + \
+        "\n".join(f"❌ {rede}: {det}" for rede, det in falhas)
 
 
 def textos_top5(itens: list) -> dict:
