@@ -17,7 +17,7 @@ from pathlib import Path
 # Garante que o diretório src está no path para imports relativos
 sys.path.insert(0, str(Path(__file__).parent))
 
-from shopee_fetch import fetch_products, fetch_products_mock
+from shopee_fetch import buscar_produtos_shopee, fetch_products_mock
 from ml_fetch import buscar_produtos_ml
 from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            buscar_campanhas, gerar_link_campanha, loja_bloqueada,
@@ -266,13 +266,14 @@ def run(canal: str, mock: bool = False):
     else:
         # Busca nas duas fontes e junta: se uma falhar, a outra ainda posta
         produtos_shopee = []
-        if os.getenv("SHOPEE_APP_ID", "") and cfg.get("shopee_category_id"):
+        # Shopee: busca pelos termos do canal (termos_shopee, senão os mesmos); shopee: false desliga no canal
+        if os.getenv("SHOPEE_APP_ID", "") and cfg.get("shopee", True):
             try:
-                produtos_shopee = fetch_products(cfg["shopee_category_id"])
-            except Exception as e:
-                print(f"[Shopee] Erro na busca, seguindo só com a Lomadee: {e}")
+                produtos_shopee = buscar_produtos_shopee(cfg.get("termos_shopee") or cfg.get("termos") or [], cfg)
+            except Exception as e:  # noqa: BLE001
+                print(f"[Shopee] Erro na busca, seguindo com as outras fontes: {e}")
         else:
-            print(f"[{cfg['channel_name']}] Shopee sem credenciais ou categoria — usando só a Lomadee")
+            print(f"[{cfg['channel_name']}] Shopee sem credenciais ou desligada no canal")
         # Mercado Livre desligado: a busca pública da API passou a responder 403.
         # Para religar, defina a variável de ambiente ML_ENABLED=1.
         produtos_ml = buscar_produtos_ml(canal) if os.getenv("ML_ENABLED") == "1" else []
@@ -409,6 +410,11 @@ def run(canal: str, mock: bool = False):
                 sem_link += 1
                 continue
             p["_sub_id"] = sub_id("tg", canal)
+        # Shopee: link com os sub-IDs do canal; se a API falhar, fica o link da busca (também comissiona)
+        if p.get("fonte") == "shopee" and not p.get("_sub_id"):
+            p["offerLink"] = link_com_origem(p, "tg", canal)
+            if sub_id("tg", canal) in p.get("_links", {}):
+                p["_sub_id"] = sub_id("tg", canal)
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
         if p.get("fonte") == "amazon" and not p.get("_preco_em"):
@@ -617,7 +623,7 @@ def run_geral(cfg: dict, log_path: Path):
             print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
             continue
         # Lomadee: link com o sub-ID do Geral, para a métrica separar o repost do post no nicho
-        if p.get("fonte") == "lomadee":
+        if p.get("fonte") in ("lomadee", "shopee"):
             p = dict(p, offerLink=link_com_origem(p, "tg", "geral"))
         try:
             postar_oferta(canal_geral, p, extra=convites.get(entry["_filial"], ""))

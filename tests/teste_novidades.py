@@ -221,6 +221,63 @@ tf.oferta_do_post(post("A R$ 10 https://desconhecido.io/1 https://outro.io/2"), 
 confere("orçamento de encurtadores", sum(u.startswith(("https://desconhecido", "https://outro")) for u in pedidos_rede), 1)
 tf.requests.get = get_real
 
+# --- Shopee: assinatura, busca por termo, números da API e link com sub-ID
+import hashlib  # noqa: E402
+
+import shopee_fetch as shp  # noqa: E402
+import utils  # noqa: E402
+
+tempo_real = utils.time.time
+utils.time.time = lambda: 1700000000
+cab = utils.sign_request("APP", "SEGREDO", "/graphql", '{"q":1}')["Authorization"]
+utils.time.time = tempo_real
+confere("Shopee assinatura", cab, "SHA256 Credential=APP, Timestamp=1700000000, Signature="
+        + hashlib.sha256(b'APP1700000000{"q":1}SEGREDO').hexdigest())
+
+n = shp._normalizar({"itemId": 99, "productName": "Fone", "priceMin": "189.90", "priceDiscountRate": 37,
+                     "ratingStar": "4.8", "sales": 1500, "commissionRate": "0.08",
+                     "productLink": "https://shopee.com.br/product/1/99", "offerLink": "https://s.shopee.com.br/a"})
+confere("Shopee números", (n["itemId"], n["priceMin"], n["priceDiscountRate"], n["ratingStar"], n["comissao"]),
+        ("shp-99", 18_990_000, 0.37, 4.8, 8.0))
+confere("Shopee sem link de afiliado", shp._normalizar({"itemId": 1, "priceMin": "1"}), None)
+
+
+class RespShp:
+    def __init__(self, dado): self.dado = dado
+    def json(self): return self.dado
+
+
+consultas = []
+
+
+def post_falso(url, data=None, **kw):
+    q = __import__("json").loads(data)["query"]
+    consultas.append(q)
+    if "generateShortLink" in q:
+        return RespShp({"data": {"generateShortLink": {"shortLink": "https://s.shopee.com.br/sub"}}})
+    if '"erro"' in q:
+        return RespShp({"errors": [{"message": "System Error"}]})
+    return RespShp({"data": {"productOfferV2": {"nodes": [
+        {"itemId": 1, "productName": "Fone", "priceMin": "50.00", "priceDiscountRate": 30,
+         "productLink": "https://shopee.com.br/product/9/1", "offerLink": "https://s.shopee.com.br/x"},
+        {"itemId": 2, "productName": "Sem link", "priceMin": "10.00"}]}}})
+
+
+post_real = shp.requests.post
+shp.requests.post = post_falso
+shp.APP_ID, shp.SECRET = "APP", "SEGREDO"
+prods = shp.buscar_produtos_shopee(["fone", "erro", "fone"], {})
+confere("Shopee busca por termo", [(p["itemId"], p["_termo"]) for p in prods], [("shp-1", "fone")])
+confere("Shopee termo vai na consulta, sem variável", all("$" not in q for q in consultas)
+        and any('keyword: "fone"' in q for q in consultas), True)
+sp = dict(prods[0], _canal="pet")
+confere("Shopee link com sub-ID", rastreio.link_com_origem(sp, "tg", "pet"), "https://s.shopee.com.br/sub")
+confere("Shopee sub-IDs na consulta", 'subIds: ["tg", "pet"]' in consultas[-1], True)
+shp.requests.post = post_real
+shp.APP_ID, shp.SECRET = "", ""
+confere("Shopee sem chave: link da busca", rastreio.link_com_origem(dict(prods[0]), "bio", "pet"),
+        "https://s.shopee.com.br/x")
+
 if falhas:
     print("❌ " + str(len(falhas)) + " teste(s) falharam:\n- " + "\n- ".join(falhas))
     sys.exit(1)

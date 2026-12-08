@@ -56,6 +56,79 @@ def fetch_products(category_id: int, limit: int = 50) -> list:
     return produtos
 
 
+BUSCA = """
+query {
+  productOfferV2(keyword: TERMO, limit: LIMITE, sortType: 2) {
+    nodes {
+      itemId
+      productName
+      priceMin
+      priceMax
+      priceDiscountRate
+      ratingStar
+      sales
+      imageUrl
+      productLink
+      offerLink
+      commissionRate
+      shopName
+    }
+  }
+}
+"""
+TERMOS_POR_EXECUCAO = 3
+
+
+def buscar_produtos_shopee(termos: list, cfg: dict | None = None, limite: int = 20) -> list:
+    """Busca na Shopee pelos termos do canal (a busca por categoria deu "System Error" no Brasil).
+    Cada produto leva "_termo", para o main.py não postar vários da mesma busca."""
+    if not (APP_ID and SECRET) or not termos:
+        return []
+    from lomadee_fetch import escolher_termos
+    escolhidos = escolher_termos(list(termos), TERMOS_POR_EXECUCAO)
+    print(f"[Shopee] Termos desta execução: {', '.join(escolhidos)}")
+    vistos, saida = set(), []
+    for termo in escolhidos:
+        consulta = BUSCA.replace("TERMO", json.dumps(str(termo))).replace("LIMITE", str(int(limite)))
+        body = json.dumps({"query": consulta})
+        try:
+            resp = requests.post(API_URL, headers=sign_request(APP_ID, SECRET, "/graphql", body), data=body, timeout=30)
+            data = resp.json()
+        except (requests.RequestException, ValueError) as e:
+            print(f"[Shopee] '{termo}': erro {e}")
+            continue
+        if data.get("errors"):
+            print(f"[Shopee] '{termo}': {str(data['errors'])[:200]}")
+            continue
+        nodes = ((data.get("data") or {}).get("productOfferV2") or {}).get("nodes") or []
+        validos = [n for item in nodes if (n := _normalizar(item))]
+        for p in validos:
+            if p["itemId"] not in vistos:
+                vistos.add(p["itemId"])
+                p["_termo"] = termo
+                saida.append(p)
+        print(f"[Shopee] '{termo}': {len(nodes)} encontrados, {len(validos)} válidos")
+    return saida
+
+
+def link_com_subids(url_produto: str, subids: list) -> str:
+    """Link de afiliado com sub-IDs (generateShortLink), para separar a comissão por canal e origem.
+    '' sem credenciais ou em erro (aí fica o offerLink da busca, que também comissiona)."""
+    if not (APP_ID and SECRET and url_produto):
+        return ""
+    import re
+    subs = [re.sub(r"[^A-Za-z0-9]", "", str(x))[:20] for x in subids if x][:5]
+    consulta = ("mutation { generateShortLink(input: {originUrl: %s, subIds: %s}) { shortLink } }"
+                % (json.dumps(url_produto), json.dumps(subs)))
+    body = json.dumps({"query": consulta})
+    try:
+        resp = requests.post(API_URL, headers=sign_request(APP_ID, SECRET, "/graphql", body), data=body, timeout=20)
+        return (((resp.json().get("data") or {}).get("generateShortLink") or {}).get("shortLink")) or ""
+    except (requests.RequestException, ValueError, AttributeError) as e:
+        print(f"[Shopee] Sem link com sub-ID: {e}")
+        return ""
+
+
 def _num(valor) -> float:
     try:
         return float(valor)
@@ -79,6 +152,9 @@ def _normalizar(item: dict) -> dict | None:
     if desconto > 1:
         desconto = desconto / 100
     rating = item.get("ratingStar")
+    comissao = _num(item.get("commissionRate"))
+    if 0 < comissao < 1:
+        comissao *= 100  # a API manda fração ("0.08"); o score usa % (8.0)
     return {
         **item,
         "itemId": f"shp-{item.get('itemId')}",
@@ -86,6 +162,7 @@ def _normalizar(item: dict) -> dict | None:
         "priceDiscountRate": round(desconto, 4),
         "ratingStar": _num(rating) if rating not in (None, "") else None,
         "sales": int(_num(item.get("sales"))) if item.get("sales") is not None else None,
+        "comissao": round(comissao, 1) if comissao else None,
         "fonte": "shopee",
     }
 

@@ -31,6 +31,8 @@ canal-ofertas/
 | `SHOPEE_APP_SECRET` | App Secret da conta de afiliado Shopee |
 | `TELEGRAM_BOT_TOKEN` | Token do bot criado via @BotFather |
 
+A Shopee busca pelos `termos` de cada canal (ou `termos_shopee`, se existir; `shopee: false` desliga no canal), e o link de cada oferta postada sai com os sub-IDs do canal. `shopee_category_id` não é mais usado: a busca por categoria responde "System Error" no Brasil.
+
 Depois de cadastrar as chaves da Shopee, rode **Diagnóstico Shopee (não posta)** em Actions: ele confere a busca de produtos, o link com sub-ID e o relatório de conversões, sem mostrar as chaves.
 
 Configure em: **Settings → Secrets and variables → Actions**

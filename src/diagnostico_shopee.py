@@ -80,20 +80,23 @@ def main():
     print(f"AppID com {len(APP_ID)} caracteres, Secret com {len(SECRET)} caracteres")
 
     falhou = False
-    dado = mostrar("produtos por categoria (Eletrônicos 11000)", chamar(PRODUTOS_CAT, {"cat": 11000, "limit": 3}),
-                   "productOfferV2")
-    nodes = (dado or {}).get("nodes") or []
-    falhou |= dado is None
-    for n in nodes:
-        print(f"   - {n.get('productName', '')[:60]} | preço {n.get('priceMin')} | desconto {n.get('priceDiscountRate')}"
-              f" | comissão {n.get('commissionRate')}")
-    if dado is not None and not nodes:
-        print("   (nenhum produto: a categoria pode ter outro número no Brasil)")
 
-    dado = mostrar("produtos por palavra-chave (fone)", chamar(PRODUTOS, {"kw": "fone bluetooth", "limit": 3}),
-                   "productOfferV2")
+    def listar(nodes):
+        for n in nodes:
+            print(f"   - {n.get('productName', '')[:60]} | preço {n.get('priceMin')} | desconto "
+                  f"{n.get('priceDiscountRate')} | nota {n.get('ratingStar')} | vendas {n.get('sales')}"
+                  f" | comissão {n.get('commissionRate')}")
+
+    dado = mostrar("produtos por palavra-chave (fone bluetooth) — é a busca que o robô usa",
+                   chamar(PRODUTOS, {"kw": "fone bluetooth", "limit": 3}), "productOfferV2")
     falhou |= dado is None
-    nodes = nodes or (dado or {}).get("nodes") or []
+    nodes = (dado or {}).get("nodes") or []
+    listar(nodes)
+
+    # Só informativo: a busca por categoria deu "System Error" no Brasil e o robô não usa mais
+    dado = mostrar("(informativo) produtos por categoria 11000", chamar(PRODUTOS_CAT, {"cat": 11000, "limit": 3}),
+                   "productOfferV2")
+    listar((dado or {}).get("nodes") or [])
 
     if nodes:
         dado = mostrar("link de afiliado com sub-ID", chamar(LINK, {"u": nodes[0]["productLink"], "s": ["diag"]}),

@@ -9,7 +9,8 @@ bio-casa (página da bio), video-tech (vídeo no X/TikTok/YouTube/Instagram).
 
 Como cada loja recebe:
   - Lomadee: campo mdasc no encurtador; os pedidos voltam com "mdasc" (docs.lomadee.com.br,
-    "Click sub-ID"). É a única fonte com sub-ID livre por link.
+    "Click sub-ID").
+  - Shopee: subIds no generateShortLink da Open API (ex.: ["tg", "pet"]).
   - AliExpress: o link vem pronto da busca, com o tracking ID. Um canal pode ter o próprio
     (aliexpress_tracking_id no config.yml, criado antes no portal de afiliados); sem ele,
     vale o ALIEXPRESS_TRACKING_ID de sempre.
@@ -44,7 +45,7 @@ def link_com_origem(p: dict, origem: str, canal: str) -> str:
     outras lojas, devolve o link de sempre. A Amazon nunca passa por redirecionador.
     """
     padrao = link_oferta(p)
-    if p.get("fonte") != "lomadee":
+    if p.get("fonte") not in ("lomadee", "shopee"):
         return padrao
     sid = sub_id(origem, canal)
     links = p.setdefault("_links", {})
@@ -53,8 +54,12 @@ def link_com_origem(p: dict, origem: str, canal: str) -> str:
     if p.get("_sub_id") == sid:  # o link do post já é desta origem
         return padrao
     try:
-        from lomadee_fetch import link_com_mdasc
-        novo = link_com_mdasc(p, sid)
+        if p.get("fonte") == "shopee":
+            from shopee_fetch import link_com_subids
+            novo = link_com_subids(p.get("productLink", ""), [origem, canal])
+        else:
+            from lomadee_fetch import link_com_mdasc
+            novo = link_com_mdasc(p, sid)
     except Exception as e:  # noqa: BLE001 — o link de sempre ainda dá comissão
         print(f"[Rastreio] Sem link com sub-ID {sid}: {e}")
         novo = ""
