@@ -28,7 +28,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Testar (sem internet; se falhar, não coleta)
-        run: python tests/teste_metricas.py
+        run: |
+          python tests/teste_metricas.py
+          python tests/teste_novidades.py
 
       - name: Coletar os números
         id: coletar

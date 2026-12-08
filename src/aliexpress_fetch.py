@@ -18,6 +18,8 @@ Opções do config.yml do canal (todas opcionais):
   aliexpress_entrega_dias    3, 5, 7 ou 10 — no diagnóstico de 23/11 não mudou o resultado
   aliexpress_hot             true liga os hot products (a conta ainda não tem permissão)
   aliexpress_promocoes       trechos de nome das promoções aceitas (padrão: PROMOCOES_PADRAO)
+  aliexpress_tracking_id     tracking ID só deste canal (crie antes no portal de afiliados), para
+                             ver a comissão do canal na métrica; sem ele, ALIEXPRESS_TRACKING_ID
 
 Secrets: ALIEXPRESS_APP_KEY, ALIEXPRESS_APP_SECRET e ALIEXPRESS_TRACKING_ID.
 """
@@ -131,12 +133,12 @@ def _normalizar(item: dict, preco_minimo: float = PRECO_MINIMO_PADRAO) -> dict |
 
 
 def buscar_keyword(keyword: str, categorias: str = "", entrega_dias=None,
-                   metodo: str = "aliexpress.affiliate.product.query") -> list:
+                   metodo: str = "aliexpress.affiliate.product.query", tracking: str = "") -> list:
     """Uma página de 50 produtos (mais vendidos primeiro) para um termo."""
     chave = metodo.replace(".", "_") + "_response"
     corpo = _chamar(metodo, keywords=keyword, category_ids=categorias,
                     delivery_days=entrega_dias, page_no=1, page_size=POR_PAGINA,
-                    sort="LAST_VOLUME_DESC", tracking_id=TRACKING_ID, **_BASE)
+                    sort="LAST_VOLUME_DESC", tracking_id=tracking or TRACKING_ID, **_BASE)
     return _lista_produtos(_resultado(corpo, chave))
 
 
@@ -148,11 +150,11 @@ def listar_promocoes() -> list:
     return promos if isinstance(promos, list) else [promos]
 
 
-def buscar_promocao(nome_promo: str, categoria: str) -> list:
+def buscar_promocao(nome_promo: str, categoria: str, tracking: str = "") -> list:
     corpo = _chamar("aliexpress.affiliate.featuredpromo.products.get",
                     promotion_name=nome_promo, category_id=categoria,
                     page_no=1, page_size=POR_PAGINA, sort="LAST_VOLUME_DESC",
-                    tracking_id=TRACKING_ID, country="BR",
+                    tracking_id=tracking or TRACKING_ID, country="BR",
                     target_currency="BRL", target_language="PT")
     return _lista_produtos(_resultado(corpo, "aliexpress_affiliate_featuredpromo_products_get_response"))
 
@@ -166,6 +168,7 @@ def _opcoes(cfg: dict | None) -> dict:
         "entrega_dias": cfg.get("aliexpress_entrega_dias"),
         "hot": bool(cfg.get("aliexpress_hot", False)),
         "promocoes": cfg.get("aliexpress_promocoes") or PROMOCOES_PADRAO,
+        "tracking": str(cfg.get("aliexpress_tracking_id") or "").strip() or TRACKING_ID,
     }
 
 
@@ -193,15 +196,16 @@ def buscar_produtos_aliexpress(termos: list, cfg: dict | None = None) -> list:
             if p["itemId"] not in vistos:
                 vistos.add(p["itemId"])
                 p["_termo"] = termo
+                p["_sub_id"] = op["tracking"]  # a métrica soma a comissão por tracking ID
                 resultado.append(p)
         print(f"[AliExpress] {origem}: {len(itens)} encontrados, {len(normalizados)} com desconto "
               f"e acima de R$ {op['preco_minimo']:.0f}")
 
     def buscar(termo: str, metodo: str) -> list:
-        itens = buscar_keyword(termo, op["categorias"], op["entrega_dias"], metodo)
+        itens = buscar_keyword(termo, op["categorias"], op["entrega_dias"], metodo, op["tracking"])
         if not itens and (op["categorias"] or op["entrega_dias"]):
             # Categoria ou prazo apertado demais para este termo: tenta sem eles
-            itens = buscar_keyword(termo, metodo=metodo)
+            itens = buscar_keyword(termo, metodo=metodo, tracking=op["tracking"])
         return itens
 
     # 1. Busca normal, 3 termos
@@ -231,7 +235,7 @@ def buscar_produtos_aliexpress(termos: list, cfg: dict | None = None) -> list:
                 promo = escolher_termos(promos, 1)[0]
                 nome = promo["promo_name"]
                 categoria = op["categorias"].split(",")[0]
-                juntar(buscar_promocao(nome, categoria), f"promoção '{nome}'", f"promo:{nome}")
+                juntar(buscar_promocao(nome, categoria, op["tracking"]), f"promoção '{nome}'", f"promo:{nome}")
         except Exception as e:
             print(f"[AliExpress] Promoções indisponíveis: {e}")
 

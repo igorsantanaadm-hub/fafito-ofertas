@@ -8,8 +8,8 @@ SECRET = os.environ.get("SHOPEE_APP_SECRET", "")
 API_URL = "https://open-api.affiliate.shopee.com.br/graphql"
 
 QUERY = """
-query GetProducts($categoryId: Int!, $limit: Int!) {
-  productOfferV2(categoryId: $categoryId, limit: $limit, sortType: 2) {
+query GetProducts($categoryId: Int64, $limit: Int) {
+  productOfferV2(productCatId: $categoryId, limit: $limit, sortType: 2) {
     nodes {
       itemId
       productName
@@ -21,7 +21,8 @@ query GetProducts($categoryId: Int!, $limit: Int!) {
       imageUrl
       productLink
       offerLink
-      freeShipping
+      commissionRate
+      shopName
     }
   }
 }
@@ -44,6 +45,8 @@ def fetch_products(category_id: int, limit: int = 50) -> list:
 
     # Conta ou API ainda não aprovada (ou erro na consulta): não posta nada da
     # Shopee. Antes caía nos produtos de teste, que foram postados com link falso.
+    if data.get("errors"):
+        print(f"[Shopee] Erro da API: {str(data['errors'])[:300]}")
     if not data.get("data") or not (data["data"].get("productOfferV2") or {}).get("nodes"):
         print(f"[Shopee] Resposta sem produtos (conta/API pendente?): {str(data)[:300]}")
         return []

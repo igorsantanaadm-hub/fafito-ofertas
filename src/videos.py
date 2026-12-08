@@ -26,6 +26,7 @@ import requests
 import buffer_redes
 import meta_redes
 import vip
+from rastreio import link_com_origem
 from publisher import HASHTAGS, _enviar, link_oferta
 from video_oferta import gerar_video, sem_emoji, _reais
 
@@ -99,7 +100,9 @@ def textos_redes(p: dict, canal: str, link: str = "") -> dict:
     nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
     chamada = (p.get("_chamada") or "").strip()
     pct = f" (-{round(desc * 100)}%)" if 0 < desc < 1 else ""
-    curto = f"{chamada}\n\n{nome[:90]}\nPor {_reais(preco)}{pct}\n\n👉 {link or link_oferta(p)}\n\n#ofertas #fafitoofertas"
+    # X: encurta o nome se precisar, nunca o link (buffer_redes.texto_x)
+    curto = buffer_redes.texto_x(f"{chamada}\n\n" if chamada else "", nome[:90],
+                                 f"\nPor {_reais(preco)}{pct}\n\n👉 {link or link_oferta(p)}\n\n#ofertas #fafitoofertas")
     titulo = f"{nome[:60]} por {_reais(preco)}{pct}"
     return {"legenda": legenda(p, canal), "curto": curto.strip(), "titulo": titulo}
 
@@ -149,7 +152,8 @@ def main():
             continue
         texto = legenda(p, canal)
         print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{texto}\n")
-        ids_meta = publicar_e_avisar(arquivo, lambda: textos_redes(p, canal, encurtar(link_oferta(p))),
+        # link com o sub-ID dos vídeos (video-<canal>), quando a loja aceita: métrica por origem
+        ids_meta = publicar_e_avisar(arquivo, lambda: textos_redes(p, canal, encurtar(link_com_origem(p, "video", canal))),
                                      f"{texto}\n\n— oferta: {link_oferta(p)}", chat)
         entrada = {"itemId": str(p["itemId"]), "canal": canal, "nome": p.get("productName", "")[:60],
                    "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}

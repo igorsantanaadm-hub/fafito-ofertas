@@ -24,7 +24,9 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
                            eh_livraria)
 from aliexpress_fetch import buscar_produtos_aliexpress
 from amazon_fetch import buscar_produtos_amazon
-from curator import selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido
+from telegram_fontes import buscar_produtos_telegram
+from curator import (selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido,
+                     explicar_score)
 from classificador import classificar
 import redator
 from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
@@ -32,6 +34,8 @@ from publisher import (formatar_mensagem, formatar_campanha, postar, postar_ofer
                        formatar_lembrete, _validade)
 import cupom_arte
 import vip
+import bio
+from rastreio import sub_id, link_com_origem
 
 BRT = timezone(timedelta(hours=-3))
 
@@ -136,7 +140,7 @@ def postar_campanhas(cfg: dict, canal: str, log: list, postados_ids: set) -> int
         if loja and loja in lojas_recentes:
             print(f"[Campanhas] Pulando '{str(c.get('name', ''))[:40]}': {c.get('_loja')} já teve cupom nos últimos dias")
             continue
-        link = gerar_link_campanha(c)
+        link = gerar_link_campanha(c, mdasc=sub_id("tg", canal))
         if not link:
             continue
         texto = formatar_campanha(c, link, canal)
@@ -279,9 +283,17 @@ def run(canal: str, mock: bool = False):
                         if cfg.get("aliexpress", True) else [])
         # Amazon (Creators API): só roda com AMAZON_CLIENT_ID/SECRET
         produtos_amz = buscar_produtos_amazon(cfg.get("termos") or [], cfg)
-        produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali + produtos_amz
+        # Canais públicos do Telegram (fontes_telegram no config.yml): Amazon, AliExpress e Shopee
+        # com o SEU link; texto e foto do outro canal não são copiados (telegram_fontes.py)
+        try:
+            produtos_tg = buscar_produtos_telegram(canal, cfg)
+        except Exception as e:  # fonte extra: um erro aqui não para o canal
+            print(f"[Telegram] Erro na leitura dos canais públicos: {e}")
+            produtos_tg = []
+        produtos = produtos_shopee + produtos_ml + produtos_lmd + produtos_ali + produtos_amz + produtos_tg
         print(f"[{cfg['channel_name']}] Shopee: {len(produtos_shopee)} | ML: {len(produtos_ml)} | "
-              f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)} | Amazon: {len(produtos_amz)}")
+              f"Lomadee: {len(produtos_lmd)} | AliExpress: {len(produtos_ali)} | Amazon: {len(produtos_amz)} | "
+              f"Telegram: {len(produtos_tg)}")
 
     # Filtra ja postados e lojas bloqueadas no config.yml do canal
     extras = cfg.get("lojas_bloqueadas") or []
@@ -390,15 +402,18 @@ def run(canal: str, mock: bool = False):
             continue
 
         # Lomadee: o link rastreado é gerado só para o que vai ser postado
+        # com o sub-ID do canal (mdasc), que volta nos pedidos: comissão por canal na métrica
         if p.get("fonte") == "lomadee" and not p.get("offerLink"):
-            p["offerLink"] = gerar_link_afiliado(p)
+            p["offerLink"] = gerar_link_afiliado(p, mdasc=sub_id("tg", canal))
             if not p["offerLink"]:
                 sem_link += 1
                 continue
+            p["_sub_id"] = sub_id("tg", canal)
 
         p["_canal"] = canal  # define as hashtags (e vale também no repost do canal geral)
-        if p.get("fonte") == "amazon":
+        if p.get("fonte") == "amazon" and not p.get("_preco_em"):
             # Política da Amazon: preço mostrado com data e hora em que foi conferido
+            # (oferta tirada de canal do Telegram já vem com a hora do post original)
             agora = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=-3)))
             p["_preco_em"] = f"{agora:%d/%m} às {agora:%H:%M}"
         # Chamada (e sinopse no Livros) do redator: fica no produto_data e o geral reaproveita
@@ -433,6 +448,7 @@ def run(canal: str, mock: bool = False):
             "itemId": str(p["itemId"]),
             "nome": p["productName"][:60],
             "score": p.get("_score", 0),
+            "score_partes": explicar_score(p),  # de onde veio cada ponto da nota
             "postado_em": _agora(),
             "produto_data": p,  # salva dados completos para repost no canal geral
         })
@@ -449,6 +465,10 @@ def run(canal: str, mock: bool = False):
     # Pedidos VIP: o @fafitobuscabot avisa no privado quem pediu um destes produtos
     if not mock and selecionados:
         vip.avisar(selecionados, cfg)
+
+    # Página "link na bio" (Worker): as ofertas recentes do canal, com o sub-ID da bio
+    if not mock:
+        bio.atualizar(canal, cfg, log, novos=selecionados)
 
     # Cupons e ofertas das lojas (Lomadee): até max_campanhas_per_run por execução
     if not mock and not canal_bloqueado and cfg.get("max_campanhas_per_run", 1) > 0:
@@ -596,6 +616,9 @@ def run_geral(cfg: dict, log_path: Path):
         if not p:
             print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
             continue
+        # Lomadee: link com o sub-ID do Geral, para a métrica separar o repost do post no nicho
+        if p.get("fonte") == "lomadee":
+            p = dict(p, offerLink=link_com_origem(p, "tg", "geral"))
         try:
             postar_oferta(canal_geral, p, extra=convites.get(entry["_filial"], ""))
         except ErroDoCanal as e:

@@ -92,86 +92,63 @@ def termo_recusado(nome: str, recusados: list) -> str:
     return ""
 
 
-def calcular_score(p: dict) -> int:
+def partes_score(p: dict) -> list:
     """
-    Pontua um produto de 0 a 100 com base em:
+    De onde vem cada ponto da nota: [(critério, pontos, máximo)].
     - Desconto (40 pts)
     - Avaliacao (25 pts)
     - Volume de vendas (20 pts)
     - Frete gratis (10 pts)
-    - Loja nacional (15 pts; AliExpress ganha 5)
+    - Comissão (10 pts, só AliExpress)
+    - Loja nacional (15 pts; AliExpress importado ganha 5)
 
     Quando a fonte nao informa um criterio (valor None, ex.: Lomadee nao
-    informa avaliacao, vendas nem frete), ele sai da conta e a nota e
-    recalculada sobre os pontos que sobraram, mantendo a escala 0-100.
-    (Os criterios somam 95; a nota final e sempre convertida para 0-100.)
+    informa avaliacao, vendas nem frete), ele fica de fora da lista e a nota
+    (calcular_score) e recalculada sobre os pontos que sobraram, na escala 0-100.
     """
-    pontos = 0
-    possivel = 40
+    partes = []
 
     desc = (p.get("priceDiscountRate") or 0) * 100
-    if desc >= 50:
-        pontos += 40
-    elif desc >= 40:
-        pontos += 32
-    elif desc >= 30:
-        pontos += 24
-    elif desc >= 20:
-        pontos += 16
-    else:
-        pontos += 8
+    partes.append(("desconto", 40 if desc >= 50 else 32 if desc >= 40 else 24 if desc >= 30
+                   else 16 if desc >= 20 else 8, 40))
 
     rating = p.get("ratingStar", 0)
     if rating is not None:
-        possivel += 25
-        if rating >= 4.8:
-            pontos += 25
-        elif rating >= 4.5:
-            pontos += 20
-        elif rating >= 4.0:
-            pontos += 15
-        else:
-            pontos += 5
+        partes.append(("avaliação", 25 if rating >= 4.8 else 20 if rating >= 4.5
+                       else 15 if rating >= 4.0 else 5, 25))
 
     vendas = p.get("sales", 0)
     if vendas is not None:
-        possivel += 20
-        if vendas >= 10000:
-            pontos += 20
-        elif vendas >= 1000:
-            pontos += 15
-        elif vendas >= 100:
-            pontos += 10
-        else:
-            pontos += 5
+        partes.append(("vendas", 20 if vendas >= 10000 else 15 if vendas >= 1000
+                       else 10 if vendas >= 100 else 5, 20))
 
     frete = p.get("freeShipping", False)
     if frete is not None:
-        possivel += 10
-        if frete:
-            pontos += 10
+        partes.append(("frete grátis", 10 if frete else 0, 10))
 
     # Comissão de afiliado em % (só o AliExpress informa): entre dois produtos
     # parecidos, fica à frente o que paga mais
     comissao = p.get("comissao")
     if comissao is not None:
-        possivel += 10
-        if comissao >= 10:
-            pontos += 10
-        elif comissao >= 7:
-            pontos += 7
-        elif comissao >= 4:
-            pontos += 4
-        else:
-            pontos += 2
+        partes.append(("comissão", 10 if comissao >= 10 else 7 if comissao >= 7
+                       else 4 if comissao >= 4 else 2, 10))
 
     # Loja nacional (entrega rápida, sem taxa de importação) vende mais que o
     # importado barato: AliExpress ganha só parte dos pontos (ajuste de 27/11)
     # AliExpress enviado do Brasil (promoção ShipFromBR) conta como nacional
-    possivel += 15
-    pontos += 5 if envio_nacional(p) is False else 15
+    partes.append(("envio nacional", 5 if envio_nacional(p) is False else 15, 15))
+    return partes
 
-    return round(pontos * 100 / possivel)
+
+def calcular_score(p: dict) -> int:
+    """Nota de 0 a 100: soma das partes_score sobre o máximo possível com os dados da fonte."""
+    partes = partes_score(p)
+    return round(sum(x[1] for x in partes) * 100 / sum(x[2] for x in partes))
+
+
+def explicar_score(p: dict) -> str:
+    """'desconto 32/40 · avaliação 20/25 · envio nacional 5/15' — vai para o log do canal."""
+    return " · ".join(f"{nome} {pts}/{maximo}" for nome, pts, maximo in partes_score(p))
 
 
 def passa_regras(p: dict, score: int, min_score: int, min_desconto: float = 0,

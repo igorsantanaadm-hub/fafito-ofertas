@@ -31,6 +31,8 @@ canal-ofertas/
 | `SHOPEE_APP_SECRET` | App Secret da conta de afiliado Shopee |
 | `TELEGRAM_BOT_TOKEN` | Token do bot criado via @BotFather |
 
+Depois de cadastrar as chaves da Shopee, rode **Diagnóstico Shopee (não posta)** em Actions: ele confere a busca de produtos, o link com sub-ID e o relatório de conversões, sem mostrar as chaves.
+
 Configure em: **Settings → Secrets and variables → Actions**
 
 ## Testar localmente
@@ -69,3 +71,81 @@ O workflow **Métricas (só lê números)** roda todo dia às 23h37 (Brasília) 
 | `afiliados.jsonl` | pedidos e comissão dos últimos 30 dias na Lomadee, Shopee e AliExpress |
 
 Quando uma fonte não responde, a linha sai com o campo `erro` explicando o motivo. Testes: `python tests/teste_metricas.py`.
+
+## De onde vem cada venda (sub-ID)
+
+Cada link sai marcado com a origem do clique (`src/rastreio.py`), e a métrica diária soma a comissão por origem no campo `por_origem` do `dados/afiliados.jsonl`:
+
+| Sub-ID | Origem |
+|---|---|
+| `tg-<canal>` | post no canal do Telegram (ex.: `tg-pet`) |
+| `tg-geral` | repost no canal Geral |
+| `bio-<canal>` | página "link na bio" |
+| `video-<canal>` | vídeo no X/TikTok/YouTube/Instagram/Facebook |
+| `busca-bot` | @fafitobuscabot |
+| `sem-origem` | link antigo, de antes do rastreio |
+
+- **Lomadee**: automático (campo `mdasc` do encurtador).
+- **AliExpress**: o link vem pronto da busca. Para separar por canal, crie um tracking ID por canal no portal de afiliados e coloque `aliexpress_tracking_id: <id>` no `config.yml` do canal.
+- **Amazon** (quando a Creators API liberar): crie IDs de rastreamento no painel do Associados e coloque `amazon_tag: <id>` no `config.yml`. Sem ele, `fafito-20`.
+
+O log de cada canal também guarda `score_partes`: de onde veio cada ponto da nota (ex.: `desconto 32/40 · avaliação 20/25 · envio nacional 5/15`).
+
+## Página "link na bio"
+
+`<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.
+
+## Stories
+
+O workflow **Stories no Instagram e Facebook** (`src/stories.py`) roda às 10h30, 16h30 e 20h30: gera a arte 1080x1920 (`src/story_arte.py`) das 2 melhores ofertas recentes que ainda não viraram story, publica como story no Instagram e na Página do Facebook (mesmo `META_TOKEN` dos vídeos) e manda a arte no chat de alertas. Sem `META_TOKEN`, só manda no chat.
+
+Testes sem internet: `python tests/teste_novidades.py` e, no Worker, `npm test`.
+
+Rastreio por sub-ID, página da bio, texto no limite do X e arte de story foram inspirados no [pega-oferta](https://github.com/matheusmongarde/pega-oferta) (MIT).
+
+## Postar pelo celular: `/postar` no @fafitobuscabot
+
+No privado do bot, só você (o dono) pode usar:
+
+```
+/postar <canal> <link> <preço> [preço antigo] <nome do produto>
+/postar pet https://amzn.to/xxxx 89,90 129,90 Ração Golden Gatos 10kg
+```
+
+O bot dispara o workflow **Postar oferta manual**: a tag `fafito-20` entra sozinha no link da Amazon, e o resultado chega no chat de alertas. Para a Shopee, cole o link de afiliado do app (Compartilhar → Copiar link). Nada lê o site da Amazon: nome e preço são os que você digitou.
+
+Para ligar (uma vez):
+1. **Token do GitHub**: Settings → Developer settings → Fine-grained tokens → Generate new token. Em *Repository access* escolha só **fafito-ofertas**; em *Permissions → Actions* escolha **Read and write**. Salve como secret `GH_DISPATCH_TOKEN` no repositório.
+2. **Seu ID do Telegram**: mande qualquer mensagem para o @userinfobot e copie o número. Salve como secret `DONO_TELEGRAM_ID`.
+3. Rode o workflow **Deploy do bot de busca (Cloudflare)** à mão (Actions → Run workflow).
+
+## Ofertas de canais públicos do Telegram
+
+A lista que vale para **todos** os nichos fica em `channels/fontes_telegram.yml` (a IA de nicho de cada canal separa o que é dele):
+
+```yaml
+canais: [fansdepromo, urubupromo, sdmlinks, achadosdotb, pobres]
+horas: 3               # só posts das últimas 3 horas
+max_links_curtos: 30   # encurtadores desconhecidos (tecno.click...) desdobrados por execução
+```
+
+No `config.yml` de um canal dá para somar canais do nicho ou recusar a lista comum:
+
+```yaml
+fontes_telegram:            # @nome, nome ou https://t.me/nome
+  - nomedocanal
+telegram_horas: 3
+fontes_telegram_comuns: false   # padrão: true
+```
+
+A cada execução, o robô lê a prévia pública de cada canal (`t.me/s/<canal>`), sem login nem número de telefone, e tira só os fatos da oferta (`src/telegram_fontes.py`):
+
+- **Amazon**: o código do produto vira o link com a **sua** tag. O post sai com "Preço de <hora do post original>" e a prévia do link (a foto vem da própria Amazon pelo Telegram).
+- **AliExpress**: nome, preço, foto e link vêm da API oficial, com o seu tracking ID.
+- **Shopee**: só quando a Open API for liberada (`SHOPEE_APP_ID`/`SHOPEE_APP_SECRET`).
+- Links curtos (amzn.to, link.amazon, s.click, encurtadores dos canais) são desdobrados só pelos endereços de redirecionamento; a página da loja nunca é aberta. Link do Mercado Livre é ignorado.
+- Cupom com código aparece no post (`🏷️ Cupom`); condições do preço (cupom para ativar na página, Programe e Poupe, app, Prime) aparecem como aviso ⚠️.
+- Post com cupom sem código (a menos que o cupom se ative na própria página), preço "a partir de", de outra loja, ou mais velho que o limite de horas fica de fora.
+- A mesma oferta não sai em dois canais do Fafito em 48 h.
+
+O texto e a foto do outro canal nunca são copiados, e o link dele nunca é usado. As ofertas passam pelos mesmos filtros do canal (desconto mínimo, termos recusados e IA de nicho). Reaproveitar oferta de canal de outra pessoa é responsabilidade sua: confira as regras do canal antes de colocá-lo na lista.

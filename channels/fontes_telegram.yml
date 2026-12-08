@@ -1,0 +1,13 @@
+# Canais PÚBLICOS de ofertas lidos por todos os nichos (src/telegram_fontes.py).
+# A cada execução, cada canal do Fafito lê estes canais, fica só com Amazon, AliExpress e Shopee,
+# troca o link pelo SEU e deixa a IA de nicho decidir se a oferta é dele. A mesma oferta não sai
+# em dois canais do Fafito. Para um canal NÃO usar esta lista: fontes_telegram_comuns: false no
+# config.yml dele. Reaproveitar oferta de canal de outra pessoa é responsabilidade sua.
+canais:
+  - fansdepromo
+  - urubupromo
+  - sdmlinks        # hoje só Nike: não entra nada, mas fica caso passe a postar Amazon
+  - achadosdotb
+  - pobres
+horas: 3              # só posts das últimas 3 horas (preço velho não sai)
+max_links_curtos: 30  # encurtadores próprios dos canais (tecno.click...) desdobrados por execução

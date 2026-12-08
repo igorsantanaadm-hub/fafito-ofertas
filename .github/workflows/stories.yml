@@ -1,0 +1,76 @@
+name: Stories no Instagram e Facebook
+
+# Arte de story (1080x1920) das melhores ofertas recentes, publicada como story no Instagram e
+# na Página do Facebook pela Meta, com "LINK NA BIO" (a página <worker>/bio). A arte e o
+# resultado vão para o chat de alertas; sem META_TOKEN, só para o chat (para postar à mão).
+on:
+  schedule:
+    - cron: '30 13 * * *'    # 10h30 horário de Brasília
+    - cron: '30 19 * * *'    # 16h30 horário de Brasília
+    - cron: '30 23 * * *'    # 20h30 horário de Brasília
+  workflow_dispatch:
+    inputs:
+      quantidade:
+        description: 'Quantos stories'
+        required: false
+        default: '2'
+        type: string
+      publicar:
+        description: 'Publicar no Instagram/Facebook (sim/nao)'
+        required: false
+        default: 'sim'
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Gerar e publicar os stories
+        run: python src/stories.py "$QUANTIDADE"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público da imagem (Worker)
+          META_TOKEN: ${{ secrets.META_TOKEN }}              # Instagram / Facebook
+          PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
+          QUANTIDADE: ${{ inputs.quantidade || '2' }}
+
+      - name: Salvar o histórico de stories
+        run: |
+          git config user.email "bot@fafito-ofertas"
+          git config user.name "Fafito Ofertas Bot"
+          [ -f channels/stories_log.json ] && git add channels/stories_log.json || true
+          git diff --cached --quiet || git commit -m "log: stories $(date +%Y-%m-%d-%H%M)"
+          for tentativa in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "Push recusado (tentativa $tentativa), tentando de novo..."
+            sleep $((tentativa * 5 + RANDOM % 5))
+          done
+          exit 1
+
+      - name: Avisar erro no Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$ALERT_CHAT_ID" ]; then exit 0; fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${ALERT_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Fafito: o workflow '${{ github.workflow }}' falhou. Log: ${RUN_URL}" > /dev/null

@@ -81,3 +81,19 @@ jobs:
             sleep $((tentativa * 5 + RANDOM % 5))
           done
           exit 1
+
+      - name: Avisar no Telegram
+        # o /postar do bot não mostra o resultado: o aviso chega no chat de alertas
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULTADO: ${{ job.status }}
+          CANAL: ${{ inputs.canal }}
+          NOME: ${{ inputs.nome }}
+        run: |
+          if [ -z "$ALERT_CHAT_ID" ]; then exit 0; fi
+          if [ "$RESULTADO" = "success" ]; then TXT="✅ Post manual em ${CANAL}: ${NOME}"; else TXT="⚠️ Post manual em ${CANAL} falhou: ${NOME}. Log: ${RUN_URL}"; fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${ALERT_CHAT_ID}" --data-urlencode "text=${TXT}" > /dev/null

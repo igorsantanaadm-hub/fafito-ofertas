@@ -9,6 +9,8 @@ import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./bu
 import { enviar, editar, tg } from "./telegram.js";
 import { html, reais, normalizar } from "./texto.js";
 import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js";
+import { guardarBio, mostrarBio } from "./bio.js";
+import { postar } from "./postar.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
@@ -41,6 +43,8 @@ export default {
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/vip") return vip(request, env);
     if (request.method === "POST" && url.pathname === "/curto") return criarCurto(request, env);
+    if (request.method === "POST" && url.pathname === "/bio") return guardarBio(request, env);
+    if (request.method === "GET" && (url.pathname === "/bio" || url.pathname === "/")) return mostrarBio(env, url);
     if (url.pathname.startsWith("/ir/")) return seguirCurto(env, url.pathname.slice(4));
     if (url.pathname.startsWith("/midia/")) {
       const nome = url.pathname.slice("/midia/".length);
@@ -87,6 +91,7 @@ export async function tratar(update, env) {
     return termo ? criarPedido(env, orcamento, chatId, userId, termo, precoMax) : enviar(env, orcamento, chatId, COMO_PEDIR);
   }
   if (/^\/pedidos\b/i.test(texto)) return listarPedidos(env, orcamento, chatId, userId);
+  if (/^\/postar\b/i.test(texto)) return postar(env, orcamento, chatId, userId, texto); // só o dono (postar.js)
 
   const termo = /^\/buscar\b/i.test(texto) ? texto.replace(/^\/buscar(@\w+)?/i, "").trim() : texto;
   if (texto.startsWith("/") && !/^\/buscar\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);

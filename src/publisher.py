@@ -101,6 +101,12 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     # Sem desconto (oferta manual sem preço antigo): mostra só o preço
     precos = (f"De: ~{original_str}~\nPor: *{preco_str}* \\({desconto}% OFF\\)"
               if desconto > 0 else f"Por: *{preco_str}*")
+    # Cupom que o preço exige (ofertas tiradas de canais do Telegram, telegram_fontes.py)
+    if p.get("_cupom"):
+        precos += f"\n🏷️ Cupom: `{_esc(p['_cupom'])}`"
+    # Condição do preço avisada no post de origem (Programe e Poupe, cupom no anúncio, app...)
+    for cond in p.get("_condicoes") or []:
+        precos += f"\n⚠️ _{_esc(cond)}_"
 
     # Chamada e sinopse escritas pelo redator (redator.py), quando houver
     chamada = f"*{_esc(p['_chamada'])}*\n\n" if p.get("_chamada") else ""
@@ -182,7 +188,7 @@ BOTAO_OFERTA = "🛒 PEGAR OFERTA"
 LIMITE_LEGENDA = 1024  # o Telegram não aceita legenda de foto maior que isso
 
 
-def postar(channel_id: str, texto: str, botao_url: str = "") -> dict:
+def postar(channel_id: str, texto: str, botao_url: str = "", previa_url: str = "") -> dict:
     """
     Posta uma mensagem de texto no canal Telegram via Bot API.
     botao_url: põe o botão "🛒 PEGAR OFERTA" abaixo da mensagem.
@@ -195,6 +201,10 @@ def postar(channel_id: str, texto: str, botao_url: str = "") -> dict:
     }
     if botao_url:
         payload["reply_markup"] = _teclado(botao_url)
+    if previa_url:
+        # prévia grande do link (o próprio Telegram busca a página da loja e mostra a foto)
+        payload["link_preview_options"] = {"url": previa_url, "prefer_large_media": True}
+        payload.pop("disable_web_page_preview")  # o campo antigo junto do novo é recusado
     return _enviar("sendMessage", channel_id, payload)
 
 
@@ -232,7 +242,9 @@ def postar_oferta(channel_id: str, p: dict, extra: str = "") -> dict:
                 raise
             except RuntimeError as e:
                 print(f"[Telegram] Foto em arquivo também recusada, postando só o texto: {e}")
-    return postar(channel_id, texto, botao_url=link)
+    # Sem foto (Amazon sem API, Shopee do Telegram): a prévia do link mostra a foto da loja
+    previa = link if p.get("fonte") in ("amazon", "shopee") else ""
+    return postar(channel_id, texto, botao_url=link, previa_url=previa)
 
 
 def _foto_jpg(url: str) -> bytes | None:

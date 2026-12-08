@@ -59,6 +59,24 @@ def canais_fafito() -> list:
     return saida
 
 
+def tamanho_x(texto: str) -> int:
+    """Quanto o texto conta no X: todo link vale 23 caracteres, seja qual for o tamanho
+    (ideia do pega-oferta, texto-redes.ts)."""
+    return len(re.sub(r"https?://\S+", "x" * 23, texto))
+
+
+def texto_x(cabeca: str, nome: str, resto: str, limite: int = 280) -> str:
+    """cabeca + nome + resto (com o link) no limite do X: encurta só o nome, nunca o link."""
+    junto = lambda n: f"{cabeca}{n}{resto}".strip()  # noqa: E731
+    if tamanho_x(junto(nome)) <= limite:
+        return junto(nome)
+    sobra = limite - tamanho_x(junto("")) - 1
+    corte = nome[: max(10, sobra)].rstrip()
+    espaco = corte.rfind(" ")
+    corte = (corte[:espaco] if espaco > len(corte) * 0.6 else corte).rstrip(" ,;:.-")
+    return junto(corte + "…")
+
+
 def _cortar(texto: str, maximo: int) -> str:
     texto = texto.strip()
     if len(texto) <= maximo:
@@ -74,7 +92,11 @@ def montar(canal: dict, video_url: str, textos: dict) -> dict:
     texto = textos["curto"] if servico == "twitter" else textos["legenda"]
     if servico == "youtube":
         texto = texto.replace("<", "").replace(">", "")
-    entrada = {"channelId": canal["id"], "text": _cortar(texto, REDES[servico]),
+    if servico == "twitter" and tamanho_x(texto) <= REDES["twitter"]:
+        corpo = texto.strip()  # o X conta o link como 23: o texto já cabe, não corta
+    else:
+        corpo = _cortar(texto, REDES[servico])
+    entrada = {"channelId": canal["id"], "text": corpo,
                "schedulingType": "automatic", "mode": "shareNow",
                "assets": [{"video": {"url": video_url}}]}
     titulo = textos["titulo"]

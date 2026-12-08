@@ -10,6 +10,7 @@ name: Deploy do bot de busca (Cloudflare)
 #   LOMADEE_SOURCE_ID      chave da Lomadee (a mesma dos canais)
 # Opcionais (sem eles o bot busca só na Lomadee):
 #   ALIEXPRESS_APP_KEY, ALIEXPRESS_APP_SECRET, ALIEXPRESS_TRACKING_ID (os mesmos dos canais)
+#   GH_DISPATCH_TOKEN, DONO_TELEGRAM_ID: comando /postar (só o dono posta pelo bot; ver README)
 
 on:
   push:
@@ -40,6 +41,9 @@ jobs:
       ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
       ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
       ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+      DONO_TELEGRAM_ID: ${{ secrets.DONO_TELEGRAM_ID }}
+      GITHUB_REPO: ${{ github.repository }}
       WRANGLER: npx --yes wrangler@4.156.0
       WRANGLER_SEND_METRICS: "false"
     steps:
@@ -145,7 +149,8 @@ jobs:
               "WEBHOOK_SECRET": hashlib.sha256(token.encode()).hexdigest()[:40],
           }
           # AliExpress é opcional: só grava as chaves que existem
-          for nome in ("ALIEXPRESS_APP_KEY", "ALIEXPRESS_APP_SECRET", "ALIEXPRESS_TRACKING_ID"):
+          for nome in ("ALIEXPRESS_APP_KEY", "ALIEXPRESS_APP_SECRET", "ALIEXPRESS_TRACKING_ID",
+                       "GH_DISPATCH_TOKEN", "DONO_TELEGRAM_ID", "GITHUB_REPO"):
               if os.environ.get(nome):
                   segredos[nome] = os.environ[nome]
           print(json.dumps(segredos))

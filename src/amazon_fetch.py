@@ -64,7 +64,7 @@ def _access_token() -> str:
     return _token["valor"]
 
 
-def _chamar(operacao: str, corpo: dict) -> dict:
+def _chamar(operacao: str, corpo: dict, tag: str = "") -> dict:
     # Limite inicial da conta: 1 requisição por segundo
     espera = 1.1 - (time.time() - _ultima_chamada[0])
     if espera > 0:
@@ -74,7 +74,7 @@ def _chamar(operacao: str, corpo: dict) -> dict:
         f"{API_URL}/{operacao}",
         headers={"Authorization": f"Bearer {_access_token()}", "Content-Type": "application/json",
                  "x-marketplace": MARKETPLACE},
-        json={"partnerTag": PARTNER_TAG, "marketplace": MARKETPLACE, **corpo},
+        json={"partnerTag": tag or PARTNER_TAG, "marketplace": MARKETPLACE, **corpo},
         timeout=30,
     )
     if resp.status_code >= 400:
@@ -129,6 +129,9 @@ def buscar_produtos_amazon(termos: list, cfg: dict | None = None) -> list:
     cfg = cfg or {}
     termos = escolher_termos(cfg.get("termos_amazon") or termos, TERMOS_POR_EXECUCAO)
     desconto_minimo = int(cfg.get("min_discount_pct", 20))
+    # amazon_tag no config.yml: ID de rastreamento só deste canal (criado antes no painel do
+    # Associados), para ver as vendas por canal no relatório da Amazon. Sem ele, fafito-20.
+    tag = str(cfg.get("amazon_tag") or "").strip() or PARTNER_TAG
     print(f"[Amazon] Termos desta execução: {', '.join(termos)}")
     produtos, vistos = [], set()
     for termo in termos:
@@ -139,12 +142,12 @@ def buscar_produtos_amazon(termos: list, cfg: dict | None = None) -> list:
                 "minSavingPercent": max(desconto_minimo, 1),
                 "condition": "New",
                 "resources": RECURSOS,
-            })
+            }, tag)
         except Exception as e:
             print(f"[Amazon] '{termo}': erro na busca: {e}")
             continue
         itens = (dados.get("searchResult") or {}).get("items") or []
-        novos = [p for p in (_normalizar(i) for i in itens) if p and p["itemId"] not in vistos]
+        novos = [dict(p, _sub_id=tag) for p in (_normalizar(i) for i in itens) if p and p["itemId"] not in vistos]
         vistos.update(p["itemId"] for p in novos)
         produtos += novos
         print(f"[Amazon] '{termo}': {len(itens)} encontrados, {len(novos)} com desconto")

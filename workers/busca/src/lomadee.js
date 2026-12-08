@@ -161,12 +161,15 @@ export async function checarPagina(orcamento, url) {
 
 // ------------------------------------------------------------------ link de afiliado
 
+export const MDASC = "busca-bot"; // vendas que vieram do @fafitobuscabot
+
 /** Chama o encurtador e devolve o primeiro link curto ("" se a loja não libera). */
 async function pedirLink(env, orcamento, produto) {
   const resp = await chamar(orcamento, `${API}/affiliate/shortener/url`, {
     method: "POST",
     headers: cabecalhos(env),
-    body: JSON.stringify({ organizationId: produto.org, type: "Custom", url: produto.url }),
+    // mdasc: sub-ID do clique; os pedidos da Lomadee voltam com ele (métrica "por_origem")
+    body: JSON.stringify({ organizationId: produto.org, type: "Custom", url: produto.url, mdasc: MDASC }),
   });
   if (!resp.ok) return "";
   let canais = await resp.json();

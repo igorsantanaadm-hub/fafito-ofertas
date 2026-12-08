@@ -150,6 +150,45 @@ def publicar_facebook(arquivo: Path, legenda: str) -> str:
     return str(inicio["video_id"])
 
 
+def publicar_story_instagram(imagem_url: str, espera: float = 3.0) -> str:
+    """Story de imagem no Instagram (a Meta baixa o JPG do link público). Devolve o id."""
+    c = contas()
+    tk = c["token"]
+    cont = api(f"/{c['ig']}/media", {"media_type": "STORIES", "image_url": imagem_url}, "POST", tk)
+    for _ in range(20):
+        s = api(f"/{cont['id']}", {"fields": "status_code"}, "GET", tk)
+        if s.get("status_code") in (None, "FINISHED"):
+            break
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError("o Instagram recusou a imagem do story")
+        time.sleep(espera)
+    return str(api(f"/{c['ig']}/media_publish", {"creation_id": cont["id"]}, "POST", tk)["id"])
+
+
+def publicar_story_facebook(imagem_url: str) -> str:
+    """Story de foto na Página: sobe a foto sem publicar e publica como story. Devolve o id."""
+    c = contas()
+    tk = c["token"]
+    foto = api(f"/{c['pagina']}/photos", {"url": imagem_url, "published": "false"}, "POST", tk)
+    r = api(f"/{c['pagina']}/photo_stories", {"photo_id": foto["id"]}, "POST", tk)
+    return str(r.get("post_id") or foto["id"])
+
+
+def publicar_story(imagem_url: str) -> tuple[list, dict]:
+    """Story no Instagram e no Facebook. Nunca levanta erro: ([(rede, ok, detalhe)], { rede: id })."""
+    if not ativo() or not imagem_url:
+        return [], {}
+    res, ids = [], {}
+    for rede, fazer in (("instagram", lambda: publicar_story_instagram(imagem_url)),
+                        ("facebook", lambda: publicar_story_facebook(imagem_url))):
+        try:
+            ids[rede] = fazer()
+            res.append((rede, True, ids[rede]))
+        except Exception as e:  # noqa: BLE001
+            res.append((rede, False, _limpar(e)[:300]))
+    return res, ids
+
+
 def cortar(texto: str, maximo: int = LEGENDA_MAX) -> str:
     texto = str(texto or "").strip()
     return texto if len(texto) <= maximo else texto[: maximo - 1].rstrip() + "…"

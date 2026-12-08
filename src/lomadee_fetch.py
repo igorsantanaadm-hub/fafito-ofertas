@@ -435,12 +435,13 @@ def _link_funciona(url: str) -> bool:
     return True
 
 
-def gerar_link_afiliado(produto: dict) -> str:
+def gerar_link_afiliado(produto: dict, mdasc: str = "") -> str:
     """
     Gera o link rastreado (encurtado) do produto na Lomadee.
     Devolve "" se não conseguir; nesse caso o produto não deve ser postado,
     porque o link comum da loja não gera comissão.
     Antes de devolver, confere se a loja está ativa e se o link abre.
+    mdasc: sub-ID do clique (rastreio.sub_id), que volta nos pedidos da Lomadee.
     """
     org = produto.get("_lomadee_org", "")
     if org in _orgs_sem_link:
@@ -458,27 +459,41 @@ def gerar_link_afiliado(produto: dict) -> str:
         # ou a loja recusa o robô: depois de poucas falhas, pula a loja inteira
         _registrar_falha_pagina(org, bloqueio=(pagina == "bloqueio"))
         return ""
-    link = _pedir_link(produto, org)
+    link = _pedir_link(produto, org, mdasc=mdasc)
     if link and not _link_funciona(link):
         _orgs_sem_link.add(org)
         return ""
     return link
 
 
-def _pedir_link(produto: dict, org: str, corpo: dict | None = None) -> str:
+def link_com_mdasc(produto: dict, mdasc: str) -> str:
+    """Outro link curto do produto JÁ postado (loja e página conferidas antes), com outro sub-ID:
+    o mesmo produto no canal Geral, na página da bio ou no vídeo. "" se não der."""
+    org = produto.get("_lomadee_org", "")
+    if not org or not produto.get("productLink") or org in _orgs_sem_link:
+        return ""
+    return _pedir_link(produto, org, mdasc=mdasc)
+
+
+def _pedir_link(produto: dict, org: str, corpo: dict | None = None, mdasc: str = "") -> str:
     """
     Chama o encurtador da Lomadee e devolve o primeiro link curto.
     `corpo` troca o pedido padrão (produto, type=Custom) pelo de uma campanha
     (type=Coupon/Offer com featureId).
+    mdasc: sub-ID do clique ("?mdasc=" no link); os pedidos voltam com ele (docs.lomadee.com.br,
+    "Click sub-ID"). Só letras, números, - e _, e nunca dado pessoal.
     """
+    corpo = dict(corpo or {
+        "organizationId": produto.get("_lomadee_org", ""),
+        "type": "Custom",
+        "url": produto.get("productLink", ""),
+    })
+    if mdasc:
+        corpo["mdasc"] = mdasc
     try:
         resp = requests.post(
             f"{LOMADEE_API}/affiliate/shortener/url",
-            json=corpo or {
-                "organizationId": produto.get("_lomadee_org", ""),
-                "type": "Custom",
-                "url": produto.get("productLink", ""),
-            },
+            json=corpo,
             timeout=20,
             headers=_headers(),
         )
@@ -616,7 +631,7 @@ def buscar_campanhas(categorias: list, termos: list, ja_postados: set) -> list:
     return escolhidas
 
 
-def gerar_link_campanha(campanha: dict) -> str:
+def gerar_link_campanha(campanha: dict, mdasc: str = "") -> str:
     """Link rastreado da campanha (type Coupon/Offer + featureId), conferindo loja e link."""
     org = campanha.get("organizationId", "")
     nome = str(campanha.get("name", ""))[:50]
@@ -635,7 +650,7 @@ def gerar_link_campanha(campanha: dict) -> str:
         "type": "Coupon" if campanha.get("type") == "GenericCoupon" else "Offer",
         "featureId": str(campanha.get("id")),
     }
-    link = _pedir_link({"_lomadee_org": org}, org, corpo)
+    link = _pedir_link({"_lomadee_org": org}, org, corpo, mdasc=mdasc)
     if link and not _link_funciona(link):
         return ""
     if link:

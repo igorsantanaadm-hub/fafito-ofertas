@@ -164,23 +164,33 @@ def recente(quando: str, agora: datetime, dias: int) -> bool:
 
 
 def resumo_pedidos(pedidos: list, loja: str, de: str, ate: str, agora: datetime) -> dict:
-    """Pedidos já normalizados [{id, status, valor, comissao}] → uma linha do afiliados.jsonl.
-    Um pedido com vários itens pode vir repetido: conta o id uma vez e soma os valores."""
-    ids, por_status, vendas, comissao = set(), {}, 0.0, 0.0
+    """Pedidos já normalizados [{id, status, valor, comissao, origem}] → uma linha do afiliados.jsonl.
+    Um pedido com vários itens pode vir repetido: conta o id uma vez e soma os valores.
+    "por_origem": pedidos e comissão por sub-ID do clique (rastreio.py: tg-pet, bio-casa...);
+    sem sub-ID conta como "sem-origem" (link antigo ou pedido de antes do rastreio)."""
+    ids, por_status, vendas, comissao, por_origem = set(), {}, 0.0, 0.0, {}
     for p in pedidos:
+        origem = str(p.get("origem") or "").strip() or "sem-origem"
+        o = por_origem.setdefault(origem, {"pedidos": 0, "comissao": 0.0})
         if p.get("id") not in ids:
             ids.add(p.get("id"))
             st = str(p.get("status") or "?").lower()
             por_status[st] = por_status.get(st, 0) + 1
+            o["pedidos"] += 1
         vendas += _num(p.get("valor")) or 0
         comissao += _num(p.get("comissao")) or 0
-    return {"data": agora.isoformat(), "loja": loja, "de": de, "ate": ate, "pedidos": len(ids),
-            "vendas": round(vendas, 2), "comissao": round(comissao, 2), "por_status": por_status}
+        o["comissao"] = round(o["comissao"] + (_num(p.get("comissao")) or 0), 2)
+    linha = {"data": agora.isoformat(), "loja": loja, "de": de, "ate": ate, "pedidos": len(ids),
+             "vendas": round(vendas, 2), "comissao": round(comissao, 2), "por_status": por_status}
+    if por_origem:
+        linha["por_origem"] = dict(sorted(por_origem.items(), key=lambda x: -x[1]["comissao"]))
+    return linha
 
 
 def pedidos_lomadee(itens: list) -> list:
     return [{"id": i.get("orderId") or i.get("id"), "status": i.get("commissionStatus") or i.get("status"),
-             "valor": i.get("value"), "comissao": i.get("commission")} for i in itens or []]
+             "valor": i.get("value"), "comissao": i.get("commission"), "origem": i.get("mdasc")}
+            for i in itens or []]
 
 
 def pedidos_shopee(nodes: list) -> list:
@@ -200,7 +210,8 @@ def pedidos_aliexpress(resultado: dict) -> list:
     lista = lista if isinstance(lista, list) else [lista]
     return [{"id": o.get("order_id") or o.get("sub_order_id"), "status": o.get("order_status"),
              "valor": o.get("paid_amount"),
-             "comissao": o.get("estimated_paid_commission") or o.get("estimated_finished_commission")}
+             "comissao": o.get("estimated_paid_commission") or o.get("estimated_finished_commission"),
+             "origem": o.get("tracking_id")}
             for o in lista]
 
 
@@ -613,6 +624,8 @@ def sem_pedidos_aliexpress(erro) -> bool:
 
 
 ALI_STATUS = ["Payment Completed", "Buyer Confirmed Receipt", "Completed Settlement"]
+ALI_CAMPOS = ("order_id,order_status,paid_amount,estimated_paid_commission,"
+              "estimated_finished_commission,paid_time")
 
 
 def _aliexpress(inicio: datetime, fim: datetime) -> list:
@@ -620,19 +633,29 @@ def _aliexpress(inicio: datetime, fim: datetime) -> list:
     if not (ali.APP_KEY and ali.APP_SECRET):
         raise RuntimeError("sem ALIEXPRESS_APP_KEY/ALIEXPRESS_APP_SECRET")
     fmt = "%Y-%m-%d %H:%M:%S"
+    campos = ALI_CAMPOS + ",tracking_id"  # tracking ID de cada canal (rastreio.py)
     pedidos = []
     for status in ALI_STATUS:
         for pagina in range(1, 21):
-            corpo = ali._chamar("aliexpress.affiliate.order.list", start_time=inicio.strftime(fmt),
-                                end_time=fim.strftime(fmt), status=status, page_no=pagina, page_size=50,
-                                fields="order_id,order_status,paid_amount,estimated_paid_commission,"
-                                       "estimated_finished_commission,paid_time")
-            try:
-                res = ali._resultado(corpo, "aliexpress_affiliate_order_list_response")
-            except RuntimeError as e:
-                if sem_pedidos_aliexpress(e):
-                    break  # nenhum pedido neste status: não é erro
-                raise
+            res = None
+            for _ in range(2):
+                try:
+                    corpo = ali._chamar("aliexpress.affiliate.order.list", start_time=inicio.strftime(fmt),
+                                        end_time=fim.strftime(fmt), status=status, page_no=pagina,
+                                        page_size=50, fields=campos)
+                    res = ali._resultado(corpo, "aliexpress_affiliate_order_list_response")
+                    break
+                except RuntimeError as e:
+                    if sem_pedidos_aliexpress(e):
+                        break  # nenhum pedido neste status: não é erro
+                    if campos == ALI_CAMPOS:
+                        raise
+                    # a documentação não deu para conferir o campo tracking_id: se ele for
+                    # recusado, segue sem a comissão por canal em vez de perder a métrica
+                    print(f"[AliExpress] Pedidos sem tracking_id ({e}); seguindo sem ele")
+                    campos = ALI_CAMPOS
+            if res is None:
+                break
             lote = pedidos_aliexpress(res)
             pedidos += lote
             if not lote or pagina >= int(res.get("total_page_no") or 1):

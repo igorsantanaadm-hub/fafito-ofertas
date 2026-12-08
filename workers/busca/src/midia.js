@@ -1,13 +1,15 @@
-// Vídeos das ofertas com link público, para o Buffer baixar (ele não aceita upload).
+// Vídeos das ofertas com link público, para o Buffer baixar (ele não aceita upload),
+// e a arte dos stories (.jpg), que o Instagram também só aceita por link público.
 //
-//   PUT /midia/<nome>.mp4  (cabeçalho X-Fafito-Secret)  → guarda no KV por 7 dias
-//   GET /midia/<nome>.mp4                                → entrega o vídeo (aceita Range)
+//   PUT /midia/<nome>.mp4|.jpg  (cabeçalho X-Fafito-Secret)  → guarda no KV por 7 dias
+//   GET /midia/<nome>.mp4|.jpg                                → entrega o arquivo (aceita Range)
 //
 // Workers KV grátis: 1 GB guardado, 1.000 gravações/dia, valor até 25 MB (cada vídeo tem ~0,5-1 MB).
 
 export const DIAS_MIDIA = 7;
 const LIMITE = 25 * 1024 * 1024;
-const NOME_VALIDO = /^[a-z0-9][a-z0-9._-]{0,120}\.mp4$/;
+const NOME_VALIDO = /^[a-z0-9][a-z0-9._-]{0,120}\.(mp4|jpg)$/;
+const TIPOS = { mp4: "video/mp4", jpg: "image/jpeg" };
 
 export async function guardarMidia(request, env, nome) {
   if (!env.MIDIA) return new Response("sem KV", { status: 503 });
@@ -17,7 +19,8 @@ export async function guardarMidia(request, env, nome) {
   if (!NOME_VALIDO.test(nome)) return new Response("nome inválido", { status: 400 });
   const dados = await request.arrayBuffer();
   if (!dados.byteLength || dados.byteLength > LIMITE) return new Response("tamanho inválido", { status: 413 });
-  await env.MIDIA.put(nome, dados, { expirationTtl: DIAS_MIDIA * 24 * 3600, metadata: { tipo: "video/mp4" } });
+  const tipo = TIPOS[nome.split(".").pop()];
+  await env.MIDIA.put(nome, dados, { expirationTtl: DIAS_MIDIA * 24 * 3600, metadata: { tipo } });
   const url = new URL(request.url);
   return Response.json({ url: `${url.origin}/midia/${nome}`, bytes: dados.byteLength });
 }

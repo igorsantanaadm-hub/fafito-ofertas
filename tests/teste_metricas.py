@@ -99,6 +99,53 @@ ra = m.resumo_pedidos(ali + ali, "aliexpress", "a", "b", AGORA)  # repetido = 1 
 confere("aliexpress pedido único", ra["pedidos"], 1)
 confere("aliexpress comissão", ra["comissao"], 2.2)
 
+# --- comissão por origem do clique (rastreio.py): sub-ID da Lomadee (mdasc) e tracking ID do AliExpress
+lom2 = m.pedidos_lomadee([{"orderId": "1", "value": 100, "commission": 5, "mdasc": "tg-pet"},
+                          {"orderId": "2", "value": 50, "commission": 2, "mdasc": "bio-pet"},
+                          {"orderId": "3", "value": 80, "commission": 4, "mdasc": "tg-pet"},
+                          {"orderId": "4", "value": 10, "commission": 1}])
+confere("por origem", m.resumo_pedidos(lom2, "lomadee", "a", "b", AGORA)["por_origem"],
+        {"tg-pet": {"pedidos": 2, "comissao": 9.0}, "bio-pet": {"pedidos": 1, "comissao": 2.0},
+         "sem-origem": {"pedidos": 1, "comissao": 1.0}})
+confere("sem pedido, sem por_origem", "por_origem" in m.resumo_pedidos([], "lomadee", "a", "b", AGORA), False)
+ali2 = m.pedidos_aliexpress({"orders": {"order": [{"order_id": 8, "estimated_paid_commission": "2", "tracking_id": "fafito_pet"}]}})
+confere("aliexpress por tracking ID", m.resumo_pedidos(ali2, "aliexpress", "a", "b", AGORA)["por_origem"],
+        {"fafito_pet": {"pedidos": 1, "comissao": 2.0}})
+
+
+class _AliFalso:
+    """AliExpress que recusa o campo tracking_id: a coleta segue sem ele, na mesma página."""
+    APP_KEY = APP_SECRET = "x"
+
+    def __init__(self):
+        self.pedidos_campos = []
+
+    def _chamar(self, metodo, **kw):
+        self.pedidos_campos.append((kw["status"], kw["page_no"], "tracking_id" in kw["fields"]))
+        if "tracking_id" in kw["fields"]:
+            return {"erro": "InvalidParameter fields"}
+        if kw["status"] != "Payment Completed":
+            return {"erro": "405 The result is empty"}
+        return {"ok": {"orders": {"order": {"order_id": 9, "estimated_paid_commission": "3"}}, "total_page_no": 1}}
+
+    def _resultado(self, corpo, chave):
+        if "erro" in corpo:
+            raise RuntimeError(corpo["erro"])
+        return corpo["ok"]
+
+
+_falso = _AliFalso()
+sys.modules["aliexpress_fetch"], _antigo = _falso, sys.modules.get("aliexpress_fetch")
+try:
+    _ped = m._aliexpress(AGORA, AGORA)
+finally:
+    if _antigo:
+        sys.modules["aliexpress_fetch"] = _antigo
+    else:
+        sys.modules.pop("aliexpress_fetch")
+confere("aliexpress sem tracking_id: mesmo pedido, sem pular página", [p["id"] for p in _ped], [9])
+confere("aliexpress tenta tracking_id uma vez só", [c[2] for c in _falso.pedidos_campos].count(True), 1)
+
 confere("aliexpress vazio não é erro", m.sem_pedidos_aliexpress(RuntimeError("405 The result is empty")), True)
 confere("aliexpress erro de verdade", m.sem_pedidos_aliexpress(RuntimeError("IncompleteSignature")), False)
 
