@@ -1,20 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c153cd2fe4fb974f98ed",
-    "nome": "Liquidificador Britânia 1050W 2,65 Litros 4 Velocidades + Pu",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c16bcd2fe4fb974f9ce1",
-    "nome": "Liquidificador Philco 1200W 3 Litros 12 Velocidades Inox e P",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c18acd2fe4fb974f9df0",
-    "nome": "Liquidificador Britânia 1200W 3 Litros 12 Velocidades Vermel",
-    "score": 100
-  },
-  {
     "itemId": "lmd-687f9bf699cf150e8ce73329",
     "nome": "Headset Gamer Neologic Ngx Dark, RGB, Preto, NGXDARK",
     "score": 100
@@ -1292,5 +1277,26 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-08T03:06:52+00:00"
+  },
+  {
+    "itemId": "lmd-6a9acca71582b1e4ba1c5954",
+    "nome": "Shampoo Elseve Collagen Lifter 200ml",
+    "score": 85,
+    "canal": "beleza",
+    "postado_em": "2026-12-08T05:22:24+00:00"
+  },
+  {
+    "itemId": "ali-1005008248128359",
+    "nome": "Luz solar led ao ar livre luzes de natal 8 modos fio cobre g",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-08T05:22:24+00:00"
+  },
+  {
+    "itemId": "ali-1005007907781450",
+    "nome": "Ulanzi FALCAM F38 Universal Arca-Swiss Slot Sistema de Liber",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-08T05:22:25+00:00"
   }
 ]
