@@ -23,7 +23,10 @@ SECRET = os.getenv("SHOPEE_APP_SECRET", "").strip()
 
 
 def chamar(query: str, variaveis: dict | None = None) -> dict:
-    corpo = json.dumps({"query": query, "variables": variaveis or {}})
+    """Valores direto na consulta (a API recusa variável com tipo diferente do que espera)."""
+    for nome, valor in (variaveis or {}).items():
+        query = query.replace("$" + nome, json.dumps(valor))
+    corpo = json.dumps({"query": query})
     try:
         r = requests.post(URL, data=corpo, timeout=30, headers=sign_request(APP_ID, SECRET, "/graphql", corpo))
     except requests.RequestException as e:
@@ -46,17 +49,23 @@ def mostrar(nome: str, resp: dict, caminho: str):
     return dado
 
 
-PRODUTOS = """query($cat: Int64, $kw: String, $limit: Int) {
-  productOfferV2(productCatId: $cat, keyword: $kw, limit: $limit, sortType: 2) {
+PRODUTOS_CAT = """query {
+  productOfferV2(productCatId: $cat, limit: $limit, sortType: 2) {
     nodes { itemId productName priceMin priceDiscountRate ratingStar sales commissionRate productLink offerLink }
   }
 }"""
 
-LINK = """mutation($u: String!, $s: [String]) {
+PRODUTOS = """query {
+  productOfferV2(keyword: $kw, limit: $limit, sortType: 2) {
+    nodes { itemId productName priceMin priceDiscountRate ratingStar sales commissionRate productLink offerLink }
+  }
+}"""
+
+LINK = """mutation {
   generateShortLink(input: {originUrl: $u, subIds: $s}) { shortLink }
 }"""
 
-CONVERSOES = """query($inicio: Int64, $fim: Int64) {
+CONVERSOES = """query {
   conversionReport(purchaseTimeStart: $inicio, purchaseTimeEnd: $fim, limit: 5) {
     nodes { conversionId totalCommission }
     pageInfo { hasNextPage }
@@ -71,7 +80,7 @@ def main():
     print(f"AppID com {len(APP_ID)} caracteres, Secret com {len(SECRET)} caracteres")
 
     falhou = False
-    dado = mostrar("produtos por categoria (Eletrônicos 11000)", chamar(PRODUTOS, {"cat": 11000, "limit": 3}),
+    dado = mostrar("produtos por categoria (Eletrônicos 11000)", chamar(PRODUTOS_CAT, {"cat": 11000, "limit": 3}),
                    "productOfferV2")
     nodes = (dado or {}).get("nodes") or []
     falhou |= dado is None

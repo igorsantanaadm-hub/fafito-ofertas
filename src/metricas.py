@@ -589,8 +589,8 @@ def _lomadee(de: str, ate: str) -> list:
     return pedidos_lomadee(itens)
 
 
-SHOPEE = """query R($inicio: Int64!, $fim: Int64!, $scroll: String) {
-  conversionReport(purchaseTimeStart: $inicio, purchaseTimeEnd: $fim, limit: 500, scrollId: $scroll) {
+SHOPEE = """query {
+  conversionReport(purchaseTimeStart: INICIO, purchaseTimeEnd: FIM, limit: 500SCROLL) {
     nodes { conversionId purchaseTime totalCommission orders { orderId orderStatus items { actualAmount } } }
     pageInfo { hasNextPage scrollId } } }"""
 
@@ -602,8 +602,10 @@ def _shopee(inicio: datetime, fim: datetime) -> list:
         raise RuntimeError("sem SHOPEE_APP_ID/SHOPEE_APP_SECRET")
     nodes, scroll = [], None
     for _ in range(20):
-        corpo = json.dumps({"query": SHOPEE, "variables": {"inicio": int(inicio.timestamp()),
-                                                          "fim": int(fim.timestamp()), "scroll": scroll}})
+        # Números direto na consulta: a API recusa variável com tipo diferente do que ela espera
+        consulta = (SHOPEE.replace("INICIO", str(int(inicio.timestamp()))).replace("FIM", str(int(fim.timestamp())))
+                    .replace("SCROLL", f", scrollId: {json.dumps(scroll)}" if scroll else ""))
+        corpo = json.dumps({"query": consulta})
         r = requests.post("https://open-api.affiliate.shopee.com.br/graphql", data=corpo, timeout=30,
                           headers=sign_request(app_id, segredo, "/graphql", corpo))
         j = r.json() if r.content else {}

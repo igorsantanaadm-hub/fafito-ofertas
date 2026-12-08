@@ -395,9 +395,9 @@ def _link_shopee(url_produto: str, canal: str) -> str:
         return ""
     from utils import sign_request
     sub = re.sub(r"[^a-z0-9]", "", canal.lower())[:20] or "geral"
-    corpo = json.dumps({"query": 'mutation($u: String!, $s: [String]) { generateShortLink(input: '
-                                 '{originUrl: $u, subIds: $s}) { shortLink } }',
-                        "variables": {"u": url_produto, "s": ["tg", sub]}})
+    # Valores direto na consulta (a API recusa variável com tipo diferente do que espera)
+    corpo = json.dumps({"query": "mutation { generateShortLink(input: {originUrl: %s, subIds: %s}) "
+                                 "{ shortLink } }" % (json.dumps(url_produto), json.dumps(["tg", sub]))})
     try:
         r = requests.post("https://open-api.affiliate.shopee.com.br/graphql", data=corpo, timeout=20,
                           headers=sign_request(app_id, segredo, "/graphql", corpo))

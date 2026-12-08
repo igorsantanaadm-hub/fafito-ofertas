@@ -8,8 +8,8 @@ SECRET = os.environ.get("SHOPEE_APP_SECRET", "")
 API_URL = "https://open-api.affiliate.shopee.com.br/graphql"
 
 QUERY = """
-query GetProducts($categoryId: Int64, $limit: Int) {
-  productOfferV2(productCatId: $categoryId, limit: $limit, sortType: 2) {
+query {
+  productOfferV2(productCatId: CATEGORIA, limit: LIMITE, sortType: 2) {
     nodes {
       itemId
       productName
@@ -31,10 +31,9 @@ query GetProducts($categoryId: Int64, $limit: Int) {
 
 def fetch_products(category_id: int, limit: int = 50) -> list:
     """Busca produtos na Shopee Affiliate API pelo ID de categoria."""
-    body = json.dumps({
-        "query": QUERY,
-        "variables": {"categoryId": category_id, "limit": limit}
-    })
+    # Números direto na consulta: a API recusa variável com tipo diferente do que ela espera
+    query = QUERY.replace("CATEGORIA", str(int(category_id))).replace("LIMITE", str(int(limit)))
+    body = json.dumps({"query": query})
     path = "/graphql"
     headers = sign_request(APP_ID, SECRET, path, body)
 
