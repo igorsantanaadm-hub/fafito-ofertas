@@ -1,10 +1,5 @@
 [
   {
-    "itemId": "lmd-687f9bf699cf150e8ce73329",
-    "nome": "Headset Gamer Neologic Ngx Dark, RGB, Preto, NGXDARK",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c16bcd2fe4fb974f9ce0",
     "nome": "Aspirador de Pó Britânia Dust Off Azul BAS1280AZ - 220 Volts",
     "score": 100
@@ -1298,5 +1293,12 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-08T05:22:25+00:00"
+  },
+  {
+    "itemId": "ali-1005002996690653",
+    "nome": "Ulanzi metal super braçadeira com cabeça esférica dupla braç",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-08T08:22:15+00:00"
   }
 ]
