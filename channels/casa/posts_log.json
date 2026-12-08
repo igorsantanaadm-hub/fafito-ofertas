@@ -1,75 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c160cd2fe4fb974f9aee",
-    "nome": "Jogo de Panelas Panelux 7 Peças Magnific Revestimento Intern",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6851c160cd2fe4fb974f9aee",
-      "productName": "Jogo de Panelas Panelux 7 Peças Magnific Revestimento Interno e Externo Antiaderente Vermelho",
-      "priceMin": 17800000,
-      "priceDiscountRate": 0.5891,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/AEk27yXhWtHP",
-      "productLink": "https://www.friopecas.com.br/jogo-de-panelas-panelux-7-pecas-magnific-revestimento-interno-e-externo-antiaderente-vermelho/p",
-      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207690/148283.1.jpg?v=638647954818930000",
-      "fonte": "lomadee",
-      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "_score": 100,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "cmp-6af366c3fe921b3cbde33a6d",
-    "nome": "Cupom de 10% off em todo o site ",
-    "loja": "Brinox",
-    "link": "https://lmdee.link/IJMbrvoBLtVM",
-    "score": 0
-  },
-  {
-    "itemId": "lmd-6941aa2159d95dd0f698a2ac",
-    "nome": "Toalha de Praia Levanto Smeraldo",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6941aa2159d95dd0f698a2ac",
-      "productName": "Toalha de Praia Levanto Smeraldo",
-      "priceMin": 20923000,
-      "priceDiscountRate": 0.3023,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/j2RcswtVKier",
-      "productLink": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578021017",
-      "imagem": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578021017",
-      "fonte": "lomadee",
-      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
-      "_score": 60,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "lmd-6941aa2159d95dd0f698a2ad",
-    "nome": "Toalha de Praia Levanto Estate",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6941aa2159d95dd0f698a2ad",
-      "productName": "Toalha de Praia Levanto Estate",
-      "priceMin": 20923000,
-      "priceDiscountRate": 0.3023,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/fmy4CrP2xLxy",
-      "productLink": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578022017",
-      "imagem": "https://www.catran.com.br/banho/toalha-de-praia-e-acessorios/toalha-de-praia-levanto-trussardi.html?codbar=297578022017",
-      "fonte": "lomadee",
-      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
-      "_score": 60,
-      "_canal": "casa"
-    }
-  },
-  {
     "itemId": "lmd-6941aa1f59d95dd0f698975a",
     "nome": "Toalha de Rosto Avulsa Doppia Rubi",
     "score": 60,
@@ -4460,6 +4390,128 @@
       "_canal": "casa",
       "_chamada": "COPO BONITO PRA TOMAR UMA 🥃",
       "_nome": "Conjunto de Copos de Vidro para Whisky 250ml"
+    }
+  },
+  {
+    "itemId": "shp-19697980846",
+    "nome": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E2",
+    "score": 92,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 20/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-08T23:48:44+00:00",
+    "produto_data": {
+      "itemId": "shp-19697980846",
+      "productName": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt",
+      "priceMin": 4399000,
+      "priceMax": "149.99",
+      "priceDiscountRate": 0.51,
+      "ratingStar": 4.8,
+      "sales": 14199,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhqkzkrt4w03ba",
+      "productLink": "https://shopee.com.br/product/392202270/19697980846",
+      "offerLink": "https://s.shopee.com.br/2BH4VBWn5u",
+      "commissionRate": "0.15",
+      "shopName": "SKY MALL",
+      "comissao": 15.0,
+      "fonte": "shopee",
+      "_termo": "luminária",
+      "_score": 92,
+      "_links": {
+        "tg-casa": "https://s.shopee.com.br/2BH4VBWn5u",
+        "bio-casa": "https://s.shopee.com.br/6L6dSrcrmq"
+      },
+      "_sub_id": "tg-casa",
+      "_canal": "casa",
+      "_chamada": "VENTILA E ILUMINA DIRETO NO SOQUETE 💡",
+      "_link_bio": "https://s.shopee.com.br/6L6dSrcrmq"
+    }
+  },
+  {
+    "itemId": "ali-1005012640229254",
+    "nome": "DEWALT DCD805 20V Parafusadeira Elétrica Multifuncional Sem ",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 20/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-08T23:48:51+00:00",
+    "produto_data": {
+      "itemId": "ali-1005012640229254",
+      "productName": "DEWALT DCD805 20V Parafusadeira Elétrica Multifuncional Sem Escovas a Bateria de Lítio Recarregável,",
+      "priceMin": 21299000,
+      "priceDiscountRate": 0.52,
+      "ratingStar": 4.9,
+      "sales": 10073,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4kvcHXYZzst5J4il3Sur3qWfqwXfnrtuwzHEjk9AhhV2iAyg3UbtI3UZ0BCufCMzBOMoIbvOBx6QMFjhXLsNmZfzkHZ8e2biXWZaQUiePBpwH8NFevAcPTdnDvrt3MgTVMd2UavRnRbH8URyOZIURMB0rzVUGZMVeT8OZdxbLQD5Y9z6832rmkgMr9rDfJNcusnisxyU9rMmMOaurZ0SyJiBzHv3gkuNBV4mzhDj46ELA9WRw1ZxASL8DkHtglaur5WO9bXY2LObbs2Cx9JQOlTC4Jvv9ldSzOTitErXCXwlGj8T2telYoLQX3Va2Hjvi2rXuJql9lCrLpBRAUgHseT3DbdIgK3sRH9ZsTQmELX5TuMvkTQcSvyMQIGt3LIHj4dE9anWlqbljBnIwIZDiRAD7wKw2btMCi0JQnWFRHDDkKGXsx7HLhQ9g8A9woAbR6HDsh1CYqDheRpteTgYqhoCrUhpt63y7FZiWqSNQAHbNONOo2ReGI0gIIL5VQDWVYUd5HVTof68eYWyN6gT4wOICSjd5lmvL7b00hOV469xgKuPIbm3ptdvB41xiDszWbG5zTjStdUbj8SNDrwvR8V5qkvunt5uNLxH0qB6x3fHrESSo6TmP5tHQeSGGVoOlzeY1Yfvu875V0ll66BKF51EylbtAAQJ0gYrp62KALZ9vPYr9vwIT74pz9wgkxt1ZVEroeWUtEs7zB",
+      "productLink": "https://pt.aliexpress.com/item/1005012640229254.html?pdp_npi=6%40dis%21BRL%21443.73%21212.99%21%21%21475.24%21228.12%21%402140d36217967736886551322e0fbc%2112000058905843648%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S9313c658d89644dc93a6d57ed5032982s.jpg",
+      "fonte": "aliexpress",
+      "_termo": "cordless drill",
+      "_sub_id": "fafito",
+      "_score": 88,
+      "_canal": "casa",
+      "_chamada": "PARA FURAR E PARAFUSAR TUDO NA OBRA 🛠️",
+      "_nome": "Parafusadeira Dewalt 20V Dcd805 Sem Escovas",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4kvcHXYZzst5J4il3Sur3qWfqwXfnrtuwzHEjk9AhhV2iAyg3UbtI3UZ0BCufCMzBOMoIbvOBx6QMFjhXLsNmZfzkHZ8e2biXWZaQUiePBpwH8NFevAcPTdnDvrt3MgTVMd2UavRnRbH8URyOZIURMB0rzVUGZMVeT8OZdxbLQD5Y9z6832rmkgMr9rDfJNcusnisxyU9rMmMOaurZ0SyJiBzHv3gkuNBV4mzhDj46ELA9WRw1ZxASL8DkHtglaur5WO9bXY2LObbs2Cx9JQOlTC4Jvv9ldSzOTitErXCXwlGj8T2telYoLQX3Va2Hjvi2rXuJql9lCrLpBRAUgHseT3DbdIgK3sRH9ZsTQmELX5TuMvkTQcSvyMQIGt3LIHj4dE9anWlqbljBnIwIZDiRAD7wKw2btMCi0JQnWFRHDDkKGXsx7HLhQ9g8A9woAbR6HDsh1CYqDheRpteTgYqhoCrUhpt63y7FZiWqSNQAHbNONOo2ReGI0gIIL5VQDWVYUd5HVTof68eYWyN6gT4wOICSjd5lmvL7b00hOV469xgKuPIbm3ptdvB41xiDszWbG5zTjStdUbj8SNDrwvR8V5qkvunt5uNLxH0qB6x3fHrESSo6TmP5tHQeSGGVoOlzeY1Yfvu875V0ll66BKF51EylbtAAQJ0gYrp62KALZ9vPYr9vwIT74pz9wgkxt1ZVEroeWUtEs7zB"
+    }
+  },
+  {
+    "itemId": "shp-20197726295",
+    "nome": "Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológic",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-08T23:48:59+00:00",
+    "produto_data": {
+      "itemId": "shp-20197726295",
+      "productName": "Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico Anti-Poeira Umidade Insetos Multiuso",
+      "priceMin": 1599000,
+      "priceMax": "43.98",
+      "priceDiscountRate": 0.73,
+      "ratingStar": 4.9,
+      "sales": 6445,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd3t-m7np9ti1i0ar99",
+      "productLink": "https://shopee.com.br/product/989926234/20197726295",
+      "offerLink": "https://s.shopee.com.br/30qBUj7YjE",
+      "commissionRate": "0.11",
+      "shopName": "TIKO SHOP",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "organizador",
+      "_score": 88,
+      "_links": {
+        "tg-casa": "https://s.shopee.com.br/30qBUj7YjE",
+        "bio-casa": "https://s.shopee.com.br/LpQJpzmEK"
+      },
+      "_sub_id": "tg-casa",
+      "_canal": "casa",
+      "_chamada": "PARA GUARDAR SEM ENTRAR PÓ 📦",
+      "_link_bio": "https://s.shopee.com.br/LpQJpzmEK"
+    }
+  },
+  {
+    "itemId": "ali-1005013255279958",
+    "nome": "Conjunto de Chaves de Precisão, Kit de Ferramentas para Lapt",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 20/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-08T23:49:01+00:00",
+    "produto_data": {
+      "itemId": "ali-1005013255279958",
+      "productName": "Conjunto de Chaves de Precisão, Kit de Ferramentas para Laptop, Kit de Reparação de Chaves de Comput",
+      "priceMin": 1839000,
+      "priceDiscountRate": 0.5251,
+      "ratingStar": 4.9,
+      "sales": 19499,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4Ewhoxb5weff80OUU3vAoiAPTIt1rtBBwgsctdCM1otToZ9IWgEOWrdWaTHSvWlobw4PFj9vMau30J6HNCkxwBSZQ2RvXq9TiJd29h29EfSyPqrI13i0HlW83CUyzDWtYjDwLGb5jFc6u0D2RQh9iBraZd5OFfSIEFhpSn7OUTvHX5M3bbRXxSiwyBOW5ianhagsi50VvSFJdRjIqDn3DjwtQvFu227wLUtt4lZgJZym2oyAjUAkVhbtJVhmq4TnJYFageYJO1J8k2M93vZe6Lo4668f257H3dq4ZgUJ4a8uuyD2eczDXZM9cdYVxXeaLAxZlNMiYgwlBPQGjAKUXJrhbqVbp2QoIbA72HQCo5wBa7dIdLOXkev8B9IosRtnxSYCR0wj64bghyuZHmbZBhtCzsp7G6mvDoyMQXYNbgcn5PCrive4DLQRPTIOf2Jvfu4yKmI8ecAqzjcMqD9NlkRXUjp2AQzezyEbn0MupiD9LCyD2OKj5iGyQBUggr4tVqi3kj3zcW8QbPb6ovjCYskrHIP2FzDcBNfB255cVXvklhIhJj72O0njrNeiB5y4rP91bwznk0rF84VI3pQ16PL9c14kfBaQz4pXoWAOdlXYTuITTApvfnjfoWDsLeowhhQXx1zKvKHuI69Aqs1k5WgfWwjNk45djj2d8QdOx5go7C7BEDSSgEpiUZ8QARx0YksDk18cpxAEUd",
+      "productLink": "https://pt.aliexpress.com/item/1005013255279958.html?pdp_npi=6%40dis%21BRL%2138.72%2118.39%21%21%2141.47%2119.69%21%402101611117967736906837463e0d94%2112000060703330464%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S922faeb3372241c98e703984aa06ca4eX.jpeg",
+      "fonte": "aliexpress",
+      "_termo": "tool set",
+      "_sub_id": "fafito",
+      "_score": 88,
+      "_canal": "casa",
+      "_chamada": "PRA CONSERTAR O NOTEBOOK EM CASA 💻",
+      "_nome": "Kit de Ferramentas e Chaves de Precisão para Laptop",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4Ewhoxb5weff80OUU3vAoiAPTIt1rtBBwgsctdCM1otToZ9IWgEOWrdWaTHSvWlobw4PFj9vMau30J6HNCkxwBSZQ2RvXq9TiJd29h29EfSyPqrI13i0HlW83CUyzDWtYjDwLGb5jFc6u0D2RQh9iBraZd5OFfSIEFhpSn7OUTvHX5M3bbRXxSiwyBOW5ianhagsi50VvSFJdRjIqDn3DjwtQvFu227wLUtt4lZgJZym2oyAjUAkVhbtJVhmq4TnJYFageYJO1J8k2M93vZe6Lo4668f257H3dq4ZgUJ4a8uuyD2eczDXZM9cdYVxXeaLAxZlNMiYgwlBPQGjAKUXJrhbqVbp2QoIbA72HQCo5wBa7dIdLOXkev8B9IosRtnxSYCR0wj64bghyuZHmbZBhtCzsp7G6mvDoyMQXYNbgcn5PCrive4DLQRPTIOf2Jvfu4yKmI8ecAqzjcMqD9NlkRXUjp2AQzezyEbn0MupiD9LCyD2OKj5iGyQBUggr4tVqi3kj3zcW8QbPb6ovjCYskrHIP2FzDcBNfB255cVXvklhIhJj72O0njrNeiB5y4rP91bwznk0rF84VI3pQ16PL9c14kfBaQz4pXoWAOdlXYTuITTApvfnjfoWDsLeowhhQXx1zKvKHuI69Aqs1k5WgfWwjNk45djj2d8QdOx5go7C7BEDSSgEpiUZ8QARx0YksDk18cpxAEUd"
     }
   }
 ]
