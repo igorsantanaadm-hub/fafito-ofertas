@@ -3702,5 +3702,53 @@
       "_chamada": "PARA LER A BÍBLIA O ANO TODO 📖",
       "_sinopse": "Um guia prático de leitura da Bíblia dividido em 52 semanas, ideal para quem deseja estudar as Escrituras de forma organizada e constante ao longo de um ano inteiro."
     }
+  },
+  {
+    "itemId": "lmd-6b0489382fc811261f84a3b5",
+    "nome": "O Livro Do Islã",
+    "score": 71,
+    "postado_em": "2026-12-08T05:48:26+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489382fc811261f84a3b5",
+      "productName": "O Livro Do Islã",
+      "priceMin": 6640000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/oasFAMjMHKZ2",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-do-isla-lv523374/p?idsku=503344",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2189968_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA ENTENDER A HISTÓRIA E A FÉ 📖",
+      "_sinopse": "Uma introdução acessível e abrangente sobre a história, as crenças e a cultura do islamismo. O livro explora os principais pilares da religião, sua expansão pelo mundo e sua rica herança artística e filosófica, ideal para quem deseja compreender melhor a fé muçulmana."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489342fc811261f849d87",
+    "nome": "O Livro Dos Mistérios",
+    "score": 71,
+    "postado_em": "2026-12-08T05:48:30+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489342fc811261f849d87",
+      "productName": "O Livro Dos Mistérios",
+      "priceMin": 5940000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/PkIWxkTYwda9",
+      "productLink": "https://www.livrariascuritiba.com.br/o-livro-dos-misterios-lv514781/p?idsku=493564",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2174868_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER ANTES DE DORMIR 📖",
+      "_sinopse": "Uma jornada fascinante por enigmas históricos, mistérios não resolvidos e segredos seculares que desafiam a lógica e despertam a curiosidade dos leitores mais atentos."
+    }
   }
 ]
