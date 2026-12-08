@@ -3630,5 +3630,77 @@
       "_chamada": "PARA LER TODO DIA 📖",
       "_sinopse": "Uma edição focada no livro de Provérbios, trazendo conselhos práticos e sabedoria atemporal para o dia a dia. A tradução Nova Versão Internacional facilita a leitura e o entendimento dos ensinamentos."
     }
+  },
+  {
+    "itemId": "lmd-6b0489352fc811261f849efa",
+    "nome": "O Coração Da Bíblia",
+    "score": 71,
+    "postado_em": "2026-12-08T00:48:33+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489352fc811261f849efa",
+      "productName": "O Coração Da Bíblia",
+      "priceMin": 3140000,
+      "priceDiscountRate": 0.3007,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/KQspx9zfvyZL",
+      "productLink": "https://www.livrariascuritiba.com.br/o-coracao-da-biblia-lv516554/p?idsku=495826",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2178108_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER E REFLETIR 📖",
+      "_sinopse": "Uma obra que explora as mensagens centrais das Escrituras, oferecendo reflexões profundas sobre a fé e os ensinamentos bíblicos para a vida diária."
+    }
+  },
+  {
+    "itemId": "lmd-6b0489382fc811261f84a2fe",
+    "nome": "Bíblia Ntlh Youversion Jesus",
+    "score": 71,
+    "postado_em": "2026-12-08T00:48:37+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489382fc811261f84a2fe",
+      "productName": "Bíblia Ntlh Youversion Jesus",
+      "priceMin": 8390000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/OTKDMN8LFg4c",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-ntlh-youversion-jesus-lv522263/p?idsku=502192",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2187791_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER TODO DIA 📖",
+      "_sinopse": "Uma edição da Bíblia na linguagem de hoje, ideal para leitura diária e compreensão acessível. Traz reflexões e textos voltados para conhecer mais sobre os ensinamentos de Jesus."
+    }
+  },
+  {
+    "itemId": "lmd-6b04894f2fc811261f84c00a",
+    "nome": "52 Semanas Pela Bíblia",
+    "score": 71,
+    "postado_em": "2026-12-08T00:48:41+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04894f2fc811261f84c00a",
+      "productName": "52 Semanas Pela Bíblia",
+      "priceMin": 6290000,
+      "priceDiscountRate": 0.3003,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/E5O5kEXVA7kG",
+      "productLink": "https://www.livrariascuritiba.com.br/52-semanas-pela-biblia-lv544332/p?idsku=530470",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2233801_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_canal": "livros",
+      "_chamada": "PARA LER A BÍBLIA O ANO TODO 📖",
+      "_sinopse": "Um guia prático de leitura da Bíblia dividido em 52 semanas, ideal para quem deseja estudar as Escrituras de forma organizada e constante ao longo de um ano inteiro."
+    }
   }
 ]
