@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c16bcd2fe4fb974f9ce0",
-    "nome": "Aspirador de Pó Britânia Dust Off Azul BAS1280AZ - 220 Volts",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c195cd2fe4fb974f9f0b",
-    "nome": "Aspirador de Pó Vertical WAP Clean Speed 2 em 1 – 220 Volts",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c14dcd2fe4fb974f985f",
-    "nome": "Aspirador de Pó Philco com Filtro HEPA Branco e Laranja PAS1",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-693b2e927c5e746f626c9c08",
-    "nome": "Panela de Pressão Inox Brinox Ultra com Fundo Triplo 4 Litro",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6a9ac7e41582b1e4ba1c43c6",
-    "nome": "Jogo de Panelas Brinox 10 Peças Ceramic Life Floria Rosa",
-    "score": 100
-  },
-  {
     "itemId": "lmd-693b2e8f7c5e746f626c9aee",
     "nome": "Jogo de Panelas Brinox Antiaderente Ceramic Life 7 Peças Eas",
     "score": 100
@@ -1300,5 +1275,40 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-08T08:22:15+00:00"
+  },
+  {
+    "itemId": "ali-1005006995294624",
+    "nome": "KZ-EDX Pro X Dynamic Drive Fone de ouvido, HiFi Bass, Música",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-09T00:14:21+00:00"
+  },
+  {
+    "itemId": "shp-22993705778",
+    "nome": "Coleção Primeira Biblioteca Volume 01 - Box com 10 Livrinhos",
+    "score": 88,
+    "canal": "livros",
+    "postado_em": "2026-12-09T00:14:22+00:00"
+  },
+  {
+    "itemId": "shp-23197685907",
+    "nome": "Chinelo Adulto Masculino Confortável Leve e Antiderrapante",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-09T00:14:23+00:00"
+  },
+  {
+    "itemId": "shp-23198687966",
+    "nome": "Prendedor De Chupeta Com Trava Com Corrente Clipe Chupeta Me",
+    "score": 85,
+    "canal": "baby",
+    "postado_em": "2026-12-09T00:14:24+00:00"
+  },
+  {
+    "itemId": "ali-1005013100827732",
+    "nome": "Novo Conjunto de Brilho Labial Elf: Manga-Melancia, Menta-Ch",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-09T00:14:24+00:00"
   }
 ]
