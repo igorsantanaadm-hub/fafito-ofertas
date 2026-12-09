@@ -3848,5 +3848,100 @@
       },
       "_link_bio": "https://lmdee.link/STU8nCEM8jv5?mdasc=bio-livros"
     }
+  },
+  {
+    "itemId": "shp-58201517935",
+    "nome": "Livro Interativo com Som Infantil Bilíngue Português Inglês ",
+    "score": 85,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-09T02:55:24+00:00",
+    "produto_data": {
+      "itemId": "shp-58201517935",
+      "productName": "Livro Interativo com Som Infantil Bilíngue Português Inglês Multi Temas Toque Educativo Aprendizagem",
+      "priceMin": 3977000,
+      "priceMax": "39.77",
+      "priceDiscountRate": 0.6,
+      "ratingStar": 4.9,
+      "sales": 2516,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ak-mw74v07so3k322",
+      "productLink": "https://shopee.com.br/product/1220163366/58201517935",
+      "offerLink": "https://s.shopee.com.br/1BOXWANqry",
+      "commissionRate": "0.08",
+      "shopName": "Belifou",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "livro infantil",
+      "_score": 85,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/1BOXWANqry",
+        "bio-livros": "https://s.shopee.com.br/9pgVq6YvO4"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA OS PEQUENOS APRENDEREM BRINCANDO 📚",
+      "_link_bio": "https://s.shopee.com.br/9pgVq6YvO4"
+    }
+  },
+  {
+    "itemId": "shp-22596176539",
+    "nome": "Capa Case Magnética Para Kindle de 6 Polegadas Rs23cv C2v2l3",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-09T02:55:26+00:00",
+    "produto_data": {
+      "itemId": "shp-22596176539",
+      "productName": "Capa Case Magnética Para Kindle de 6 Polegadas Rs23cv C2v2l3 Capinha",
+      "priceMin": 2999000,
+      "priceMax": "59.99",
+      "priceDiscountRate": 0.5,
+      "ratingStar": 4.9,
+      "sales": 663,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m3-mqjbsyf5ph4z54",
+      "productLink": "https://shopee.com.br/product/976298064/22596176539",
+      "offerLink": "https://s.shopee.com.br/3g5sUlN8MN",
+      "commissionRate": "0.1",
+      "shopName": "DRI+ IMPORTADOS",
+      "comissao": 10.0,
+      "fonte": "shopee",
+      "_termo": "kindle",
+      "_score": 83,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/3g5sUlN8MN",
+        "bio-livros": "https://s.shopee.com.br/907OqZbcGw"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PROTEGER O KINDLE NA BOLSA 📚",
+      "_link_bio": "https://s.shopee.com.br/907OqZbcGw"
+    }
+  },
+  {
+    "itemId": "lmd-6b04895a2fc811261f84cee4",
+    "nome": "Bíblia Chaveiro - Limão Siciliano",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-09T02:55:32+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04895a2fc811261f84cee4",
+      "productName": "Bíblia Chaveiro - Limão Siciliano",
+      "priceMin": 4890000,
+      "priceDiscountRate": 0.3004,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/jBn2tTfgnq6N?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/biblia-chaveiro---limao-siciliano-lv553184/p?idsku=540213",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2251175_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "LEVE A PALAVRA NO BOLSO 📖",
+      "_links": {
+        "bio-livros": "https://lmdee.link/jBn2tTfgnq6N?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/jBn2tTfgnq6N?mdasc=bio-livros"
+    }
   }
 ]
