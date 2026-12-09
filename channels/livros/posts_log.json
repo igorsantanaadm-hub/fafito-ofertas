@@ -3943,5 +3943,38 @@
       },
       "_link_bio": "https://lmdee.link/jBn2tTfgnq6N?mdasc=bio-livros"
     }
+  },
+  {
+    "itemId": "shp-21297991332",
+    "nome": "Livro de Colorir Cozy Time Ilustrações Exclusivas 48 Páginas",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-09T12:02:14+00:00",
+    "produto_data": {
+      "itemId": "shp-21297991332",
+      "productName": "Livro de Colorir Cozy Time Ilustrações Exclusivas 48 Páginas",
+      "priceMin": 589000,
+      "priceMax": "5.89",
+      "priceDiscountRate": 0.76,
+      "ratingStar": 5.0,
+      "sales": 3832,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mf-mr0jkpdouxae52",
+      "productLink": "https://shopee.com.br/product/690193229/21297991332",
+      "offerLink": "https://s.shopee.com.br/20xf7FZ1sB",
+      "commissionRate": "0.11",
+      "shopName": "speed10oficial",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "livro de colorir",
+      "_score": 88,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/20xf7FZ1sB",
+        "bio-livros": "https://s.shopee.com.br/1W1OWL1GJ9"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA RELAXAR COLORINDO 🖍️",
+      "_link_bio": "https://s.shopee.com.br/1W1OWL1GJ9"
+    }
   }
 ]
