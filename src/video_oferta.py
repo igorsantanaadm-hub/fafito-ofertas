@@ -4,7 +4,11 @@ YouTube Shorts e Reels.
 
 Roteiro: a chamada do redator no topo, a foto do produto num cartão branco
 (entra crescendo e depois aproxima devagar), o nome, o "De/Por" com o desconto,
-o Fafito subindo no canto e "Link na bio · @fafitoofertas". Sem música: as redes
+o Fafito subindo no canto e "Link na bio · @fafitoofertas".
+
+Com apresentador=True (o padrão do gerar_video), o Fafito apresenta o vídeo
+(fafito_apresentador.py): abre grande no meio com o gancho, vai para o canto
+enquanto o produto entra e comemora no fim. O produto entra ATRASO segundos depois. Sem música: as redes
 deixam pôr som em alta na hora de postar.
 
 Os quadros são desenhados com o Pillow e o ffmpeg junta em MP4 (H.264 + áudio
@@ -31,6 +35,7 @@ DURACAO = 9.0
 CARTAO_Y = 330 + 390
 NOME_Y = 1135
 ARROBA = "@fafitoofertas"
+ATRASO = 1.4  # com o Fafito apresentando, o produto entra depois da abertura dele
 
 CORES_CANAL = {
     "tech": "#1D4ED8", "casa": "#C2410C", "moda": "#BE185D", "beleza": "#9D174D",
@@ -88,8 +93,15 @@ def baixar_foto(p: dict) -> Image.Image | None:
 class Cena:
     """Camadas que não mudam (fundo, cartão, textos), desenhadas uma vez só."""
 
-    def __init__(self, p: dict, foto: Image.Image | None, canal: str, duracao: float = DURACAO):
+    def __init__(self, p: dict, foto: Image.Image | None, canal: str, duracao: float = DURACAO,
+                 apresentador: bool = False):
         self.duracao = duracao
+        self.apresentador = None
+        self.atraso = 0.0
+        if apresentador:
+            import fafito_apresentador
+            self.apresentador = fafito_apresentador.Apresentador(str(p.get("itemId", "")), duracao)
+            self.atraso = ATRASO
         cor = CORES_CANAL.get(canal, "#C2410C")
         self.fundo = self._degrade(_rgb(cor, 1.15), _rgb(cor, 0.55))
         self.preco = p["priceMin"] / 100_000
@@ -172,6 +184,7 @@ class Cena:
 
     def quadro(self, t: float) -> Image.Image:
         q = self.fundo.copy()
+        t_video, t = t, t - self.atraso  # o produto entra depois da abertura do Fafito
 
         def colar(img, x, y, escala=1.0, alfa=1.0, angulo=0.0):
             if img is None or alfa <= 0 or escala <= 0.01:
@@ -186,12 +199,12 @@ class Cena:
             q.alpha_composite(img, (int(x - img.width / 2), int(y - img.height / 2)))
 
         # chamada desce do topo
-        e = _entrada(t, 0.15)
+        e = _entrada(t_video, 0.15)
         colar(self.chamada, L / 2, 95 + self.chamada.height / 2 - 60 * (1 - e), alfa=min(1, e * 1.3))
 
         # cartão cresce e depois aproxima devagar (Ken Burns)
         e = _entrada(t, 0.35, 0.55)
-        zoom = 1 + 0.035 * max(0.0, (t - 1.0) / (self.duracao - 1.0))
+        zoom = 1 + 0.035 * max(0.0, (t - 1.0) / (self.duracao - self.atraso - 1.0))
         colar(self.cartao, L / 2, CARTAO_Y, escala=(0.55 + 0.45 * e) * zoom, alfa=min(1, e * 1.5))
 
         # selo de desconto: entra girando e pulsa
@@ -217,11 +230,14 @@ class Cena:
         y += self.por.height + 40
         e = _entrada(t, 2.8)
         pulso = 1 + 0.04 * math.sin(max(0.0, t - 3.2) * 5)
-        colar(self.cta, L / 2, y + 45, escala=e * pulso, alfa=min(1, e * 1.5))
-        colar(self.arroba, L / 2, y + 125, alfa=min(1, e * 1.5))
+        x = L / 2 + (150 if self.apresentador is not None else 0)  # abre espaço para o Fafito no canto
+        colar(self.cta, x, y + 45, escala=e * pulso, alfa=min(1, e * 1.5))
+        colar(self.arroba, x, y + 125, alfa=min(1, e * 1.5))
 
+        if self.apresentador is not None:
+            self.apresentador.desenhar(q, t_video)
         # Fafito sobe no canto de baixo à esquerda (a direita é dos botões do TikTok/Shorts)
-        if self.mascote is not None:
+        elif self.mascote is not None:
             e = _entrada(t, 2.2, 0.6)
             colar(self.mascote, self.mascote.width / 2 - 40,
                   A - self.mascote.height / 2 + (self.mascote.height + 40) * (1 - e), alfa=1.0 if e > 0 else 0)
@@ -229,15 +245,17 @@ class Cena:
 
 
 def gerar_video(p: dict, saida: str, canal: str, foto: Image.Image | None = None,
-                narrar: bool = True) -> bool:
-    """Grava o MP4 em `saida`, com narração (narracao.py) quando der. False se o ffmpeg falhar."""
+                narrar: bool = True, apresentador: bool = True) -> bool:
+    """Grava o MP4 em `saida`, com narração (narracao.py) quando der. False se o ffmpeg falhar.
+    apresentador: o Fafito abre o vídeo, apresenta e comemora no fim (fafito_apresentador.py)."""
     ffmpeg = _ffmpeg()
     voz = None
     if narrar:
         import narracao
-        voz = narracao.narrar(p, os.path.dirname(os.path.abspath(saida)), ffmpeg)
-    duracao = max(DURACAO, voz[1] + 1.2) if voz else DURACAO
-    cena = Cena(p, foto if foto is not None else baixar_foto(p), canal, duracao)
+        voz = narracao.narrar(p, os.path.dirname(os.path.abspath(saida)), ffmpeg, gancho=apresentador)
+    minimo = DURACAO + (ATRASO if apresentador else 0)
+    duracao = max(minimo, voz[1] + 1.2) if voz else minimo
+    cena = Cena(p, foto if foto is not None else baixar_foto(p), canal, duracao, apresentador)
     audio = (["-i", voz[0]] if voz else
              ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
     cmd = [ffmpeg, "-y", "-loglevel", "error",

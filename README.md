@@ -97,6 +97,10 @@ O log de cada canal também guarda `score_partes`: de onde veio cada ponto da no
 
 `<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.
 
+## Fafito apresentador (vídeos)
+
+Os vídeos de oferta são apresentados pelo Fafito (`src/fafito_apresentador.py`): ele abre grande no meio com um gancho falado ("Olha o que eu achei!"), vai para o canto enquanto o produto entra e comemora no fim, junto do "Link na bio". Os clipes animados dele ficam em `assets/fafito_clipes/`: o `LEIA-ME.md` de lá explica como gerar com IA (fundo verde, prompts prontos). Enquanto faltar um clipe, entra uma animação provisória feita do `assets/fafito.png`.
+
 ## Stories
 
 O workflow **Stories no Instagram e Facebook** (`src/stories.py`) roda às 10h30, 16h30 e 20h30: gera a arte 1080x1920 (`src/story_arte.py`) das 2 melhores ofertas recentes que ainda não viraram story, publica como story no Instagram e na Página do Facebook (mesmo `META_TOKEN` dos vídeos) e manda a arte no chat de alertas. Sem `META_TOKEN`, só manda no chat.

@@ -47,13 +47,21 @@ def _nome_curto(nome: str, palavras: int = 6) -> str:
     return " ".join(lista)
 
 
-def roteiro(p: dict) -> str:
+GANCHOS = ["Olha o que eu achei!", "Para tudo, olha isso!", "Achei um precinho bom!",
+           "Corre que tá barato!", "Você não vai acreditar nesse preço!"]
+
+
+def roteiro(p: dict, gancho: bool = False) -> str:
     from video_oferta import sem_emoji
-    # A chamada (texto acima da foto) não é lida: a voz começa pelo produto
+    # A chamada (texto acima da foto) não é lida: a voz começa pelo produto.
+    # gancho: com o Fafito apresentando, ele abre com uma frase curta (fixa pelo itemId)
     nome = _nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""))
     preco = p["priceMin"] / 100_000
     desc = p.get("priceDiscountRate") or 0
     partes = []
+    if gancho:
+        from fafito_apresentador import escolher
+        partes.append(escolher(GANCHOS, p.get("itemId", "")))
     if 0 < desc < 1:
         de = round(preco / (1 - desc))
         partes.append(f"{nome}, de {de} por só {_reais_falado(preco)}, {round(desc * 100)} por cento off!")
@@ -112,10 +120,10 @@ def _edge(texto: str, destino_mp3: str, ffmpeg: str) -> float | None:
         return None
 
 
-def narrar(p: dict, pasta: str, ffmpeg: str) -> tuple[str, float] | None:
+def narrar(p: dict, pasta: str, ffmpeg: str, gancho: bool = False) -> tuple[str, float] | None:
     """(arquivo de áudio, segundos) da narração da oferta, ou None (vídeo sem voz)."""
     base = os.path.join(pasta, f"voz-{str(p.get('itemId', 'x')).replace('/', '_')}")
-    return falar(roteiro(p), base, ffmpeg)
+    return falar(roteiro(p, gancho), base, ffmpeg)
 
 
 def falar(texto: str, base: str, ffmpeg: str) -> tuple[str, float] | None:
