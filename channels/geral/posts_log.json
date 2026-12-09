@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-693b2e8f7c5e746f626c9aee",
-    "nome": "Jogo de Panelas Brinox Antiaderente Ceramic Life 7 Peças Eas",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c153cd2fe4fb974f98dd",
-    "nome": "Cafeteira Britania 800W 1,2 Litros Preto/Inox CP30 – 127 Vol",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c16bcd2fe4fb974f9cd5",
-    "nome": "Aspirador de Pó Mallory Speedy 2 em 1 Cinza e Laranja - 220 ",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c18acd2fe4fb974f9df1",
-    "nome": "Aspirador de Pó Vertical Britânia 1200W 2 em 1 Azul BAS1200A",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c13acd2fe4fb974f96b5",
-    "nome": "Aspirador de Pó Britânia com Filtro 2 em 1 Vertical Vermelho",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6af1c18a4edf110f2a05af33",
     "nome": "Jogo de Panelas Brinox Ruby Antiaderente Pró-flon 10 Peças V",
     "score": 100
@@ -1310,5 +1285,40 @@
     "score": 88,
     "canal": "beleza",
     "postado_em": "2026-12-09T00:14:24+00:00"
+  },
+  {
+    "itemId": "shp-22597840562",
+    "nome": "Arranhador para Gatos Redondo com Bolinha Interativo Relax A",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-09T02:03:36+00:00"
+  },
+  {
+    "itemId": "shp-54905119793",
+    "nome": "Short Saia Academia Feminino Cintura Alta Legging Fitness",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-09T02:03:37+00:00"
+  },
+  {
+    "itemId": "shp-19044723152",
+    "nome": "Sapato Social Masculino Confortável Elegante com Carteira Ci",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-09T02:03:38+00:00"
+  },
+  {
+    "itemId": "shp-19697980846",
+    "nome": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E2",
+    "score": 92,
+    "canal": "casa",
+    "postado_em": "2026-12-09T02:03:38+00:00"
+  },
+  {
+    "itemId": "shp-23099869803",
+    "nome": "Kit Clareador Facial Completo Hidrabene – Sabonete, Sérum Mu",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-09T02:03:39+00:00"
   }
 ]
