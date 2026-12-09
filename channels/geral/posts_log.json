@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-6af1c18a4edf110f2a05af33",
-    "nome": "Jogo de Panelas Brinox Ruby Antiaderente Pró-flon 10 Peças V",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9ae6",
-    "nome": "Jogo de Panelas Panelux 5 Peças Premium Revestimento Interno",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9aee",
-    "nome": "Jogo de Panelas Panelux 7 Peças Magnific Revestimento Intern",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6967b457401bb13dd29013c9",
-    "nome": "Mochila Peixinho Infantil para Menina em Microfibra (Rosa Pi",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-692f21aa7c5e746f626c4b03",
-    "nome": "Calça Wide Leg Jeans Juvenil (Azul) Gloss",
-    "score": 100
-  },
-  {
     "itemId": "lmd-692f21b37c5e746f626c4cfd",
     "nome": "Calça Jeans Infantil Menino (Azul) Up Baby",
     "score": 100
@@ -1320,5 +1295,40 @@
     "score": 88,
     "canal": "beleza",
     "postado_em": "2026-12-09T02:03:39+00:00"
+  },
+  {
+    "itemId": "shp-23498810233",
+    "nome": "Kit Jornal Pet Higiênico 50/100/150/200 Folhas Biodegradável",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-09T07:46:36+00:00"
+  },
+  {
+    "itemId": "shp-58201517935",
+    "nome": "Livro Interativo com Som Infantil Bilíngue Português Inglês ",
+    "score": 85,
+    "canal": "livros",
+    "postado_em": "2026-12-09T07:46:36+00:00"
+  },
+  {
+    "itemId": "lmd-6851c14dcd2fe4fb974f985f",
+    "nome": "Aspirador de Pó Philco com Filtro HEPA Branco e Laranja PAS1",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-09T07:46:38+00:00"
+  },
+  {
+    "itemId": "shp-22099191110",
+    "nome": "Garrafa Térmica WATERSY 500ml - 48h Frio! Perfeita para Acad",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-09T07:46:39+00:00"
+  },
+  {
+    "itemId": "shp-41278843530",
+    "nome": "Boné Masculino Five Panel Bordado Malha para Masculino Femin",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-09T07:46:40+00:00"
   }
 ]
