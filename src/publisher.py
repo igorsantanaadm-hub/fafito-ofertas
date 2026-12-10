@@ -78,8 +78,13 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     # Nome reescrito pelo redator (títulos do AliExpress vêm traduzidos por máquina)
     nome = _esc((p.get("_nome") or p["productName"])[:60])
     preco = p["priceMin"] / 100_000
-    desconto = int(p.get("priceDiscountRate", 0) * 100)
-    preco_original = preco / (1 - p["priceDiscountRate"]) if p.get("priceDiscountRate") else preco
+    # Desconto só vale entre 0 e 100%: a loja às vezes manda 100% (ou mais) por engano,
+    # e aí a conta do preço "De" dividiria por zero. Nesse caso o post mostra só o preço.
+    taxa = p.get("priceDiscountRate") or 0
+    if not 0 < taxa < 1:
+        taxa = 0
+    desconto = int(taxa * 100)
+    preco_original = preco / (1 - taxa)
     frete = "Frete grátis ✅" if p.get("freeShipping") else "Ver frete"
     rating = p.get("ratingStar")
     link = link_oferta(p)

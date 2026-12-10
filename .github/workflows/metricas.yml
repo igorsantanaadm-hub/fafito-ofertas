@@ -32,6 +32,7 @@ jobs:
           python tests/teste_metricas.py
           python tests/teste_novidades.py
           python tests/teste_cotas.py
+          python tests/teste_preco.py
 
       - name: Coletar os números
         id: coletar
