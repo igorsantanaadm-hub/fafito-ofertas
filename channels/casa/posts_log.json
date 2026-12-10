@@ -1,89 +1,5 @@
 [
   {
-    "itemId": "lmd-6941aa1f59d95dd0f69898a1",
-    "nome": "Toalha de Rosto Avulsa Maggiore Marinho",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6941aa1f59d95dd0f69898a1",
-      "productName": "Toalha de Rosto Avulsa Maggiore Marinho",
-      "priceMin": 10493000,
-      "priceDiscountRate": 0.3,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/PWhPmpp8XYAF",
-      "productLink": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-maggiore-trussardi.html?codbar=223030907017",
-      "imagem": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-maggiore-trussardi.html?codbar=223030907017",
-      "fonte": "lomadee",
-      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
-      "_score": 60,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "lmd-6941aa2059d95dd0f69899f3",
-    "nome": "Toalha de Rosto Avulsa Lorenzi Coralli",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6941aa2059d95dd0f69899f3",
-      "productName": "Toalha de Rosto Avulsa Lorenzi Coralli",
-      "priceMin": 5943000,
-      "priceDiscountRate": 0.3,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/W8ubZPGVmGjS",
-      "productLink": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-lorenzi-trussardi.html?codbar=241917279017",
-      "imagem": "https://www.catran.com.br/banho/toalha-de-rosto/toalha-de-rosto-avulsa-lorenzi-trussardi.html?codbar=241917279017",
-      "fonte": "lomadee",
-      "_lomadee_org": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
-      "_score": 60,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9adb",
-    "nome": "Ventilador Cadence Preto VTR409 - 220 Volts",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6851c160cd2fe4fb974f9adb",
-      "productName": "Ventilador Cadence Preto VTR409 - 220 Volts",
-      "priceMin": 11800000,
-      "priceDiscountRate": 0.6068,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/CtpSfZrp7IMK",
-      "productLink": "https://www.friopecas.com.br/ventilador-de-mesa-40cm-cadence-vtr409-preto-220v/p",
-      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/206787/Ventilador-Cadence-Preto.jpg?v=638724769401430000",
-      "fonte": "lomadee",
-      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "_score": 100,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9ad9",
-    "nome": "Ventilador Cadence Preto e Laranja VTR478 - 220 Volts",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6851c160cd2fe4fb974f9ad9",
-      "productName": "Ventilador Cadence Preto e Laranja VTR478 - 220 Volts",
-      "priceMin": 10800000,
-      "priceDiscountRate": 0.654,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/DupK0ySGzkfH",
-      "productLink": "https://www.friopecas.com.br/ventilador-de-mesa-40cm-cadence-preto-e-laranja-vtr478-220v/p",
-      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/206821/Ventilador-Cadence-Preto-VTR478.jpg?v=638724768355170000",
-      "fonte": "lomadee",
-      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "_score": 100,
-      "_canal": "casa"
-    }
-  },
-  {
     "itemId": "lmd-6851c160cd2fe4fb974f9ada",
     "nome": "Ventilador de Mesa 40cm Cadence VTR470 Preto 220 Volts",
     "score": 100,
@@ -2548,7 +2464,8 @@
     "postado_em": "2026-12-02T00:21:31+00:00",
     "tipo": "GenericCoupon",
     "codigo": "BLACK15",
-    "fim": "2026-12-11T02:30:00.000Z"
+    "fim": "2026-12-11T02:30:00.000Z",
+    "lembrete_em": "2026-12-10T03:45:08+00:00"
   },
   {
     "itemId": "ali-1005006994512821",
@@ -4586,6 +4503,125 @@
         "bio-casa": "https://lmdee.link/fIZJ8v4TLKSZ?mdasc=bio-casa"
       },
       "_link_bio": "https://lmdee.link/fIZJ8v4TLKSZ?mdasc=bio-casa"
+    }
+  },
+  {
+    "itemId": "amz-B0DCCFRMX8",
+    "nome": "Sanduicheira Elgin Brunch Time 2 Em 1 800W 127v",
+    "score": 100,
+    "score_partes": "desconto 40/40 · envio nacional 15/15",
+    "postado_em": "2026-12-10T03:43:06+00:00",
+    "produto_data": {
+      "itemId": "amz-B0DCCFRMX8",
+      "productName": "Sanduicheira Elgin Brunch Time 2 Em 1 800W 127v",
+      "priceMin": 4899000,
+      "priceDiscountRate": 0.5052,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B0DCCFRMX8?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B0DCCFRMX8?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "09/12 às 21:54",
+      "_origem_tg": "pobres/47286",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:pobres",
+      "_score": 100,
+      "_canal": "casa",
+      "_chamada": "MISTO QUENTE PRONTO EM MINUTOS 🥪",
+      "_link_bio": "https://www.amazon.com.br/dp/B0DCCFRMX8?tag=fafito-20"
+    }
+  },
+  {
+    "itemId": "shp-22698377160",
+    "nome": "Kit 10 Petisqueira Barquinha Canoa Petiscos Churrasco Festa ",
+    "score": 92,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 20/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-10T03:43:08+00:00",
+    "produto_data": {
+      "itemId": "shp-22698377160",
+      "productName": "Kit 10 Petisqueira Barquinha Canoa Petiscos Churrasco Festa Frios Para Servir Amendoim Caldo Branca",
+      "priceMin": 1996000,
+      "priceMax": "19.96",
+      "priceDiscountRate": 0.83,
+      "ratingStar": 4.8,
+      "sales": 20215,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mg45udk2lyio40",
+      "productLink": "https://shopee.com.br/product/1265597786/22698377160",
+      "offerLink": "https://s.shopee.com.br/6L6fJpSHda",
+      "commissionRate": "0.1",
+      "shopName": "A T E N A S",
+      "comissao": 10.0,
+      "fonte": "shopee",
+      "_termo": "churrasqueira",
+      "_score": 92,
+      "_links": {
+        "tg-casa": "https://s.shopee.com.br/6L6fJpSHda",
+        "bio-casa": "https://s.shopee.com.br/9pgXUOXaUq"
+      },
+      "_sub_id": "tg-casa",
+      "_canal": "casa",
+      "_chamada": "PRA QUEM AMA RECEBER EM CASA 🍢",
+      "_link_bio": "https://s.shopee.com.br/9pgXUOXaUq"
+    }
+  },
+  {
+    "itemId": "lmd-6851c16bcd2fe4fb974f9ce7",
+    "nome": "Panela de Fondue Philco 2,3 Litros Prata PPE03I – 220 Volts",
+    "score": 85,
+    "score_partes": "desconto 32/40 · envio nacional 15/15",
+    "postado_em": "2026-12-10T03:43:12+00:00",
+    "produto_data": {
+      "itemId": "lmd-6851c16bcd2fe4fb974f9ce7",
+      "productName": "Panela de Fondue Philco 2,3 Litros Prata PPE03I – 220 Volts",
+      "priceMin": 45348000,
+      "priceDiscountRate": 0.4216,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/lehrs3HnnL51?mdasc=tg-casa",
+      "productLink": "https://www.friopecas.com.br/panela-de-fondue-philco-2-3-litros-prata-ppe03i-220-volts/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/190970/1.jpg?v=637612768381900000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 85,
+      "_sub_id": "tg-casa",
+      "_canal": "casa",
+      "_chamada": "PARA FAZER FONDUE EM CASA 🫕",
+      "_links": {
+        "bio-casa": "https://lmdee.link/lehrs3HnnL51?mdasc=bio-casa"
+      },
+      "_link_bio": "https://lmdee.link/lehrs3HnnL51?mdasc=bio-casa"
+    }
+  },
+  {
+    "itemId": "ali-1005013362360135",
+    "nome": "Organizador de Tábua de Corte para Pendurar embaixo do Armár",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-10T03:45:01+00:00",
+    "produto_data": {
+      "itemId": "ali-1005013362360135",
+      "productName": "Organizador de Tábua de Corte para Pendurar embaixo do Armário, Suporte para Tábua de Corte e Tampa ",
+      "priceMin": 8929000,
+      "priceDiscountRate": 0.52,
+      "ratingStar": 4.9,
+      "sales": 1194,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oEHNxAqUqHgoHXhdaHv6c5qkDY9pQmemFVxTVHAqrH2zgcyv75uW6GKz72D6Czobn1CTcDWR4O5eKOEY1D2dfDZkTLILcs9Q0eCdu560CBtqbPasCAXRcdxYNoyfPiZIxJzgnMRwERTlPuZKyvAzUmciUqsTQsSnDbzcJT0xay8D38WydQkG9hHG7KJ74l1Xalm4Nwc0sYe9Y72D2XhffCQRYkgLjO2J5P58kbSjnFrVXDb3tC1zhVFrxraqZHos73MiKOWSRgpLNdqbf4nKv9wXJebIuzmevFiv3dhNxJW89y2Wtl8fRrSPaNdPPeIXMb7GRuImVoZVOLT9v3RQTTdlSRRrsWDLQqwLQO86AYnZ7HluE5XnL6i8voePp3dWTA2hTpYKAdV7RE7UwG8Z8nu5gE9POXfd7pIGqbK6R378RD8AKSrPECoUpNl6PbB9581jjd53TEQSj4rNrGgsdk8bgYbcQ1u2Ev8ivl6WOsIXQF6LpR9p9oczflW2HiaoskeJ9DR2Zm0zgfpIpReIrstrNdRFwolTPqlDR1k1tsqcK7ztK3LnnnRZo2nrjS17sUFGjRR9hisG53kFSB4MzhSjFdDXY6GBMjyct9xDsILjfNX60P8mAIwIzsvvfsv4r1rdWdauwjd3pcsSX6wWZHS0ABikKccFerx9RUUtaa6MXv37glE5DSbwlXlZy8XqA0XkGL0rPeMOG",
+      "productLink": "https://pt.aliexpress.com/item/1005013362360135.html?pdp_npi=6%40dis%21BRL%21186.02%2189.29%21%21%21201.36%2196.65%21%402102f1cd17968741272558702e0fdb%2112000060894825718%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sc4d6f2ba68174729b4b301cc92268500O.jpg",
+      "fonte": "aliexpress",
+      "_termo": "cutting board",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "casa",
+      "_chamada": "LIBERA ESPAÇO NO ARMÁRIO",
+      "_nome": "Suporte de Armário para Tábua de Corte e Tampas",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oEHNxAqUqHgoHXhdaHv6c5qkDY9pQmemFVxTVHAqrH2zgcyv75uW6GKz72D6Czobn1CTcDWR4O5eKOEY1D2dfDZkTLILcs9Q0eCdu560CBtqbPasCAXRcdxYNoyfPiZIxJzgnMRwERTlPuZKyvAzUmciUqsTQsSnDbzcJT0xay8D38WydQkG9hHG7KJ74l1Xalm4Nwc0sYe9Y72D2XhffCQRYkgLjO2J5P58kbSjnFrVXDb3tC1zhVFrxraqZHos73MiKOWSRgpLNdqbf4nKv9wXJebIuzmevFiv3dhNxJW89y2Wtl8fRrSPaNdPPeIXMb7GRuImVoZVOLT9v3RQTTdlSRRrsWDLQqwLQO86AYnZ7HluE5XnL6i8voePp3dWTA2hTpYKAdV7RE7UwG8Z8nu5gE9POXfd7pIGqbK6R378RD8AKSrPECoUpNl6PbB9581jjd53TEQSj4rNrGgsdk8bgYbcQ1u2Ev8ivl6WOsIXQF6LpR9p9oczflW2HiaoskeJ9DR2Zm0zgfpIpReIrstrNdRFwolTPqlDR1k1tsqcK7ztK3LnnnRZo2nrjS17sUFGjRR9hisG53kFSB4MzhSjFdDXY6GBMjyct9xDsILjfNX60P8mAIwIzsvvfsv4r1rdWdauwjd3pcsSX6wWZHS0ABikKccFerx9RUUtaa6MXv37glE5DSbwlXlZy8XqA0XkGL0rPeMOG"
     }
   }
 ]
