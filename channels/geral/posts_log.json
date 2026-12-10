@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-688a80b299cf150e8ce76572",
-    "nome": "Jogo de Panelas Panelux 4 Peças Magnific Revestimento Intern",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6aec7635cf3fc0522dfed5c7",
-    "nome": "Jogo de Panelas com Indução Brinox Cast Antiaderente Ceramic",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c163cd2fe4fb974f9b61",
-    "nome": "Bicicleta Free Action Aro 29 Masc Flexus 1.5 Preta",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68b4e4417d03f9fb1c637723",
-    "nome": "Suplemento Multivitamínico Lavitan 50+ Mulher 60 Comprimidos",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-692f22007c5e746f626c56a4",
-    "nome": "Suplemento Vitamínico Lavitan 50+ Sênior 60 Comprimidos",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6abc06886456192e9580f3a4",
     "nome": "Suplemento Colágeno Hidrolisado Lavitan Super Fórmula 300g",
     "score": 100
@@ -1350,5 +1325,40 @@
     "score": 88,
     "canal": "fitness",
     "postado_em": "2026-12-10T06:24:19+00:00"
+  },
+  {
+    "itemId": "shp-58254110507",
+    "nome": "Base Líquida Cushion Corretivo Foundation SACE LADY FPS30 Cr",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-10T11:23:19+00:00"
+  },
+  {
+    "itemId": "shp-9212570285",
+    "nome": "Creatina Suplemento Monohidratada em Pó 100% Pura Importada ",
+    "score": 92,
+    "canal": "fitness",
+    "postado_em": "2026-12-10T11:23:20+00:00"
+  },
+  {
+    "itemId": "shp-22698377160",
+    "nome": "Kit 10 Petisqueira Barquinha Canoa Petiscos Churrasco Festa ",
+    "score": 92,
+    "canal": "casa",
+    "postado_em": "2026-12-10T11:23:21+00:00"
+  },
+  {
+    "itemId": "ali-1005006625283513",
+    "nome": "Tripé grande super estável de 2.9m, suporte de luz dobrável,",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-10T11:23:21+00:00"
+  },
+  {
+    "itemId": "shp-23498386191",
+    "nome": "Jip Jipe Infantil Maral Vários Modelos Carrinho de Passeio E",
+    "score": 88,
+    "canal": "baby",
+    "postado_em": "2026-12-10T11:23:22+00:00"
   }
 ]
