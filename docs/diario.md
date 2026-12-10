@@ -33,3 +33,8 @@
 - O resultado aparece junto no aviso do Telegram (✅/❌ por rede) e os ids ficam em `channels/videos_log.json` → `meta`. A coleta diária (`metricas.py`) lê os números desses Reels e grava em `dados/metricas.jsonl` (rede instagram/facebook), que a Central já mostra.
 - A conferir no 1º vídeo: o token precisa das permissões de publicar (`instagram_content_publish` e `pages_manage_posts`). Se faltar, o aviso mostra "falta permissão de publicar" e as outras redes seguem normais.
 - O repo local tinha uma cópia antiga de `metricas.py` e `metricas.yml` (igual ao commit 937d1e7); guardada no `git stash` antes de atualizar.
+
+## 10/12/2026 — vigia de riscos: o robô anota as próprias cotas em `dados/cotas.json`
+- A Central (só lê) passa a avisar antes de o Fafito parar. Novo `src/cotas.py`: conta pedidos ao Gemini (classificador e redator), ao Groq (reserva) e à voz do Gemini (vídeos); anota `esgotada_em` quando a resposta 429 é da cota do DIA. Formato: `central/docs/formatos.md` → "Vigia de riscos".
+- `producao`: cada rodada de canal (`main.py`) que termina sem post recusado zera as falhas; post recusado ou erro inesperado soma 1 (o motivo vai em `ultimo_erro`, com o nome do canal). Os 10 canais dividem o mesmo contador.
+- Os canais rodam quase juntos, então o uso passa por `.cotas-rodada.json` (fora do git) e cada workflow (canais, vídeos, stories) ganhou o passo "Salvar cotas", depois do log de posts e com `continue-on-error`. "conta" é apelido (serviço + 6 letras embaralhadas da chave), nunca a chave. Teste: `tests/teste_cotas.py` (roda no workflow Métricas).

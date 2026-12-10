@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 falhas.txt
+
+# uso das cotas grátis de uma rodada (vive só até o passo "Salvar cotas" do workflow)
+.cotas-rodada.json

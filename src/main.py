@@ -500,6 +500,11 @@ def _encerrar_com_falhas(falhas: list):
     Depois de salvar o histórico, termina com erro se algum post foi recusado:
     o workflow salva o log mesmo assim (if: always()) e manda o alerta.
     """
+    # vigia de riscos (10/12/2026): a Central conta as rodadas seguidas que falharam (dados/cotas.json)
+    if "--mock" not in sys.argv:
+        import cotas
+        canal = sys.argv[1] if len(sys.argv) > 1 else "?"
+        cotas.producao(not falhas, f"{canal}: " + "; ".join(str(f) for f in falhas))
     if falhas:
         print(f"\n{len(falhas)} post(s) recusado(s):")
         for f in falhas:
@@ -659,4 +664,11 @@ if __name__ == "__main__":
 
     canal = sys.argv[1]
     usar_mock = "--mock" in sys.argv
-    run(canal, mock=usar_mock)
+    try:
+        run(canal, mock=usar_mock)
+    except Exception as e:
+        # erro inesperado também conta como rodada que falhou (vigia de riscos, 10/12/2026)
+        if not usar_mock:
+            import cotas
+            cotas.producao(False, f"{canal}: {e}")
+        raise

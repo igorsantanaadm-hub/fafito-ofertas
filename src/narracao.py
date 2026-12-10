@@ -68,6 +68,19 @@ def _duracao_wav(arquivo: str) -> float:
         return w.getnframes() / float(w.getframerate())
 
 
+def _anotar_voz(resp, chave: str) -> None:
+    """Vigia de riscos (10/12/2026): anota o pedido de voz na cota grátis (dados/cotas.json, que a Central lê)."""
+    try:
+        import cotas
+        conta = cotas.apelido("gemini", chave)
+        if resp.status_code < 400:
+            cotas.contar("voz", 1, conta)
+        elif resp.status_code == 429 and cotas.eh_cota_diaria_google(resp.text[:1000]):
+            cotas.esgotou("voz", conta)
+    except Exception as e:
+        print(f"[Cotas] não anotei a voz ({e})")
+
+
 def _gemini(texto: str, destino: str) -> float | None:
     chave = os.getenv("GEMINI_API_KEY", "").strip()
     if not chave:
@@ -79,6 +92,7 @@ def _gemini(texto: str, destino: str) -> float | None:
     try:
         resp = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO_TTS}:generateContent",
                              headers={"x-goog-api-key": chave}, json=corpo, timeout=180)
+        _anotar_voz(resp, chave)  # vigia de riscos (10/12/2026)
         if resp.status_code == 429:
             print("[Voz] Cota grátis de voz do Gemini acabou hoje — tentando a reserva")
             return None

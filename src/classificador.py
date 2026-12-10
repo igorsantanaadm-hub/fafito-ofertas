@@ -112,6 +112,23 @@ def _votos(texto: str, n: int, quem: str) -> list | None:
     return [str(r).strip() == "1" for r in respostas]
 
 
+def _anotar_cota(url: str, resp) -> None:
+    """Vigia de riscos (10/12/2026): anota o pedido na cota grátis (dados/cotas.json, que a Central lê)."""
+    try:
+        import cotas
+        servico = "groq" if "groq.com" in url else "gemini"
+        conta = cotas.apelido(servico, os.getenv("GROQ_API_KEY" if servico == "groq" else "GEMINI_API_KEY", ""))
+        if resp.status_code < 400:
+            cotas.contar(servico, 1, conta)
+        elif resp.status_code == 429:
+            texto = (_motivo_429(resp) if servico == "gemini" else "") + " " + resp.text[:500]
+            diaria = cotas.eh_cota_diaria_groq if servico == "groq" else cotas.eh_cota_diaria_google
+            if diaria(texto):  # só a cota do DIA conta como esgotada; a por minuto passa sozinha
+                cotas.esgotou(servico, conta)
+    except Exception as e:  # anotar nunca pode atrapalhar o post
+        print(f"[Cotas] não anotei o pedido ({e})")
+
+
 def _post(quem: str, url: str, headers: dict, corpo: dict, espera_429: bool, prazo: int = 60):
     """POST com uma nova tentativa no 429 por minuto e no 500/503 (sobrecarga). Devolve a resposta ou None."""
     for tentativa in range(2):
@@ -136,6 +153,7 @@ def _post(quem: str, url: str, headers: dict, corpo: dict, espera_429: bool, pra
         espera = min(int(espera.group(1)) + 1 if espera else 30, 60)
         print(f"[Classificador] {quem} pediu para esperar (429): {motivo} — aguardando {espera}s")
         time.sleep(espera)
+    _anotar_cota(url, resp)
     if resp.status_code >= 400:
         motivo = _motivo_429(resp) if resp.status_code == 429 else resp.text[:300]
         print(f"[Classificador] {quem} respondeu {resp.status_code}: {motivo}")

@@ -64,6 +64,33 @@ jobs:
           done
           exit 1
 
+      # Vigia de riscos (10/12/2026): soma o uso das cotas grátis e o resultado desta rodada em dados/cotas.json
+      # (a Central só lê esse arquivo). Passo separado, depois do salvamento normal, e sem ❌: se não conseguir
+      # salvar, nada mais é afetado e a próxima rodada soma de novo.
+      - name: Salvar cotas (vigia da Central)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "Fafito Ofertas Bot"
+          git config user.email "bot@fafito-ofertas"
+          [ -f .cotas-rodada.json ] && cp .cotas-rodada.json "$RUNNER_TEMP/cotas-rodada.json"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            # parte sempre da versão mais nova do GitHub (sem ela, do zero)
+            git checkout -q origin/main -- dados/cotas.json 2>/dev/null || rm -f dados/cotas.json
+            [ -f "$RUNNER_TEMP/cotas-rodada.json" ] && cp "$RUNNER_TEMP/cotas-rodada.json" .cotas-rodada.json
+            python src/cotas.py --gravar
+            [ -f dados/cotas.json ] || exit 0
+            git diff --quiet origin/main -- dados/cotas.json 2>/dev/null && exit 0
+            git add dados/cotas.json
+            git commit -q -m "cotas: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)"
+            if git rebase -q -X theirs origin/main && git push -q origin HEAD:main; then echo "cotas salvas"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git reset -q --soft HEAD~1 && git reset -q dados/cotas.json   # desfaz só o commit das cotas e tenta de novo
+            sleep $((i * 5))
+          done
+          echo "cotas: não salvei desta vez (a próxima rodada soma de novo)"
+
       - name: Avisar erro no Telegram
         if: failure()
         env:
