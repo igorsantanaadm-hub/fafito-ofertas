@@ -4226,5 +4226,100 @@
       },
       "_link_bio": "https://lmdee.link/oGxnQ9G9wk6Z?mdasc=bio-livros"
     }
+  },
+  {
+    "itemId": "shp-58251518035",
+    "nome": "Livro Infantil Falante Bilíngue Português/Inglês Educativo I",
+    "score": 85,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-10T17:42:30+00:00",
+    "produto_data": {
+      "itemId": "shp-58251518035",
+      "productName": "Livro Infantil Falante Bilíngue Português/Inglês Educativo Interativo com Som",
+      "priceMin": 4337000,
+      "priceMax": "46.05",
+      "priceDiscountRate": 0.64,
+      "ratingStar": 4.9,
+      "sales": 1080,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ag-mw9kbq2x0vey3a",
+      "productLink": "https://shopee.com.br/product/1223506816/58251518035",
+      "offerLink": "https://s.shopee.com.br/W8tIkebnb",
+      "commissionRate": "0.08",
+      "shopName": "AUMOX",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "livro infantil",
+      "_score": 85,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/W8tIkebnb",
+        "bio-livros": "https://s.shopee.com.br/4LLbroHDxE"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA CRIANÇADA APRENDER BRINCANDO 📚",
+      "_link_bio": "https://s.shopee.com.br/4LLbroHDxE"
+    }
+  },
+  {
+    "itemId": "shp-55905847284",
+    "nome": "MIOSHOP Page Turner Remote , Virador De Página De E-book Rem",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-10T17:42:33+00:00",
+    "produto_data": {
+      "itemId": "shp-55905847284",
+      "productName": "MIOSHOP Page Turner Remote , Virador De Página De E-book Remoto 2 Em 1 , Gatilhos De Gravação ABS Leves Para Kindle",
+      "priceMin": 3999000,
+      "priceMax": "39.99",
+      "priceDiscountRate": 0.64,
+      "ratingStar": 4.9,
+      "sales": 402,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825am-msqy7kpyew3qa5",
+      "productLink": "https://shopee.com.br/product/207410218/55905847284",
+      "offerLink": "https://s.shopee.com.br/4fySGPgpHz",
+      "commissionRate": "0.03",
+      "shopName": "Mioshop.br",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "kindle",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/4fySGPgpHz",
+        "bio-livros": "https://s.shopee.com.br/3qPLGtJ7yD"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA LER SEM TIRAR A MÃO DA COBERTA 📖",
+      "_link_bio": "https://s.shopee.com.br/3qPLGtJ7yD"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489312fc811261f849959",
+    "nome": "Livro-Tapete De Colorir - Os Aventureiros - Luccas Neto",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-10T17:42:38+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489312fc811261f849959",
+      "productName": "Livro-Tapete De Colorir - Os Aventureiros - Luccas Neto",
+      "priceMin": 1530000,
+      "priceDiscountRate": 0.3014,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/oZBYPaeN2Np9?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-tapete-de-colorir---os-aventureiros---luccas-neto-lv508480/p?idsku=485727",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2154399_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA OS FÃS DO LUCCAS NETO COLORIR 🖍️",
+      "_links": {
+        "bio-livros": "https://lmdee.link/oZBYPaeN2Np9?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/oZBYPaeN2Np9?mdasc=bio-livros"
+    }
   }
 ]
