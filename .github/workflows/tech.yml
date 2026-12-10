@@ -81,8 +81,9 @@ jobs:
             [ -f "$RUNNER_TEMP/cotas-rodada.json" ] && cp "$RUNNER_TEMP/cotas-rodada.json" .cotas-rodada.json
             python src/cotas.py --gravar
             [ -f dados/cotas.json ] || exit 0
-            git diff --quiet origin/main -- dados/cotas.json 2>/dev/null && exit 0
             git add dados/cotas.json
+            # compara o que vai ser salvo com o GitHub (depois do add, para enxergar também o arquivo novo)
+            git diff --cached --quiet origin/main -- dados/cotas.json && exit 0
             git commit -q -m "cotas: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)"
             if git rebase -q -X theirs origin/main && git push -q origin HEAD:main; then echo "cotas salvas"; exit 0; fi
             git rebase --abort 2>/dev/null || true
