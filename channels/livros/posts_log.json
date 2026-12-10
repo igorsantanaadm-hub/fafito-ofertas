@@ -4130,5 +4130,101 @@
       "_canal": "livros",
       "_link_bio": "https://s.shopee.com.br/9fN7W58pbe"
     }
+  },
+  {
+    "itemId": "shp-54508996133",
+    "nome": "Para Kindle Paperwhite 12ª 11ª 10ª 8ª 7ª 6ª 5ª Geração 7'' 6",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-10T14:53:21+00:00",
+    "produto_data": {
+      "itemId": "shp-54508996133",
+      "productName": "Para Kindle Paperwhite 12ª 11ª 10ª 8ª 7ª 6ª 5ª Geração 7'' 6.8'' 6'' Acrílico E-Reader Capa Colorsoft Assinatura Edição",
+      "priceMin": 1884000,
+      "priceMax": "43.69",
+      "priceDiscountRate": 0.69,
+      "ratingStar": 4.9,
+      "sales": 400,
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mn5ftwavw4xu06",
+      "productLink": "https://shopee.com.br/product/1100907430/54508996133",
+      "offerLink": "https://s.shopee.com.br/2gDNh7Jcbz",
+      "commissionRate": "0.03",
+      "shopName": "taideng.br",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "kindle",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/2gDNh7Jcbz",
+        "bio-livros": "https://s.shopee.com.br/1BOZuO2wC8"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA PROTEGER O KINDLE NA MOCHILA 📚",
+      "_link_bio": "https://s.shopee.com.br/1BOZuO2wC8"
+    }
+  },
+  {
+    "itemId": "shp-58260792376",
+    "nome": "Livro Bíblia em Quadrinhos HQ para Jovens Histórias Bíblicas",
+    "score": 77,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-10T14:53:35+00:00",
+    "produto_data": {
+      "itemId": "shp-58260792376",
+      "productName": "Livro Bíblia em Quadrinhos HQ para Jovens Histórias Bíblicas Ilustradas Coloridas",
+      "priceMin": 2399000,
+      "priceMax": "23.99",
+      "priceDiscountRate": 0.4,
+      "ratingStar": 4.9,
+      "sales": 150,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820mb-mvyqcf0yc7pdb7",
+      "productLink": "https://shopee.com.br/product/1453344530/58260792376",
+      "offerLink": "https://s.shopee.com.br/9AQrR4Ct6T",
+      "commissionRate": "0.13",
+      "shopName": "Editora Leitorando",
+      "comissao": 13.0,
+      "fonte": "shopee",
+      "_termo": "hq quadrinhos",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/9AQrR4Ct6T",
+        "bio-livros": "https://s.shopee.com.br/9V3hphX93L"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "HISTÓRIAS BÍBLICAS EM HQ 📖",
+      "_sinopse": "Uma adaptação em quadrinhos colorida e ilustrada das principais passagens bíblicas, voltada especialmente para prender a atenção dos jovens leitores de forma dinâmica e visual.",
+      "_link_bio": "https://s.shopee.com.br/9V3hphX93L"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489362fc811261f849f07",
+    "nome": "Livro-Kit Para Colorir - Fazenda",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-10T14:53:40+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489362fc811261f849f07",
+      "productName": "Livro-Kit Para Colorir - Fazenda",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/oGxnQ9G9wk6Z?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/livro-kit-para-colorir---fazenda-lv516744/p?idsku=495951",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2178326_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA OS PEQUENOS SE DIVERTIREM 🎨",
+      "_links": {
+        "bio-livros": "https://lmdee.link/oGxnQ9G9wk6Z?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/oGxnQ9G9wk6Z?mdasc=bio-livros"
+    }
   }
 ]
