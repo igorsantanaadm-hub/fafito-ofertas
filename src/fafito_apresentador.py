@@ -22,7 +22,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 PASTA_CLIPES = Path(__file__).resolve().parent.parent / "assets" / "fafito_clipes"
 EXTENSOES = (".mp4", ".webm", ".mov")
@@ -149,9 +149,10 @@ class ClipeProvisorio:
     def _movimento(self, t: float):
         """(escala x, escala y, ângulo, dy) no tempo t."""
         if self.momento == "abertura":
-            # surge crescendo, toma um susto (pulinho com tremida) e fica balançando
-            e = _ease(t / 0.4)
-            sx = sy = 0.35 + 0.65 * e
+            # já começa quase no tamanho (o 1º quadro vira a capa do vídeo), toma um susto
+            # (pulinho com tremida) e fica balançando
+            e = _ease(t / 0.3)
+            sx = sy = 0.85 + 0.15 * e
             dy, ang = 0.0, 0.0
             u = (t - 0.5) / 0.35
             if 0 <= u <= 1:
@@ -202,11 +203,57 @@ def _carregar(momento: str, altura: int, semente: str, base: Image.Image | None)
     return ClipeProvisorio(momento, altura, base) if base is not None else None
 
 
+def _raios(lado: int = 2200, n: int = 18) -> Image.Image:
+    """Raios claros saindo do centro, para pôr atrás do Fafito na abertura."""
+    img = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = lado / 2
+    for i in range(n):
+        a0 = 2 * math.pi * i / n
+        a1 = a0 + math.pi / n
+        d.polygon([(c, c), (c + c * math.cos(a0), c + c * math.sin(a0)),
+                   (c + c * math.cos(a1), c + c * math.sin(a1))], fill=(255, 255, 255, 34))
+    # some aos poucos para as bordas
+    mascara = Image.radial_gradient("L").resize((lado, lado)).point(lambda v: max(0, 255 - v))
+    img.putalpha(Image.composite(img.getchannel("A"), Image.new("L", img.size, 0), mascara))
+    return img
+
+
+def _balao(fala: str, preco: str, largura: int = 860) -> Image.Image:
+    """Balão de fala branco: a frase do gancho e, embaixo, o preço em vermelho."""
+    from cupom_arte import _fonte, _quebrar
+    f_fala, f_preco = _fonte(70), _fonte(112)
+    rasc = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    linhas = _quebrar(rasc, fala, f_fala, largura - 100, 2) or [fala]
+    alt_fala = int(70 * 1.2) * len(linhas)
+    alt = 50 + alt_fala + (20 + 120 if preco else 0) + 40
+    rabo = 70
+    img = Image.new("RGBA", (largura, alt + rabo), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # sombra, corpo e rabinho apontando para baixo (para a cabeça do Fafito)
+    d.rounded_rectangle([8, 12, largura - 1, alt + 11], radius=60, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([0, 0, largura - 9, alt - 1], radius=60, fill="white")
+    meio = largura * 0.42
+    d.polygon([(meio - 50, alt - 8), (meio + 40, alt - 8), (meio - 30, alt + rabo)], fill="white")
+    y = 50
+    for linha in linhas:
+        w = d.textlength(linha, font=f_fala)
+        d.text(((largura - 9 - w) / 2, y), linha, font=f_fala, fill=(17, 24, 39))
+        y += int(70 * 1.2)
+    if preco:
+        w = d.textlength(preco, font=f_preco)
+        d.text(((largura - 9 - w) / 2, y + 10), preco, font=f_preco, fill=(220, 38, 38))
+    return img
+
+
 class Apresentador:
-    def __init__(self, semente: str, duracao: float):
+    def __init__(self, semente: str, duracao: float, fala: str = "", preco: str = ""):
+        """fala/preco: o que vai no balão da abertura (sem fala, sem balão)."""
         from cupom_arte import _mascote_original
         base = _mascote_original()
         self.duracao = duracao
+        self.raios = _raios()
+        self.balao = _balao(fala, preco) if fala else None
         self.abertura = _carregar("abertura", ALTURA_GRANDE, semente, base)
         self.apresenta = _carregar("apresenta", ALTURA_CANTO, semente, base)
         self.final = _carregar("final", ALTURA_FINAL, semente, base)
@@ -226,6 +273,15 @@ class Apresentador:
         canto = (ALTURA_CANTO * 0.47, A + 20)  # canto de baixo à esquerda (a direita é dos botões das redes)
         sai = INTRO - TRANSICAO * 0.65
 
+        if t < sai + TRANSICAO:
+            # raios girando atrás da cabeça, somem na transição
+            alfa = 1.0 if t < sai else max(0.0, 1 - (t - sai) / (TRANSICAO * 0.6))
+            if alfa > 0:
+                r = self.raios.rotate(t * 25, resample=Image.BILINEAR)
+                if alfa < 1:
+                    r.putalpha(r.getchannel("A").point(lambda a: int(a * alfa)))
+                q.alpha_composite(r, (int(L / 2 - r.width / 2), int(A - ALTURA_GRANDE * 0.62 - r.height / 2)))
+
         if t < sai and self.abertura:
             img, dx, dy = self.abertura.quadro(t)
             self._colar(q, img, grande[0] + dx, grande[1] + dy)
@@ -244,3 +300,23 @@ class Apresentador:
         elif self.apresenta:
             img, dx, dy = self.apresenta.quadro(t - (sai + TRANSICAO), repetir=True)
             self._colar(q, img, canto[0] + dx, canto[1] + dy)
+
+        # balão de fala: já aparece no 1º quadro (capa) e estoura na transição
+        if self.balao is not None and t < sai + 0.18:
+            if t < sai:
+                escala = 0.9 + 0.1 * _ease(t / 0.25)
+                ang = 2.0 * math.sin(t * 7)
+            else:
+                escala = 1 + 0.4 * (t - sai) / 0.18
+                ang = 0.0
+            b = self.balao
+            if escala != 1.0:
+                b = b.resize((round(b.width * escala), round(b.height * escala)), Image.BILINEAR)
+            if ang:
+                b = b.rotate(ang, resample=Image.BICUBIC, expand=True)
+            if t >= sai:
+                b = b.copy()
+                fade = max(0.0, 1 - (t - sai) / 0.18)
+                b.putalpha(b.getchannel("A").point(lambda a: int(a * fade)))
+            topo_fafito = A + 20 - ALTURA_GRANDE
+            q.alpha_composite(b, (int(L / 2 - b.width / 2), int(topo_fafito - 40 - b.height)))

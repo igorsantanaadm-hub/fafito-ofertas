@@ -35,7 +35,7 @@ DURACAO = 9.0
 CARTAO_Y = 330 + 390
 NOME_Y = 1135
 ARROBA = "@fafitoofertas"
-ATRASO = 1.4  # com o Fafito apresentando, o produto entra depois da abertura dele
+ATRASO = 1.1  # com o Fafito apresentando, o produto entra depois da abertura dele
 
 CORES_CANAL = {
     "tech": "#1D4ED8", "casa": "#C2410C", "moda": "#BE185D", "beleza": "#9D174D",
@@ -100,7 +100,10 @@ class Cena:
         self.atraso = 0.0
         if apresentador:
             import fafito_apresentador
-            self.apresentador = fafito_apresentador.Apresentador(str(p.get("itemId", "")), duracao)
+            import narracao
+            preco = p["priceMin"] / 100_000
+            self.apresentador = fafito_apresentador.Apresentador(
+                str(p.get("itemId", "")), duracao, fala=narracao.gancho(p), preco=_reais(preco))
             self.atraso = ATRASO
         cor = CORES_CANAL.get(canal, "#C2410C")
         self.fundo = self._degrade(_rgb(cor, 1.15), _rgb(cor, 0.55))
@@ -199,7 +202,8 @@ class Cena:
             q.alpha_composite(img, (int(x - img.width / 2), int(y - img.height / 2)))
 
         # chamada desce do topo
-        e = _entrada(t_video, 0.15)
+        # com o Fafito, a chamada já está no 1º quadro (a capa do vídeo)
+        e = 1.0 if self.apresentador is not None else _entrada(t_video, 0.15)
         colar(self.chamada, L / 2, 95 + self.chamada.height / 2 - 60 * (1 - e), alfa=min(1, e * 1.3))
 
         # cartão cresce e depois aproxima devagar (Ken Burns)

@@ -287,7 +287,7 @@ from video_oferta import Cena  # noqa: E402
 confere("Fafito: sorteio fixo pelo itemId", fa.escolher(["a", "b", "c"], "42"), fa.escolher(["a", "b", "c"], "42"))
 confere("Fafito: sorteio sem itens", fa.escolher([], "42"), None)
 po = {"itemId": "7", "productName": "Fone Bluetooth", "priceMin": 4990000, "priceDiscountRate": 0.5}
-confere("Voz com gancho", narracao.roteiro(po, gancho=True).startswith(fa.escolher(narracao.GANCHOS, "7")), True)
+confere("Voz com gancho", narracao.roteiro(po, True).startswith(narracao.gancho(po)), True)
 confere("Voz sem gancho começa pelo produto", narracao.roteiro(po).startswith("Fone Bluetooth"), True)
 fa_pasta = fa.PASTA_CLIPES
 fa.PASTA_CLIPES = RAIZ / "nao-existe"  # força os provisórios, mesmo se houver clipes de verdade
@@ -300,12 +300,17 @@ fundo = cena.fundo.convert("RGB")
 for t in (0.0, 0.5, 1.3, 1.6, 5.0, 9.0, 10.3):
     q = cena.quadro(t)
     confere(f"Fafito: quadro {t}s no tamanho do vídeo", q.size, (1080, 1920))
-# na abertura o Fafito ocupa o meio da tela; o produto ainda não entrou (o meio do cartão está vazio)
+# na abertura o Fafito ocupa o meio da tela
 meio = cena.quadro(0.9).convert("RGB").getpixel((540, 1500))
 confere("Fafito: grande no meio na abertura", meio != fundo.getpixel((540, 1500)), True)
-confere("Fafito: produto espera a abertura", cena.quadro(0.9).convert("RGB").getpixel((540, 720)),
-        fundo.getpixel((540, 720)))
-confere("Fafito: produto aparece depois", cena.quadro(3.0).convert("RGB").getpixel((540, 720)) != fundo.getpixel((540, 720)), True)
+# o produto espera a abertura: outro produto (mesmo id e preço, por causa do balão) dá o mesmo quadro
+fa.PASTA_CLIPES = RAIZ / "nao-existe"
+outra = Cena(dict(po, productName="Outra coisa"), Image.new("RGBA", (300, 300), "red"), "tech", 10.4,
+             apresentador=True)
+fa.PASTA_CLIPES = fa_pasta
+confere("Fafito: produto espera a abertura", cena.quadro(0.9).tobytes() == outra.quadro(0.9).tobytes(), True)
+confere("Fafito: produto aparece depois", cena.quadro(3.0).tobytes() != outra.quadro(3.0).tobytes(), True)
+confere("Fafito: balão na capa", cena.apresentador.balao is not None, True)
 
 if falhas:
     print("❌ " + str(len(falhas)) + " teste(s) falharam:\n- " + "\n- ".join(falhas))

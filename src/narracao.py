@@ -51,17 +51,22 @@ GANCHOS = ["Olha o que eu achei!", "Para tudo, olha isso!", "Achei um precinho b
            "Corre que tá barato!", "Você não vai acreditar nesse preço!"]
 
 
-def roteiro(p: dict, gancho: bool = False) -> str:
+def gancho(p: dict) -> str:
+    """A frase de abertura do Fafito (fixa pelo itemId): a voz fala e o balão mostra."""
+    from fafito_apresentador import escolher
+    return escolher(GANCHOS, p.get("itemId", ""))
+
+
+def roteiro(p: dict, com_gancho: bool = False) -> str:
     from video_oferta import sem_emoji
     # A chamada (texto acima da foto) não é lida: a voz começa pelo produto.
-    # gancho: com o Fafito apresentando, ele abre com uma frase curta (fixa pelo itemId)
+    # com_gancho: com o Fafito apresentando, ele abre com uma frase curta (fixa pelo itemId)
     nome = _nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""))
     preco = p["priceMin"] / 100_000
     desc = p.get("priceDiscountRate") or 0
     partes = []
-    if gancho:
-        from fafito_apresentador import escolher
-        partes.append(escolher(GANCHOS, p.get("itemId", "")))
+    if com_gancho:
+        partes.append(gancho(p))
     if 0 < desc < 1:
         de = round(preco / (1 - desc))
         partes.append(f"{nome}, de {de} por só {_reais_falado(preco)}, {round(desc * 100)} por cento off!")
