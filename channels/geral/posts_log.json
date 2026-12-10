@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c18acd2fe4fb974f9df8",
-    "nome": "Aspirador de Pó para Sólidos e Líquidos Tramontina 50 Litros",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68f2ae9e17c7d7974ebb3e9a",
-    "nome": "Vestido Midi Canelado Dianna Marrom",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-692f21f47c5e746f626c53f5",
-    "nome": "Vestido Feminino Curto Dianna Verde",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9abb",
-    "nome": "Bicicleta Houston Aro 29 Discovery Prata",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6af1c18a4edf110f2a05af2c",
-    "nome": "Jogo de Panelas Brinox Topázio Antiaderente Pró-flon 10 Peça",
-    "score": 100
-  },
-  {
     "itemId": "lmd-688a80b299cf150e8ce76572",
     "nome": "Jogo de Panelas Panelux 4 Peças Magnific Revestimento Intern",
     "score": 100
@@ -1340,5 +1315,40 @@
     "score": 88,
     "canal": "livros",
     "postado_em": "2026-12-10T04:26:13+00:00"
+  },
+  {
+    "itemId": "amz-B0C6V4JGBW",
+    "nome": "Roteador Wi-Fi 6 Intelbras W6-1500 - Cobertura 140m²",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-10T06:24:17+00:00"
+  },
+  {
+    "itemId": "shp-19899259306",
+    "nome": "Tapete Infantil Bebê Inflável Água Atividades Sensorial Almo",
+    "score": 88,
+    "canal": "baby",
+    "postado_em": "2026-12-10T06:24:17+00:00"
+  },
+  {
+    "itemId": "shp-51417153718",
+    "nome": "Camiseta Masculino Light T-shirt Insider",
+    "score": 92,
+    "canal": "moda",
+    "postado_em": "2026-12-10T06:24:18+00:00"
+  },
+  {
+    "itemId": "shp-29392573808",
+    "nome": "Whiskas Sachê 85g – 16 Unid +4 Grátis Leve 20",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-10T06:24:19+00:00"
+  },
+  {
+    "itemId": "shp-44213872297",
+    "nome": "Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 m",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-10T06:24:19+00:00"
   }
 ]
