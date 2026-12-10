@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-692f21b37c5e746f626c4cfd",
-    "nome": "Calça Jeans Infantil Menino (Azul) Up Baby",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-693b2e927c5e746f626c9b94",
-    "nome": "Bolsa p Couro Beatriz - Offwhite",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-692f21f67c5e746f626c548e",
-    "nome": "Vestido Feminino Select Azul",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6ababdf8b97676eae90eb7b8",
-    "nome": "Vestido Estampado Rovitex Bege",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c13acd2fe4fb974f96bd",
-    "nome": "Aspirador de Água e Pó Philco 20 Litros Preto e Azul PAS80 –",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c18acd2fe4fb974f9df8",
     "nome": "Aspirador de Pó para Sólidos e Líquidos Tramontina 50 Litros",
     "score": 100
@@ -1330,5 +1305,40 @@
     "score": 88,
     "canal": "moda",
     "postado_em": "2026-12-09T07:46:40+00:00"
+  },
+  {
+    "itemId": "amz-B0BBWPWN9J",
+    "nome": "Suporte Fixo Universal TV 14 a 84 Polegadas",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-10T04:26:11+00:00"
+  },
+  {
+    "itemId": "shp-22893738408",
+    "nome": "Jogo de Lençol 400 Fios Extra Macio c/ Fronhas Ponto Palito ",
+    "score": 92,
+    "canal": "baby",
+    "postado_em": "2026-12-10T04:26:11+00:00"
+  },
+  {
+    "itemId": "amz-B0DCCFRMX8",
+    "nome": "Sanduicheira Elgin Brunch Time 2 Em 1 800W 127v",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-10T04:26:12+00:00"
+  },
+  {
+    "itemId": "ali-1005007215908095",
+    "nome": "Ampulheta-Soft Brilho Maquiagem Escova, Cabelo Fibra Macia, ",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-10T04:26:12+00:00"
+  },
+  {
+    "itemId": "shp-21297991332",
+    "nome": "Livro de Colorir Cozy Time Ilustrações Exclusivas 48 Páginas",
+    "score": 88,
+    "canal": "livros",
+    "postado_em": "2026-12-10T04:26:13+00:00"
   }
 ]
