@@ -1,78 +1,5 @@
 [
   {
-    "itemId": "cmp-6af1f070fe921b3cbde26928",
-    "nome": "R$ 120 OFF para pedidos acima de R$ 3.199,99 ",
-    "loja": "Homedock",
-    "link": "https://lmdee.link/SfxREgdKudkl",
-    "score": 0
-  },
-  {
-    "itemId": "ali-1005009719153353",
-    "nome": "Escorredor de Pia de Plástico para Cozinha, Suporte para Esp",
-    "score": 97,
-    "produto_data": {
-      "itemId": "ali-1005009719153353",
-      "productName": "Escorredor de Pia de Plástico para Cozinha, Suporte para Esponja, Sabão e Toalha, Organizador de Ace",
-      "priceMin": 2829000,
-      "priceDiscountRate": 0.5299,
-      "ratingStar": 4.9,
-      "sales": 15198,
-      "freeShipping": null,
-      "comissao": 7.0,
-      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4m5jHgCKjLrpLvHyz4QpFnfqjXh5EXgZ0mXs2YbO5KdYvTTnV5nonABN0f8Fwpgme5jvRgXFJZPcukahCMfGYIgVDTYy8aNMzcm3ERswbbG9K0W5iWCFAXpRdiA2VoSsSAV5Gmxu3MbDMFwX3QAlIn2ks3LXtVT86rcCLQBZUHu837w1iyxEJQlJ4X7PzjigHZDtIcH9M3BW5qJULuxTXCwmDGPI0JtFF9thihpMptKO8kBoMDu62L2UMH0FCywSenXCAWg2yazkDJpvjEw6YCVSzZSqMpsmLlErVHFaZeE8Bxlgmh32AsEmxx9AoiPjIkeVapBdrwjnLxLTZOz9SNoumrm3WXFLzYeoqk6YACfO6qnANtymDYTZZMRsCb8Gr6rF9AYOSQnyGMNiTDqmzDWadewnfm4rnXe2ZuET20r2mthaRLG8v8Vrw7gMC7EiVhuETEdSTeG4xzs5obs2wjk1sx315yycuqhy8YhsBlqmcSg76vhCT9088rhNjey1DfVCLlhTCXq3duPqQLn59en1VI0FmIAGZ0mfkVJHsnajlS6OQ7rwvLMbHtQn3zVGpNtjIwZmyPzInOmitjKNi1J7XSOfaEUp15COmNcMLwCTQlFIuqjs8dOtWATvQ59QrFcvKUVi1ca04wDJWo8JEZUcm4VTqoCOFk1Yd7LIdwr9vqUUibZ0TFAGkgItkekfazn9IvFFTWKuL7",
-      "productLink": "https://pt.aliexpress.com/item/1005009719153353.html?pdp_npi=6%40dis%21BRL%2160.18%2128.29%21%21%2162.01%2129.15%21%40212a7b8d17954515965985306e0d78%2112000049942983241%21affd%21%21%21%211%210%21",
-      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sa21731dc48cb4689ac94e00d0523d6c3a.jpg",
-      "fonte": "aliexpress",
-      "_termo": "kitchen organizer",
-      "_score": 97,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "ali-1005013255669290",
-    "nome": "Saco De Armazenamento De Produtos Digitais Portáteis, USB Da",
-    "score": 97,
-    "produto_data": {
-      "itemId": "ali-1005013255669290",
-      "productName": "Saco De Armazenamento De Produtos Digitais Portáteis, USB Data Cable Organizer, Headset Charging Tre",
-      "priceMin": 2599000,
-      "priceDiscountRate": 0.5126,
-      "ratingStar": 4.9,
-      "sales": 14759,
-      "freeShipping": null,
-      "comissao": 7.0,
-      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EAz9zgPblTNggytrGLtIXvsLiUonpcJsxmlQPSkM7U2OWv4kE6XBfj3KzEkKQtgqqvnU5FCLyZKDASnyXAa44sbUHgK0SiCtkos0fqnkkgtP2cDEDdDTO4TgxF7ezpDSLUxVnzbXZ7Y5g4eBYVBAgwKjNSd6UhqDyTBrFwV3t8u0U1VbMmeb0s4YspawmS72Hs9M8LpQJCUbmYEFzlGYRXmPLlPCabsgA9GRzxpvWTuuDxWtDbhkvf5eUnsCopqBSeWkeV6UaScTI9QEBMJ2aX4LnMNF5l4Fr82HfkTNtBpHxY1k8hpI2arhNPVFHq1g1ditjUhalKUFwbTyHy1D4lMySIQuLCGhOyaTZ0ynAkAZxBbnq0YHem1A0GsDrDAFgCuxq27PMr8rRnUOFFcFymKG8KFwAyQ511GrSNpOpF7HxAtI8lJtzdgwlfwRxia0tXg2KSjKONzBsi2AyBJv9oQjkHSAqtvTwOp7vkPWOPnhLS2xiGMBAPtgGNbxpH3DXDvQ3TJVxCdoJjIHvY6S4zBC1xUJBeTC2k4dhxwr8JNUwNTdVzZTro256gHc4KvFt13N5jH3SvkFgGcYO8xvckaf2Y1Xy3tSEbKmS8jYCE8W1ubEZ1GPUiKEFx7mzrlS4Njcs1HvgJ7wOdqeEiCaSu4OOQltPgIrjYl77GUfZZjbLn6qxNeHqnmmgkQKa3Tn2ZwwHxb9rt5fB",
-      "productLink": "https://pt.aliexpress.com/item/1005013255669290.html?pdp_npi=6%40dis%21BRL%2153.32%2125.99%21%21%2154.94%2126.78%21%40212a7b8d17954515984072488e0f89%2112000061428402258%21affd%21%21%21%211%210%21",
-      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S6907649959824a72ab0d456363a4f5een.jpg",
-      "fonte": "aliexpress",
-      "_termo": "storage box",
-      "_score": 97,
-      "_canal": "casa"
-    }
-  },
-  {
-    "itemId": "ali-1005009960213795",
-    "nome": "Luminária de Mesa HOMEFISH para Cuidado dos Olhos, Barra de ",
-    "score": 92,
-    "produto_data": {
-      "itemId": "ali-1005009960213795",
-      "productName": "Luminária de Mesa HOMEFISH para Cuidado dos Olhos, Barra de Luz LED Recarregável Sem Fio, Luminária ",
-      "priceMin": 3171000,
-      "priceDiscountRate": 0.5426,
-      "ratingStar": 4.9,
-      "sales": 5043,
-      "freeShipping": null,
-      "comissao": 7.0,
-      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4k9hNhhcnyZvBirT6HdE7clN5IMDy4ekkBW9V2t6hIcQw10jtzDccLX0T0TFYjQgZbEZre3pEficzCPgIzjoXchHFta6ats59qHSJKQaoqshPQuJmgPfirOxFGmx6hmW9UT76ou0c5BIjjL7tyT8WN92cbQnkz5vX2RC0GQeTPWraiKE4YsYf1YeikEaW4Jryl9UiqyMgqO960id0yJqxcgfOwjmiF3TXO2laUgPPBAyEQKwtQE4j8s990ExNoRTolPtzqNNNEiWUNdRjfdoXgChqgI2Jecun4unnH7dYXdIB5ipRBe2WVskxyE8OoIafdKFEOcF8wmrp32bVbQ5eEzQMJEd34b2gFNVQNEtluUDNguVqP7mBDeog04wxoN5UKpUT7iJjC5G9OyEozwOunCegkVOZ6w8iibtCDL3puMnEb3xiVUZzZLQFLjZdB68DX1Xtl5DOwtnDL2HRL14dol84ZAYLPc4K2RCF2e1hSj1IvVl8tMX4H6uVbmOhHt1QNSsz9UToUJtNhvx92DSFo17gsGl7fVpOujLiBS0pOZgPEMhD7GRy7vR9P83IQgdRu37CjcRQ18Q2zq5qYNHWdFDXEBxZV33ScXoK5fEr5EDHu0tf16ljKQxsrAl6uAehCIUZOitOehZo72sLAanrlZKzpnK5uzoaV6RGRW4eEoui0VwYzIQQcMwQrTtfq3VhhhjRLvSOFVHWH",
-      "productLink": "https://pt.aliexpress.com/item/1005009960213795.html?pdp_npi=6%40dis%21BRL%2169.33%2131.71%21%21%2171.44%2132.68%21%400b8ded7b17954516006061311e0f39%2112000050697573705%21affd%21%21%21%211%210%21",
-      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S71e5f7b514924d5db253e1262795bd71F.png",
-      "fonte": "aliexpress",
-      "_termo": "led lamp",
-      "_score": 92,
-      "_canal": "casa"
-    }
-  },
-  {
     "itemId": "cmp-6af1f038fe921b3cbde268e6",
     "nome": "R$ 80 OFF para pedidos acima de R$ 2.399,99",
     "loja": "Homedock",
@@ -2161,7 +2088,8 @@
     "postado_em": "2026-12-01T14:52:04+00:00",
     "tipo": "GenericCoupon",
     "codigo": "BLACK35",
-    "fim": "2026-12-11T02:30:00.000Z"
+    "fim": "2026-12-11T02:30:00.000Z",
+    "lembrete_em": "2026-12-10T10:52:43+00:00"
   },
   {
     "itemId": "ali-1005008715933190",
@@ -4659,6 +4587,124 @@
       "_canal": "casa",
       "_chamada": "ACENDE VELA SEM QUEIMAR O DEDO 🕯️",
       "_link_bio": "https://s.shopee.com.br/40ikgs5bBp"
+    }
+  },
+  {
+    "itemId": "shp-22898339820",
+    "nome": "Cutelo lnox Profissional Cabo King Artesanal Churrasco Cozin",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-10T10:52:27+00:00",
+    "produto_data": {
+      "itemId": "shp-22898339820",
+      "productName": "Cutelo lnox Profissional Cabo King Artesanal Churrasco Cozinha",
+      "priceMin": 1290000,
+      "priceMax": "21.9",
+      "priceDiscountRate": 0.68,
+      "ratingStar": 4.9,
+      "sales": 1427,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd4t-m7joypmiamnpcf",
+      "productLink": "https://shopee.com.br/product/1210495282/22898339820",
+      "offerLink": "https://s.shopee.com.br/1159RVnBXJ",
+      "commissionRate": "0.15",
+      "shopName": "M Flower",
+      "comissao": 15.0,
+      "fonte": "shopee",
+      "_termo": "churrasqueira",
+      "_score": 88,
+      "_links": {
+        "tg-casa": "https://s.shopee.com.br/1159RVnBXJ",
+        "bio-casa": "https://s.shopee.com.br/80EtmO94Vx"
+      },
+      "_sub_id": "tg-casa",
+      "_canal": "casa",
+      "_chamada": "PARA CORTAR A CARNE DO FDS 🥩",
+      "_link_bio": "https://s.shopee.com.br/80EtmO94Vx"
+    }
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9aeb",
+    "nome": "Panela Wok Panelux 5 Litros 32cm Antiaderente com Tampa de V",
+    "score": 85,
+    "score_partes": "desconto 32/40 · envio nacional 15/15",
+    "postado_em": "2026-12-10T10:52:32+00:00",
+    "produto_data": {
+      "itemId": "lmd-6851c160cd2fe4fb974f9aeb",
+      "productName": "Panela Wok Panelux 5 Litros 32cm Antiaderente com Tampa de Vidro Premium Vermelha",
+      "priceMin": 11800000,
+      "priceDiscountRate": 0.4195,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/iWW3LsXKxLHN?mdasc=tg-casa",
+      "productLink": "https://www.friopecas.com.br/panela-wok-panelux-5-litros-32cm-antiaderente-com-tampa-de-vidro-premium-vermelha/p",
+      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/207755/Wok-Vermelha.jpg?v=638640950404970000",
+      "fonte": "lomadee",
+      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "_score": 85,
+      "_sub_id": "tg-casa",
+      "_canal": "casa",
+      "_chamada": "WOK DE 5 LITROS PRA CABER TUDO 🍳",
+      "_links": {
+        "bio-casa": "https://lmdee.link/iWW3LsXKxLHN?mdasc=bio-casa"
+      },
+      "_link_bio": "https://lmdee.link/iWW3LsXKxLHN?mdasc=bio-casa"
+    }
+  },
+  {
+    "itemId": "ali-1005008660157768",
+    "nome": "Tábua de corte de aço inoxidável para cozinha, padrão de dia",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-10T10:52:34+00:00",
+    "produto_data": {
+      "itemId": "ali-1005008660157768",
+      "productName": "Tábua de corte de aço inoxidável para cozinha, padrão de diamante de qualidade alimentar, tábua de c",
+      "priceMin": 12859000,
+      "priceDiscountRate": 0.5142,
+      "ratingStar": 4.9,
+      "sales": 1061,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oKOaes9NhQzv2flGjQbSYp6r69FQADHSnF4ebTLiLLQKbuvlsiDv7ZLNXs1LrKzOMNMhFuEszjMQGZ3AbaXajbMopMMZaChLHJlZojlIKhDHrK9XYRP81GUpWjfjHnxWZwObsGKKqT1kcNPNmqs3cujNv9lyiuir7sI2e1CkRdvfAvb5biToxz65WVi4WVeSE6B1fGq3ZG2xaTj1Pdr06SdtJYFp6nPH5aNnB4Jo2EbjklHbOAs1GVOqf7DPE2D9kiYIRDsZMZp3XOfLmOth1x1qKT4dsLnj7hTrqZghfgbWm56kuKBbRShb6B5xMT4PmL5aAPr80nVpejvOevm7wnfqVdWWzVuR21O90D1z8KEYJQUmbrNe1f6H93HUc6RpTiQ7uUElt6afWAYVkY4Yg7xSLawkUVoj58MzLED2kaLWOURQ3vl30cHOHeM7ydLSOkLX24X2cOHJC6hoTCqq8uH7hNGT2TIG7Y0TJU8EK8tHnk4cjfIQCeRzWG5A0uYaKV1CM8301e5bTcUIRR1V5wniIp2n3ton0vETjewvMkcNC5M6abqaSsve2uksG5NqOyDcBtc9OtN6PKzHyD3eyWqsEiB5EUTxOfF6ZpCigy7m6p6QaLuS3xDejO71RmfYFBotO29dHImEQ7NYEo73TEXA3IIIUqUFRaMXnzftUh9Yrub1lmF9Hec4sC4JS5AIGjkxPnpEQOYAd",
+      "productLink": "https://pt.aliexpress.com/item/1005008660157768.html?pdp_npi=6%40dis%21BRL%21264.72%21128.59%21%21%21286.56%21139.20%21%402151fca717968999188894783e0cf8%2112000046136133532%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Saae74592cd344bcc83ed1affa90a8186B.jpg",
+      "fonte": "aliexpress",
+      "_termo": "cutting board",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "casa",
+      "_chamada": "MELHOR PRA CORTAR SEM SUJEIRA 🔪",
+      "_nome": "Tábua de Corte de Aço Inoxidável",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oKOaes9NhQzv2flGjQbSYp6r69FQADHSnF4ebTLiLLQKbuvlsiDv7ZLNXs1LrKzOMNMhFuEszjMQGZ3AbaXajbMopMMZaChLHJlZojlIKhDHrK9XYRP81GUpWjfjHnxWZwObsGKKqT1kcNPNmqs3cujNv9lyiuir7sI2e1CkRdvfAvb5biToxz65WVi4WVeSE6B1fGq3ZG2xaTj1Pdr06SdtJYFp6nPH5aNnB4Jo2EbjklHbOAs1GVOqf7DPE2D9kiYIRDsZMZp3XOfLmOth1x1qKT4dsLnj7hTrqZghfgbWm56kuKBbRShb6B5xMT4PmL5aAPr80nVpejvOevm7wnfqVdWWzVuR21O90D1z8KEYJQUmbrNe1f6H93HUc6RpTiQ7uUElt6afWAYVkY4Yg7xSLawkUVoj58MzLED2kaLWOURQ3vl30cHOHeM7ydLSOkLX24X2cOHJC6hoTCqq8uH7hNGT2TIG7Y0TJU8EK8tHnk4cjfIQCeRzWG5A0uYaKV1CM8301e5bTcUIRR1V5wniIp2n3ton0vETjewvMkcNC5M6abqaSsve2uksG5NqOyDcBtc9OtN6PKzHyD3eyWqsEiB5EUTxOfF6ZpCigy7m6p6QaLuS3xDejO71RmfYFBotO29dHImEQ7NYEo73TEXA3IIIUqUFRaMXnzftUh9Yrub1lmF9Hec4sC4JS5AIGjkxPnpEQOYAd"
+    }
+  },
+  {
+    "itemId": "ali-1005009527619268",
+    "nome": "Fatiador e Cortador de Legumes 16 em 1 – Multifuncional com ",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-10T10:52:35+00:00",
+    "produto_data": {
+      "itemId": "ali-1005009527619268",
+      "productName": "Fatiador e Cortador de Legumes 16 em 1 – Multifuncional com Coletor",
+      "priceMin": 4495000,
+      "priceDiscountRate": 0.55,
+      "ratingStar": 4.81,
+      "sales": 3027,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4k78eq4V0kAQPFYPu2armvOY7DPH0xU4S7cSbPw7xMOiEAbzqTSRMs57IgSPSHnpm139eLUhZgooyk5vbvHDcgwvRlLAd9lCjb9DT5FYRsXWto5NtKYAxWjsl99GXfh6OdMdIi8Pf49gsDfNEVeu9q9rQThcfnsPMaNNiEcceEy3Fp3ojTN8osakmX88O6dfEfp3iXy5TvHqWVtY2IyZhNk9eDw4aQ1RXpWfkvzY2xTgpHNpIfbn7OSBNG0ScajZUkASNqrImfPy9b6kBMbZKIrj3PwynO1Lh9wcVJeMKEoagnbQMEe8OIpCF4Q8ybxBmxgtRBGnxVuyzWjKzW2jYNxk77KtxEa1spXfQljgWADtfcKYJXVJ6parhqeomSrIowHaOeAXzZp2OXaLRp0MzO8Lq8chKLh7zlm0MSGbdftQAKcGpvBMk8poXxCfaQwDKwPOMFIDbcHJmfOIpRJ6wAQUuEUIVvxwkvwt9QhVcKmaXXoEW9vtb20UjBLEU1TZrDaCDo71ZJe9DaIH2AQa7ilKDdBzpEqOXK9YeTYu5iKMkUjufIwRVXIHDP7jzjPwFzOerTT5IswocoqVz8MSEsyX0H9bIMAthj0NCs7G2ODFkkawl6nlTgabKdVnufdFPcYQeyEfwFI52ur9zxGbuNCpORmyZyIQJX6W5j7ylQzq3Y1dVikJbffZzpp85HLDhSd0ra3vhWeIRL",
+      "productLink": "https://pt.aliexpress.com/item/1005009527619268.html?pdp_npi=6%40dis%21BRL%2199.88%2144.95%21%21%2199.88%2144.95%21%402102f1cd17968999207834577e0f36%2112000056500684452%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Ae496295b9b61458a9f7fb3b809924862y.png",
+      "fonte": "aliexpress",
+      "_termo": "silicone kitchen utensils",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "casa",
+      "_chamada": "CORTA TUDO E JÁ GUARDA NO POTE 🥗",
+      "_nome": "Fatiador e Cortador de Legumes 16 em 1",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4k78eq4V0kAQPFYPu2armvOY7DPH0xU4S7cSbPw7xMOiEAbzqTSRMs57IgSPSHnpm139eLUhZgooyk5vbvHDcgwvRlLAd9lCjb9DT5FYRsXWto5NtKYAxWjsl99GXfh6OdMdIi8Pf49gsDfNEVeu9q9rQThcfnsPMaNNiEcceEy3Fp3ojTN8osakmX88O6dfEfp3iXy5TvHqWVtY2IyZhNk9eDw4aQ1RXpWfkvzY2xTgpHNpIfbn7OSBNG0ScajZUkASNqrImfPy9b6kBMbZKIrj3PwynO1Lh9wcVJeMKEoagnbQMEe8OIpCF4Q8ybxBmxgtRBGnxVuyzWjKzW2jYNxk77KtxEa1spXfQljgWADtfcKYJXVJ6parhqeomSrIowHaOeAXzZp2OXaLRp0MzO8Lq8chKLh7zlm0MSGbdftQAKcGpvBMk8poXxCfaQwDKwPOMFIDbcHJmfOIpRJ6wAQUuEUIVvxwkvwt9QhVcKmaXXoEW9vtb20UjBLEU1TZrDaCDo71ZJe9DaIH2AQa7ilKDdBzpEqOXK9YeTYu5iKMkUjufIwRVXIHDP7jzjPwFzOerTT5IswocoqVz8MSEsyX0H9bIMAthj0NCs7G2ODFkkawl6nlTgabKdVnufdFPcYQeyEfwFI52ur9zxGbuNCpORmyZyIQJX6W5j7ylQzq3Y1dVikJbffZzpp85HLDhSd0ra3vhWeIRL"
     }
   }
 ]
