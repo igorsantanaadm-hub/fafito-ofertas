@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c160cd2fe4fb974f9ad9",
-    "nome": "Ventilador Cadence Preto e Laranja VTR478 - 220 Volts",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9ada",
-    "nome": "Ventilador de Mesa 40cm Cadence VTR470 Preto 220 Volts",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c163cd2fe4fb974f9b65",
-    "nome": "Bicicleta Free Action Aro 26 Eden V-Brake Preta",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68794ecee85a67d4453ae3f1",
-    "nome": "Instrumento Musical Infantil Hello Kitty - Saxofone",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68794ecee85a67d4453ae3f3",
-    "nome": "Instrumento Musical Infantil Hello Kitty - Trompete",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c163cd2fe4fb974f9b51",
     "nome": "Suporte Veicular LG para Purificador Puricare Mini Preto",
     "score": 100
@@ -1370,5 +1345,40 @@
     "score": 88,
     "canal": "fitness",
     "postado_em": "2026-12-11T06:44:36+00:00"
+  },
+  {
+    "itemId": "shp-22694204664",
+    "nome": "Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-11T08:11:08+00:00"
+  },
+  {
+    "itemId": "shp-58251518035",
+    "nome": "Livro Infantil Falante Bilíngue Português/Inglês Educativo I",
+    "score": 85,
+    "canal": "livros",
+    "postado_em": "2026-12-11T08:11:09+00:00"
+  },
+  {
+    "itemId": "amz-B0H7JYFJ91",
+    "nome": "Capa TORRAS Q3 Robusta para iPhone 17/18 Pro Max",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-11T08:11:09+00:00"
+  },
+  {
+    "itemId": "shp-22993348854",
+    "nome": "Chapinha prancha Modelador E Alisador De Cabelo E Barba Masc",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-11T08:11:10+00:00"
+  },
+  {
+    "itemId": "shp-45005226257",
+    "nome": "Kit 2 Mantas Bebê Cobertor Macia Quentinha Enxoval Maternida",
+    "score": 88,
+    "canal": "baby",
+    "postado_em": "2026-12-11T08:11:11+00:00"
   }
 ]
