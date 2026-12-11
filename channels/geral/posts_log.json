@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-6851c163cd2fe4fb974f9b51",
-    "nome": "Suporte Veicular LG para Purificador Puricare Mini Preto",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c195cd2fe4fb974f9eef",
-    "nome": "Furadeira Philco PFU01M - 127 Volts",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c18acd2fe4fb974f9da5",
-    "nome": "Furadeira Britânia de Impacto 2 em 1 Verde BFU01M – 220 Volt",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68683c815a25501bfcd1919f",
-    "nome": "Furadeira Britânia de Impacto Britânia 2 em 1 Verde BFU01M –",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9ad5",
-    "nome": "Caixa Plástica para Ferramentas 17\" Tramontina com Bandeja R",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c159cd2fe4fb974f999b",
     "nome": "Fogão 4 Bocas Continental Automático com Mesa Compartimentad",
     "score": 100
@@ -1380,5 +1355,40 @@
     "score": 88,
     "canal": "baby",
     "postado_em": "2026-12-11T08:11:11+00:00"
+  },
+  {
+    "itemId": "shp-19999598253",
+    "nome": "Tapete Higiênico para Caixa de Areia de Gatos Anti Sujeira C",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-11T12:10:10+00:00"
+  },
+  {
+    "itemId": "shp-22393226536",
+    "nome": "Bermuda Esportiva Masculina Short Para Corridas e Academia",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-11T12:10:10+00:00"
+  },
+  {
+    "itemId": "amz-B08ZBK7Q8N",
+    "nome": "Carregador Duo Ultra Rápido 20W Geonav",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-11T12:10:11+00:00"
+  },
+  {
+    "itemId": "amz-B09XJL4B9H",
+    "nome": "Kit 12 Potes Herméticos Electrolux c/ Tampa",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-11T12:10:13+00:00"
+  },
+  {
+    "itemId": "shp-22725353315",
+    "nome": "Mochila Bolsa De Viagem Academia Sport Com Bolso Impermeável",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-11T12:10:13+00:00"
   }
 ]
