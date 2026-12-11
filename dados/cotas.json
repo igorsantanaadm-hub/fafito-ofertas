@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-10T19:56:03.071Z",
+  "atualizado_em": "2026-12-11T04:25:37.243Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 6,
+      "usado": 10,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-11T08:00:00.000Z",
@@ -12,8 +12,8 @@
     }
   ],
   "producao": {
-    "ultima_ok": null,
-    "falhas_seguidas": 1,
-    "ultimo_erro": "livros: Scooby-Doo Revista em Quadrinhos Edição 04: float division by zero; Os Flintstones Revista em Quadrinhos Edição "
+    "ultima_ok": "2026-12-11T04:25:37.243Z",
+    "falhas_seguidas": 0,
+    "ultimo_erro": ""
   }
 }
