@@ -1,30 +1,5 @@
 [
   {
-    "itemId": "lmd-6abc06886456192e9580f3a4",
-    "nome": "Suplemento Colágeno Hidrolisado Lavitan Super Fórmula 300g",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-689f700cf10b88eba388f37e",
-    "nome": "Livro de Colorir Comfy and Fluffy Red - Ciranda Cultural",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68baffe27d03f9fb1c6397ea",
-    "nome": "Chocalho Mordedor Coruja Owly - Chicco",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-68794ecee85a67d4453ae3ee",
-    "nome": "Instrumento Musical Infantil Patrulha Canina - Trompete",
-    "score": 100
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9adb",
-    "nome": "Ventilador Cadence Preto VTR409 - 220 Volts",
-    "score": 100
-  },
-  {
     "itemId": "lmd-6851c160cd2fe4fb974f9ad9",
     "nome": "Ventilador Cadence Preto e Laranja VTR478 - 220 Volts",
     "score": 100
@@ -1360,5 +1335,40 @@
     "score": 88,
     "canal": "baby",
     "postado_em": "2026-12-10T11:23:22+00:00"
+  },
+  {
+    "itemId": "shp-58212573737",
+    "nome": "Tapete Higiênico Cães Carvão Bambu Ativado Aroma Lavanda 30 ",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-11T06:44:34+00:00"
+  },
+  {
+    "itemId": "shp-23398679794",
+    "nome": "Suporte Organizador Para Bonés Suporte Pendurar Bonés Organi",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-11T06:44:34+00:00"
+  },
+  {
+    "itemId": "shp-23197638654",
+    "nome": "Box Curso Básico de Desenho - Box com 3 Livros",
+    "score": 88,
+    "canal": "livros",
+    "postado_em": "2026-12-11T06:44:35+00:00"
+  },
+  {
+    "itemId": "shp-58264684239",
+    "nome": "Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete,",
+    "score": 92,
+    "canal": "beleza",
+    "postado_em": "2026-12-11T06:44:35+00:00"
+  },
+  {
+    "itemId": "shp-22393669273",
+    "nome": "Corda De Pular Profissional Ajustavel Crossfit Malhar Academ",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-11T06:44:36+00:00"
   }
 ]
