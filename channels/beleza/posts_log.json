@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-695bc1cc92cb1175655664e4",
-    "nome": "Creme Protetor Hidratante Derma Sem Fragrância 20g Bepantriz",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-695bc1cc92cb1175655664e4",
-      "productName": "Creme Protetor Hidratante Derma Sem Fragrância 20g Bepantriz",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.4994,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/s9w5XW9VLHLB",
-      "productLink": "https://www.drogariarosario.com.br/creme-bepantriz-derma-20g/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/290446/d5fae4ec-a098-4a86-b82a-df5b3617ec03.jpg?v=639167142223800000",
-      "fonte": "lomadee",
-      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
-      "_score": 80,
-      "_canal": "beleza"
-    }
-  },
-  {
-    "itemId": "lmd-695bc1a192cb117565566036",
-    "nome": "Creme Hidratante Masculino Imortal 80ml",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-695bc1a192cb117565566036",
-      "productName": "Creme Hidratante Masculino Imortal 80ml",
-      "priceMin": 2856000,
-      "priceDiscountRate": 0.32,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/FPYpLbtgb4Ak",
-      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-masculino-imortal-80ml/p",
-      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164555/Tubo Hidratante Amakha Paris.png?v=639271772562800000",
-      "fonte": "lomadee",
-      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "_score": 60,
-      "_canal": "beleza"
-    }
-  },
-  {
-    "itemId": "lmd-6a9ad862245c596a967db355",
-    "nome": "Sérum Facial Regenerativo Dove 28ml Tratamento Hidratante",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6a9ad862245c596a967db355",
-      "productName": "Sérum Facial Regenerativo Dove 28ml Tratamento Hidratante",
-      "priceMin": 4290000,
-      "priceDiscountRate": 0.676,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/ZGWKur7NS7Ln",
-      "productLink": "https://www.drogasmil.com.br/serum-facial-dove-regenerative-28ml/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/263484/7891150096431_99_7_1200_72_RGB.png?v=638701424113330000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
-      "_score": 100,
-      "_canal": "beleza"
-    }
-  },
-  {
     "itemId": "lmd-6ababbc6b97676eae90eb3d7",
     "nome": "Protetor Solar Episol Color Pele Morena Fps70 40g",
     "score": 80,
@@ -4942,6 +4879,96 @@
       "_canal": "beleza",
       "_chamada": "MEU CABELO NUNCA BRILHOU TANTO ✨",
       "_link_bio": "https://s.shopee.com.br/W8vpjXwpR"
+    }
+  },
+  {
+    "itemId": "amz-B08RHWX6G1",
+    "nome": "Perfume Lattafa Fakhar Preto EDP 100ml",
+    "score": 100,
+    "score_partes": "desconto 40/40 · envio nacional 15/15",
+    "postado_em": "2026-12-12T11:54:40+00:00",
+    "produto_data": {
+      "itemId": "amz-B08RHWX6G1",
+      "productName": "Perfume Lattafa Fakhar Preto EDP 100ml",
+      "priceMin": 16830000,
+      "priceDiscountRate": 0.5191,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B08RHWX6G1?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B08RHWX6G1?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "12/12 às 08:05",
+      "_origem_tg": "pobres/47519",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:pobres",
+      "_score": 100,
+      "_canal": "beleza",
+      "_chamada": "PERFUME MARCANTES PRO DIA A DIA 🖤",
+      "_link_bio": "https://www.amazon.com.br/dp/B08RHWX6G1?tag=fafito-20"
+    }
+  },
+  {
+    "itemId": "ali-1005009582634031",
+    "nome": "144 pçs francês preto rosa mão & pé vestindo conjunto de unh",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-12T11:54:41+00:00",
+    "produto_data": {
+      "itemId": "ali-1005009582634031",
+      "productName": "144 pçs francês preto rosa mão & pé vestindo conjunto de unhas curto quadrado unhas falsas imprensa ",
+      "priceMin": 2344000,
+      "priceDiscountRate": 0.5002,
+      "ratingStar": 4.9,
+      "sales": 6260,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4mqEtoFG70NxaFpBx3iPTasvgjp74JntQslYq29ueQ1Q5jEXsSv49HtJcLv6YXgi4pakxpHXQVhFDDPwLBQunpmfGmLQwGO2nZ1AubVmROrNDzrWmIww6VFj3XolKEe4734n53zu9d6QUZ9Qdy1X6i3fiV76CisoQHIZnBhOxXZKgkXhegoCKNM4OpAyz8qO4pLTiiqbVykM4sawKdiHe0uBC6nQvLoiZBoKjmeY9xfLtWntc8SseRXvUescVXfxh7HEe88QbwlZyKmhf869FtJYSPROk0l9gb99svBOUFz1ENRTY72lK4jSe0jBFSoatJPUZLFVZUliVZqthQosLVpBtAcUbXi1dj8ImpCDccVnEgq6s6caO6YtSFvE6z4egi9XEaVoassjbb9piivlLhTEazd0YcghITF3MspxG53zhmKUj2f6ssifq4YCPI7798GtGDbfSH2tlbnQscD9E9wolzh4lSQZEyywuzvOKBXgXf78gR1AtbJwZ3M65f3RAK9F9ORvbAALdYhzZ1mmOzmixiIK7ZkgD88vW6oFmsCdXK7BzFYlinLO7Y4xQyDr7rbRFODO2rkGOEZHit3NJ1j9Dofn4GlFwnf7ekU2lR3QJS5YmlHWbt7ywOEAAbnzogh5Re6WhDkjH1AXw4aww3jAcGA64Frxlrp0RsHxMOjdRDLBOUgKYUqmN0GrhO5ZqOTR6DwvEw0jfJ",
+      "productLink": "https://pt.aliexpress.com/item/1005009582634031.html?pdp_npi=6%40dis%21BRL%2146.90%2123.44%21%21%2150.63%2125.31%21%402141149b17970764585174099e0d17%2112000049533654295%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Saf6216df0d5944fab1363b820de21785z.jpg",
+      "fonte": "aliexpress",
+      "_termo": "nail art",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "beleza",
+      "_chamada": "UNHA POSTIÇA PRONTA PRA USAR 💅",
+      "_nome": "Unhas Postiças Curtas Quadradas Francesinha Preto e Rosa",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4mqEtoFG70NxaFpBx3iPTasvgjp74JntQslYq29ueQ1Q5jEXsSv49HtJcLv6YXgi4pakxpHXQVhFDDPwLBQunpmfGmLQwGO2nZ1AubVmROrNDzrWmIww6VFj3XolKEe4734n53zu9d6QUZ9Qdy1X6i3fiV76CisoQHIZnBhOxXZKgkXhegoCKNM4OpAyz8qO4pLTiiqbVykM4sawKdiHe0uBC6nQvLoiZBoKjmeY9xfLtWntc8SseRXvUescVXfxh7HEe88QbwlZyKmhf869FtJYSPROk0l9gb99svBOUFz1ENRTY72lK4jSe0jBFSoatJPUZLFVZUliVZqthQosLVpBtAcUbXi1dj8ImpCDccVnEgq6s6caO6YtSFvE6z4egi9XEaVoassjbb9piivlLhTEazd0YcghITF3MspxG53zhmKUj2f6ssifq4YCPI7798GtGDbfSH2tlbnQscD9E9wolzh4lSQZEyywuzvOKBXgXf78gR1AtbJwZ3M65f3RAK9F9ORvbAALdYhzZ1mmOzmixiIK7ZkgD88vW6oFmsCdXK7BzFYlinLO7Y4xQyDr7rbRFODO2rkGOEZHit3NJ1j9Dofn4GlFwnf7ekU2lR3QJS5YmlHWbt7ywOEAAbnzogh5Re6WhDkjH1AXw4aww3jAcGA64Frxlrp0RsHxMOjdRDLBOUgKYUqmN0GrhO5ZqOTR6DwvEw0jfJ"
+    }
+  },
+  {
+    "itemId": "shp-22998720168",
+    "nome": "Body Splash Lilli com gliter 200Ml + 1 Hidratante Corporal  ",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 20/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-12T11:54:42+00:00",
+    "produto_data": {
+      "itemId": "shp-22998720168",
+      "productName": "Body Splash Lilli com gliter 200Ml + 1 Hidratante Corporal  Inspiração Lilli 200ML",
+      "priceMin": 2998000,
+      "priceMax": "29.98",
+      "priceDiscountRate": 0.57,
+      "ratingStar": 4.6,
+      "sales": 4365,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l4-mtqqf32ugr9d0e",
+      "productLink": "https://shopee.com.br/product/1563592977/22998720168",
+      "offerLink": "https://s.shopee.com.br/1Li36BFnRt",
+      "commissionRate": "0.1",
+      "shopName": "LojaMaster01",
+      "comissao": 10.0,
+      "fonte": "shopee",
+      "_termo": "creme hidratante",
+      "_score": 83,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/1Li36BFnRt",
+        "bio-beleza": "https://s.shopee.com.br/80Ex2QzYmQ"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "PERFUME COM GLITER PRA BRILHAR 🌟",
+      "_link_bio": "https://s.shopee.com.br/80Ex2QzYmQ"
     }
   }
 ]
