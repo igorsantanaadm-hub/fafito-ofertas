@@ -4679,5 +4679,66 @@
       "_chamada": "PARA AS CRIANÇAS TREINAREM A LETRA ✏️",
       "_link_bio": "https://s.shopee.com.br/2BH9tXVcdo"
     }
+  },
+  {
+    "itemId": "shp-41076800519",
+    "nome": "Biblioteca Desenvolvimento Pessoal: O Poder da Mente - Box c",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-12T15:07:31+00:00",
+    "produto_data": {
+      "itemId": "shp-41076800519",
+      "productName": "Biblioteca Desenvolvimento Pessoal: O Poder da Mente - Box com 3 Livros",
+      "priceMin": 3499000,
+      "priceMax": "34.99",
+      "priceDiscountRate": 0.61,
+      "ratingStar": 5.0,
+      "sales": 1413,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8226a-mhjd83p9lb0hf8",
+      "productLink": "https://shopee.com.br/product/482840775/41076800519",
+      "offerLink": "https://s.shopee.com.br/1Li3JQA9AQ",
+      "commissionRate": "0.11",
+      "shopName": "Online Editora",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "livro autoajuda",
+      "_score": 88,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/1Li3JQA9AQ",
+        "bio-livros": "https://s.shopee.com.br/8fUe2uLtbZ"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "TRES LIVROS PRA MUDAR O FOCO 📚",
+      "_sinopse": "Este box reúne três obras essenciais para quem busca o autoconhecimento, a alta performance e o domínio da mente. Os livros trazem reflexões profundas e estratégias práticas para transformar hábitos e alcançar o desenvolvimento pessoal.",
+      "_link_bio": "https://s.shopee.com.br/8fUe2uLtbZ"
+    }
+  },
+  {
+    "itemId": "lmd-6b04893c2fc811261f84a8be",
+    "nome": "Dias Quentes - Livro De Colorir Oficial Bobbie Goods",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-12T15:07:37+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04893c2fc811261f84a8be",
+      "productName": "Dias Quentes - Livro De Colorir Oficial Bobbie Goods",
+      "priceMin": 2790000,
+      "priceDiscountRate": 0.3008,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/y4bNGdFVKc5Q?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/dias-quentes---livro-de-colorir-oficial-bobbie-goods-lv528458/p?idsku=510773",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2201878_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA RELAXAR COLORINDO 🖍️",
+      "_links": {},
+      "_link_bio": "https://lmdee.link/y4bNGdFVKc5Q?mdasc=tg-livros"
+    }
   }
 ]
