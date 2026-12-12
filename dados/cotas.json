@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-12T07:44:42.780Z",
+  "atualizado_em": "2026-12-12T07:46:09.078Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
@@ -12,7 +12,7 @@
     },
     {
       "nome": "Voz (Gemini TTS)",
-      "usado": 2,
+      "usado": 3,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-12T08:00:00.000Z",
