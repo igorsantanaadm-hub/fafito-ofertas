@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "lmd-6b0489322fc811261f849a02",
-    "nome": "Sementes",
-    "score": 100,
-    "canal": "jardim",
-    "postado_em": "2026-11-24T00:11:40+00:00"
-  },
-  {
-    "itemId": "ali-1005006966194747",
-    "nome": "Cabo Baseus USB Tipo C para USB C, para iPhone 18, 17, carre",
-    "score": 97,
-    "canal": "tech",
-    "postado_em": "2026-11-24T00:11:41+00:00"
-  },
-  {
-    "itemId": "ali-1005008500756231",
-    "nome": "50 cápsulas de colágeno para cuidados faciais, sérum para re",
-    "score": 97,
-    "canal": "beleza",
-    "postado_em": "2026-11-24T00:11:42+00:00"
-  },
-  {
-    "itemId": "ali-1005006967246820",
-    "nome": "Chuveiro de Alta Pressão Ajustável com 3 Modos, Grande Fluxo",
-    "score": 97,
-    "canal": "casa",
-    "postado_em": "2026-11-24T00:11:42+00:00"
-  },
-  {
-    "itemId": "lmd-6b04892f2fc811261f8495f3",
-    "nome": "O Livro Das Mágicas",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-24T14:35:09+00:00"
-  },
-  {
     "itemId": "lmd-6a9accac1582b1e4ba1c5ce9",
     "nome": "Barra De Proteína Power Protein Crisp Cookies Max Titanium 4",
     "score": 100,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "pet",
     "postado_em": "2026-12-12T06:41:35+00:00"
+  },
+  {
+    "itemId": "shp-20298030014",
+    "nome": "Óculos com Grau para Leitura / Trabalho / Descanso Unissex -",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-12T08:23:08+00:00"
+  },
+  {
+    "itemId": "shp-23193742245",
+    "nome": "Brinquedo De Abacate Com Catnip Para Gatos - Nosso Lar",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-12T08:23:09+00:00"
+  },
+  {
+    "itemId": "ali-1005012993963343",
+    "nome": "360 °   Organizador de Maquiagem Rotativo - 1 unidade de Arm",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-12T08:23:09+00:00"
+  },
+  {
+    "itemId": "shp-58268233715",
+    "nome": "Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas O",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-12T08:23:10+00:00"
+  },
+  {
+    "itemId": "shp-22295187977",
+    "nome": "Kit 3 Camisetas Masculina Dryfit PLUS SIZE Básica Confortáve",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-12T08:23:10+00:00"
   }
 ]
