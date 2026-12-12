@@ -4547,5 +4547,38 @@
       },
       "_link_bio": "https://lmdee.link/PRKk37N3Hdyo?mdasc=bio-livros"
     }
+  },
+  {
+    "itemId": "shp-15820123677",
+    "nome": "Kit Livros Coleção Leia com Alegria",
+    "score": 74,
+    "score_partes": "desconto 24/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-12T04:35:02+00:00",
+    "produto_data": {
+      "itemId": "shp-15820123677",
+      "productName": "Kit Livros Coleção Leia com Alegria",
+      "priceMin": 1274000,
+      "priceMax": "12.74",
+      "priceDiscountRate": 0.35,
+      "ratingStar": 4.9,
+      "sales": 1490,
+      "imageUrl": "https://cf.shopee.com.br/file/eb87ef2dd618f748ad538af4b80c6d7a",
+      "productLink": "https://shopee.com.br/product/458071934/15820123677",
+      "offerLink": "https://s.shopee.com.br/6fjYxhsYC3",
+      "commissionRate": "0.18",
+      "shopName": "Ciranda Cultural",
+      "comissao": 18.0,
+      "fonte": "shopee",
+      "_termo": "livro infantil",
+      "_score": 74,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/6fjYxhsYC3",
+        "bio-livros": "https://s.shopee.com.br/5qARyGG2tR"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA CRIANÇADA PEGAR GOSTO POR LER 📖",
+      "_link_bio": "https://s.shopee.com.br/5qARyGG2tR"
+    }
   }
 ]
