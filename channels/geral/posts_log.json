@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9accac1582b1e4ba1c5ce9",
-    "nome": "Barra De Proteína Power Protein Crisp Cookies Max Titanium 4",
-    "score": 100,
-    "canal": "fitness",
-    "postado_em": "2026-11-24T14:35:10+00:00"
-  },
-  {
-    "itemId": "lmd-6b04892b2fc811261f8490fb",
-    "nome": "Meu Bebê - Eu Amo Você",
-    "score": 100,
-    "canal": "baby",
-    "postado_em": "2026-11-24T14:35:11+00:00"
-  },
-  {
-    "itemId": "ali-1005013393476170",
-    "nome": "Carro Tronco Mesh Organizador, Car Tail Rede De Armazenament",
-    "score": 97,
-    "canal": "automotivo",
-    "postado_em": "2026-11-24T14:35:11+00:00"
-  },
-  {
-    "itemId": "ali-1005007011669594",
-    "nome": "Relógio Masculino Esportivo Eletrônico com Mostrador Grande,",
-    "score": 97,
-    "canal": "relogios",
-    "postado_em": "2026-11-24T14:35:12+00:00"
-  },
-  {
-    "itemId": "ali-1005010089175361",
-    "nome": "Óculos de ciclismo unissex com proteção UV400, proteção cont",
-    "score": 97,
-    "canal": "oculos",
-    "postado_em": "2026-11-24T17:27:18+00:00"
-  },
-  {
     "itemId": "ali-1005011654082041",
     "nome": "Tapete Arranhador de Sisal Multifuncional para Gatos, Protet",
     "score": 97,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "fitness",
     "postado_em": "2026-12-12T08:23:10+00:00"
+  },
+  {
+    "itemId": "shp-28620926406",
+    "nome": "Conjunto de mini pe?as e personagens para montar, brinquedo ",
+    "score": 88,
+    "canal": "baby",
+    "postado_em": "2026-12-12T12:23:08+00:00"
+  },
+  {
+    "itemId": "amz-B07CZY15SB",
+    "nome": "Carregador Geonav 2 USB 10W Bivolt",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-12T12:23:09+00:00"
+  },
+  {
+    "itemId": "amz-B08RHWX6G1",
+    "nome": "Perfume Lattafa Fakhar Preto EDP 100ml",
+    "score": 100,
+    "canal": "beleza",
+    "postado_em": "2026-12-12T12:23:09+00:00"
+  },
+  {
+    "itemId": "ali-1005012058595666",
+    "nome": "HTMCK Ventilador de teto rotativo 3 em 1 com controle remoto",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-12T12:23:10+00:00"
+  },
+  {
+    "itemId": "shp-57563387424",
+    "nome": "Tenis Feminino Academia Esportivo Caminhada Leve e Confortáv",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-12T12:23:11+00:00"
   }
 ]
