@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-13T10:53:02.812Z",
+  "atualizado_em": "2026-12-13T13:18:40.772Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 22,
+      "usado": 27,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-14T08:00:00.000Z",
@@ -22,7 +22,7 @@
   ],
   "producao": {
     "ultima_ok": "2026-12-13T10:06:18.920Z",
-    "falhas_seguidas": 0,
-    "ultimo_erro": ""
+    "falhas_seguidas": 1,
+    "ultimo_erro": "baby: Berço Portátil Cosco Kids Cozzy até 18kg Cinza: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed"
   }
 }
