@@ -4740,5 +4740,39 @@
       "_links": {},
       "_link_bio": "https://lmdee.link/y4bNGdFVKc5Q?mdasc=tg-livros"
     }
+  },
+  {
+    "itemId": "shp-22898238546",
+    "nome": "Bíblia Sagrada Tamanho Grande Capa Dura jovem Com Harpa Pala",
+    "score": 72,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 4/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T03:20:19+00:00",
+    "produto_data": {
+      "itemId": "shp-22898238546",
+      "productName": "Bíblia Sagrada Tamanho Grande Capa Dura jovem Com Harpa Palavras de Jesus em Vermelho",
+      "priceMin": 2580000,
+      "priceMax": "29.8",
+      "priceDiscountRate": 0.46,
+      "ratingStar": 4.9,
+      "sales": 561,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m8kkovvobf9tc5",
+      "productLink": "https://shopee.com.br/product/378467728/22898238546",
+      "offerLink": "https://s.shopee.com.br/4qHwIB7c0o",
+      "commissionRate": "0.06",
+      "shopName": "Brasil Bíblias",
+      "comissao": 6.0,
+      "fonte": "shopee",
+      "_termo": "livro juvenil",
+      "_score": 72,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/4qHwIB7c0o",
+        "bio-livros": "https://s.shopee.com.br/1qeKifSJXu"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "LETRA GRANDE PRA LEITURA FÁCIL 📖",
+      "_sinopse": "Uma edição completa da Bíblia Sagrada que conta com a Harpa Cristã e as palavras de Jesus destacadas em vermelho. O tamanho grande proporciona mais conforto para a leitura diária e momentos de estudo.",
+      "_link_bio": "https://s.shopee.com.br/1qeKifSJXu"
+    }
   }
 ]
