@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "lmd-6b04891f2fc811261f847f90",
-    "nome": "O Zen Na Arte Da Cerimônia Do Chá",
-    "score": 100,
-    "canal": "bebidas",
-    "postado_em": "2026-11-25T00:09:25+00:00"
-  },
-  {
-    "itemId": "lmd-6b0489302fc811261f8496f8",
-    "nome": "Sementes De Poder",
-    "score": 100,
-    "canal": "jardim",
-    "postado_em": "2026-11-25T00:09:25+00:00"
-  },
-  {
-    "itemId": "lmd-6b0489212fc811261f848200",
-    "nome": "Moletom",
-    "score": 100,
-    "canal": "moda",
-    "postado_em": "2026-11-25T00:09:26+00:00"
-  },
-  {
-    "itemId": "ali-1005007304993127",
-    "nome": "Kit c/ 16 Pçs Cortador De Unhas Conjunto De Ferramentas Em A",
-    "score": 97,
-    "canal": "beleza",
-    "postado_em": "2026-11-25T00:09:27+00:00"
-  },
-  {
-    "itemId": "lmd-6851c160cd2fe4fb974f9b0c",
-    "nome": "Jogo de Panelas Tramontina 4 Peças Mônaco Induction em Alumí",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-11-25T14:40:09+00:00"
-  },
-  {
     "itemId": "ali-1005011587258562",
     "nome": "Conjunto de 2 Relógios de Pulso Femininos Retangulares de Qu",
     "score": 97,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "pet",
     "postado_em": "2026-12-13T05:19:54+00:00"
+  },
+  {
+    "itemId": "amz-B0FP8KDP36",
+    "nome": "Samsung Galaxy Buds Core - Fone sem fio com ANC",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-13T06:34:57+00:00"
+  },
+  {
+    "itemId": "shp-21798597083",
+    "nome": "Patinete infantil 3 rodas com led ajustável scooter dobrável",
+    "score": 88,
+    "canal": "baby",
+    "postado_em": "2026-12-13T06:34:58+00:00"
+  },
+  {
+    "itemId": "shp-58212070152",
+    "nome": "Esmalte em Gel Coleção Infinito Glow DAFU 12ml Lançamento UV",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-13T06:34:59+00:00"
+  },
+  {
+    "itemId": "shp-58218125525",
+    "nome": "Caixa de Areia Higiênica para Gatos Com Bandeja e Peneira Pr",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-13T06:34:59+00:00"
+  },
+  {
+    "itemId": "ali-1005006904480915",
+    "nome": "10 ganchos magnéticos prateados, modelo D12 e D16, ganchos d",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-13T06:35:00+00:00"
   }
 ]
