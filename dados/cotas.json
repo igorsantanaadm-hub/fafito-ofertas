@@ -1,21 +1,21 @@
 {
-  "atualizado_em": "2026-12-13T07:04:50.226Z",
+  "atualizado_em": "2026-12-13T09:00:43.040Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 112,
+      "usado": 0,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2026-12-13T08:00:00.000Z",
+      "zera_em": "2026-12-14T08:00:00.000Z",
       "esgotada_em": "2026-12-12T07:50:50.038Z",
       "conta": "gemini-f70525"
     },
     {
       "nome": "Voz (Gemini TTS)",
-      "usado": 3,
+      "usado": 1,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2026-12-13T08:00:00.000Z",
+      "zera_em": "2026-12-14T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-f70525"
     }
