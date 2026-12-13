@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-6abab235b97676eae90ea91b",
-    "nome": "Sérum Facial Niacinamida Ultra 10% Controle de Oleosidade 30",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6abab235b97676eae90ea91b",
-      "productName": "Sérum Facial Niacinamida Ultra 10% Controle de Oleosidade 30ml Simple Organic",
-      "priceMin": 4194000,
-      "priceDiscountRate": 0.4,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/ZPyVofeuPlHx",
-      "productLink": "https://www.drogariarosario.com.br/niacinamida-facial-ultra-serum-simple-organic-caixa-30ml-conta-gotas/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/329815/optimized-0.png?v=639105820052930000",
-      "fonte": "lomadee",
-      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
-      "_score": 80,
-      "_canal": "beleza"
-    }
-  },
-  {
-    "itemId": "lmd-6aec76f9cf3fc0522dfed7f3",
-    "nome": "Protetor Solar Episol Glow FPS 60 Efeito Bronzeado 40ml Mant",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6aec76f9cf3fc0522dfed7f3",
-      "productName": "Protetor Solar Episol Glow FPS 60 Efeito Bronzeado 40ml Mantecorp",
-      "priceMin": 7990000,
-      "priceDiscountRate": 0.3341,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/ascC6PtckmXX",
-      "productLink": "https://www.drogariarosario.com.br/protetor-solar-aquosa-iluminador-fps-60-mantecorp-skincare-episol-glow-caixa-40ml/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/326840/PROT-SOLAR-EPISOL-GLOW-MANTECORP-60FPS-.jpg?v=639086832220830000",
-      "fonte": "lomadee",
-      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
-      "_score": 60,
-      "_canal": "beleza"
-    }
-  },
-  {
-    "itemId": "lmd-6af331974edf110f2a05feb9",
-    "nome": "Protetor Solar Facial Neutrogena Derm Care Sem Cor FPS 70 - ",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6af331974edf110f2a05feb9",
-      "productName": "Protetor Solar Facial Neutrogena Derm Care Sem Cor FPS 70 - 40g",
-      "priceMin": 5090000,
-      "priceDiscountRate": 0.3637,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/jvvigG25XROF",
-      "productLink": "https://www.drogasmil.com.br/ntg-sun-fresh-pele-ol-scor-fps70-40g/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/295331/e4a0cbff-a670-4c47-9b6f-b727a2045d53.jpg?v=639167142851930000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d855f505-7e26-4961-a182-c2139aeadd2c",
-      "_score": 60,
-      "_canal": "beleza"
-    }
-  },
-  {
     "itemId": "lmd-688a5f0c99cf150e8ce75b10",
     "nome": "Shampoo Cetoconazol 100ml Cimed",
     "score": 40,
@@ -5050,6 +4987,105 @@
       "_canal": "beleza",
       "_chamada": "PERFUME BOM PRA USAR TODO DIA 🌸",
       "_link_bio": "https://s.shopee.com.br/8AYORTNN5c"
+    }
+  },
+  {
+    "itemId": "shp-48811989669",
+    "nome": "LILYCUTE Esmalte Em Gel Magnético Com Olhos De Gato Vermelho",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 20/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T09:43:24+00:00",
+    "produto_data": {
+      "itemId": "shp-48811989669",
+      "productName": "LILYCUTE Esmalte Em Gel Magnético Com Olhos De Gato Vermelho Escuro , Contas De Vidro Brilhante , Arte Unhas",
+      "priceMin": 990000,
+      "priceMax": "35.85",
+      "priceDiscountRate": 0.6,
+      "ratingStar": 4.7,
+      "sales": 3205,
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mpagptzskxsf02",
+      "productLink": "https://shopee.com.br/product/1848302948/48811989669",
+      "offerLink": "https://s.shopee.com.br/6L6kVF3Mi6",
+      "commissionRate": "0.13",
+      "shopName": "nslilycute.br",
+      "comissao": 13.0,
+      "fonte": "shopee",
+      "_termo": "esmalte",
+      "_score": 83,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/6L6kVF3Mi6",
+        "bio-beleza": "https://s.shopee.com.br/4LLg7Zx22G"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "UNHA BRILHANTE PRA ARRASAR 💅",
+      "_link_bio": "https://s.shopee.com.br/4LLg7Zx22G"
+    }
+  },
+  {
+    "itemId": "shp-23794156083",
+    "nome": "Kit 10 Máscara Adesivo Removedor de Cravos a Base de Carvão ",
+    "score": 77,
+    "score_partes": "desconto 32/40 · avaliação 20/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T09:43:26+00:00",
+    "produto_data": {
+      "itemId": "shp-23794156083",
+      "productName": "Kit 10 Máscara Adesivo Removedor de Cravos a Base de Carvão de Bambu Limpeza Profunda dos Poros Nose Pore ORIGINAL",
+      "priceMin": 1690000,
+      "priceMax": "16.9",
+      "priceDiscountRate": 0.42,
+      "ratingStar": 4.5,
+      "sales": 2616,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8258i-mq5tjcs6rua5b4",
+      "productLink": "https://shopee.com.br/product/701654180/23794156083",
+      "offerLink": "https://s.shopee.com.br/5LEDJPKVbg",
+      "commissionRate": "0.15",
+      "shopName": "Lupmix",
+      "comissao": 15.0,
+      "fonte": "shopee",
+      "_termo": "kit skincare",
+      "_score": 77,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/5LEDJPKVbg",
+        "bio-beleza": "https://s.shopee.com.br/8fUfHXh18H"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "PARA TIRAR OS CRAVOS DO NARIZ 🖤",
+      "_link_bio": "https://s.shopee.com.br/8fUfHXh18H"
+    }
+  },
+  {
+    "itemId": "shp-23298825465",
+    "nome": "Geleia Hidratante My Sweet Delight Barbour's Beauty 200g Fra",
+    "score": 74,
+    "score_partes": "desconto 24/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T09:43:32+00:00",
+    "produto_data": {
+      "itemId": "shp-23298825465",
+      "productName": "Geleia Hidratante My Sweet Delight Barbour's Beauty 200g Fragrância Doce Desodorante Corporal",
+      "priceMin": 4963000,
+      "priceMax": "49.63",
+      "priceDiscountRate": 0.3,
+      "ratingStar": 4.8,
+      "sales": 4319,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l9-mso8wwe2hypz27",
+      "productLink": "https://shopee.com.br/product/1579330222/23298825465",
+      "offerLink": "https://s.shopee.com.br/6q316AJ86I",
+      "commissionRate": "0.18",
+      "shopName": "Barbour's Beauty",
+      "comissao": 18.0,
+      "fonte": "shopee",
+      "_termo": "desodorante",
+      "_score": 74,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/6q316AJ86I",
+        "bio-beleza": "https://s.shopee.com.br/1qeL8z7202"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "CHEIRO DE DOCE O DIA TODO 🍯",
+      "_link_bio": "https://s.shopee.com.br/1qeL8z7202"
     }
   }
 ]
