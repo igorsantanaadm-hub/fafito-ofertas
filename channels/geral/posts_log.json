@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005011654082041",
-    "nome": "Tapete Arranhador de Sisal Multifuncional para Gatos, Protet",
-    "score": 97,
-    "canal": "pet",
-    "postado_em": "2026-11-24T17:27:18+00:00"
-  },
-  {
-    "itemId": "ali-1005008248116281",
-    "nome": "UPORS Aerador e Dosador de Vinho Premium, Tampa de Decanter ",
-    "score": 92,
-    "canal": "bebidas",
-    "postado_em": "2026-11-24T17:27:19+00:00"
-  },
-  {
-    "itemId": "lmd-6b0489362fc811261f84a088",
-    "nome": "Mickey Mouse 12 - Café \"Zumbi\"",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-11-24T17:27:19+00:00"
-  },
-  {
-    "itemId": "lmd-6b04891f2fc811261f847f41",
-    "nome": "O Livro Da Vida",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-24T17:27:20+00:00"
-  },
-  {
-    "itemId": "lmd-6b04891e2fc811261f847ed4",
-    "nome": "Cozinha De Chakall",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-11-25T00:09:24+00:00"
-  },
-  {
     "itemId": "lmd-6b04891f2fc811261f847f90",
     "nome": "O Zen Na Arte Da Cerimônia Do Chá",
     "score": 100,
@@ -1398,5 +1363,40 @@
     "score": 85,
     "canal": "moda",
     "postado_em": "2026-12-12T12:23:11+00:00"
+  },
+  {
+    "itemId": "shp-41076800519",
+    "nome": "Biblioteca Desenvolvimento Pessoal: O Poder da Mente - Box c",
+    "score": 88,
+    "canal": "livros",
+    "postado_em": "2026-12-13T05:19:51+00:00"
+  },
+  {
+    "itemId": "amz-B0BJ7KMJKR",
+    "nome": "JBL Quantum 910 Wireless Headset com 56% de desconto",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-13T05:19:52+00:00"
+  },
+  {
+    "itemId": "shp-9511754133",
+    "nome": "Creatina Max Titanium 300g Pura",
+    "score": 92,
+    "canal": "fitness",
+    "postado_em": "2026-12-13T05:19:52+00:00"
+  },
+  {
+    "itemId": "shp-22893873080",
+    "nome": "Jogo de Lençol 400 fios Toque Suave e Acetinado Berço Soltei",
+    "score": 92,
+    "canal": "baby",
+    "postado_em": "2026-12-13T05:19:53+00:00"
+  },
+  {
+    "itemId": "shp-20498007503",
+    "nome": "Aço Inoxidável Fonte para Gatos com Filtro 3.2L Dispensador ",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-13T05:19:54+00:00"
   }
 ]
