@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-695bc19e92cb117565565f45",
-    "nome": "Creme Hidratante para o Corpo GD 80ml",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-695bc19e92cb117565565f45",
-      "productName": "Creme Hidratante para o Corpo GD 80ml",
-      "priceMin": 2646000,
-      "priceDiscountRate": 0.37,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/gSt2aaKQ3MGQ",
-      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-para-o-corpo-gd-80ml/p",
-      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164553/Tubo Roxo de Locao Hidratante GD.png?v=639271768135400000",
-      "fonte": "lomadee",
-      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "_score": 60,
-      "_canal": "beleza"
-    }
-  },
-  {
-    "itemId": "lmd-695bc19f92cb117565565f9f",
-    "nome": "Creme Hidratante para o Corpo Escandalosa 80ml",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-695bc19f92cb117565565f9f",
-      "productName": "Creme Hidratante para o Corpo Escandalosa 80ml",
-      "priceMin": 2646000,
-      "priceDiscountRate": 0.37,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/4Xe8OlnCrn05",
-      "productLink": "https://www.amakhaparis.com.br/creme-hidratante-para-o-corpo-escandalosa-80ml/p",
-      "imagem": "https://amakha.vteximg.com.br/arquivos/ids/164546/Tubo Hidratante Escandalosa Amakha Paris.png?v=639271763526700000",
-      "fonte": "lomadee",
-      "_lomadee_org": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "_score": 60,
-      "_canal": "beleza"
-    }
-  },
-  {
-    "itemId": "lmd-689367a6071901eb48fce9ef",
-    "nome": "Creme Hidratante Bepantol Intenso Derma Toque Seco 30g",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-689367a6071901eb48fce9ef",
-      "productName": "Creme Hidratante Bepantol Intenso Derma Toque Seco 30g",
-      "priceMin": 2990000,
-      "priceDiscountRate": 0.3266,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/3c6o0VOraUsd",
-      "productLink": "https://www.promofarma.com.br/creme-hidratante-bepantol-intenso-derma-toque-seco-30g-1070846/p",
-      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/166104/7891106913522.jpg?v=637952065089400000",
-      "fonte": "lomadee",
-      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
-      "_score": 60,
-      "_canal": "beleza"
-    }
-  },
-  {
     "itemId": "lmd-6abab235b97676eae90ea91b",
     "nome": "Sérum Facial Niacinamida Ultra 10% Controle de Oleosidade 30",
     "score": 80,
@@ -5014,6 +4951,105 @@
       "_canal": "beleza",
       "_chamada": "PRODUÇÃO EM DOBRO PRA O DIA A DIA 🌿",
       "_link_bio": "https://s.shopee.com.br/1Li4Dwg9bn"
+    }
+  },
+  {
+    "itemId": "shp-20097731166",
+    "nome": "Lanterna Led UV Digital Secagem Rápida Unha Gel Tips Portáti",
+    "score": 85,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T06:02:52+00:00",
+    "produto_data": {
+      "itemId": "shp-20097731166",
+      "productName": "Lanterna Led UV Digital Secagem Rápida Unha Gel Tips Portátil Recarregável Bivolt PRONTO ENTREGA",
+      "priceMin": 1399000,
+      "priceMax": "13.99",
+      "priceDiscountRate": 0.65,
+      "ratingStar": 4.8,
+      "sales": 1910,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m3-mou2idfpwttsa4",
+      "productLink": "https://shopee.com.br/product/365858342/20097731166",
+      "offerLink": "https://s.shopee.com.br/2gDRtMIK8J",
+      "commissionRate": "0.08",
+      "shopName": "TINTINNAILCENTER",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "esmalte",
+      "_score": 85,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/2gDRtMIK8J",
+        "bio-beleza": "https://s.shopee.com.br/BW6ulsEsj"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "PRA SECAR O GEL RÁPIDO 💅",
+      "_link_bio": "https://s.shopee.com.br/BW6ulsEsj"
+    }
+  },
+  {
+    "itemId": "shp-22494941454",
+    "nome": "Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno",
+    "score": 78,
+    "score_partes": "desconto 24/40 · avaliação 25/25 · vendas 20/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T06:02:54+00:00",
+    "produto_data": {
+      "itemId": "shp-22494941454",
+      "productName": "Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno",
+      "priceMin": 6990000,
+      "priceMax": "69.9",
+      "priceDiscountRate": 0.3,
+      "ratingStar": 4.9,
+      "sales": 13858,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mqbygibr40sg7a",
+      "productLink": "https://shopee.com.br/product/395166866/22494941454",
+      "offerLink": "https://s.shopee.com.br/6q30r1Fakz",
+      "commissionRate": "0.21",
+      "shopName": "KOKESHI OFICIAL",
+      "comissao": 21.0,
+      "fonte": "shopee",
+      "_termo": "kit skincare",
+      "_score": 78,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/6q30r1Fakz",
+        "bio-beleza": "https://s.shopee.com.br/9pgcQXHVZ6"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "ROTINA COMPLETA DE SKINCARE 🌸",
+      "_link_bio": "https://s.shopee.com.br/9pgcQXHVZ6"
+    }
+  },
+  {
+    "itemId": "shp-23898813796",
+    "nome": "Body Splash My Sweet Delight Barbour's Beauty 200ml Fragrânc",
+    "score": 78,
+    "score_partes": "desconto 24/40 · avaliação 25/25 · vendas 20/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-13T06:02:55+00:00",
+    "produto_data": {
+      "itemId": "shp-23898813796",
+      "productName": "Body Splash My Sweet Delight Barbour's Beauty 200ml Fragrância Fresca Corporal Colônia",
+      "priceMin": 6013000,
+      "priceMax": "60.13",
+      "priceDiscountRate": 0.3,
+      "ratingStar": 4.8,
+      "sales": 14139,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lr-mq228ungk5c142",
+      "productLink": "https://shopee.com.br/product/1579330222/23898813796",
+      "offerLink": "https://s.shopee.com.br/3LT8gaXS9w",
+      "commissionRate": "0.31",
+      "shopName": "Barbour's Beauty",
+      "comissao": 31.0,
+      "fonte": "shopee",
+      "_termo": "desodorante",
+      "_score": 78,
+      "_links": {
+        "tg-beleza": "https://s.shopee.com.br/3LT8gaXS9w",
+        "bio-beleza": "https://s.shopee.com.br/8AYORTNN5c"
+      },
+      "_sub_id": "tg-beleza",
+      "_canal": "beleza",
+      "_chamada": "PERFUME BOM PRA USAR TODO DIA 🌸",
+      "_link_bio": "https://s.shopee.com.br/8AYORTNN5c"
     }
   }
 ]
