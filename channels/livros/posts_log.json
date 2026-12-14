@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-689f700cf10b88eba388f37e",
-    "nome": "Livro de Colorir Comfy and Fluffy Red - Ciranda Cultural",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-689f700cf10b88eba388f37e",
-      "productName": "Livro de Colorir Comfy and Fluffy Red - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.5003,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/UM4QIAmATFot",
-      "productLink": "https://www.toymania.com.br/comfy-and-fluffy-red---livro-de-colorir/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006847/Livro-de-Colorir-Comfy-and-Fluffy-Red-Ciranda-0.jpg?v=638874889820800000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 100,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-695bc6ad92cb117565567a9a",
     "nome": "Livro Veículos - Ciranda Cultural",
     "score": 80,
@@ -4840,6 +4819,99 @@
       "_chamada": "LEITURA PRA FORTALECER A FÉ 📖",
       "_sinopse": "Uma obra voltada para o público jovem que busca conselhos práticos e espirituais baseados na Bíblia. O livro aborda como manter firmeza, coragem e propósito diante dos desafios da juventude atual, inspirando uma vida alinhada com princípios cristãos.",
       "_link_bio": "https://s.shopee.com.br/4B2GCchTRF"
+    }
+  },
+  {
+    "itemId": "shp-45569292932",
+    "nome": "Acrílico Capa Flip Para Kindle 16 32 GB (modelo mais recente",
+    "score": 70,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T02:40:50+00:00",
+    "produto_data": {
+      "itemId": "shp-45569292932",
+      "productName": "Acrílico Capa Flip Para Kindle 16 32 GB (modelo mais recente) 6\" Modelo Z8PC57, 12a Geração 2026 Básico E-book LP38MA",
+      "priceMin": 2299000,
+      "priceMax": "39.79",
+      "priceDiscountRate": 0.41,
+      "ratingStar": 5.0,
+      "sales": 937,
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mubklkggwkjuaf",
+      "productLink": "https://shopee.com.br/product/190944138/45569292932",
+      "offerLink": "https://s.shopee.com.br/9fNDbErvnI",
+      "commissionRate": "0.03",
+      "shopName": "Jacky_Tab_Case.br",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "kindle",
+      "_score": 70,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/9fNDbErvnI",
+        "bio-livros": "https://s.shopee.com.br/3g60SEERBs"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA PROTEGER SEU KINDLE NO DIA A DIA 📚",
+      "_link_bio": "https://s.shopee.com.br/3g60SEERBs"
+    }
+  },
+  {
+    "itemId": "lmd-6b04892c2fc811261f849189",
+    "nome": "Box Bíblia Sagrada: Novo Testamento",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-14T02:40:56+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04892c2fc811261f849189",
+      "productName": "Box Bíblia Sagrada: Novo Testamento",
+      "priceMin": 14690000,
+      "priceDiscountRate": 0.3001,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/PLOV4XvaB8ww?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/box-biblia-sagrada--novo-testamento-lv494032/p?idsku=464512",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2056487_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA LER TODO DIA 📖",
+      "_sinopse": "Este box reúne os livros do Novo Testamento em uma edição cuidadosa e acessível. É ideal para quem deseja aprofundar o estudo das Escrituras e conhecer a mensagem central do Evangelho no cotidiano.",
+      "_links": {
+        "bio-livros": "https://lmdee.link/PLOV4XvaB8ww?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/PLOV4XvaB8ww?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "lmd-6b0489232fc811261f84847b",
+    "nome": "Fantasia Mortal",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-14T02:41:01+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b0489232fc811261f84847b",
+      "productName": "Fantasia Mortal",
+      "priceMin": 5240000,
+      "priceDiscountRate": 0.3442,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/LuAtZg5bi1HO?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/fantasia-mortal-lv444023/p?idsku=372086",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1858053_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA QUEM AMA UM BOM SUSPENSE 📚",
+      "_sinopse": "Em uma Nova York futurista, a tenente Eve Dallas investiga o assassinato do homem que estuprou a neta de um bilionário. Enquanto busca o culpado, ela se envolve com o enigmático Roarke, principal suspeito e homem que desafia todas as suas certezas.",
+      "_links": {
+        "bio-livros": "https://lmdee.link/LuAtZg5bi1HO?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/LuAtZg5bi1HO?mdasc=bio-livros"
     }
   }
 ]
