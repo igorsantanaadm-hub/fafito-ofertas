@@ -1,47 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9985f01582b1e4ba1c217d",
-    "nome": "Puff Cama Pet Humana - Sofá na Caixa",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6a9985f01582b1e4ba1c217d",
-      "productName": "Puff Cama Pet Humana - Sofá na Caixa",
-      "priceMin": 1079100.0,
-      "priceDiscountRate": 0.6131,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/aMy2QiZQbhKL",
-      "productLink": "https://sofanacaixa.com.br/products/puff-cama-pet-humana?variant=51648526909806",
-      "imagem": "https://cdn.shopify.com/s/files/1/0846/3741/7789/files/puff-cama-pet-humana_1.webp?v=1785414891",
-      "fonte": "lomadee",
-      "_lomadee_org": "08240553-644a-4b31-b7e6-d07f3b895c3b",
-      "_score": 100,
-      "_canal": "pet"
-    }
-  },
-  {
-    "itemId": "lmd-693b2ea77c5e746f626cab22",
-    "nome": "Cetoconazol 20mg Shampoo 100ml - Cimed Genérico",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-693b2ea77c5e746f626cab22",
-      "productName": "Cetoconazol 20mg Shampoo 100ml - Cimed Genérico",
-      "priceMin": 1948000,
-      "priceDiscountRate": 0.4553,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/ZNdF869nfkrP",
-      "productLink": "https://www.drogariarosario.com.br/cetoconazol-20mg-shampoo-100ml-generico-cimed/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/322149/8759d1f5-a31a-4254-b166-0dc927c4571a.jpg?v=639277755028630000",
-      "fonte": "lomadee",
-      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
-      "_score": 80,
-      "_canal": "pet"
-    }
-  },
-  {
     "itemId": "lmd-6894efde071901eb48fcf283",
     "nome": "Cetoconazol 20mg Shampoo 100ml - Cimed Genérico",
     "score": 80,
@@ -5068,6 +5026,105 @@
       "_canal": "pet",
       "_chamada": "TIRA PULGA E PELO MORTO DO PET 🐾",
       "_link_bio": "https://s.shopee.com.br/6VQAhIQvjt"
+    }
+  },
+  {
+    "itemId": "shp-43763851612",
+    "nome": "Tapete Higiênico Pet 60x60 Descartável Alta Absorção Fralda ",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 20/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T03:46:10+00:00",
+    "produto_data": {
+      "itemId": "shp-43763851612",
+      "productName": "Tapete Higiênico Pet 60x60 Descartável Alta Absorção Fralda Para Cães Pequeno e Médio Porte Kit",
+      "priceMin": 1996000,
+      "priceMax": "79.4",
+      "priceDiscountRate": 0.51,
+      "ratingStar": 4.6,
+      "sales": 1936,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825ab-mvhh0eazatqf95",
+      "productLink": "https://shopee.com.br/product/1265597786/43763851612",
+      "offerLink": "https://s.shopee.com.br/1Ci9xhxPU",
+      "commissionRate": "0.1",
+      "shopName": "A T E N A S",
+      "comissao": 10.0,
+      "fonte": "shopee",
+      "_termo": "cama pet",
+      "_score": 83,
+      "_links": {
+        "tg-pet": "https://s.shopee.com.br/1Ci9xhxPU",
+        "bio-pet": "https://s.shopee.com.br/1Ci9y45pN"
+      },
+      "_sub_id": "tg-pet",
+      "_canal": "pet",
+      "_chamada": "PARE DE LIMPAR O XIXI PELA CASA 🐶",
+      "_link_bio": "https://s.shopee.com.br/1Ci9y45pN"
+    }
+  },
+  {
+    "itemId": "shp-58200512845",
+    "nome": "Comedouro Gato Cachorro Cães Pet Duplo Madeira 2 Tigelas Alu",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 20/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T03:46:12+00:00",
+    "produto_data": {
+      "itemId": "shp-58200512845",
+      "productName": "Comedouro Gato Cachorro Cães Pet Duplo Madeira 2 Tigelas Alumínio 400ml Resistente Água",
+      "priceMin": 4000000,
+      "priceMax": "50",
+      "priceDiscountRate": 0.56,
+      "ratingStar": 4.7,
+      "sales": 1259,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lg-mvm29ay53403dd",
+      "productLink": "https://shopee.com.br/product/462357424/58200512845",
+      "offerLink": "https://s.shopee.com.br/3B9jvmeq3O",
+      "commissionRate": "0.13",
+      "shopName": "Au&Miau Decorações",
+      "comissao": 13.0,
+      "fonte": "shopee",
+      "_termo": "comedouro",
+      "_score": 83,
+      "_links": {
+        "tg-pet": "https://s.shopee.com.br/3B9jvmeq3O",
+        "bio-pet": "https://s.shopee.com.br/5qAV6ght15"
+      },
+      "_sub_id": "tg-pet",
+      "_canal": "pet",
+      "_chamada": "COMEDOURO DUPLO PRA HORA DA RAÇÃO 🐾",
+      "_link_bio": "https://s.shopee.com.br/5qAV6ght15"
+    }
+  },
+  {
+    "itemId": "shp-23592921540",
+    "nome": "Coleira Peitoral Cachorro E Gato, Conjunto De Guia + Coleira",
+    "score": 81,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T03:46:13+00:00",
+    "produto_data": {
+      "itemId": "shp-23592921540",
+      "productName": "Coleira Peitoral Cachorro E Gato, Conjunto De Guia + Coleira Tipo Colete Para Pet Pequenos E Médios",
+      "priceMin": 960000,
+      "priceMax": "17.99",
+      "priceDiscountRate": 0.75,
+      "ratingStar": 4.9,
+      "sales": 3779,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m9-msfuvaxcfdvq37",
+      "productLink": "https://shopee.com.br/product/1049584869/23592921540",
+      "offerLink": "https://s.shopee.com.br/7fc9I3S2S7",
+      "commissionRate": "0.03",
+      "shopName": "GINKGO ECOMMERCE",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "coleira",
+      "_score": 81,
+      "_links": {
+        "tg-pet": "https://s.shopee.com.br/7fc9I3S2S7",
+        "bio-pet": "https://s.shopee.com.br/8fUgTtWcQO"
+      },
+      "_sub_id": "tg-pet",
+      "_canal": "pet",
+      "_chamada": "PASSEIO MAIS SEGURO COM O PET 🐶",
+      "_link_bio": "https://s.shopee.com.br/8fUgTtWcQO"
     }
   }
 ]
