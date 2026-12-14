@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-695bc6ad92cb117565567a9a",
-    "nome": "Livro Veículos - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-695bc6ad92cb117565567a9a",
-      "productName": "Livro Veículos - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.4626,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/uY9K2NDPYDPA",
-      "productLink": "https://www.toymania.com.br/livro-veiculos---ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988840/Livro-Ve-culos---Ciranda-Cultural-0.jpg?v=639017683080930000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
-    "itemId": "lmd-695bc6ad92cb117565567a9f",
-    "nome": "Livro Fantoche Dinossauro - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-695bc6ad92cb117565567a9f",
-      "productName": "Livro Fantoche Dinossauro - Ciranda Cultural",
-      "priceMin": 2999000,
-      "priceDiscountRate": 0.4001,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/sZEEMwMl46w0",
-      "productLink": "https://www.toymania.com.br/livro-fantoche-dinossauro---ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988731/Livro-Fantoche-Dinossauro---Ciranda-Cultural-0.jpg?v=638475970235700000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
-    "itemId": "lmd-695bc6ad92cb117565567aa0",
-    "nome": "Livro Fantoche Unicórnio - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-695bc6ad92cb117565567aa0",
-      "productName": "Livro Fantoche Unicórnio - Ciranda Cultural",
-      "priceMin": 2999000,
-      "priceDiscountRate": 0.4001,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/R3EttXLWEebp",
-      "productLink": "https://www.toymania.com.br/livro-fantoche-unicornio---ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988729/Livro-Fantoche-Unic-rnio---Ciranda-Cultural-0.jpg?v=638475961424330000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-689f701ef10b88eba388f8c8",
     "nome": "Livro Patrulha Canina Skye com Massa - Estrela",
     "score": 80,
@@ -4912,6 +4849,107 @@
         "bio-livros": "https://lmdee.link/LuAtZg5bi1HO?mdasc=bio-livros"
       },
       "_link_bio": "https://lmdee.link/LuAtZg5bi1HO?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "shp-20398091700",
+    "nome": "Livro Tik Tok Comfy and Biblical com 24 desenhos - Livro de ",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T07:11:52+00:00",
+    "produto_data": {
+      "itemId": "shp-20398091700",
+      "productName": "Livro Tik Tok Comfy and Biblical com 24 desenhos - Livro de Colorir",
+      "priceMin": 590000,
+      "priceMax": "5.9",
+      "priceDiscountRate": 0.76,
+      "ratingStar": 5.0,
+      "sales": 1568,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ld-mslpwvw0hn9i27",
+      "productLink": "https://shopee.com.br/product/690193229/20398091700",
+      "offerLink": "https://s.shopee.com.br/3LTAMDKizS",
+      "commissionRate": "0.11",
+      "shopName": "speed10oficial",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "livro de colorir",
+      "_score": 88,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/3LTAMDKizS",
+        "bio-livros": "https://s.shopee.com.br/7fc9WBYxS6"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA COLORIR RELAXANDO 🎨",
+      "_link_bio": "https://s.shopee.com.br/7fc9WBYxS6"
+    }
+  },
+  {
+    "itemId": "shp-23397636094",
+    "nome": "Livro O massacre da família Hope Riley Sager Intrínseca",
+    "score": 85,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T07:11:56+00:00",
+    "produto_data": {
+      "itemId": "shp-23397636094",
+      "productName": "Livro O massacre da família Hope Riley Sager Intrínseca",
+      "priceMin": 3150000,
+      "priceMax": "31.5",
+      "priceDiscountRate": 0.55,
+      "ratingStar": 5.0,
+      "sales": 1575,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lxr4j6g2g05bc8",
+      "productLink": "https://shopee.com.br/product/1208017249/23397636094",
+      "offerLink": "https://s.shopee.com.br/5VXewCPXR4",
+      "commissionRate": "0.08",
+      "shopName": "Intrínseca",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "livro suspense",
+      "_score": 85,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/5VXewCPXR4",
+        "bio-livros": "https://s.shopee.com.br/8VBGViaBVJ"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PERFEITO PRA LER ANTES DE DORMIR 📚",
+      "_sinopse": "Quinze anos após a tragédia que dizimou sua família em uma mansão isolada, Quincy Carpenter tenta seguir em vida normal. Mas o passado ressurge quando outra sobrevivente de crimes famosos aparece morta, forçando Quincy a confrontar suas memórias.",
+      "_link_bio": "https://s.shopee.com.br/8VBGViaBVJ"
+    }
+  },
+  {
+    "itemId": "shp-18797476836",
+    "nome": "Livro Como Convencer Alguém em 90 segundos: Crie Uma Primeir",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T07:11:57+00:00",
+    "produto_data": {
+      "itemId": "shp-18797476836",
+      "productName": "Livro Como Convencer Alguém em 90 segundos: Crie Uma Primeira Impressão Vendedora",
+      "priceMin": 3890000,
+      "priceMax": "38.9",
+      "priceDiscountRate": 0.51,
+      "ratingStar": 5.0,
+      "sales": 168,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m6qymqrk8gmofe",
+      "productLink": "https://shopee.com.br/product/456905354/18797476836",
+      "offerLink": "https://s.shopee.com.br/8po6uKLmlK",
+      "commissionRate": "0.03",
+      "shopName": "LWstore_rs",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "livro autoajuda",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/8po6uKLmlK",
+        "bio-livros": "https://s.shopee.com.br/8fUgi1ZcQc"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA QUEM PRECISA FALAR BEM 📚",
+      "_sinopse": "Aprenda a dominar a arte da primeira impressão e conquistar a confiança de qualquer pessoa em tempo recorde. O livro mostra técnicas práticas de linguagem corporal e comunicação para você se destacar em reuniões e no dia a dia.",
+      "_link_bio": "https://s.shopee.com.br/8fUgi1ZcQc"
     }
   }
 ]
