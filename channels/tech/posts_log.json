@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-689f7009f10b88eba388f2a8",
-    "nome": "Chaveiro Pelúcia Capivara com Fone Vermelho - BBR Toys",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-689f7009f10b88eba388f2a8",
-      "productName": "Chaveiro Pelúcia Capivara com Fone Vermelho - BBR Toys",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.4084,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/hSsDh47VjmXq",
-      "productLink": "https://www.toymania.com.br/chaveiro-pelucia-capivara-com-fone-vermelho/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1008846/Chaveiro-Pel-cia-Capivara-com-Fone-Vermelho---BBR-Toys-0.jpg?v=638901026002170000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "tech"
-    }
-  },
-  {
-    "itemId": "lmd-689f7009f10b88eba388f2a7",
-    "nome": "Chaveiro de Pelúcia Capivara com Fone Rosa - BBR Toys",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-689f7009f10b88eba388f2a7",
-      "productName": "Chaveiro de Pelúcia Capivara com Fone Rosa - BBR Toys",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.4084,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/Z3nPMWs0IsFB",
-      "productLink": "https://www.toymania.com.br/chaveiro-pelucia-capivara-com-fone-rosa/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1008848/Chaveiro-de-Pel-cia-Capivara-com-Fone-Rosa---BBR-Toys-0.jpg?v=638901033606030000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "tech"
-    }
-  },
-  {
-    "itemId": "lmd-687f9bf799cf150e8ce7338f",
-    "nome": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Pr",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-687f9bf799cf150e8ce7338f",
-      "productName": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Preto, K628-RGB-B-PT-BLUE",
-      "priceMin": 21990000,
-      "priceDiscountRate": 0.5014,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/jz8OLS1GZv1w",
-      "productLink": "https://www.shopinfo.com.br/teclado-mecanico-gamer-redragon-pollux-rgb-switch-blue-preto-k628-rgb-b-pt-blue-90510/p",
-      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1716482/1.png?v=638996117823330000",
-      "fonte": "lomadee",
-      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
-      "_score": 100,
-      "_canal": "tech"
-    }
-  },
-  {
     "itemId": "lmd-6851c131cd2fe4fb974f958a",
     "nome": "Caixa de Som Gradiente Power Party Preta GCA310 – Bivolt",
     "score": 80,
@@ -5082,6 +5019,97 @@
       "_canal": "tech",
       "_chamada": "PARA NÃO SUAR O DEDO NA TELA 🎮",
       "_link_bio": "https://s.shopee.com.br/7AfrTd6sFv"
+    }
+  },
+  {
+    "itemId": "amz-B0BVGPWVYL",
+    "nome": "Base de Carregamento PSVR2 Sense - Branca",
+    "score": 100,
+    "score_partes": "desconto 40/40 · envio nacional 15/15",
+    "postado_em": "2026-12-14T02:59:00+00:00",
+    "produto_data": {
+      "itemId": "amz-B0BVGPWVYL",
+      "productName": "Base de Carregamento PSVR2 Sense - Branca",
+      "priceMin": 12141000,
+      "priceDiscountRate": 0.5952,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B0BVGPWVYL?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B0BVGPWVYL?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "ACESSORIOS10",
+      "_condicoes": [],
+      "_preco_em": "13/12 às 22:12",
+      "_origem_tg": "achadosdotb/15055",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:achadosdotb",
+      "_score": 100,
+      "_canal": "tech",
+      "_chamada": "PARA CARREGAR OS CONTROLES 🎮",
+      "_link_bio": "https://www.amazon.com.br/dp/B0BVGPWVYL?tag=fafito-20"
+    }
+  },
+  {
+    "itemId": "shp-9555551216",
+    "nome": "Controle Compatível Com Samsung Smart TV",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-14T02:59:01+00:00",
+    "produto_data": {
+      "itemId": "shp-9555551216",
+      "productName": "Controle Compatível Com Samsung Smart TV",
+      "priceMin": 1451000,
+      "priceMax": "14.51",
+      "priceDiscountRate": 1.0,
+      "ratingStar": 4.9,
+      "sales": 2702,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lv0fmct4c6n10e",
+      "productLink": "https://shopee.com.br/product/344855473/9555551216",
+      "offerLink": "https://s.shopee.com.br/1qeMI5qJS8",
+      "commissionRate": "0.21",
+      "shopName": "MUKI Store | BR",
+      "comissao": 21.0,
+      "fonte": "shopee",
+      "_termo": "smart tv",
+      "_score": 88,
+      "_links": {
+        "tg-tech": "https://s.shopee.com.br/1qeMI5qJS8",
+        "bio-tech": "https://s.shopee.com.br/7pvZR7tjVD"
+      },
+      "_sub_id": "tg-tech",
+      "_canal": "tech",
+      "_chamada": "PERDEU O CONTROLE? ACHOU 📺",
+      "_link_bio": "https://s.shopee.com.br/7pvZR7tjVD"
+    }
+  },
+  {
+    "itemId": "lmd-6a7ccf2b906323ad651e2965",
+    "nome": "Monitor Vx Pro, 19 Pol, 60hz, 5ms, HDMI/vga - Vx190x",
+    "score": 85,
+    "score_partes": "desconto 32/40 · envio nacional 15/15",
+    "postado_em": "2026-12-14T02:59:05+00:00",
+    "produto_data": {
+      "itemId": "lmd-6a7ccf2b906323ad651e2965",
+      "productName": "Monitor Vx Pro, 19 Pol, 60hz, 5ms, HDMI/vga - Vx190x",
+      "priceMin": 22211000,
+      "priceDiscountRate": 0.4433,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/it6pp8nWOt1d?mdasc=tg-tech",
+      "productLink": "https://www.shopinfo.com.br/monitor-vx-pro-19-pol-60hz-5ms-hdmi-vga-vx190x/p",
+      "imagem": "https://shopinfo.vteximg.com.br/arquivos/ids/1724264/monitor-vx-pro-19-pol-60hz-5ms-hdmi-vga-vx190x_0.jpg?v=639184346683070000",
+      "fonte": "lomadee",
+      "_lomadee_org": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "_score": 85,
+      "_sub_id": "tg-tech",
+      "_canal": "tech",
+      "_chamada": "MONITOR BOM PRA TRABALHAR NO PC 🖥️",
+      "_links": {
+        "bio-tech": "https://lmdee.link/it6pp8nWOt1d?mdasc=bio-tech"
+      },
+      "_link_bio": "https://lmdee.link/it6pp8nWOt1d?mdasc=bio-tech"
     }
   }
 ]
