@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "lmd-6b04892c2fc811261f8491c7",
-    "nome": "Meu Incrível Livro-Kit Brilhante Para Colorir: Animais Bebês",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-26T00:11:25+00:00"
-  },
-  {
-    "itemId": "ali-1005012993863714",
-    "nome": "Travesseiro universal para cinto de segurança de carro, para",
-    "score": 97,
-    "canal": "automotivo",
-    "postado_em": "2026-11-26T00:11:26+00:00"
-  },
-  {
-    "itemId": "ali-1005006007773971",
-    "nome": "FIFINE USB/XLR Microfone Dinâmico  com Montagem Antichoque, ",
-    "score": 97,
-    "canal": "tech",
-    "postado_em": "2026-11-26T00:11:26+00:00"
-  },
-  {
-    "itemId": "ali-1005011781139937",
-    "nome": "Conjunto de 4 Relógios de Pulso Masculinos de Quartzo com Mo",
-    "score": 97,
-    "canal": "relogios",
-    "postado_em": "2026-11-26T00:11:27+00:00"
-  },
-  {
     "itemId": "ali-1005008201882067",
     "nome": "Tushi cinto tático militar para homens, resistente, nylon, m",
     "score": 92,
@@ -1398,5 +1370,33 @@
     "score": 85,
     "canal": "pet",
     "postado_em": "2026-12-14T04:31:58+00:00"
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9adb",
+    "nome": "Ventilador Cadence Preto VTR409 - 220 Volts",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-14T06:41:20+00:00"
+  },
+  {
+    "itemId": "shp-3958758961",
+    "nome": "óculos de sol hexagonal masculino feminino com lente preta e",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-14T06:41:21+00:00"
+  },
+  {
+    "itemId": "amz-B0H7CQ6PHY",
+    "nome": "Dune: Awakening - Sobrevivência em Arrakis (PS5)",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-14T06:41:21+00:00"
+  },
+  {
+    "itemId": "shp-21298316310",
+    "nome": "Máscara para cílios SACE LADY resistente à água Cabelos long",
+    "score": 85,
+    "canal": "beleza",
+    "postado_em": "2026-12-14T06:41:22+00:00"
   }
 ]
