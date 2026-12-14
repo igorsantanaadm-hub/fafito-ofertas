@@ -323,5 +323,15 @@
     "canal": "casa",
     "nome": "Ventilador de Mesa Britânia 40CM Preto BVT400 - 220 Volts",
     "gerado_em": "2026-12-14T05:45:45+00:00"
+  },
+  {
+    "itemId": "lmd-6851c160cd2fe4fb974f9adb",
+    "canal": "casa",
+    "nome": "Ventilador Cadence Preto VTR409 - 220 Volts",
+    "gerado_em": "2026-12-14T09:23:29+00:00",
+    "meta": {
+      "instagram": "18276637567306870",
+      "facebook": "29537051305926247"
+    }
   }
 ]
