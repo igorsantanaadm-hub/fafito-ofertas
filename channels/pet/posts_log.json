@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-6a99ba551582b1e4ba1c2a54",
-    "nome": "Cama Montessoriana Viuva - Linho",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6a99ba551582b1e4ba1c2a54",
-      "productName": "Cama Montessoriana Viuva - Linho",
-      "priceMin": 219000000,
-      "priceDiscountRate": 0.5788,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/tmxlufB0FhHc",
-      "productLink": "https://littleduck.com.br/products/cama-montessoriana-viuva-linho?variant=41201466736689",
-      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/1_3c2d9db6-0ab8-40ef-9643-33450318856f.webp?v=1788383086",
-      "fonte": "lomadee",
-      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
-      "_score": 100,
-      "_canal": "pet"
-    }
-  },
-  {
-    "itemId": "lmd-6a99ba551582b1e4ba1c2a55",
-    "nome": "Cama Montessoriana Viuva - Azul Marinho",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6a99ba551582b1e4ba1c2a55",
-      "productName": "Cama Montessoriana Viuva - Azul Marinho",
-      "priceMin": 219000000,
-      "priceDiscountRate": 0.5788,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/ya243AsE2Jmb",
-      "productLink": "https://littleduck.com.br/products/cama-montessoriana-viuva-azul-marinho?variant=41201469390897",
-      "imagem": "https://cdn.shopify.com/s/files/1/0566/0298/4497/files/cama-montessoriana-solteiro-azul-marinho-little-duck-Imagem-31818256482353.webp?v=1787835110",
-      "fonte": "lomadee",
-      "_lomadee_org": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
-      "_score": 100,
-      "_canal": "pet"
-    }
-  },
-  {
-    "itemId": "lmd-6ac7ce8a9b9ed12fda5e1192",
-    "nome": "Triciclo Pet Friends - Nathor",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-6ac7ce8a9b9ed12fda5e1192",
-      "productName": "Triciclo Pet Friends - Nathor",
-      "priceMin": 19999000,
-      "priceDiscountRate": 0.2857,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/R4shRYxVAF7E",
-      "productLink": "https://www.toymania.com.br/triciclo-pet-friends-nathor/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1020987/triciclo-pet-friends-nathor.png?v=639269123172500000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 40,
-      "_canal": "pet"
-    }
-  },
-  {
     "itemId": "lmd-68badc777d03f9fb1c639766",
     "nome": "Patrulha Canina Marshall Pet Robótico para Montar - Estrela",
     "score": 40,
@@ -5187,6 +5124,95 @@
       "_canal": "pet",
       "_chamada": "PARE DE PUXAR NO PASSEIO 🐕",
       "_link_bio": "https://s.shopee.com.br/80F06FffOd"
+    }
+  },
+  {
+    "itemId": "shp-45054396139",
+    "nome": "Ração Úmida Friskies 85g - Caixa com 15 unidades",
+    "score": 87,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 20/20 · frete grátis 0/10 · comissão 4/10 · envio nacional 15/15",
+    "postado_em": "2026-12-15T10:03:20+00:00",
+    "produto_data": {
+      "itemId": "shp-45054396139",
+      "productName": "Ração Úmida Friskies 85g - Caixa com 15 unidades",
+      "priceMin": 3990000,
+      "priceMax": "39.9",
+      "priceDiscountRate": 0.5,
+      "ratingStar": 5.0,
+      "sales": 18780,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l6-mqce0aqfsikhfd",
+      "productLink": "https://shopee.com.br/product/293152127/45054396139",
+      "offerLink": "https://s.shopee.com.br/AUwMg3Atjc",
+      "commissionRate": "0.06",
+      "shopName": "LeluPets",
+      "comissao": 6.0,
+      "fonte": "shopee",
+      "_termo": "ração gato",
+      "_score": 87,
+      "_links": {
+        "tg-pet": "https://s.shopee.com.br/AUwMg3Atjc",
+        "bio-pet": "https://s.shopee.com.br/5fr6vAyVar"
+      },
+      "_sub_id": "tg-pet",
+      "_canal": "pet",
+      "_chamada": "ESTOQUE DE RAÇÃO GARANTIDO 🐱",
+      "_link_bio": "https://s.shopee.com.br/5fr6vAyVar"
+    }
+  },
+  {
+    "itemId": "ali-1005012524096130",
+    "nome": "Brinquedo interativo de sisal em forma de bola para arranhar",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-15T10:03:23+00:00",
+    "produto_data": {
+      "itemId": "ali-1005012524096130",
+      "productName": "Brinquedo interativo de sisal em forma de bola para arranhar gatos, bola sonora para gatinhos, limpe",
+      "priceMin": 2033000,
+      "priceDiscountRate": 0.525,
+      "ratingStar": 4.9,
+      "sales": 8142,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oDx6QaaI5qMexuwVczilF6ltdH9dahRwX466Om30Ame7GatMoCkpYNhkegvVmmI1Dsd8ebr2Quy8UdOVzY93Lxhzbv7fnxPDRKpvqh68TPiKEgtK3PjMm6qOruKjZ4yUU7H65n6YDOmPWjp2P1fQXqyofy0QHuTA0PWlNJI80572mPItHckttDScxuEZnyv27J44CTX9sIyczuerX1bAeu3qrtUrINEknbCoInHe8RJWQaLUgWX75ZwNQVerJNuusrWtFdiJrD03RTGQ9dmxo6WKlTqV3B1kWVOq7kynJlvn9iH4tEQH78c2euMgf4TDHEGzW1ng8FZsb3SO2UUqzW9ywDYjmj955e9fLslxMCRXFpi31GKH3V6prPv7c3ggE9Mv6b8sQyQqTxXnRNAHZKs74stk5vVxKsrksjtjQwqwgEa8JNoEDNOwucYcnoTqrHvgBkP6zIFyRXlqJ8pbaN3djfVTlHwScwooWkb0jzy7zJxN9avfTpmfvEXSsU1vXxhVkAeoM5Fk2cw80pytMiwfaoSOgq2KW0V4rPGfNa59fp3Toes31Qweckqfqisn3356tff6XpCfOAhgiyptUOsQwcNpRwha9W9T5dkufJW0F1jw3aPPtz8nKDsVs9nVomebJ2byK2iKOp85nQIirKFOt4VY44CTgz5iVLpm0XZEsLAmqaTfPuWNOrv3v8gga0GYPR6tMlcu9",
+      "productLink": "https://pt.aliexpress.com/item/1005012524096130.html?pdp_npi=6%40dis%21BRL%2142.80%2120.33%21%21%2145.90%2121.80%21%4021013cc617973289851501551e0e77%2112000058621808845%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S819bf2ca44384bad9b8821b7b5337853P.jpg",
+      "fonte": "aliexpress",
+      "_termo": "cat toys",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "pet",
+      "_chamada": "PARA O GATO GASTAR ENERGIA 🐈",
+      "_nome": "Brinquedo de Sisal para Gatos",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oDx6QaaI5qMexuwVczilF6ltdH9dahRwX466Om30Ame7GatMoCkpYNhkegvVmmI1Dsd8ebr2Quy8UdOVzY93Lxhzbv7fnxPDRKpvqh68TPiKEgtK3PjMm6qOruKjZ4yUU7H65n6YDOmPWjp2P1fQXqyofy0QHuTA0PWlNJI80572mPItHckttDScxuEZnyv27J44CTX9sIyczuerX1bAeu3qrtUrINEknbCoInHe8RJWQaLUgWX75ZwNQVerJNuusrWtFdiJrD03RTGQ9dmxo6WKlTqV3B1kWVOq7kynJlvn9iH4tEQH78c2euMgf4TDHEGzW1ng8FZsb3SO2UUqzW9ywDYjmj955e9fLslxMCRXFpi31GKH3V6prPv7c3ggE9Mv6b8sQyQqTxXnRNAHZKs74stk5vVxKsrksjtjQwqwgEa8JNoEDNOwucYcnoTqrHvgBkP6zIFyRXlqJ8pbaN3djfVTlHwScwooWkb0jzy7zJxN9avfTpmfvEXSsU1vXxhVkAeoM5Fk2cw80pytMiwfaoSOgq2KW0V4rPGfNa59fp3Toes31Qweckqfqisn3356tff6XpCfOAhgiyptUOsQwcNpRwha9W9T5dkufJW0F1jw3aPPtz8nKDsVs9nVomebJ2byK2iKOp85nQIirKFOt4VY44CTgz5iVLpm0XZEsLAmqaTfPuWNOrv3v8gga0GYPR6tMlcu9"
+    }
+  },
+  {
+    "itemId": "ali-1005012104131973",
+    "nome": "Novo Brinquedo Interativo para Gatos, Bola Rolante Automátic",
+    "score": 79,
+    "score_partes": "desconto 40/40 · avaliação 20/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-15T10:03:24+00:00",
+    "produto_data": {
+      "itemId": "ali-1005012104131973",
+      "productName": "Novo Brinquedo Interativo para Gatos, Bola Rolante Automática com Cauda Falsa, Brinquedo Elétrico In",
+      "priceMin": 1527000,
+      "priceDiscountRate": 0.52,
+      "ratingStar": 4.54,
+      "sales": 4407,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4o5jRBXdpeUh5iatzzvrTP4YtXD3BE0QsCojnU1r5CUPcOKSsWjSimjn29NXJ1xHLvJ7jTbIhQDsOIGPnoNobNt98aVhOQTVv11NXcF73rBdvu2gTVLrvon7rudgvAaPrlf2FCgRt36NsJ07PmDKXtjR4quaa886P0NeB394EIVsqD3CcwluKbHpgVgrGfOehjNjFZZcQ1Airt1pNOjri3qsttULe2UmRSZSz6jiQS3u9zyRncv0U5z8ZIrcaNE33G76kx1gFRkpAcJlVgSxFCCmvBU47SOqP8C3fjSEbhjFkDTZdxuGSpZ1f0SY6XK4qgltQvZFpLNmx8lrsEjyE1yfTJoWxNMPZDOmhzRzRMk4yGYLcyIj46jM4MAkIZ1rVHvkXCAe4rqaELKN689mxX6pUNG7y3d8oTj50puYPGMhu8N93JIHQJjcLAArSsr5yrn0JnYmEi9lRv3cEfxIHViyIJrrzVJ9aTj9utD7otZOF1wclOIVi3gtXuymTNYnoRZmHpb2sTtFei6EXWR5VV3m77nSf5437aERwPJs1f6psJIOBY0Ol7E7BdWEHuf8BtryUe1aexty6pBTePdSiIWcXbkphs8be256DvEGwvnhmLyJjkDrb31o5JHlY0oe6BgPzpOuggMmEIShpaYT0kR3A6SRIaLaeX1ATSJdodHwCufjKhlBiKXWbBLNzeVTroRIbMgu91M9Bn",
+      "productLink": "https://pt.aliexpress.com/item/1005012104131973.html?pdp_npi=6%40dis%21BRL%2131.81%2115.27%21%21%2134.11%2116.38%21%402140d36217973289832104727e10c5%2112000057535406924%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Se8445c07b2af49818829f4b584592deej.jpg",
+      "fonte": "aliexpress",
+      "_termo": "dog toys",
+      "_sub_id": "fafito",
+      "_score": 79,
+      "_canal": "pet",
+      "_chamada": "PRO GATO NUNCA MAIS FICAR ENTEDIADO 🐱",
+      "_nome": "Bola Rolante Automática com Cauda Falsa para Gatos",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4o5jRBXdpeUh5iatzzvrTP4YtXD3BE0QsCojnU1r5CUPcOKSsWjSimjn29NXJ1xHLvJ7jTbIhQDsOIGPnoNobNt98aVhOQTVv11NXcF73rBdvu2gTVLrvon7rudgvAaPrlf2FCgRt36NsJ07PmDKXtjR4quaa886P0NeB394EIVsqD3CcwluKbHpgVgrGfOehjNjFZZcQ1Airt1pNOjri3qsttULe2UmRSZSz6jiQS3u9zyRncv0U5z8ZIrcaNE33G76kx1gFRkpAcJlVgSxFCCmvBU47SOqP8C3fjSEbhjFkDTZdxuGSpZ1f0SY6XK4qgltQvZFpLNmx8lrsEjyE1yfTJoWxNMPZDOmhzRzRMk4yGYLcyIj46jM4MAkIZ1rVHvkXCAe4rqaELKN689mxX6pUNG7y3d8oTj50puYPGMhu8N93JIHQJjcLAArSsr5yrn0JnYmEi9lRv3cEfxIHViyIJrrzVJ9aTj9utD7otZOF1wclOIVi3gtXuymTNYnoRZmHpb2sTtFei6EXWR5VV3m77nSf5437aERwPJs1f6psJIOBY0Ol7E7BdWEHuf8BtryUe1aexty6pBTePdSiIWcXbkphs8be256DvEGwvnhmLyJjkDrb31o5JHlY0oe6BgPzpOuggMmEIShpaYT0kR3A6SRIaLaeX1ATSJdodHwCufjKhlBiKXWbBLNzeVTroRIbMgu91M9Bn"
     }
   }
 ]
