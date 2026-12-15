@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-689f701ef10b88eba388f8c8",
-    "nome": "Livro Patrulha Canina Skye com Massa - Estrela",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-689f701ef10b88eba388f8c8",
-      "productName": "Livro Patrulha Canina Skye com Massa - Estrela",
-      "priceMin": 3599000,
-      "priceDiscountRate": 0.4001,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/Mvue52zPAJZu",
-      "productLink": "https://www.toymania.com.br/livro-patrulha-canina-skye-com-massa---estrela/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/998322/Livro-Patrulha-Canina-Skye-com-Massa---Estrela-0.jpg?v=638624354428770000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad884245c596a967dbf9c",
     "nome": "Livro Barbie Colorindo as Sereias - Ciranda Cultural",
     "score": 80,
@@ -4950,6 +4929,40 @@
       "_chamada": "PRA QUEM PRECISA FALAR BEM 📚",
       "_sinopse": "Aprenda a dominar a arte da primeira impressão e conquistar a confiança de qualquer pessoa em tempo recorde. O livro mostra técnicas práticas de linguagem corporal e comunicação para você se destacar em reuniões e no dia a dia.",
       "_link_bio": "https://s.shopee.com.br/8fUgi1ZcQc"
+    }
+  },
+  {
+    "itemId": "shp-18899193293",
+    "nome": "Coleção Minhas Primeiras 101 Palavras - Box com 3 Livrinhos",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-15T08:57:24+00:00",
+    "produto_data": {
+      "itemId": "shp-18899193293",
+      "productName": "Coleção Minhas Primeiras 101 Palavras - Box com 3 Livrinhos",
+      "priceMin": 2241000,
+      "priceMax": "22.41",
+      "priceDiscountRate": 0.75,
+      "ratingStar": 5.0,
+      "sales": 682,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rcby-lqtbhw7dtn9424",
+      "productLink": "https://shopee.com.br/product/482840775/18899193293",
+      "offerLink": "https://s.shopee.com.br/5fr6qdkQTw",
+      "commissionRate": "0.11",
+      "shopName": "Online Editora",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "box livros",
+      "_score": 83,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/5fr6qdkQTw",
+        "bio-livros": "https://s.shopee.com.br/5qAX2wwZuP"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA OS PRIMEIROS PASSOS NA LEITURA 📚",
+      "_sinopse": "Um box especial com três livros infantis projetados para ajudar os pequenos a aprenderem suas primeiras palavras de forma lúdica e divertida, estimulando o vocabulário e a imaginação desde cedo.",
+      "_link_bio": "https://s.shopee.com.br/5qAX2wwZuP"
     }
   }
 ]
