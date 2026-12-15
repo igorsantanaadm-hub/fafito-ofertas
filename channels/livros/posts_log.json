@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad884245c596a967dbf9c",
-    "nome": "Livro Barbie Colorindo as Sereias - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6a9ad884245c596a967dbf9c",
-      "productName": "Livro Barbie Colorindo as Sereias - Ciranda Cultural",
-      "priceMin": 1499000,
-      "priceDiscountRate": 0.4002,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/q0FSvtYuH4zN",
-      "productLink": "https://www.toymania.com.br/livro-barbie-colorindo-as-sereias---ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1001969/Livro-Barbie-Colorindo-as-Sereias---Ciranda-Cultural-0.jpg?v=639038275364270000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-695bc6ad92cb117565567a9e",
     "nome": "Livro Fantoche Cachorrinho - Ciranda Cultural",
     "score": 80,
@@ -4963,6 +4942,40 @@
       "_chamada": "PARA OS PRIMEIROS PASSOS NA LEITURA 📚",
       "_sinopse": "Um box especial com três livros infantis projetados para ajudar os pequenos a aprenderem suas primeiras palavras de forma lúdica e divertida, estimulando o vocabulário e a imaginação desde cedo.",
       "_link_bio": "https://s.shopee.com.br/5qAX2wwZuP"
+    }
+  },
+  {
+    "itemId": "shp-20597517184",
+    "nome": "Biblioteca Nietzsche - Box com 4 Livros",
+    "score": 83,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-15T13:30:22+00:00",
+    "produto_data": {
+      "itemId": "shp-20597517184",
+      "productName": "Biblioteca Nietzsche - Box com 4 Livros",
+      "priceMin": 4060000,
+      "priceMax": "40.6",
+      "priceDiscountRate": 0.66,
+      "ratingStar": 4.9,
+      "sales": 309,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rblc-locuydybwaqk9e",
+      "productLink": "https://shopee.com.br/product/482840775/20597517184",
+      "offerLink": "https://s.shopee.com.br/8VBIWa6IGL",
+      "commissionRate": "0.11",
+      "shopName": "Online Editora",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "box livros",
+      "_score": 83,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/8VBIWa6IGL",
+        "bio-livros": "https://s.shopee.com.br/4B2JMdHVNX"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA LER COM CALMA 📚",
+      "_sinopse": "Uma coleção essencial que reúne algumas das obras mais influentes do filósofo alemão Friedrich Nietzsche. Os livros exploram críticas à moral tradicional, a busca pelo autoconhecimento e conceitos fundamentais do pensamento moderno.",
+      "_link_bio": "https://s.shopee.com.br/4B2JMdHVNX"
     }
   }
 ]
