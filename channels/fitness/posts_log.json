@@ -1,68 +1,5 @@
 [
   {
-    "itemId": "lmd-692f21a37c5e746f626c4a54",
-    "nome": "Suplemento Alimentar Nutren A-z Multivitamínico 30 Cápsulas",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-692f21a37c5e746f626c4a54",
-      "productName": "Suplemento Alimentar Nutren A-z Multivitamínico 30 Cápsulas",
-      "priceMin": 3217000,
-      "priceDiscountRate": 0.2501,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/4iPXcKXtBCVy",
-      "productLink": "https://www.promofarma.com.br/suplemento-alimentar-nutren-a-z-multivitaminico-30-capsulas-1134443/p",
-      "imagem": "https://promofarma.vteximg.com.br/arquivos/ids/194409/1134443.2.jpg?v=638984691433470000",
-      "fonte": "lomadee",
-      "_lomadee_org": "6d69265c-6b83-4ff4-916f-95a75057947d",
-      "_score": 40,
-      "_canal": "fitness"
-    }
-  },
-  {
-    "itemId": "lmd-695bc1ce92cb117565566519",
-    "nome": "Nutri Whey Protein Pouch 900g Baunilha Integralmédica",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-695bc1ce92cb117565566519",
-      "productName": "Nutri Whey Protein Pouch 900g Baunilha Integralmédica",
-      "priceMin": 7885000,
-      "priceDiscountRate": 0.2825,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/wjR5qxLKeHKz",
-      "productLink": "https://www.drogariarosario.com.br/nutri-whey-protein-pouch-900g-176l5n8388e1647617658388g1648rx1/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/315644/Baunilha.png?v=639167163744500000",
-      "fonte": "lomadee",
-      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
-      "_score": 40,
-      "_canal": "fitness"
-    }
-  },
-  {
-    "itemId": "lmd-6851c163cd2fe4fb974f9b65",
-    "nome": "Bicicleta Free Action Aro 26 Eden V-Brake Preta",
-    "score": 100,
-    "produto_data": {
-      "itemId": "lmd-6851c163cd2fe4fb974f9b65",
-      "productName": "Bicicleta Free Action Aro 26 Eden V-Brake Preta",
-      "priceMin": 64800000,
-      "priceDiscountRate": 0.5639,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/jrW87xoYYScX",
-      "productLink": "https://www.friopecas.com.br/bicicleta-free-action-aro-26-preta-eden-v-brake-preta-/p",
-      "imagem": "https://friopecas.vteximg.com.br/arquivos/ids/204445/Bicicleta-Free-Action-Aro-26-Preta-Masc-XS26-Eden-V-Brake.jpg?v=638647952694930000",
-      "fonte": "lomadee",
-      "_lomadee_org": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "_score": 100,
-      "_canal": "fitness"
-    }
-  },
-  {
     "itemId": "ali-1005011824460848",
     "nome": "Tênis de Corrida Masculino com Placa de Carbono, Especializa",
     "score": 97,
@@ -5147,6 +5084,95 @@
       "_canal": "fitness",
       "_chamada": "PARA QUEM TREINA TODO DIA 🏋️",
       "_link_bio": "https://s.shopee.com.br/8po8cCVccz"
+    }
+  },
+  {
+    "itemId": "shp-57113764077",
+    "nome": "Tênis de corrida, sola de borracha, parte superior em tecido",
+    "score": 88,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-15T13:23:51+00:00",
+    "produto_data": {
+      "itemId": "shp-57113764077",
+      "productName": "Tênis de corrida, sola de borracha, parte superior em tecido de malha, unissex, tamanho 34-45, 1 par",
+      "priceMin": 5399000,
+      "priceMax": "123.99",
+      "priceDiscountRate": 0.61,
+      "ratingStar": 4.9,
+      "sales": 3199,
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-msqvigqau9ze31",
+      "productLink": "https://shopee.com.br/product/983645094/57113764077",
+      "offerLink": "https://s.shopee.com.br/1qeOZt6ttQ",
+      "commissionRate": "0.11",
+      "shopName": "Crianças sortudas.br",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "tênis de corrida",
+      "_score": 88,
+      "_links": {
+        "tg-fitness": "https://s.shopee.com.br/1qeOZt6ttQ",
+        "bio-fitness": "https://s.shopee.com.br/3g62lGiOpd"
+      },
+      "_sub_id": "tg-fitness",
+      "_canal": "fitness",
+      "_chamada": "TÊNIS LEVE PRA CORRIDA 👟",
+      "_link_bio": "https://s.shopee.com.br/3g62lGiOpd"
+    }
+  },
+  {
+    "itemId": "ali-1005010285383908",
+    "nome": "Banda de treinamento de alongamento de ioga, pilates, dança,",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-15T13:23:52+00:00",
+    "produto_data": {
+      "itemId": "ali-1005010285383908",
+      "productName": "Banda de treinamento de alongamento de ioga, pilates, dança, faixa de resistência posicional digital",
+      "priceMin": 1589000,
+      "priceDiscountRate": 0.524,
+      "ratingStar": 4.9,
+      "sales": 1411,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EICoZxeeduGl6IpH4dm3Y19ZcNITTDY2alOVIDJXbVSXG4mx4W9d7OSQx7UI0L1yreScPLKSpCrztNauFexXERuk46tPD7NOrfy3lo3oNZtfwUZE1ucFpbxpZcchyz0NjxAfYjVluyR4JKv72hCYeM6Wk7PUGM5Q6QbfCvaT6pH7HVx5SRUJjadFWITxILX32YXmJJmNern6DlAZmgrRRisamhZYxtHXQVPGSCaZ9JgxSvgIgOQDVYRCg18ePx4FwggmNbDKqiK54LKbZIPJAM74T7XDvU6YyW54WlmEyVRJgW8Pax4PA8U2EaY5d7aMErEk89KBV5Y94inmvH2p5QOldLQMcvJrccaKcZadDPpTmGJa1YLsHuHX6kvMcHzbNIpURxKAt5MC0zkW4RJE43Ljx4cAvgxBX1FjfTVdNS6j1YLvhtaYKZr1yhGrWskyoytr8utu7jD262uEV41YvYQuePUCokOsQPbQif3likhreX36WzogNnCsYh3G1zLqvyhcqjkCIPMLYfRA0EIrJqfzpZ4ObEn3VHgDRj5nesGWsESJtnDyOXdJnSWpplZuN8AtXTIjiS9qCjRlQrHcntGKqjljuscuSxLwmrMKkOKryCltVLBodOe0IAoQvAEvAV10QI1uKBmwb7C2Ds5qXmbN0WY4fTK6A7LyEHOdWflTbfUJWRBefgvwD5kUYqP2b1hqLDzLx2vrn",
+      "productLink": "https://pt.aliexpress.com/item/1005010285383908.html?pdp_npi=6%40dis%21BRL%2133.38%2115.89%21%21%2135.80%2117.04%21%402102f1cd17973409958705426e0ddb%2112000051791915972%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S0d41635ad75b42f58c4f1b56d84b95b0n.jpg",
+      "fonte": "aliexpress",
+      "_termo": "resistance bands",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "fitness",
+      "_chamada": "PERFEITA PRA TREINAR ALONGAMENTO 🧘",
+      "_nome": "Faixa de Resistência para Yoga e Pilates",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EICoZxeeduGl6IpH4dm3Y19ZcNITTDY2alOVIDJXbVSXG4mx4W9d7OSQx7UI0L1yreScPLKSpCrztNauFexXERuk46tPD7NOrfy3lo3oNZtfwUZE1ucFpbxpZcchyz0NjxAfYjVluyR4JKv72hCYeM6Wk7PUGM5Q6QbfCvaT6pH7HVx5SRUJjadFWITxILX32YXmJJmNern6DlAZmgrRRisamhZYxtHXQVPGSCaZ9JgxSvgIgOQDVYRCg18ePx4FwggmNbDKqiK54LKbZIPJAM74T7XDvU6YyW54WlmEyVRJgW8Pax4PA8U2EaY5d7aMErEk89KBV5Y94inmvH2p5QOldLQMcvJrccaKcZadDPpTmGJa1YLsHuHX6kvMcHzbNIpURxKAt5MC0zkW4RJE43Ljx4cAvgxBX1FjfTVdNS6j1YLvhtaYKZr1yhGrWskyoytr8utu7jD262uEV41YvYQuePUCokOsQPbQif3likhreX36WzogNnCsYh3G1zLqvyhcqjkCIPMLYfRA0EIrJqfzpZ4ObEn3VHgDRj5nesGWsESJtnDyOXdJnSWpplZuN8AtXTIjiS9qCjRlQrHcntGKqjljuscuSxLwmrMKkOKryCltVLBodOe0IAoQvAEvAV10QI1uKBmwb7C2Ds5qXmbN0WY4fTK6A7LyEHOdWflTbfUJWRBefgvwD5kUYqP2b1hqLDzLx2vrn"
+    }
+  },
+  {
+    "itemId": "ali-1005007857239353",
+    "nome": "Tapete de yoga dobrável, ecológico, eva, dobrável, viagem, f",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-15T13:23:54+00:00",
+    "produto_data": {
+      "itemId": "ali-1005007857239353",
+      "productName": "Tapete de yoga dobrável, ecológico, eva, dobrável, viagem, fitness, exercício, 3mm/4mm/6mm de espess",
+      "priceMin": 3959000,
+      "priceDiscountRate": 0.5345,
+      "ratingStar": 4.9,
+      "sales": 2086,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EgYmE5DKVikgJSMNE96UkYZ6yfRD8EzXAE8skwt0AzH2iTYn9dj4EKd6AinOyeksG6j9hMA6bfkd8SVZyTvTOfaoTG6vccdwnuO7FHfF3DH1UU4f7WLSBy71eLdPq1pb1lJpPclyBC5a8ZE0BvWeXqa6TpglPsSCNt2Oix4V46OG2g5zMAFH7DIEwuC1YCJgO0wG44H1vv3DNxYLXixHLbUtNyCBGOxGTATuFf1wawF2v3ibOh9ij1bZP6qGVZC9Bnnf2rKke5dM1pHAGb1nYazeRy0jkrvildAjimg46T3geK6vxk7wNuTD39RCJeLLhb6mEZEkaZvVIp9vqj1WBcHb2vNwr9ax2ZfdZg53Iu2DeUMh2hzB4K1DP36i2WkdKmYeqJ19bTJiekUvTkhJjmMCQQwh20aZbmJTskWSJHDFK1LTcTvcCLOSB9gK3YKdg8Q5FHw9xIYLjLX1GjSPM0rWAMrUqhFwvPaDxy8uHsXw8c2ZDsU7B1FDTRtV01OeRopF9eycmjzQJB5cvKVREKJ9wlthIOBmClxKbkphUJGXEBwP6MSMM2dzeKUsvYPsjV10M8oGd4GHxAlWZUr9yxTpuBreHwqORSc5BS0CT0aApdql3GgiMvOiqmyRL2DJW5saPtJdBZdniVLRMszWOnm1sIGSEpSBUkzHqBUNvwmlzYP8ltaROTG2OKXoLpfEYzo6plpaRVa8l",
+      "productLink": "https://pt.aliexpress.com/item/1005007857239353.html?pdp_npi=6%40dis%21BRL%2185.05%2139.59%21%21%2191.21%2142.45%21%400b8ded7b17973409979226771e0e5c%2112000042560830623%21affd%21%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S2257ca91174b4889b14af415e518602cj.jpg",
+      "fonte": "aliexpress",
+      "_termo": "yoga mat",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "fitness",
+      "_chamada": "CABE NA MOCHILA PARA LEVAR PRA VIAJEM 🧘",
+      "_nome": "Tapete de Yoga Dobrável Ecológico 3mm a 6mm",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EgYmE5DKVikgJSMNE96UkYZ6yfRD8EzXAE8skwt0AzH2iTYn9dj4EKd6AinOyeksG6j9hMA6bfkd8SVZyTvTOfaoTG6vccdwnuO7FHfF3DH1UU4f7WLSBy71eLdPq1pb1lJpPclyBC5a8ZE0BvWeXqa6TpglPsSCNt2Oix4V46OG2g5zMAFH7DIEwuC1YCJgO0wG44H1vv3DNxYLXixHLbUtNyCBGOxGTATuFf1wawF2v3ibOh9ij1bZP6qGVZC9Bnnf2rKke5dM1pHAGb1nYazeRy0jkrvildAjimg46T3geK6vxk7wNuTD39RCJeLLhb6mEZEkaZvVIp9vqj1WBcHb2vNwr9ax2ZfdZg53Iu2DeUMh2hzB4K1DP36i2WkdKmYeqJ19bTJiekUvTkhJjmMCQQwh20aZbmJTskWSJHDFK1LTcTvcCLOSB9gK3YKdg8Q5FHw9xIYLjLX1GjSPM0rWAMrUqhFwvPaDxy8uHsXw8c2ZDsU7B1FDTRtV01OeRopF9eycmjzQJB5cvKVREKJ9wlthIOBmClxKbkphUJGXEBwP6MSMM2dzeKUsvYPsjV10M8oGd4GHxAlWZUr9yxTpuBreHwqORSc5BS0CT0aApdql3GgiMvOiqmyRL2DJW5saPtJdBZdniVLRMszWOnm1sIGSEpSBUkzHqBUNvwmlzYP8ltaROTG2OKXoLpfEYzo6plpaRVa8l"
     }
   }
 ]
