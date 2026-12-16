@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-16T09:52:43.670Z",
+  "atualizado_em": "2026-12-16T09:58:33.864Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 17,
+      "usado": 21,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-17T08:00:00.000Z",
@@ -22,7 +22,7 @@
   ],
   "producao": {
     "ultima_ok": "2026-12-16T09:52:43.670Z",
-    "falhas_seguidas": 0,
-    "ultimo_erro": ""
+    "falhas_seguidas": 1,
+    "ultimo_erro": "beleza: Aparelho de depilação elétrica 2 em 1 para mulhere: HTTPSConnectionPool(host='api.telegram.org', port=443): Read"
   }
 }
