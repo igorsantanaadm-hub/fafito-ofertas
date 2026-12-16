@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005011940143389",
-    "nome": "Suporte magnético portátil para telemóvel e bastão para self",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-11-27T23:16:48+00:00"
-  },
-  {
-    "itemId": "lmd-6b0489302fc811261f8496f2",
-    "nome": "Livro De Quebra-Cabeças - Três Porquinhos",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-27T23:16:48+00:00"
-  },
-  {
-    "itemId": "ali-1005011587356095",
-    "nome": "Relógio Masculino, Relógio de Quartzo com Calendário para Ho",
-    "score": 92,
-    "canal": "relogios",
-    "postado_em": "2026-11-27T23:16:49+00:00"
-  },
-  {
-    "itemId": "ali-1005010572764433",
-    "nome": "VOKY Conjunto de 6 peças de gel para unhas, gel para unhas d",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-11-27T23:16:49+00:00"
-  },
-  {
-    "itemId": "lmd-692f21ea7c5e746f626c513d",
-    "nome": "Ventilador de Coluna Mondial 40cm Preto VSP-40C-NB – 220 Vol",
-    "score": 85,
-    "canal": "casa",
-    "postado_em": "2026-11-27T23:16:50+00:00"
-  },
-  {
     "itemId": "ali-1005005809474195",
     "nome": "NASCIDO PRETTY-Gel Base para Unhas, Top Coat, Borracha, Refo",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "beleza",
     "postado_em": "2026-12-16T10:14:30+00:00"
+  },
+  {
+    "itemId": "ali-1005011654082041",
+    "nome": "Tapete Arranhador de Sisal Multifuncional para Gatos, Protet",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-16T21:52:32+00:00"
+  },
+  {
+    "itemId": "ali-1005013002684005",
+    "nome": "Bandas de resistência com alças, bandas de exercício, bandas",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-16T21:52:33+00:00"
+  },
+  {
+    "itemId": "shp-40584981252",
+    "nome": "Borrifador Spray de Azeite 220ml em Vidro Óleo Vinagre Shoyu",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-16T21:52:33+00:00"
+  },
+  {
+    "itemId": "lmd-6b171e9a147f8c126f13427e",
+    "nome": "Camiseta Cotton Select",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-16T21:52:34+00:00"
+  },
+  {
+    "itemId": "amz-B0GVGBVDDH",
+    "nome": "Creality i7 Color: Impressão 3D Multicolor e Rápida",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-16T21:52:35+00:00"
   }
 ]
