@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-695bc6ad92cb117565567a9e",
-    "nome": "Livro Fantoche Cachorrinho - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-695bc6ad92cb117565567a9e",
-      "productName": "Livro Fantoche Cachorrinho - Ciranda Cultural",
-      "priceMin": 2999000,
-      "priceDiscountRate": 0.4001,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/M8YFL38yqrkM",
-      "productLink": "https://www.toymania.com.br/livro-fantoche-cachorrinho---ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988733/Livro-Fantoche-Cachorrinho---Ciranda-Cultural-0.jpg?v=638475977402200000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-692f21f97c5e746f626c550b",
     "nome": "Super Massa Livro Por Um Doce Sorriso - Estrela",
     "score": 80,
@@ -4976,6 +4955,40 @@
       "_chamada": "PARA LER COM CALMA 📚",
       "_sinopse": "Uma coleção essencial que reúne algumas das obras mais influentes do filósofo alemão Friedrich Nietzsche. Os livros exploram críticas à moral tradicional, a busca pelo autoconhecimento e conceitos fundamentais do pensamento moderno.",
       "_link_bio": "https://s.shopee.com.br/4B2JMdHVNX"
+    }
+  },
+  {
+    "itemId": "shp-22897453366",
+    "nome": "Livro Melhor do que nos filmes, por Lynn Painter - Intrínsec",
+    "score": 81,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-16T05:15:06+00:00",
+    "produto_data": {
+      "itemId": "shp-22897453366",
+      "productName": "Livro Melhor do que nos filmes, por Lynn Painter - Intrínseca",
+      "priceMin": 4063000,
+      "priceMax": "40.63",
+      "priceDiscountRate": 0.42,
+      "ratingStar": 5.0,
+      "sales": 1967,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lu6o070rhpb948",
+      "productLink": "https://shopee.com.br/product/1208017249/22897453366",
+      "offerLink": "https://s.shopee.com.br/50bRP2DUn5",
+      "commissionRate": "0.11",
+      "shopName": "Intrínseca",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "livro romance",
+      "_score": 81,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/50bRP2DUn5",
+        "bio-livros": "https://s.shopee.com.br/8VBJZTZMx4"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA QUEM AMA UM BOM ROMANCE 📚",
+      "_sinopse": "Liz Buxbaum é uma romântica incurável que acredita nos finais felizes dos filmes. Quando seu crush de infância reaparece, ela decide pedir ajuda ao seu vizinho e rival irritante para conquistar o garoto, sem perceber que as coisas estão mudando.",
+      "_link_bio": "https://s.shopee.com.br/8VBJZTZMx4"
     }
   }
 ]
