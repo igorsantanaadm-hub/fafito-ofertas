@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005013255477283",
-    "nome": "360 °   Organizador de maquiagem giratório - 1 unidade de ar",
-    "score": 97,
-    "canal": "casa",
-    "postado_em": "2026-11-27T16:29:31+00:00"
-  },
-  {
-    "itemId": "ali-1005008660440126",
-    "nome": "Luva portátil do isolamento da garrafa de bebê, dispositivo ",
-    "score": 92,
-    "canal": "baby",
-    "postado_em": "2026-11-27T16:29:32+00:00"
-  },
-  {
-    "itemId": "ali-1005010155053293",
-    "nome": "Estojo Organizador Portátil para Pranchas de Cabelo, Modelad",
-    "score": 92,
-    "canal": "beleza",
-    "postado_em": "2026-11-27T16:29:32+00:00"
-  },
-  {
-    "itemId": "ali-1005012692917142",
-    "nome": "Camisetas Masculinas com Gola Henley, Manga Curta, Casuais, ",
-    "score": 92,
-    "canal": "moda",
-    "postado_em": "2026-11-27T16:29:33+00:00"
-  },
-  {
-    "itemId": "ali-1005012014054404",
-    "nome": "Tapete de treino de equilíbrio antiderrapante, com alta capa",
-    "score": 92,
-    "canal": "fitness",
-    "postado_em": "2026-11-27T16:29:33+00:00"
-  },
-  {
     "itemId": "ali-1005013266056870",
     "nome": "Brinquedo para Cães, Bola Rolante Interativa Recarregável pa",
     "score": 97,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "moda",
     "postado_em": "2026-12-15T16:53:46+00:00"
+  },
+  {
+    "itemId": "amz-B08R91NTHY",
+    "nome": "Philco Air Fryer 12L 4 em 1 Digital 220V",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-16T06:44:02+00:00"
+  },
+  {
+    "itemId": "shp-55865986117",
+    "nome": "JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea",
+    "score": 92,
+    "canal": "beleza",
+    "postado_em": "2026-12-16T06:44:03+00:00"
+  },
+  {
+    "itemId": "shp-26673082121",
+    "nome": "Fio De Fada De 2M Com Luzes De Fadas Led Para Decoração De C",
+    "score": 92,
+    "canal": "casa",
+    "postado_em": "2026-12-16T06:44:03+00:00"
+  },
+  {
+    "itemId": "shp-58266741003",
+    "nome": "Óculos de Sol Conceito Bico de Pato UV400 Unissex com Narigu",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-16T06:44:04+00:00"
+  },
+  {
+    "itemId": "shp-58255134868",
+    "nome": "Kit de 10/20/30/40 Carrinhos de Brinquedo de Metal com Caixa",
+    "score": 85,
+    "canal": "baby",
+    "postado_em": "2026-12-16T06:44:05+00:00"
   }
 ]
