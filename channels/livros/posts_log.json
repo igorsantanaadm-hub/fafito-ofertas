@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-692f21f97c5e746f626c550b",
-    "nome": "Super Massa Livro Por Um Doce Sorriso - Estrela",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-692f21f97c5e746f626c550b",
-      "productName": "Super Massa Livro Por Um Doce Sorriso - Estrela",
-      "priceMin": 4799000,
-      "priceDiscountRate": 0.4001,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/I0pa683ezTnX",
-      "productLink": "https://www.toymania.com.br/livro-por-um-doce-sorriso-massa-estrela-kit-doces-cupcakes/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010876/Super-Massa-Livro-Por-Um-Doce-Sorriso---Estrela-0.jpg?v=638943372399870000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-695bc6ad92cb117565567a9c",
     "nome": "Meu Livro Secreto É Proibido Abrir! - Ciranda Cultural",
     "score": 80,
@@ -4989,6 +4968,40 @@
       "_chamada": "PARA QUEM AMA UM BOM ROMANCE 📚",
       "_sinopse": "Liz Buxbaum é uma romântica incurável que acredita nos finais felizes dos filmes. Quando seu crush de infância reaparece, ela decide pedir ajuda ao seu vizinho e rival irritante para conquistar o garoto, sem perceber que as coisas estão mudando.",
       "_link_bio": "https://s.shopee.com.br/8VBJZTZMx4"
+    }
+  },
+  {
+    "itemId": "shp-42582565342",
+    "nome": "Kit 3 Livros Emily Giffin | Entre Amores e Escolhas",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-16T08:10:14+00:00",
+    "produto_data": {
+      "itemId": "shp-42582565342",
+      "productName": "Kit 3 Livros Emily Giffin | Entre Amores e Escolhas",
+      "priceMin": 5490000,
+      "priceMax": "54.9",
+      "priceDiscountRate": 0.54,
+      "ratingStar": 4.9,
+      "sales": 217,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825aj-mqm9ppbqrua350",
+      "productLink": "https://shopee.com.br/product/1207257670/42582565342",
+      "offerLink": "https://s.shopee.com.br/2LagQACp0F",
+      "commissionRate": "0.03",
+      "shopName": "Livraria Família Cristã - Londrina",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "livro romance",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/2LagQACp0F",
+        "bio-livros": "https://s.shopee.com.br/8VBJlVFfv0"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA LER O DIA TODO 📚",
+      "_sinopse": "Este kit reúne histórias envolventes de Emily Giffin sobre escolhas difíceis, dilemas amorosos e reviravoltas na vida de mulheres modernas. A autora explora com sensibilidade os altos e baixos dos relacionamentos e da amizade.",
+      "_link_bio": "https://s.shopee.com.br/8VBJlVFfv0"
     }
   }
 ]
