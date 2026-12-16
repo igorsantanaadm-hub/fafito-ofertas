@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "lmd-6894efc2071901eb48fcef40",
-    "nome": "Fralda Pampers Premium Care 68 Un G",
-    "score": 85,
-    "canal": "baby",
-    "postado_em": "2026-11-27T21:21:00+00:00"
-  },
-  {
-    "itemId": "lmd-6b0489342fc811261f849cdd",
-    "nome": "Eric Carr - A Biografia - Edição Limitada De Colecionador",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-27T21:21:00+00:00"
-  },
-  {
-    "itemId": "lmd-6851c143cd2fe4fb974f97a5",
-    "nome": "Ventilador de Mesa Mondial 40cm Preto VSP-40-B – 220 Volts",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-11-27T21:21:01+00:00"
-  },
-  {
-    "itemId": "ali-1005010806500239",
-    "nome": "Japão genuíno nh38a movimento mecânico mod mecanismo de reló",
-    "score": 92,
-    "canal": "relogios",
-    "postado_em": "2026-11-27T21:21:01+00:00"
-  },
-  {
-    "itemId": "ali-1005010707043089",
-    "nome": "Limpador de gel 2 em 1 para unhas e removedor de esmalte, so",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-11-27T21:21:02+00:00"
-  },
-  {
     "itemId": "ali-1005011940143389",
     "nome": "Suporte magnético portátil para telemóvel e bastão para self",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-16T07:45:19+00:00"
+  },
+  {
+    "itemId": "shp-22594653765",
+    "nome": "78 X 62cm Tapete higiênico para gato super espesso e super r",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-16T10:14:24+00:00"
+  },
+  {
+    "itemId": "shp-58266722708",
+    "nome": "Óculos de sol feminino oval retrô, padrão tartaruga, estilo ",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-16T10:14:28+00:00"
+  },
+  {
+    "itemId": "shp-23494340552",
+    "nome": "Pochete Corrida Celular Esportiva Sem Volume Compacta Leve I",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-16T10:14:29+00:00"
+  },
+  {
+    "itemId": "ali-1005012986702402",
+    "nome": "Cabo Baseus 60W PD de Carregamento Rápido Tipo C para iPhone",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-16T10:14:30+00:00"
+  },
+  {
+    "itemId": "shp-29564832567",
+    "nome": "Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / M",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-16T10:14:30+00:00"
   }
 ]
