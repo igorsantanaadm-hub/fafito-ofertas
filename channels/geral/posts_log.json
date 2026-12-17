@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "ali-1005013265808971",
-    "nome": "Gato interativo bola treinamento auto-movimento gatinho elét",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-11-28T17:21:19+00:00"
-  },
-  {
-    "itemId": "lmd-6b04893a2fc811261f84a583",
-    "nome": "Meu Primeiro Livro De Qc: Alimentos",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-28T17:21:19+00:00"
-  },
-  {
-    "itemId": "ali-1005010579452804",
-    "nome": "Baseus Bass EP10 NC -43dB com cancelamento de ruído ANC True",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-11-28T17:21:20+00:00"
-  },
-  {
-    "itemId": "ali-1005013380825880",
-    "nome": "Toalha de banho grossa, forte absorção de água e secagem ráp",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-11-28T17:21:20+00:00"
-  },
-  {
     "itemId": "ali-1005010037140999",
     "nome": "Conjunto de 4 peças para lábios - 3 delineadores labiais + 1",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 100,
     "canal": "casa",
     "postado_em": "2026-12-17T18:34:35+00:00"
+  },
+  {
+    "itemId": "lmd-6ababe48b97676eae90ec4b4",
+    "nome": "Vestido Midi Canelado Algodão",
+    "score": 100,
+    "canal": "moda",
+    "postado_em": "2026-12-17T20:43:39+00:00"
+  },
+  {
+    "itemId": "shp-9787295031",
+    "nome": "Protein Fusion Whey Isolate 900g - Espartanos",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-17T20:43:40+00:00"
+  },
+  {
+    "itemId": "ali-1005007475545125",
+    "nome": "Ulanzi A100 Microfone sem fio Microfone de lapela para iPhon",
+    "score": 93,
+    "canal": "tech",
+    "postado_em": "2026-12-17T20:43:41+00:00"
+  },
+  {
+    "itemId": "shp-58200253216",
+    "nome": "Kit C/2 e KitC/4 Travesseiro Pluma de Ganso Confortavel e Ma",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-17T20:43:41+00:00"
   }
 ]
