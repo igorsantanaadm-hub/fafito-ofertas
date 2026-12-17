@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-695bc6ad92cb117565567a9c",
-    "nome": "Meu Livro Secreto É Proibido Abrir! - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-695bc6ad92cb117565567a9c",
-      "productName": "Meu Livro Secreto É Proibido Abrir! - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.412,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/VOWaGpktwdb4",
-      "productLink": "https://www.toymania.com.br/meu-livro-secreto-e-proibido-abrir----ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988739/Meu-Livro-Secreto---Proibido-Abrir----Ciranda-Cultural--0.jpg?v=639059110150870000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad859245c596a967db086",
     "nome": "Galinha Pintadinha Livro Cantando o ABC - Ciranda Cultural",
     "score": 80,
@@ -5002,6 +4981,40 @@
       "_chamada": "PRA LER O DIA TODO 📚",
       "_sinopse": "Este kit reúne histórias envolventes de Emily Giffin sobre escolhas difíceis, dilemas amorosos e reviravoltas na vida de mulheres modernas. A autora explora com sensibilidade os altos e baixos dos relacionamentos e da amizade.",
       "_link_bio": "https://s.shopee.com.br/8VBJlVFfv0"
+    }
+  },
+  {
+    "itemId": "shp-18299250806",
+    "nome": "Os Flintstones Revista em Quadrinhos Edição 05",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 5/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-17T06:41:01+00:00",
+    "produto_data": {
+      "itemId": "shp-18299250806",
+      "productName": "Os Flintstones Revista em Quadrinhos Edição 05",
+      "priceMin": 790000,
+      "priceMax": "7.9",
+      "priceDiscountRate": 1.0,
+      "ratingStar": 5.0,
+      "sales": 50,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd74-lu7xkoorcurhcb",
+      "productLink": "https://shopee.com.br/product/482840775/18299250806",
+      "offerLink": "https://s.shopee.com.br/gSTvrjVx8",
+      "commissionRate": "0.08",
+      "shopName": "Online Editora",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "hq quadrinhos",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/gSTvrjVx8",
+        "bio-livros": "https://s.shopee.com.br/115KKUCYrY"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRO DIA A DIA NA PRÉ-HISTÓRIA 🦴",
+      "_sinopse": "Acompanhe as novas e divertidas aventuras da família mais famosa de Bedrock em mais uma edição repleta de humor ácido e sátira do cotidiano moderno adaptado à Idade da Pedra.",
+      "_link_bio": "https://s.shopee.com.br/115KKUCYrY"
     }
   }
 ]
