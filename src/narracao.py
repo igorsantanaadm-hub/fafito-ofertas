@@ -263,7 +263,8 @@ def _tipo_produto(p: dict) -> str:
     """Primeiras palavras do nome ("air fryer", "ventilador"), para a busca."""
     from identidade import sem_emoji
     nome = re.sub(r"[^\wÀ-ÿ ]", " ", sem_emoji(_texto_produto(p))).lower().split()
-    nome = [w for w in nome if not w.isdigit() and w not in _SOLTAS and len(w) > 2][:1]
+    genericas = {"mini", "kit", "novo", "nova", "original", "super", "smart", "premium", "conjunto", "par", "jogo"}
+    nome = [w for w in nome if not w.isdigit() and w not in _SOLTAS and w not in genericas and len(w) > 2][:1]
     return " ".join(nome)
 
 
