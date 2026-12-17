@@ -9,7 +9,7 @@ import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./bu
 import { enviar, editar, tg } from "./telegram.js";
 import { html, reais, normalizar } from "./texto.js";
 import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js";
-import { guardarBio, mostrarBio } from "./bio.js";
+import { guardarBio, mostrarBio, mascote } from "./bio.js";
 import { postar } from "./postar.js";
 import { registrarPost, ligarMidia, verificarWebhook, receberWebhook } from "./quero.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
@@ -46,6 +46,7 @@ export default {
     if (request.method === "POST" && url.pathname === "/curto") return criarCurto(request, env);
     if (request.method === "POST" && url.pathname === "/bio") return guardarBio(request, env);
     if (request.method === "GET" && (url.pathname === "/bio" || url.pathname === "/")) return mostrarBio(env, url);
+    if (request.method === "GET" && url.pathname === "/bio/fafito.webp") return mascote();
     // "Comenta QUERO": números dos posts e webhook da Meta (quero.js)
     if (request.method === "POST" && url.pathname === "/posts") return registrarPost(request, env);
     const midia = /^\/posts\/(\d+)\/midia$/.exec(url.pathname);

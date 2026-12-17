@@ -88,3 +88,21 @@ test("arte de story em jpg pelo /midia", async () => {
   const r = await chamar("PUT", "/midia/story-pet-1.jpg", new Uint8Array(10), { "X-Fafito-Secret": "s" });
   assert.equal(r.status, 200);
 });
+
+test("página nova: mascote, contador, NOVO e desconto inflado escondido", async () => {
+  const agora = Date.parse("2026-12-08T12:00:00Z");
+  const h = (horas) => new Date(agora - horas * 3600 * 1000).toISOString();
+  const canais = [{ canal: "casa", nome_canal: "Casa", ofertas: [
+    oferta("n1", { postado_em: h(1) }),
+    oferta("v1", { postado_em: h(10), preco: 10, original: 100 }), // -90%: referência inflada
+  ] }];
+  const html = paginaBio(canais, "", agora);
+  assert.match(html, /src="\/bio\/fafito\.webp"/);
+  assert.match(html, /2 achados nas últimas 48 h/);
+  assert.equal((html.match(/class="novo"/g) || []).length, 1);
+  assert.doesNotMatch(html, /-90%/);
+  assert.match(html, /-50%/);
+  const r = await worker.fetch(new Request("https://w/bio/fafito.webp"), env, { waitUntil() {} });
+  assert.equal(r.headers.get("Content-Type"), "image/webp");
+  assert.ok((await r.arrayBuffer()).byteLength > 1000);
+});
