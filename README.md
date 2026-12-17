@@ -97,9 +97,24 @@ O log de cada canal também guarda `score_partes`: de onde veio cada ponto da no
 
 `<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.
 
-## Stories
+## Vídeos, carrossel e stories (formato de 12/2026)
 
-O workflow **Stories no Instagram e Facebook** (`src/stories.py`) roda às 10h30, 16h30 e 20h30: gera a arte 1080x1920 (`src/story_arte.py`) das 2 melhores ofertas recentes que ainda não viraram story, publica como story no Instagram e na Página do Facebook (mesmo `META_TOKEN` dos vídeos) e manda a arte no chat de alertas. Sem `META_TOKEN`, só manda no chat.
+Identidade única do Fafito em tudo (`src/identidade.py`): paleta fixa tirada do mascote (azul da jaqueta, laranja, amarelo da estrela); o nicho aparece só numa etiqueta pequena. Preço sempre no padrão brasileiro (`R$ 1.197,14`). Acima de 60% de desconto o preço de referência ("Na loja"/"De") não aparece nos vídeos e artes.
+
+| O quê | Arquivo | Quando |
+|---|---|---|
+| **Achado único** (10 a 14 s): gancho com o problema → 2-3 benefícios → "Na loja" riscado → "Aqui" com efeito sonoro → "Salva pra não perder · link na bio" com o Fafito; o fim emenda no começo (loop) | `src/video_oferta.py` + roteiro em `src/narracao.py` | 12h07 e 20h23 (2 por dia) |
+| **Top 5 temático** (20 a 30 s): contagem 5→1 com gancho na capa ("5 PRESENTES ATÉ R$ 50") | `src/top5.py` | domingo 19h e quarta 21h41 |
+| **Carrossel** no Instagram (4:5, 1080x1350): capa, 1 produto por slide, "salva + link na bio" | `src/carrossel.py` (workflow **Carrossel no Instagram**) | seg, qua e sex 18h47 |
+| **Story "oferta do dia"** no Instagram e Facebook | `src/stories.py` + `src/story_arte.py` | 10h30 (1 por dia) |
+
+O roteiro do vídeo é escrito pelo Gemini (gancho + benefícios; o preço é montado com os números da loja). Sem `GEMINI_API_KEY` ou com resposta fora das regras (número que não está no nome do produto, preço no gancho), entra um roteiro por regras.
+
+**Música de fundo** (`src/audio.py`): faixas que você baixa à mão do Pixabay Music ou da Biblioteca de Áudio do YouTube (só sem atribuição) e coloca em `assets/musica/`, com uma linha em `assets/musica/CREDITOS.md` (faixa fora da lista não toca). Uma faixa sorteada por vídeo, começo aleatório, fade de 0,5 s, -20 dB sob a voz e -10 dB sem narração. Pasta vazia: o vídeo sai só com a voz e um aviso no log.
+
+Para renderizar exemplos sem publicar: `python src/exemplos.py <pasta>` (ou o workflow **Vídeos** com `publicar = nao`).
+
+Testes sem internet: `python tests/teste_roteiro.py` e `python tests/teste_audio.py`.
 
 Testes sem internet: `python tests/teste_novidades.py` e, no Worker, `npm test`.
 

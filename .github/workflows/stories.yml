@@ -1,19 +1,18 @@
 name: Stories no Instagram e Facebook
 
-# Arte de story (1080x1920) das melhores ofertas recentes, publicada como story no Instagram e
+# Arte de story "OFERTA DO DIA" (1080x1920) da melhor oferta recente, publicada como story no Instagram e
 # na Página do Facebook pela Meta, com "LINK NA BIO" (a página <worker>/bio). A arte e o
 # resultado vão para o chat de alertas; sem META_TOKEN, só para o chat (para postar à mão).
 on:
   schedule:
+    # 1 por dia: a "oferta do dia"
     - cron: '30 13 * * *'    # 10h30 horário de Brasília
-    - cron: '30 19 * * *'    # 16h30 horário de Brasília
-    - cron: '30 23 * * *'    # 20h30 horário de Brasília
   workflow_dispatch:
     inputs:
       quantidade:
         description: 'Quantos stories'
         required: false
-        default: '2'
+        default: '1'
         type: string
       publicar:
         description: 'Publicar no Instagram/Facebook (sim/nao)'
@@ -48,7 +47,7 @@ jobs:
           BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público da imagem (Worker)
           META_TOKEN: ${{ secrets.META_TOKEN }}              # Instagram / Facebook
           PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
-          QUANTIDADE: ${{ inputs.quantidade || '2' }}
+          QUANTIDADE: ${{ inputs.quantidade || '1' }}
 
       - name: Salvar o histórico de stories
         run: |

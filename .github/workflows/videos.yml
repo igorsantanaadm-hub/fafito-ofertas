@@ -1,15 +1,15 @@
 name: Vídeos para TikTok e Shorts
 
-# Gera o vídeo vertical narrado das melhores ofertas postadas, publica no TikTok, X e YouTube
+# Gera o vídeo vertical narrado (achado único ou Top 5 temático, com música de assets/musica/) das melhores ofertas postadas, publica no TikTok, X e YouTube
 # pelo Buffer (canais com "fafito" no nome), no Instagram e no Facebook pela Meta e manda no chat de alertas com o resultado. Os vídeos também ficam para baixar em "Artifacts" da execução.
 on:
   schedule:
-    # 3 vídeos por dia (1 por vez), nos horários de mais movimento
-    - cron: '15 15 * * *'    # 12h15 horário de Brasília (almoço)
-    - cron: '0 21 * * *'     # 18h00 horário de Brasília (saída do trabalho)
-    - cron: '0 0 * * *'      # 21h00 horário de Brasília (noite)
-    # Top 5 da semana: domingo
+    # 2 achados únicos por dia (1 por vez), nos horários de pico
+    - cron: '7 15 * * *'     # 12h07 horário de Brasília (almoço)
+    - cron: '23 23 * * *'    # 20h23 horário de Brasília (pico da noite, entre 19h e 22h)
+    # Top 5 temático: 2 por semana
     - cron: '0 22 * * 0'     # domingo 19h00 horário de Brasília
+    - cron: '41 0 * * 4'     # quarta 21h41 horário de Brasília (quinta 00h41 UTC)
   workflow_dispatch:
     inputs:
       tipo:
@@ -47,6 +47,11 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt imageio-ffmpeg==0.6.0 edge-tts==7.2.0
 
+      - name: Testar roteiro e trilha (sem internet; se falhar, não publica)
+        run: |
+          python tests/teste_roteiro.py
+          python tests/teste_audio.py
+
       - name: Gerar e mandar os vídeos
         run: |
           if [ "$TIPO" = "top5" ]; then python src/videos.py top5; else python src/videos.py "$QUANTIDADE"; fi
@@ -58,7 +63,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # TikTok / X / YouTube pelo Buffer (sem ela, só o Telegram)
           META_TOKEN: ${{ secrets.META_TOKEN }}              # Instagram / Facebook direto pela Meta (desde 07/12/2026)
           PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
-          TIPO: ${{ github.event.schedule == '0 22 * * 0' && 'top5' || inputs.tipo || 'oferta' }}
+          TIPO: ${{ (github.event.schedule == '0 22 * * 0' || github.event.schedule == '41 0 * * 4') && 'top5' || inputs.tipo || 'oferta' }}
           QUANTIDADE: ${{ inputs.quantidade || '1' }}
           FORCAR_TOP5: ${{ github.event_name == 'workflow_dispatch' && 'sim' || '' }}
           VIDEOS_DIR: videos

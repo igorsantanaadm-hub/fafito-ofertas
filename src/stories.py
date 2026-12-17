@@ -1,13 +1,13 @@
 """
-stories.py — Story (imagem 1080x1920) das melhores ofertas recentes no Instagram e no Facebook.
+stories.py — Story "OFERTA DO DIA" (imagem 1080x1920) no Instagram e no Facebook: 1 por dia.
 
 Escolhe como o videos.py (melhor nota das últimas horas, 1 por canal), mas pula o que já
 virou story. Gera a arte (story_arte.py), guarda o JPG no Worker (link público de 7 dias,
 que a Meta baixa) e publica pela Meta. A arte e o resultado vão para o chat de alertas.
 O link fica na bio (página do Worker, bio.py): a API não põe figurinha de link no story.
 
-    python src/stories.py        # 2 stories
-    python src/stories.py 3
+    python src/stories.py        # 1 story (oferta do dia)
+    python src/stories.py 2
 
 Secrets: META_TOKEN (publicar), BUSCA_BOT_TOKEN (link público), TELEGRAM_BOT_TOKEN e
 TELEGRAM_ALERT_CHAT_ID (como ALERT_CHAT_ID). PUBLICAR_REDES=nao só gera e manda no alerta.
@@ -48,7 +48,7 @@ def subir_imagem(nome: str, dados: bytes) -> str:
 
 
 def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     chat = os.getenv("ALERT_CHAT_ID", "").strip()
     publicar = os.getenv("PUBLICAR_REDES", "sim").lower() != "nao" and meta_redes.ativo()
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
@@ -70,7 +70,7 @@ def main():
                                   for rede, ok, det in res)
             print(f"[Stories] {nome}\n{resultado}")
         if chat:
-            cap = (f"{resultado}\n\n" if resultado else "") + f"{p.get('productName', '')[:200]}\n— oferta: {link_oferta(p)}"
+            cap = (f"{resultado}\n\n" if resultado else "") + f"{p.get('_chamada') or ''}\n{p.get('productName', '')[:200]}\n— oferta: {link_oferta(p)}"
             _enviar("sendPhoto", chat, {"chat_id": chat, "caption": cap[:1024]},
                     arquivos={"photo": (nome, jpg, "image/jpeg")})
         entrada = {"itemId": str(p["itemId"]), "canal": canal, "nome": p.get("productName", "")[:60],

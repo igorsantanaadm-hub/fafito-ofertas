@@ -1,36 +1,67 @@
 """
-top5.py — Vídeo "TOP 5 ACHADOS DA SEMANA" (1080x1920, ~35 s, narrado).
+top5.py — Top 5 temático (1080x1920, 20 a 30 s, narrado), 2 por semana.
 
-Abertura com o Fafito, contagem do 5 ao 1 (um produto por vez, na cor do canal
-dele) e fechamento com "Link na bio". As 5 melhores ofertas postadas nos
-últimos 7 dias, no máximo 1 por canal.
+Mesmo visual e mesma música do achado único (identidade.py, audio.py):
+  capa com o gancho do tema ("5 PRESENTES ATÉ R$ 50") e as fotos dos 5;
+  contagem 5 → 1, um produto por vez (foto grande, fundo = a própria foto desfocada);
+  fechamento "Salva pra não perder · links na bio" com o Fafito; o fim emenda na capa (loop).
 
-A narração sai numa chamada só (a cota grátis de voz do Gemini é pequena) e é
-cortada nos silêncios entre os trechos para cada produto entrar junto com a fala
-(mesmo método do Jararaca). Sem voz, cada trecho tem tempo fixo.
+O tema muda a cada edição (rodízio pela data) e só sai se houver 5 ofertas da última semana
+que caibam nele. Itens do Top 5 anterior não se repetem.
+
+A narração sai numa chamada só (a cota grátis de voz do Gemini é pequena) e é cortada nas
+pausas entre os trechos para cada produto entrar junto com a fala. Sem voz, tempo fixo.
 """
+
+from __future__ import annotations
 
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
+import audio
+import identidade as idv
 import narracao
-from cupom_arte import _mascote_original
-from video_oferta import (A, FPS, L, CORES_CANAL, Cena, _entrada, _ffmpeg, _reais, _rgb,
-                          baixar_foto, sem_emoji)
+from identidade import (A, AMARELO, BRANCO, CENTRO_X, CREME, L, LARANJA, PRETO, SEGURA_X0, SEGURA_X1,
+                        VERMELHO, colar, reais, sem_emoji)
+from video_oferta import FPS, _entrada, _ffmpeg, _suave, baixar_foto
 
 RAIZ = Path(__file__).parent.parent
 CANAIS = ["tech", "casa", "beleza", "moda", "pet", "fitness", "baby", "livros"]
-ARROBA = "@fafitoofertas"
-AMARELO = (253, 224, 71, 255)
-PRECO_MINIMO = 20.0  # barrinha de R$ 4 não vira "achado da semana"
-ATRASO_VOZ = 0.4  # a voz entra 0,4 s depois do início
+PRECO_MINIMO = 10.0
+ATRASO_VOZ = 0.3
+DUR_MIN, DUR_MAX = 20.0, 30.0
+LOOP = 0.5
+LARG = SEGURA_X1 - SEGURA_X0
+
+# Temas: gancho da capa, fala de abertura e o filtro das ofertas
+TEMAS = [
+    {"id": "presentes50", "gancho": "5 PRESENTES ATÉ R$ 50", "fala": "Cinco presentes até 50 reais!",
+     "preco_max": 50},
+    {"id": "casa100", "gancho": "5 ACHADOS PRA CASA ATÉ R$ 100", "fala": "Cinco achados pra casa até 100 reais!",
+     "canais": ["casa"], "preco_max": 100},
+    {"id": "tech150", "gancho": "5 ACHADOS TECH ATÉ R$ 150", "fala": "Cinco achados tech até 150 reais!",
+     "canais": ["tech"], "preco_max": 150},
+    {"id": "presentes100", "gancho": "5 PRESENTES ATÉ R$ 100", "fala": "Cinco presentes até 100 reais!",
+     "preco_max": 100},
+    {"id": "cozinha", "gancho": "5 ACHADOS PRA COZINHA", "fala": "Cinco achados pra sua cozinha!",
+     "canais": ["casa"], "palavras": r"cozinha|panela|frigideira|air ?fryer|fritadeira|forma|faca|t[áa]bua|"
+                                     r"pote|garrafa|caf[ée]|liquidificador|copo|talher|assadeira"},
+    {"id": "beleza80", "gancho": "5 ACHADOS DE BELEZA ATÉ R$ 80", "fala": "Cinco achados de beleza até 80 reais!",
+     "canais": ["beleza"], "preco_max": 80},
+    {"id": "abaixo30", "gancho": "5 ACHADOS ATÉ R$ 30", "fala": "Cinco achados até 30 reais!",
+     "preco_max": 30},
+    {"id": "descontos", "gancho": "5 MAIORES DESCONTOS DA SEMANA", "fala": "Os cinco maiores descontos da semana!",
+     "desconto_min": 0.3},
+]
 
 
 # ------------------------------------------------------------ escolha
@@ -43,10 +74,10 @@ def _data(texto: str):
         return None
 
 
-def escolher(dias: int = 7, n: int = 5) -> list:
-    """[(canal, produto)] das n melhores da semana, 1 por canal, na ordem da contagem (5º → 1º)."""
+def ofertas_recentes(dias: int = 7) -> list:
+    """[(canal, produto)] postadas nos últimos `dias` dias, com foto e preço."""
     limite = datetime.now(timezone.utc) - timedelta(days=dias)
-    lista = []
+    saida = []
     for canal in CANAIS:
         caminho = RAIZ / "channels" / canal / "posts_log.json"
         if not caminho.exists():
@@ -56,247 +87,266 @@ def escolher(dias: int = 7, n: int = 5) -> list:
             quando = _data(e.get("postado_em") or "")
             if not p or not quando or quando < limite or not p.get("priceMin"):
                 continue
-            if not (p.get("imagem") or p.get("imageUrl")) or not (p.get("priceDiscountRate") or 0) > 0:
+            if not (p.get("imagem") or p.get("imageUrl")):
                 continue
-            preco = p["priceMin"] / 100_000
-            desc = p.get("priceDiscountRate") or 0
-            if preco < PRECO_MINIMO or desc >= 1:
-                continue
-            # muitas empatam com nota 100: vale o desconto e a economia em reais
-            economia = preco / (1 - desc) - preco
-            lista.append((desc * 100 + 15 * math.log10(economia + 1), canal, dict(p, _canal=canal)))
-    lista.sort(key=lambda x: -x[0])
-    escolhidos, canais, nomes = [], set(), set()
-    for _, canal, p in lista:
+            saida.append((canal, dict(p, _canal=canal)))
+    return saida
+
+
+def _nota(p: dict) -> float:
+    """Ordem dentro do tema: desconto crível e economia em reais."""
+    preco = p["priceMin"] / 100_000
+    desc = idv.desconto_valido(p)
+    desc_util = min(desc, idv.DESCONTO_MAX_CREDIVEL)  # desconto inflado não ganha ponto extra
+    economia = preco / (1 - desc) - preco if desc else 0
+    return desc_util * 100 + 15 * math.log10(economia + 1)
+
+
+def cabe_no_tema(tema: dict, canal: str, p: dict) -> bool:
+    preco = p["priceMin"] / 100_000
+    if preco < PRECO_MINIMO:
+        return False
+    if tema.get("canais") and canal not in tema["canais"]:
+        return False
+    if tema.get("preco_max") and preco > tema["preco_max"]:
+        return False
+    if tema.get("desconto_min") and not (tema["desconto_min"] <= idv.desconto_valido(p) <= idv.DESCONTO_MAX_CREDIVEL):
+        return False
+    if tema.get("palavras") and not re.search(tema["palavras"], p.get("productName") or "", re.I):
+        return False
+    return True
+
+
+def escolher_itens(tema: dict, ofertas: list, evitar: set = frozenset(), n: int = 5) -> list:
+    """[(canal, produto)] na ordem da contagem (5º → 1º), sem nome repetido nem item de Top 5 recente."""
+    lista = [(c, p) for c, p in ofertas if cabe_no_tema(tema, c, p) and str(p.get("itemId")) not in evitar]
+    lista.sort(key=lambda x: -_nota(x[1]))
+    escolhidos, nomes, por_canal = [], set(), {}
+    limite_canal = 5 if tema.get("canais") and len(tema["canais"]) == 1 else 2  # temas gerais: variedade
+    for canal, p in lista:
         nome = sem_emoji(p.get("_nome") or p.get("productName") or "").lower()[:40]
-        if canal in canais or nome in nomes:
+        if nome in nomes or por_canal.get(canal, 0) >= limite_canal:
             continue
         escolhidos.append((canal, p))
-        canais.add(canal)
         nomes.add(nome)
+        por_canal[canal] = por_canal.get(canal, 0) + 1
         if len(escolhidos) == n:
             break
     return escolhidos[::-1]  # do 5º ao 1º: o melhor fica por último
 
 
-# ------------------------------------------------------------ roteiro e voz
+def escolher(quando: datetime | None = None, evitar: set = frozenset(), ofertas: list | None = None
+             ) -> tuple[dict | None, list]:
+    """(tema, itens) da edição: rodízio dos temas pela data; pula tema sem 5 ofertas."""
+    quando = quando or datetime.now(timezone.utc)
+    ofertas = ofertas if ofertas is not None else ofertas_recentes()
+    inicio = (quando.toordinal() // 3) % len(TEMAS)  # 2 edições por semana: o tema muda a cada uma
+    for k in range(len(TEMAS)):
+        tema = TEMAS[(inicio + k) % len(TEMAS)]
+        itens = escolher_itens(tema, ofertas, evitar)
+        if len(itens) == 5:
+            return tema, itens
+    return None, []
 
-def trechos(itens: list) -> list:
-    """Falas: abertura, um trecho por produto (do 5 ao 1) e fechamento."""
-    falas = ["Top 5 achados da semana do Fafito!"]
+
+# ------------------------------------------------------------ roteiro
+
+def trechos(tema: dict, itens: list) -> list:
+    """Falas: abertura do tema, um trecho por produto (do 5 ao 1) e fechamento."""
+    falas = [tema["fala"]]
     total = len(itens)
     for i, (_, p) in enumerate(itens):
         pos = total - i
-        nome = narracao._nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""), 6)
-        preco = p["priceMin"] / 100_000
-        desc = p.get("priceDiscountRate") or 0
-        de = round(preco / (1 - desc)) if 0 < desc < 1 else None
-        valor = (f"de {de} por só {narracao._reais_falado(preco)}" if de
-                 else f"por só {narracao._reais_falado(preco)}")
-        falas.append(f"{'E o número 1' if pos == 1 else f'Número {pos}'}: {nome}, {valor}!")
-    falas.append("Todos os links na bio. Segue o Fafito pra não perder nenhum achado!")
+        nome = narracao._nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""), 5)
+        valor = narracao._reais_falado(p["priceMin"] / 100_000)
+        falas.append(f"{'E o número 1' if pos == 1 else f'Número {pos}'}: {nome}, por {valor}.")
+    falas.append("Salva pra não perder. Os links tão na bio!")
     return falas
 
 
-def escolher_cortes(silencios: list, total: float, pesos: list) -> list:
-    """Para cada divisa esperada (pelo tamanho do texto), o silêncio mais perto (do Jararaca)."""
-    # As pausas entre os trechos são bem mais longas que as de dentro da frase:
-    # quando há silêncios longos suficientes, só eles servem de corte
-    longos = [s for s in silencios if s[0] > 0.3 and s[1] < total - 0.3]
-    maior = max((f - i for i, f in longos), default=0)
-    longos = [s for s in longos if (s[1] - s[0]) >= 0.55 * maior]
-    if len(longos) >= len(pesos) - 1:
-        silencios = longos
-    soma = sum(pesos) or 1
-    cortes, acumulado, anterior = [], 0, 0.0
-    for peso in pesos[:-1]:
-        acumulado += peso
-        esperado = total * acumulado / soma
-        folga = max(1.5, total * 0.12)
-        melhor = None
-        for ini, fim in silencios:
-            meio = (ini + fim) / 2
-            if meio <= anterior + 0.3 or abs(meio - esperado) > folga:
-                continue
-            if melhor is None or abs(meio - esperado) < abs(melhor - esperado):
-                melhor = meio
-        corte = melhor if melhor is not None else max(esperado, anterior + 0.3)
-        cortes.append(round(corte, 3))
-        anterior = corte
-    return cortes
-
-
-def _silencios(ffmpeg: str, arquivo: str) -> list:
-    saida = subprocess.run([ffmpeg, "-v", "info", "-i", arquivo, "-af", "silencedetect=noise=-35dB:d=0.15",
-                            "-f", "null", "-"], capture_output=True, text=True).stderr
-    lista, ini = [], None
-    for linha in saida.splitlines():
-        a = re.search(r"silence_start:\s*(-?[\d.]+)", linha)
-        if a:
-            ini = max(0.0, float(a.group(1)))
-        b = re.search(r"silence_end:\s*([\d.]+)", linha)
-        if b and ini is not None:
-            lista.append((ini, float(b.group(1))))
-            ini = None
-    return lista
+def planejar(n: int, cortes_voz: list | None = None, fim_voz: float | None = None) -> list:
+    """Início de cada trecho (capa, produtos, fechamento) + fim, entre 20 e 30 s."""
+    if not cortes_voz:
+        tempos = [2.5] + [4.2] * n + [3.0]
+        lim = [0.0]
+        for d in tempos:
+            lim.append(lim[-1] + d)
+        return [round(x, 3) for x in lim]
+    minimos = [1.8] + [2.6] * n + [2.4]
+    lim = [0.0] + [c + ATRASO_VOZ for c in cortes_voz]
+    lim.append(max(DUR_MIN, min(DUR_MAX, (fim_voz or 0) + ATRASO_VOZ + 1.4)))
+    for i in range(1, len(lim)):
+        lim[i] = max(lim[i], lim[i - 1] + minimos[i - 1])
+    if lim[-1] > DUR_MAX:
+        lim[-1] = DUR_MAX
+        for i in range(len(lim) - 2, 0, -1):
+            lim[i] = min(lim[i], lim[i + 1] - minimos[i])
+    return [round(x, 3) for x in lim]
 
 
 # ------------------------------------------------------------ desenho
 
 class CenaTop5:
-    def __init__(self, itens: list, fotos: list, limites: list):
-        """limites: instantes (s) em que cada trecho começa, + o fim do vídeo."""
-        self.itens, self.limites = itens, limites
-        tx = Cena._texto_camada
-        self.fundo_marca = Cena._degrade(_rgb("#C2410C", 1.15), _rgb("#C2410C", 0.5))
-        self.fundos = [Cena._degrade(_rgb(CORES_CANAL.get(c, "#C2410C"), 1.15), _rgb(CORES_CANAL.get(c, "#C2410C"), 0.5))
-                       for c, _ in itens]
-        self.cabecalho = tx("TOP 5 DA SEMANA", 58, 1, L - 160, cor=AMARELO)
-        self.cartoes = [Cena._cartao(f) for f in fotos]
-        self.nomes = [tx(sem_emoji(p.get("_nome") or p.get("productName") or ""), 48, 2, L - 160) for _, p in itens]
-        self.precos = []
-        for _, p in itens:
-            preco = p["priceMin"] / 100_000
-            desc = p.get("priceDiscountRate") or 0
-            de = tx(f"De {_reais(preco / (1 - desc))}", 46, 1, L - 200, cor=(255, 255, 255, 200)) if 0 < desc < 1 else None
-            self.precos.append((de, tx(f"Por {_reais(preco)}", 96, 1, L - 120, cor=AMARELO),
-                                Cena._selo(f"-{round(desc * 100)}%") if 0 < desc < 1 else None))
-        self.numeros = [self._numero(len(itens) - i) for i in range(len(itens))]
-        # abertura e fechamento
-        self.top = tx("TOP 5", 230, 1, L - 100, cor=AMARELO)
-        self.achados = tx("ACHADOS DA SEMANA", 82, 2, L - 160)
-        self.cta = tx("Link na bio", 96, 1, L - 160)
-        self.arroba = tx(ARROBA, 60, 1, L - 160, cor=(255, 255, 255, 230))
-        self.rodape = tx(f"Links na bio · {ARROBA}", 44, 1, L - 160, cor=(255, 255, 255, 215))
-        self.segue = tx("Segue pra não perder nenhum achado", 50, 2, L - 200)
-        m = _mascote_original()
-        self.mascote_grande = m.resize((round(m.width * 620 / m.height), 620), Image.LANCZOS) if m else None
-        self.mascote = m.resize((round(m.width * 330 / m.height), 330), Image.LANCZOS) if m else None
+    def __init__(self, tema: dict, itens: list, fotos: list, limites: list):
+        self.itens, self.lim, self.fotos = itens, limites, fotos
+        self.duracao = limites[-1]
+        n = len(itens)
+        self.fundos = [idv.fundo_desfocado(f) for f in fotos]
+        self.fundo_capa = idv.fundo_desfocado(next((f for f in reversed(fotos) if f is not None), None))
+        self.gancho = idv.texto(tema["gancho"], 112, LARG - 10, 3, cor=BRANCO, reduzir_ate=80)
+        self.selo_top = idv.pilula("TOP 5 DO FAFITO", 44, fundo=LARANJA, cor=BRANCO)
+        self.miniaturas = [idv.sombra(idv.foto_recortada(f, 330, 330, 1.0, (0.5, 0.5), raio=30), raio=14)
+                           if f is not None else None for f in fotos]
+        self.fotos_grandes = [idv.sombra(idv.foto_recortada(f, 760, 760, 1.0, (0.5, 0.5)), raio=22, alfa=170)
+                              if f is not None else None for f in fotos]
+        self.numeros = [self._numero(n - i) for i in range(n)]
+        self.nomes, self.precos, self.etiquetas = [], [], []
+        for canal, p in itens:
+            nome = narracao._nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""), 7)
+            self.nomes.append(idv.texto(nome, 56, LARG - 200, 2, cor=CREME))
+            ref = idv.preco_referencia(p)
+            na_loja = idv.texto(f"Na loja: {reais(ref)}", 50, LARG, 1, cor=CREME) if ref else None
+            aqui = idv.texto(f"Aqui: {reais(p['priceMin'] / 100_000)}", 104, LARG, 1, cor=AMARELO,
+                             reduzir_ate=72, espessura=8)
+            self.precos.append((na_loja, aqui))
+            self.etiquetas.append(idv.etiqueta(canal))
+        self.salva = idv.texto("SALVA PRA NÃO PERDER", 84, LARG - 140, 2, cor=BRANCO)
+        self.marcador = idv.marcador(150)
+        self.bio = idv.pilula("LINKS NA BIO", 72, fundo=LARANJA, cor=BRANCO, pad_x=44, pad_y=22)
+        self.arroba = idv.texto(idv.ARROBA, 48, LARG, 1, cor=CREME, espessura=4)
+        self.mascote = idv.mascote(560)
+        self.primeiro = None
+        self.primeiro = self.quadro(0.0)
 
     @staticmethod
     def _numero(n: int) -> Image.Image:
-        from PIL import ImageDraw
         from cupom_arte import _fonte
-        lado = 210
+        lado = 200
         img = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        d.ellipse([0, 0, lado - 1, lado - 1], fill=AMARELO, outline="white", width=8)
-        f = _fonte(120)
-        texto = f"#{n}" if n > 1 else "#1"
+        d.ellipse([0, 0, lado - 1, lado - 1], fill=AMARELO + (255,), outline=PRETO + (255,), width=8)
+        f = _fonte(112)
+        texto = f"#{n}"
         w = d.textlength(texto, font=f)
-        d.text(((lado - w) / 2, lado / 2 - 72), texto, font=f, fill=(30, 30, 30, 255))
+        d.text(((lado - w) / 2, lado / 2 - 70), texto, font=f, fill=PRETO + (255,))
         return img
 
-    def _trecho(self, t: float) -> tuple[int, float]:
-        for i in range(len(self.limites) - 1):
-            if t < self.limites[i + 1]:
-                return i, t - self.limites[i]
-        return len(self.limites) - 2, t - self.limites[-2]
+    def _trecho(self, t: float) -> tuple[int, float, float]:
+        for i in range(len(self.lim) - 1):
+            if t < self.lim[i + 1] or i == len(self.lim) - 2:
+                return i, t - self.lim[i], self.lim[i + 1] - self.lim[i]
+        return len(self.lim) - 2, 0.0, 1.0
 
     def quadro(self, t: float) -> Image.Image:
-        k, tl = self._trecho(t)
-        ultimo = len(self.limites) - 2
-        if k == 0 or k == ultimo:
-            q = self.fundo_marca.copy()
-        else:
-            q = self.fundos[k - 1].copy()
+        if self.primeiro is not None and t > self.duracao - LOOP:
+            a = _suave((t - (self.duracao - LOOP)) / LOOP)
+            return Image.blend(self._desenhar(t).convert("RGB"), self.primeiro.convert("RGB"), a).convert("RGBA")
+        return self._desenhar(t)
 
-        def colar(img, x, y, escala=1.0, alfa=1.0, angulo=0.0):
-            if img is None or alfa <= 0 or escala <= 0.01:
-                return
-            if escala != 1.0:
-                img = img.resize((max(1, int(img.width * escala)), max(1, int(img.height * escala))), Image.BILINEAR)
-            if angulo:
-                img = img.rotate(angulo, resample=Image.BICUBIC, expand=True)
-            if alfa < 1.0:
-                img = img.copy()
-                img.putalpha(img.getchannel("A").point(lambda a: int(a * alfa)))
-            q.alpha_composite(img, (int(x - img.width / 2), int(y - img.height / 2)))
-
-        if k == 0:  # abertura
-            e = _entrada(tl, 0.05, 0.5)
-            pulso = 1 + 0.03 * math.sin(tl * 5)
-            colar(self.top, L / 2, 380, escala=(0.4 + 0.6 * e) * pulso, alfa=min(1, e * 1.5))
-            e2 = _entrada(tl, 0.4)
-            colar(self.achados, L / 2, 620, alfa=min(1, e2 * 1.5))
-            if self.mascote_grande is not None:
-                e3 = _entrada(tl, 0.6, 0.6)
-                colar(self.mascote_grande, L / 2, A - self.mascote_grande.height / 2 + 40
-                      + (self.mascote_grande.height) * (1 - e3), alfa=1.0 if e3 > 0 else 0)
+    def _desenhar(self, t: float) -> Image.Image:
+        k, tl, dur = self._trecho(t)
+        ultimo = len(self.lim) - 2
+        if k == 0:  # capa: já completa no 1º quadro (miniatura do vídeo e loop)
+            q = self.fundo_capa.copy()
+            colar(q, self.selo_top, CENTRO_X, 215)
+            colar(q, self.gancho, CENTRO_X, 300 + self.gancho.height / 2, escala=1 + 0.02 * math.sin(t * 8))
+            posicoes = [(CENTRO_X - 230, 930, -7), (CENTRO_X + 220, 900, 6), (CENTRO_X - 200, 1270, 5),
+                        (CENTRO_X + 210, 1250, -5), (CENTRO_X, 1090, 0)]
+            for j, (x, y, ang) in enumerate(posicoes[:len(self.miniaturas)]):
+                deriva = 10 * math.sin(t * 2 + j)
+                colar(q, self.miniaturas[j], x, y + deriva, angulo=ang)
             return q
 
         if k == ultimo:  # fechamento
-            e = _entrada(tl, 0.05)
-            pulso = 1 + 0.04 * math.sin(tl * 5)
-            colar(self.cta, L / 2, 420, escala=e * pulso, alfa=min(1, e * 1.5))
-            colar(self.arroba, L / 2, 560, alfa=min(1, e * 1.5))
-            colar(self.segue, L / 2, 700, alfa=min(1, _entrada(tl, 0.5) * 1.5))
-            if self.mascote_grande is not None:
-                colar(self.mascote_grande, L / 2, A - self.mascote_grande.height / 2 + 40)
+            q = self.fundo_capa.copy()
+            e = _entrada(tl, 0.0, 0.3)
+            colar(q, self.marcador, SEGURA_X0 + 90, 470, escala=e, angulo=8)
+            colar(q, self.salva, CENTRO_X, 640, escala=0.5 + 0.5 * e, alfa=min(1, e * 2))
+            e2 = _entrada(tl, 0.35, 0.3)
+            colar(q, self.bio, CENTRO_X, 800, escala=e2 * (1 + 0.04 * math.sin(tl * 7)), alfa=min(1, e2 * 2))
+            colar(q, self.arroba, CENTRO_X, 890, alfa=min(1, e2 * 2))
+            if self.mascote is not None:
+                ep = _entrada(tl, 0.15, 0.45)
+                quica = abs(math.sin(max(0.0, tl - 0.6) * 6)) * 22 * max(0.0, 1 - (tl - 0.6) / 1.5)
+                colar(q, self.mascote, CENTRO_X - 40, 1290 + (1 - ep) * 700 - quica, angulo=5 * math.sin(tl * 7))
             return q
 
         i = k - 1  # produto
-        dur = self.limites[k + 1] - self.limites[k]
-        colar(self.cabecalho, L / 2, 120)
-        e = _entrada(tl, 0.05, 0.45)
-        zoom = 1 + 0.03 * max(0.0, tl / max(dur, 1))
-        colar(self.cartoes[i], L / 2, 640, escala=(0.6 + 0.4 * e) * zoom * 0.92, alfa=min(1, e * 1.6))
-        en = _entrada(tl, 0.15, 0.4)
-        colar(self.numeros[i], 190, 300, escala=en, alfa=min(1, en * 2), angulo=10 * (1 - en))
-        de, por, selo = self.precos[i]
-        if selo is not None:
-            es = _entrada(tl, 0.5, 0.4)
-            colar(selo, L - 200, 300, escala=es * 0.85, alfa=min(1, es * 2), angulo=-12 * es)
-        y = 1040
-        colar(self.nomes[i], L / 2, y + self.nomes[i].height / 2, alfa=min(1, _entrada(tl, 0.3) * 1.5))
-        y += self.nomes[i].height + 10
-        if de is not None:
-            colar(de, L / 2, y + de.height / 2, alfa=min(1, _entrada(tl, 0.45) * 1.5))
-            y += de.height
-        ep = _entrada(tl, 0.6, 0.45)
-        colar(por, L / 2, y + por.height / 2, escala=0.6 + 0.4 * ep, alfa=min(1, ep * 1.5))
-        colar(self.rodape, L / 2, y + por.height + 70, alfa=min(1, _entrada(tl, 0.8) * 1.5))
-        if self.mascote is not None:
-            colar(self.mascote, self.mascote.width / 2 - 40, A - self.mascote.height / 2)
+        q = self.fundos[i].copy()
+        colar(q, self.etiquetas[i], SEGURA_X0 + self.etiquetas[i].width / 2, 185)
+        colar(q, self.nomes[i], CENTRO_X + 90, 300)
+        en = _entrada(tl, 0.0, 0.3)
+        colar(q, self.numeros[i], SEGURA_X0 + 100, 300, escala=en, angulo=12 * (1 - en))
+        if self.fotos_grandes[i] is not None:
+            # corte seco na troca + aproximação; na metade, um segundo enquadramento (algo muda a cada ~2 s)
+            meio = tl > dur / 2
+            z = (1.0 if not meio else 1.08) + 0.05 * (tl / max(dur, 0.1))
+            entra = 1 + 0.07 * (1 - _suave(tl / 0.18))
+            colar(q, self.fotos_grandes[i], CENTRO_X, 820, escala=z * entra, angulo=0 if not meio else -2)
+        na_loja, aqui = self.precos[i]
+        y = 1300
+        if na_loja is not None:
+            colar(q, na_loja, CENTRO_X, y - 20)
+            r = _suave((tl - 0.6) / 0.25)
+            if r > 0:
+                x0 = CENTRO_X - na_loja.width / 2
+                ImageDraw.Draw(q).line([x0 - 8, y - 14, x0 - 8 + (na_loja.width + 16) * r, y - 24],
+                                       fill=VERMELHO + (255,), width=10)
+            y += 90
+        ep = _entrada(tl, 0.9, 0.3)
+        colar(q, aqui, CENTRO_X, y + 20, escala=0.5 + 0.5 * ep, alfa=min(1, ep * 2))
         return q
+
+    def eventos(self) -> list:
+        ev = []
+        for t in self.lim[1:-1]:
+            ev.append((max(0.0, t - 0.12), "whoosh"))
+        for t in self.lim[1:-2]:
+            ev.append((t + 0.9, "plim"))
+        return ev
 
 
 # ------------------------------------------------------------ vídeo
 
-def gerar_top5(saida: str, itens: list | None = None, narrar: bool = True) -> tuple[bool, list]:
-    """Grava o MP4. Devolve (ok, itens usados)."""
-    itens = itens if itens is not None else escolher()
-    if len(itens) < 3:
-        print(f"[Top 5] Só {len(itens)} oferta(s) na semana: sem vídeo")
-        return False, itens
+def gerar_top5(saida: str, itens: list | None = None, tema: dict | None = None, narrar: bool = True,
+               fotos: list | None = None, musica=True, evitar: set = frozenset()) -> tuple[bool, dict | None, list]:
+    """Grava o MP4. Devolve (ok, tema, itens usados)."""
+    if itens is None or tema is None:
+        tema, itens = escolher(evitar=evitar)
+    if not tema or len(itens) < 5:
+        print("[Top 5] Nenhum tema com 5 ofertas na semana: sem vídeo")
+        return False, tema, itens or []
     ffmpeg = _ffmpeg()
-    falas = trechos(itens)
-    voz = None
-    if narrar:
-        base = os.path.join(os.path.dirname(os.path.abspath(saida)), "voz-top5")
-        voz = narracao.falar("\n\n".join(falas), base, ffmpeg)
+    falas = trechos(tema, itens)
+    pasta = tempfile.mkdtemp(prefix="fafito-top5-")
+    voz = narracao.falar("\n\n".join(falas), os.path.join(pasta, "voz-top5"), ffmpeg) if narrar else None
+    tempo, cortes, fim_voz = 1.0, None, None
     if voz:
-        cortes = escolher_cortes(_silencios(ffmpeg, voz[0]), voz[1], [len(f) for f in falas])
-        limites = [0.0] + [c + ATRASO_VOZ for c in cortes] + [voz[1] + ATRASO_VOZ + 1.2]
-    else:
-        tempos = [2.5] + [5.0] * len(itens) + [3.0]
-        limites = [0.0]
-        for d in tempos:
-            limites.append(limites[-1] + d)
+        limite = DUR_MAX - ATRASO_VOZ - 1.4
+        tempo = min(1.25, voz[1] / limite) if voz[1] > limite else 1.0
+        fim_voz = voz[1] / tempo
+        cortes = [c / tempo for c in audio.escolher_cortes(audio.silencios(ffmpeg, voz[0]), voz[1],
+                                                            [len(f) for f in falas])]
+    limites = planejar(len(itens), cortes, fim_voz)
     duracao = limites[-1]
-    print(f"[Top 5] {duracao:.1f}s, trechos em {[round(x, 1) for x in limites]}")
-    fotos = [baixar_foto(p) for _, p in itens]
-    cena = CenaTop5(itens, fotos, limites)
-    audio = (["-i", voz[0]] if voz else ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+    print(f"[Top 5] {tema['id']}: {duracao:.1f}s, trechos em {[round(x, 1) for x in limites]}")
+    fotos = fotos if fotos is not None else [baixar_foto(p) for _, p in itens]
+    cena = CenaTop5(tema, itens, fotos, limites)
+    trilha = audio.mixar(ffmpeg, os.path.join(pasta, "trilha.wav"), duracao, voz[0] if voz else None,
+                         ATRASO_VOZ, cena.eventos(), musica, tempo)
+    entrada_audio = (["-i", trilha] if trilha else ["-i", voz[0]] if voz else
+                     ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
     cmd = [ffmpeg, "-y", "-loglevel", "error",
-           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{A}", "-r", str(FPS), "-i", "-", *audio,
-           "-af", f"adelay={int(ATRASO_VOZ * 1000)}:all=1,apad", "-t", f"{duracao:.2f}",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", saida]
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{A}", "-r", str(FPS), "-i", "-", *entrada_audio,
+           "-af", "apad", "-t", f"{duracao:.3f}",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", saida]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
-        for f in range(int(duracao * FPS)):
+        for f in range(int(round(duracao * FPS))):
             proc.stdin.write(cena.quadro(f / FPS).convert("RGB").tobytes())
     finally:
         proc.stdin.close()
-    return proc.wait() == 0, itens
+    ok = proc.wait() == 0
+    shutil.rmtree(pasta, ignore_errors=True)
+    return ok, tema, itens
