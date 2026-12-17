@@ -125,6 +125,25 @@ if (nivel(acel, AGUDO, 6.6, 7.8) or 0) > -60:
 confere("cortes nas pausas", audio.escolher_cortes([(1.0, 1.4), (3.0, 3.5), (4.4, 4.5)], 5.0, [5, 10, 10]),
         [1.2, 3.25])
 
+# --- troca de cena pelas frases: "Na loja, X. Aqui, Y!" tem pausa no meio, mas é uma fala só
+falas = ["Calor?", "6 pás.", "Na loja, 300 reais. Aqui, só 189!", "Salva. Link na bio!"]
+sil = [(1.0, 1.6), (2.4, 3.0), (3.9, 4.15), (5.0, 5.6), (6.2, 6.4), (7.5, 8.0)]  # (6.2, 6.4) é a menor
+confere("frases", [audio.frases(f) for f in falas], [1, 1, 2, 2])
+confere("cortes pelas frases", audio.cortes_por_frases(sil, 7.5, falas), [1.3, 2.7, 5.3])
+confere("poucas pausas: None", audio.cortes_por_frases(sil[:2], 7.5, falas), None)
+confere("mapear antes do corte", audio.mapear(0.5, [(1.2, 1.4)]), 0.5)
+confere("mapear dentro do corte", audio.mapear(1.3, [(1.2, 1.4)]), 1.2)
+perto("mapear depois do corte", audio.mapear(3.0, [(1.2, 1.4), (2.6, 2.8)]), 2.6, 1e-9)
+
+# pausas longas encurtadas (voz com 1 s de silêncio entre dois tons)
+pausada = tmp / "pausada.wav"
+subprocess.run([FF, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=500:d=1", "-f", "lavfi", "-i",
+                "anullsrc=r=44100:cl=mono:d=1", "-f", "lavfi", "-i", "sine=f=500:d=1", "-filter_complex",
+                "[0:a][1:a][2:a]concat=n=3:v=0:a=1", str(pausada)], check=True)
+arq, seg, tirados = audio.encurtar_pausas(FF, str(pausada), str(tmp / "pausada-curta.wav"))
+perto("pausa encurtada para ~0,32 s", seg, 2.32, 0.08)
+confere("ainda tem a pausa", len([s for s in audio.silencios(FF, arq) if 0.2 < s[1] - s[0] < 0.45]), 1)
+
 # --- vídeo inteiro com música (sem voz, sem internet): MP4 com áudio e duração certa
 import narracao  # noqa: E402
 from PIL import Image  # noqa: E402

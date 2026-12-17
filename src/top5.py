@@ -322,11 +322,14 @@ def gerar_top5(saida: str, itens: list | None = None, tema: dict | None = None, 
     voz = narracao.falar("\n\n".join(falas), os.path.join(pasta, "voz-top5"), ffmpeg) if narrar else None
     tempo, cortes, fim_voz = 1.0, None, None
     if voz:
+        sil = audio.silencios(ffmpeg, voz[0])
+        cortes = audio.cortes_por_frases(sil, voz[1], falas) or audio.escolher_cortes(sil, voz[1], [len(f) for f in falas])
+        arq, seg, tirados = audio.encurtar_pausas(ffmpeg, voz[0], os.path.join(pasta, "voz-curta.wav"))
+        voz = (arq, seg)
         limite = DUR_MAX - ATRASO_VOZ - 1.4
-        tempo = min(1.25, voz[1] / limite) if voz[1] > limite else 1.0
-        fim_voz = voz[1] / tempo
-        cortes = [c / tempo for c in audio.escolher_cortes(audio.silencios(ffmpeg, voz[0]), voz[1],
-                                                            [len(f) for f in falas])]
+        tempo = min(1.25, seg / limite) if seg > limite else 1.0
+        fim_voz = seg / tempo
+        cortes = [audio.mapear(c, tirados) / tempo for c in cortes]
     limites = planejar(len(itens), cortes, fim_voz)
     duracao = limites[-1]
     print(f"[Top 5] {tema['id']}: {duracao:.1f}s, trechos em {[round(x, 1) for x in limites]}")

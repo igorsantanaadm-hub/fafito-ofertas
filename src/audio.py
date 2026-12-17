@@ -167,6 +167,57 @@ def mixar(ffmpeg: str, saida: str, duracao_video: float, voz: str | None = None,
 
 # ------------------------------------------------------------ cortes da narração
 
+def encurtar_pausas(ffmpeg: str, voz: str, saida: str, pausa: float = 0.32) -> tuple[str, float, list]:
+    """Encurta cada pausa da narração para `pausa` segundos, tirando o miolo dela (a voz do
+    edge-tts deixa ~0,7 s entre as falas e o vídeo passaria de 14 s). Devolve (arquivo, segundos,
+    trechos tirados [(início, fim)] no tempo original, para mapear() os cortes de cena).
+    Se algo falhar, a voz original."""
+    total = duracao(ffmpeg, voz)
+    tirados = [(i + pausa / 2, f - pausa / 2) for i, f in silencios(ffmpeg, voz)
+               if f - i > pausa + 0.05 and i > 0.05 and f < total - 0.05]
+    if not tirados:
+        return voz, total, []
+    expr = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in tirados)
+    r = subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", voz, "-af",
+                        f"aselect='not({expr})',asetpts=N/SR/TB", "-ar", str(TAXA), saida],
+                       capture_output=True, text=True)
+    seg = duracao(ffmpeg, saida) if r.returncode == 0 else 0
+    return (saida, seg, tirados) if seg > 0.5 else (voz, total, [])
+
+
+def mapear(t: float, tirados: list) -> float:
+    """Instante t da voz original no tempo da voz com as pausas encurtadas."""
+    desloc = 0.0
+    for a, b in tirados:
+        if t >= b:
+            desloc += b - a
+        elif t > a:
+            return a - desloc
+    return t - desloc
+
+
+def frases(texto: str) -> int:
+    """Quantas frases (terminadas em . ! ?) a fala tem; no mínimo 1."""
+    return max(1, len(re.findall(r"[.!?]+(?=\s|$)", texto.strip())))
+
+
+def cortes_por_frases(silencios_: list, total: float, falas: list) -> list | None:
+    """Troca de cena exata: a voz faz uma pausa depois de cada frase; as N-1 pausas mais longas
+    (N = frases do roteiro) são os fins de frase, e o fim de cada fala é uma delas.
+    None se a voz não tiver pausas suficientes (aí vale escolher_cortes)."""
+    n = sum(frases(f) for f in falas)
+    meio = [(i, f) for i, f in silencios_ if i > 0.1 and f < total - 0.1]
+    if len(meio) < n - 1:
+        return None
+    pausas = sorted(sorted(meio, key=lambda s: s[0] - s[1])[: n - 1])
+    cortes, conta = [], 0
+    for fala in falas[:-1]:
+        conta += frases(fala)
+        i, f = pausas[conta - 1]
+        cortes.append(round((i + f) / 2, 3))
+    return cortes
+
+
 def silencios(ffmpeg: str, arquivo: str) -> list:
     saida = subprocess.run([ffmpeg, "-v", "info", "-i", arquivo, "-af", "silencedetect=noise=-35dB:d=0.15",
                             "-f", "null", "-"], capture_output=True, text=True).stderr

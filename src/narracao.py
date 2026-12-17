@@ -154,8 +154,8 @@ def _beneficios_regras(p: dict) -> list:
     achados = []
     for padrao, texto in BENEFICIOS_REGRAS:
         m = re.search(padrao, nome, re.I)
-        if not m:
-            continue
+        if not m or re.search(r"\bou\s*$", nome[:m.start()], re.I):
+            continue  # "1 ou 3 peças": quantidade que depende da variação, não vira benefício
         b = m.expand(texto) if "\\1" in texto else texto
         if b.lower() not in {x.lower() for x in achados}:
             achados.append(b)
@@ -164,7 +164,7 @@ def _beneficios_regras(p: dict) -> list:
     # a chamada do redator, quando curta, vira benefício ("NÃO GRUDA NADA NA AIR FRYER")
     from identidade import sem_emoji
     chamada = sem_emoji(p.get("_chamada") or "").strip()
-    if chamada and len(chamada) <= BENEFICIO_MAX + 6 and len(achados) < 3:
+    if chamada and len(chamada) <= BENEFICIO_MAX and len(achados) < 3:
         achados.append(chamada.capitalize())
     if len(achados) < 2 and p.get("freeShipping"):
         achados.append("Frete grátis")
@@ -339,7 +339,8 @@ def _edge(texto: str, destino_mp3: str, ffmpeg: str) -> float | None:
     try:
         import asyncio
         import edge_tts  # pip install edge-tts
-        asyncio.run(edge_tts.Communicate(texto, VOZ_EDGE, rate="+15%").save(destino_mp3))
+        proxy = os.getenv("HTTPS_PROXY") or os.getenv("https_proxy") or None  # aiohttp não lê o proxy sozinho
+        asyncio.run(edge_tts.Communicate(texto, VOZ_EDGE, rate="+15%", proxy=proxy).save(destino_mp3))
         saida = subprocess.run([ffmpeg, "-i", destino_mp3], capture_output=True, text=True).stderr
         h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", saida).groups()
         return int(h) * 3600 + int(m) * 60 + float(s)

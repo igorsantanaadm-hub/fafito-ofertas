@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Instalar dependências
-        run: pip install -r requirements.txt imageio-ffmpeg==0.6.0 edge-tts==7.2.0
+        run: pip install -r requirements.txt imageio-ffmpeg==0.6.0 edge-tts==7.4.2
 
       - name: Testar roteiro e trilha (sem internet; se falhar, não publica)
         run: |

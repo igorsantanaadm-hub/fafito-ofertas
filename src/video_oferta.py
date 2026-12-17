@@ -124,7 +124,7 @@ class Cena:
         self.pct = round(idv.desconto_valido(p) * 100)
 
         self.etiqueta = idv.etiqueta(canal)
-        self.gancho = idv.texto(rot["gancho"].upper(), 104, LARG_UTIL - 20, 3, cor=BRANCO, reduzir_ate=76)
+        self.gancho = idv.texto(rot["gancho"].upper(), 104, LARG_UTIL - 20, 3, cor=BRANCO, reduzir_ate=60)
         nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
         import narracao
         self.nome = idv.texto(narracao._nome_curto(nome, 7), 50, LARG_UTIL - 40, 2, cor=CREME)
@@ -213,7 +213,7 @@ class Cena:
 
         if k == nb + 1:  # preço por último
             if self.foto is not None:
-                img = self._foto(800, 720, 1.0 + 0.04 * tl / max(dur, 0.1), (0.5, 0.5))
+                img = self._foto(800, 720, 1.0 + 0.12 * tl / max(dur, 0.1), (0.5, 0.5))
                 colar(q, img, CENTRO_X, 640)
             y = 1100
             if self.na_loja is not None:
@@ -230,7 +230,8 @@ class Cena:
             e = _entrada(tl, t_aqui, 0.3)
             colar(q, self.aqui_rotulo, CENTRO_X, y, alfa=min(1, e * 2))
             tremor = 6 * math.sin(tl * 60) * max(0.0, 1 - (tl - t_aqui) / 0.25) if tl > t_aqui else 0
-            colar(q, self.aqui, CENTRO_X + tremor, y + 150, escala=0.4 + 0.6 * e, alfa=min(1, e * 2))
+            pulso = 1 + 0.05 * math.sin(max(0.0, tl - t_aqui - 0.4) * 7) if tl > t_aqui + 0.4 else 1
+            colar(q, self.aqui, CENTRO_X + tremor, y + 150, escala=(0.4 + 0.6 * e) * pulso, alfa=min(1, e * 2))
             if self.selo is not None:
                 es = _entrada(tl, t_aqui + 0.25, 0.3)
                 colar(q, self.selo, SEGURA_X1 - 125, 370, escala=es * 0.9, alfa=min(1, es * 2), angulo=-14 * es)
@@ -293,10 +294,14 @@ def gerar_video(p: dict, saida: str, canal: str, foto: Image.Image | None = None
     voz = narracao.narrar(p, pasta, ffmpeg, rot) if narrar else None
     tempo, cortes, fim_voz = 1.0, None, None
     if voz:
-        tempo = _acelerar(voz[1])
-        fim_voz = voz[1] / tempo
-        pesos = [len(f) + 8 for f in rot["falas"]]
-        cortes = [c / tempo for c in audio.escolher_cortes(audio.silencios(ffmpeg, voz[0]), voz[1], pesos)]
+        sil = audio.silencios(ffmpeg, voz[0])
+        cortes = (audio.cortes_por_frases(sil, voz[1], rot["falas"])
+                  or audio.escolher_cortes(sil, voz[1], [len(f) + 8 for f in rot["falas"]]))
+        arq, seg, tirados = audio.encurtar_pausas(ffmpeg, voz[0], os.path.join(pasta, "voz-curta.wav"))
+        voz = (arq, seg)
+        tempo = _acelerar(seg)
+        fim_voz = seg / tempo
+        cortes = [audio.mapear(c, tirados) / tempo for c in cortes]
     limites = planejar(len(rot["beneficios"]), cortes, fim_voz)
     duracao = limites[-1]
     print(f"[Vídeo] {duracao:.1f}s, cenas em {limites}" + (f", voz {tempo:.2f}x" if tempo > 1 else ""))
