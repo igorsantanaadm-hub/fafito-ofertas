@@ -104,6 +104,8 @@ def baixar_video(p: dict, pasta: str) -> str | None:
         with requests.get(url, timeout=30, stream=True,
                           headers={"User-Agent": "Mozilla/5.0 (FafitoOfertas)"}) as resp:
             resp.raise_for_status()
+            if not video_oficial(resp.url):  # redirecionou para fora da loja: não usa
+                raise ValueError(f"redirecionou para fora da loja ({resp.url.split('/')[2]})")
             total = 0
             with open(destino, "wb") as f:
                 for bloco in resp.iter_content(1 << 16):
@@ -262,9 +264,11 @@ class Cena:
         self.exclama = idv.texto("!!", 120, 200, 1, cor=AMARELO, espessura=8)
         # véus para o texto ler bem por cima do vídeo
         self.veu_topo = self._veu(900, de_cima=True)
-        self.veu_meio = Image.new("RGBA", (L, A), (8, 14, 40, 150))
+        self.veu_meio = Image.new("RGBA", (L, A), (8, 14, 40, 190))
         # caixas da foto em cada cena
         self.foto_gancho = self._foto(740, 660, 1.0, (0.5, 0.5)) if foto is not None else None
+        # a foto encosta logo abaixo do texto do gancho (gancho curto não deixa buraco)
+        self.y_foto_gancho = min(1155, 235 + self.gancho.height + 60 + 330)
         self.primeiro = None
         self.primeiro = self.quadro(0.0)
 
@@ -325,7 +329,7 @@ class Cena:
                 q.alpha_composite(self.veu_topo, (0, 0))
             elif self.foto_gancho is not None:
                 z = 1.0 + 0.05 * (t / max(dur, 0.1))
-                colar(q, self.foto_gancho, CENTRO_X, 1155, escala=z)
+                colar(q, self.foto_gancho, CENTRO_X, self.y_foto_gancho, escala=z)
             colar(q, self.etiqueta, SEGURA_X0 + self.etiqueta.width / 2, 185)
             pulso = 1 + 0.02 * math.sin(t * 9)
             colar(q, self.gancho, CENTRO_X, 235 + self.gancho.height / 2, escala=pulso)
