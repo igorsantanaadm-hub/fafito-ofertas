@@ -1,0 +1,184 @@
+// "Comenta QUERO que te mando o link no direct" (Instagram e Facebook).
+//
+// 1. Antes de publicar, o robô (Python) registra o post: POST /posts com os links de afiliado
+//    → número do post ("POST 123"), que vai na legenda. Depois de publicar, POST /posts/123/midia
+//    liga o número aos ids do Instagram/Facebook.
+// 2. A Meta chama /meta (webhook do app):
+//    - comentário com "quero" (qualquer caixa) num post nosso → resposta privada (direct) com o
+//      link daquele post, uma vez por comentário (tabela respostas);
+//    - mensagem no direct com "POST 123" → responde com os links do post 123.
+//    O post do comentário sai do id da mídia; se o id ainda não foi ligado, lê a legenda da mídia
+//    e procura o "POST 123" nela.
+//
+// Segredos (opcionais: sem eles /meta responde 503 e o resto do Worker segue igual):
+//   META_TOKEN        token da Página (o mesmo dos vídeos) — manda as mensagens
+//   META_APP_SECRET   chave secreta do app — confere a assinatura X-Hub-Signature-256
+//   META_VERIFY_TOKEN texto combinado na configuração do webhook (verificação GET)
+// Opcional: META_RESPOSTA_PUBLICA = "nao" desliga a resposta pública "Te mandei no direct!".
+
+const GRAPH = "https://graph.facebook.com/v23.0";
+const DM_MAX = 950;         // o direct do Instagram corta em 1000 caracteres
+const QUERO = /\bquero+\b/i;
+const NUMERO_POST = /\bpost\s*(?:n[ºo°.]?\s*)?#?\s*(\d{1,7})\b/i;
+const RESPOSTA_PUBLICA = "Te mandei no direct! 🧡";
+
+function autorizado(request, env) {
+  return env.WEBHOOK_SECRET && request.headers.get("X-Fafito-Secret") === env.WEBHOOK_SECRET;
+}
+
+/** POST /posts {tipo, titulo, links: [{nome, link}]} → {numero}. */
+export async function registrarPost(request, env) {
+  if (!autorizado(request, env)) return new Response("forbidden", { status: 403 });
+  const corpo = await request.json().catch(() => null);
+  const links = (Array.isArray(corpo?.links) ? corpo.links : [])
+    .map((x) => ({ nome: String(x?.nome || "").slice(0, 80), link: String(x?.link || "") }))
+    .filter((x) => /^https:\/\//.test(x.link))
+    .slice(0, 20);
+  if (!links.length) return new Response("links?", { status: 400 });
+  const linha = await env.DB.prepare(
+    "INSERT INTO posts (tipo, titulo, links, criado) VALUES (?, ?, ?, ?) RETURNING numero")
+    .bind(String(corpo.tipo || "video").slice(0, 20), String(corpo.titulo || "").slice(0, 120),
+      JSON.stringify(links), Date.now())
+    .first();
+  return Response.json({ numero: linha.numero });
+}
+
+/** POST /posts/123/midia {ig, fb}: liga o número aos ids publicados. */
+export async function ligarMidia(request, env, numero) {
+  if (!autorizado(request, env)) return new Response("forbidden", { status: 403 });
+  const corpo = await request.json().catch(() => ({}));
+  const ig = corpo?.ig ? String(corpo.ig) : null;
+  const fb = corpo?.fb ? String(corpo.fb) : null;
+  await env.DB.prepare("UPDATE posts SET ig = COALESCE(?, ig), fb = COALESCE(?, fb) WHERE numero = ?")
+    .bind(ig, fb, Number(numero)).run();
+  return Response.json({ ok: true });
+}
+
+/** GET /meta: verificação do webhook (hub.challenge). */
+export function verificarWebhook(url, env) {
+  const ok = env.META_VERIFY_TOKEN && url.searchParams.get("hub.mode") === "subscribe" &&
+    url.searchParams.get("hub.verify_token") === env.META_VERIFY_TOKEN;
+  return ok ? new Response(url.searchParams.get("hub.challenge") || "", { status: 200 })
+    : new Response("forbidden", { status: 403 });
+}
+
+async function hmacHex(segredo, corpo) {
+  const chave = await crypto.subtle.importKey("raw", new TextEncoder().encode(segredo),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const assinatura = await crypto.subtle.sign("HMAC", chave, new TextEncoder().encode(corpo));
+  return [...new Uint8Array(assinatura)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function iguais(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+/** POST /meta: eventos da Meta. Responde 200 na hora e trata em segundo plano. */
+export async function receberWebhook(request, env, ctx) {
+  if (!env.META_APP_SECRET || !env.META_TOKEN) return new Response("meta desligada", { status: 503 });
+  const corpo = await request.text();
+  const recebida = (request.headers.get("X-Hub-Signature-256") || "").replace(/^sha256=/, "");
+  if (!recebida || !iguais(recebida, await hmacHex(env.META_APP_SECRET, corpo))) {
+    return new Response("assinatura", { status: 403 });
+  }
+  let dados;
+  try { dados = JSON.parse(corpo); } catch { return new Response("json?", { status: 400 }); }
+  ctx.waitUntil(tratarMeta(dados, env).catch((e) => console.log("[Meta] erro:", e?.stack || e)));
+  return new Response("ok");
+}
+
+async function graph(env, caminho, metodo = "GET", corpo = null) {
+  const url = `${GRAPH}/${caminho}${caminho.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(env.META_TOKEN)}`;
+  const resp = await fetch(url, metodo === "GET" ? {} : {
+    method: metodo, headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
+  });
+  const json = await resp.json().catch(() => ({}));
+  if (!resp.ok || json.error) console.log(`[Meta] ${metodo} ${caminho.split("?")[0]}: ${resp.status} ${json.error?.message || ""}`);
+  return resp.ok ? json : null;
+}
+
+async function postPorNumero(env, numero) {
+  return env.DB.prepare("SELECT numero, links FROM posts WHERE numero = ?").bind(Number(numero)).first();
+}
+
+/** Post do Fafito a que a mídia pertence: pelo id ligado ou pelo "POST 123" da legenda. */
+async function postDaMidia(env, rede, midiaId) {
+  if (!midiaId) return null;
+  const coluna = rede === "instagram" ? "ig" : "fb";
+  const ligado = await env.DB.prepare(`SELECT numero, links FROM posts WHERE ${coluna} = ?`).bind(String(midiaId)).first();
+  if (ligado) return ligado;
+  const campo = rede === "instagram" ? "caption" : "message";
+  const m = await graph(env, `${midiaId}?fields=${campo}`);
+  const achado = NUMERO_POST.exec(m?.[campo] || "");
+  return achado ? postPorNumero(env, achado[1]) : null;
+}
+
+export function textoLinks(post) {
+  const links = JSON.parse(post.links || "[]");
+  const cabeca = `Oi! Aqui está o que você pediu (POST ${post.numero}) 🧡\n`;
+  const pe = "\n#publi · link de afiliado";
+  let corpo = "";
+  for (const [i, x] of links.entries()) {
+    const linha = links.length > 1 ? `\n${i + 1}. ${x.nome ? x.nome + ": " : ""}${x.link}` : `\n${x.nome ? x.nome + "\n" : ""}👉 ${x.link}`;
+    if ((cabeca + corpo + linha + pe).length > DM_MAX) break;
+    corpo += linha;
+  }
+  return cabeca + corpo + "\n" + pe;
+}
+
+/** Marca o evento como respondido; false se já tinha sido (a Meta reenvia eventos). */
+async function primeiraVez(env, id, numero) {
+  const r = await env.DB.prepare(
+    "INSERT INTO respostas (id, numero, criado) VALUES (?, ?, ?) ON CONFLICT(id) DO NOTHING RETURNING id")
+    .bind(String(id), numero ?? null, Date.now()).first();
+  return Boolean(r);
+}
+
+async function responderComentario(env, rede, contaId, comentarioId, autorId, texto, midiaId) {
+  if (!comentarioId || !QUERO.test(texto || "")) return;
+  if (autorId && String(autorId) === String(contaId)) return; // o próprio perfil
+  const post = await postDaMidia(env, rede, midiaId);
+  if (!post) return;
+  if (!(await primeiraVez(env, `c:${comentarioId}`, post.numero))) return;
+  // resposta privada: 1 mensagem por comentário, até 7 dias depois dele
+  await graph(env, `${contaId}/messages`, "POST", {
+    recipient: { comment_id: comentarioId }, message: { text: textoLinks(post) },
+  });
+  if (env.META_RESPOSTA_PUBLICA !== "nao") {
+    const caminho = rede === "instagram" ? `${comentarioId}/replies` : `${comentarioId}/comments`;
+    await graph(env, caminho, "POST", { message: RESPOSTA_PUBLICA });
+  }
+}
+
+async function responderMensagem(env, contaId, ev) {
+  const texto = ev.message?.text || "";
+  if (ev.message?.is_echo || !ev.sender?.id || String(ev.sender.id) === String(contaId)) return;
+  const achado = NUMERO_POST.exec(texto);
+  if (!achado) return;
+  const post = await postPorNumero(env, achado[1]);
+  if (!post) return;
+  if (!(await primeiraVez(env, `m:${ev.message.mid || `${ev.sender.id}:${ev.timestamp}`}`, post.numero))) return;
+  await graph(env, `${contaId}/messages`, "POST", {
+    recipient: { id: ev.sender.id }, messaging_type: "RESPONSE", message: { text: textoLinks(post) },
+  });
+}
+
+export async function tratarMeta(dados, env) {
+  const rede = dados?.object === "instagram" ? "instagram" : dados?.object === "page" ? "facebook" : null;
+  if (!rede) return;
+  for (const entrada of dados.entry || []) {
+    const conta = entrada.id;
+    for (const mudanca of entrada.changes || []) {
+      const v = mudanca.value || {};
+      if (rede === "instagram" && mudanca.field === "comments") {
+        await responderComentario(env, rede, conta, v.id, v.from?.id, v.text, v.media?.id);
+      } else if (rede === "facebook" && mudanca.field === "feed" && v.item === "comment" && v.verb === "add") {
+        await responderComentario(env, rede, conta, v.comment_id, v.from?.id, v.message, v.post_id);
+      }
+    }
+    for (const ev of entrada.messaging || []) await responderMensagem(env, conta, ev);
+  }
+}

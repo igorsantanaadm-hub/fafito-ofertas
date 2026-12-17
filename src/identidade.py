@@ -12,6 +12,7 @@ das redes (TikTok/Reels/Shorts cobrem os ~20% de baixo e os ~15% da direita).
 from __future__ import annotations
 
 import math
+import os
 import re
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -226,3 +227,91 @@ def colar(q: Image.Image, img: Image.Image | None, x: float, y: float, escala: f
         img = img.copy()
         img.putalpha(img.getchannel("A").point(lambda a: int(a * alfa)))
     q.alpha_composite(img, (int(x - img.width / 2), int(y - img.height / 2)))
+
+
+# ------------------------------------------------------------ texto de capa (estilo "achadinhos")
+
+FONTE_CAPA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fontes", "Anton-Regular.ttf")
+
+
+def _fonte_capa(tam: int):
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype(FONTE_CAPA, tam)
+    except OSError:  # sem a fonte (não deveria acontecer): cai na fonte de sempre
+        return _fonte(tam)
+
+
+def _norm(palavra: str) -> str:
+    import unicodedata
+    p = unicodedata.normalize("NFD", palavra.lower())
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in p if unicodedata.category(c) != "Mn"))
+
+
+def capa_texto(conteudo: str, destaque: str | None, tam: int = 118, largura: int = 858,
+               max_linhas: int = 4, cor=BRANCO, fundo_destaque=AMARELO, cor_destaque=AZUL_NOITE,
+               reduzir_ate: int = 70) -> Image.Image:
+    """Texto de capa: letras grandes e grossas (Anton), brancas com contorno preto, e UMA
+    palavra-chave (ou expressão curta) sobre uma caixa colorida. Quebra em até max_linhas,
+    reduzindo a fonte se precisar; o destaque nunca é cortado no meio de uma linha."""
+    conteudo = sem_emoji(conteudo).upper()
+    palavras = conteudo.split()
+    alvo = [_norm(x) for x in (destaque or "").split() if _norm(x)]
+    marcadas = set()
+    if alvo:
+        normal = [_norm(x) for x in palavras]
+        for i in range(len(palavras) - len(alvo) + 1):
+            if normal[i:i + len(alvo)] == alvo:
+                marcadas = set(range(i, i + len(alvo)))
+                break
+    rasc = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    while True:
+        f = _fonte_capa(tam)
+        esp_branco = rasc.textlength(" ", font=f)
+        pad = int(tam * 0.16)
+        linhas, atual, w_atual = [], [], 0.0
+        for i, pal in enumerate(palavras):
+            w = rasc.textlength(pal, font=f) + (2 * pad if i in marcadas else 0)
+            junto = w_atual + (esp_branco if atual else 0) + w
+            if atual and junto > largura:
+                linhas.append(atual)
+                atual, w_atual = [i], w
+            else:
+                atual.append(i)
+                w_atual = junto
+        if atual:
+            linhas.append(atual)
+        if len(linhas) <= max_linhas or tam <= reduzir_ate:
+            break
+        tam -= 4
+    linhas = linhas[:max_linhas]
+    esp = max(4, tam // 12)
+    alt = int(tam * 1.22)
+    img = Image.new("RGBA", (largura + 2 * esp + 2 * pad, alt * len(linhas) + 2 * esp + pad * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    branco = tuple(cor) + (255,)
+    _, g0, _, g1 = f.getbbox("ÁGJ")   # altura fixa da caixa (acento não muda o tamanho)
+    g0 = max(g0, int(tam * 0.12))
+    for n, idx in enumerate(linhas):
+        larg = sum(rasc.textlength(palavras[i], font=f) for i in idx) + esp_branco * (len(idx) - 1)
+        larg += 2 * pad * len({i for i in idx if i in marcadas} and [1])
+        x = esp + pad + (largura - larg) / 2
+        y = esp + pad + n * alt
+        run = [i for i in idx if i in marcadas]   # palavras do destaque nesta linha: uma caixa só
+        for i in idx:
+            w = rasc.textlength(palavras[i], font=f)
+            if run and i == run[0]:
+                w_run = sum(rasc.textlength(palavras[j], font=f) for j in run) + esp_branco * (len(run) - 1)
+                caixa = [x, y + g0 - pad * 0.55, x + w_run + 2 * pad, y + g1 + pad * 0.55]
+                d.rounded_rectangle([caixa[0] + 6, caixa[1] + 8, caixa[2] + 6, caixa[3] + 8], radius=pad,
+                                    fill=(0, 0, 0, 150))
+                d.rounded_rectangle(caixa, radius=pad, fill=tuple(fundo_destaque) + (255,))
+                x += pad
+            if i in marcadas:
+                d.text((x, y), palavras[i], font=f, fill=tuple(cor_destaque) + (255,))
+            else:
+                d.text((x, y), palavras[i], font=f, fill=branco, stroke_width=esp, stroke_fill=PRETO + (255,))
+            x += w + esp_branco
+            if run and i == run[-1]:
+                x += pad
+    return img.crop(img.getbbox() or (0, 0, 1, 1))

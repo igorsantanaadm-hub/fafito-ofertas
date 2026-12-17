@@ -23,7 +23,10 @@ ARROBA = idv.ARROBA
 _reais = reais
 
 
-def gerar(p: dict, canal: str = "", foto: bytes | None = None) -> bytes | None:
+def gerar(p: dict, canal: str = "", foto: bytes | None = None, frase: str | None = None,
+          manual: bool = False) -> bytes | None:
+    """JPG 1080x1920. frase: texto de capa no topo (no lugar da chamada). manual: story para postar
+    à mão, sem o "LINK NA BIO" (no lugar entra a figurinha "LINK DE COMPRA AQUI 👈" do Instagram)."""
     if Image is None:
         return None
     try:
@@ -31,13 +34,13 @@ def gerar(p: dict, canal: str = "", foto: bytes | None = None) -> bytes | None:
         if not foto:
             print("[Story] Oferta sem foto: sem arte")
             return None
-        return _desenhar(p, canal, foto)
+        return _desenhar(p, canal, foto, frase, manual)
     except Exception as e:  # noqa: BLE001 — a arte é extra
         print(f"[Story] Não gerou a arte: {e}")
         return None
 
 
-def _desenhar(p: dict, canal: str, foto: bytes) -> bytes:
+def _desenhar(p: dict, canal: str, foto: bytes, frase: str | None = None, manual: bool = False) -> bytes:
     from PIL import ImageDraw
     produto = Image.open(io.BytesIO(foto)).convert("RGBA")
     img = idv.fundo_desfocado(produto, L, A)
@@ -49,7 +52,11 @@ def _desenhar(p: dict, canal: str, foto: bytes) -> bytes:
     colar(img, etq, L / 2, 340)
     chamada = sem_emoji(p.get("_chamada") or "").upper()[:48]
     y = 420
-    if chamada:
+    if frase:
+        t = idv.capa_texto(frase, None, 84, util, 3, reduzir_ate=60)
+        colar(img, t, L / 2, y + t.height / 2)
+        y += t.height + 30
+    elif chamada:
         t = idv.texto(chamada, 64, util, 2, cor=BRANCO, reduzir_ate=48)
         colar(img, t, L / 2, y + t.height / 2)
         y += t.height + 30
@@ -80,7 +87,8 @@ def _desenhar(p: dict, canal: str, foto: bytes) -> bytes:
               L / 2, y + 100)
 
     # rodapé (acima da caixa de resposta do story): LINK NA BIO + Fafito
-    colar(img, idv.pilula("LINK NA BIO", 72, fundo=LARANJA, cor=BRANCO, pad_x=44, pad_y=22), 380, A - 330)
+    if not manual:  # no manual, esse espaço fica para a figurinha de link
+        colar(img, idv.pilula("LINK NA BIO", 72, fundo=LARANJA, cor=BRANCO, pad_x=44, pad_y=22), 380, A - 330)
     colar(img, idv.texto(ARROBA, 42, 560, 1, cor=CREME, espessura=3), 380, A - 235)
     mascote = _mascote_original()
     if mascote is not None:

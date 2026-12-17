@@ -55,64 +55,135 @@ def _nome_curto(nome: str, palavras: int = 6) -> str:
 
 # ------------------------------------------------------------ roteiro do vídeo
 
-GANCHO_MAX = 38      # caracteres do gancho (texto grande na tela)
+GANCHO_MAX = 70      # caracteres do gancho (texto de capa, em até 4 linhas)
 BENEFICIO_MAX = 24   # caracteres de cada benefício (pílula na tela)
 
-SISTEMA_ROTEIRO = """Você escreve o roteiro de vídeos curtos (Reels/TikTok) do Fafito Ofertas.
-Para o produto abaixo, devolva:
+# Modelos de gancho (estilo dos perfis de achadinhos). O código escolhe o modelo, sem repetir
+# o do vídeo anterior; o Gemini só adapta as lacunas ao produto. destaque = palavra que vai
+# na caixa colorida da capa; nucleo = o que a versão adaptada tem que manter.
+MODELOS_GANCHO = [
+    {"id": "porcaria", "molde": "Coisas que comprei achando que era porcaria mas me apaixonei",
+     "destaque": "porcaria", "nucleo": r"porcaria"},
+    {"id": "doido", "molde": "Me chamaram de doido por comprar, agora todo mundo pede o link",
+     "destaque": "doido", "nucleo": r"\bdoid[oa]\b"},
+    {"id": "presente", "molde": "POV: você encontrou o presente que {pessoa} vai amar",
+     "destaque": "presente", "nucleo": r"presente"},
+    {"id": "troque", "molde": "Troque {coisa velha}... por isso",
+     "destaque": "isso", "nucleo": r"^troque\b.*\bisso\b"},
+    {"id": "nao_vejam", "molde": "Que {pessoa} não {veja/vejam} isso 😱",
+     "destaque": "isso", "nucleo": r"n[ãa]o vej"},
+    {"id": "julguei", "molde": "Julguei antes, mas depois que testei não vivo mais sem",
+     "destaque": "julguei", "nucleo": r"julguei"},
+]
+_MODELO = {m["id"]: m for m in MODELOS_GANCHO}
 
-GANCHO: UMA pergunta curta (até 38 caracteres) com o PROBLEMA que o produto resolve,
-no tom de um amigo ("Tá derretendo de calor?" para ventilador; "Panela grudando tudo?"
-para frigideira antiaderente; "Celular morrendo antes do almoço?" para power bank).
-Nunca fale o nome do produto, preço ou desconto no gancho. Sem emoji.
+SISTEMA_ROTEIRO = """Você escreve o roteiro de vídeos curtos (Reels/TikTok) do Fafito Ofertas, um perfil
+de achadinhos. Para o produto abaixo, devolva:
+
+GANCHO: use o MODELO DE GANCHO dado, adaptando só as partes entre chaves ao produto
+(quem vai amar o presente, o que o produto substitui, quem não pode ver). Mantenha as outras
+palavras do modelo. Até 70 caracteres. Nunca ponha preço, desconto ou número no gancho.
 
 BENEFICIOS: 2 ou 3 itens bem curtos (até 24 caracteres cada, 1 a 4 palavras), do mais
 forte para o mais fraco ("6 pás", "Silencioso", "Cabe em qualquer canto"). Só o que dá
 para saber pelo nome do produto: não invente medida, número, potência, material ou
 recurso que não esteja no nome. Todo número que você usar tem que estar no nome.
 
+DESCRICAO: 2 ou 3 frases curtas para a legenda, sobre o produto e o benefício principal,
+no tom de amigo que achou uma coisa boa. Sem preço, sem desconto, sem hashtag, até 220 caracteres.
+
+PALAVRAS: 4 a 6 palavras-chave de busca, minúsculas ("achadinhos", "shopee", "presente",
+"casa", o tipo do produto).
+
 Regras: português do Brasil, nada de palavrão, política, religião, conteúdo sexual,
 promessa de saúde ou exagero ("muda sua vida"). Produto infantil: tom carinhoso.
-Responda só com JSON: {"gancho": "...", "beneficios": ["...", "..."]}"""
+Responda só com JSON: {"gancho": "...", "beneficios": ["...", "..."], "descricao": "...",
+"palavras": ["...", "..."]}"""
 
-# gancho por regras: (palavras no nome, pergunta). A primeira que bater vale.
-GANCHOS = [
-    (r"ventilador|climatizador|circulador|ar[- ]condicionado", "Tá derretendo de calor?"),
-    (r"aquecedor|cobertor|manta t[ée]rmica", "Passando frio em casa?"),
-    (r"air ?fryer|fritadeira", "Cansou de comida encharcada de óleo?"),
-    (r"panela|frigideira|ca[çc]arola|wok", "Sua panela vive grudando?"),
-    (r"\bmop\b|esfreg|vassoura|rodo|aspirador|limpeza", "Cansou de limpar a casa toda hora?"),
-    (r"organizador|prateleira|gaveteiro|nicho|carrinho|cesto|sapateira", "Casa sempre bagunçada?"),
-    (r"lanterna|lumin[áa]ria|l[âa]mpada|\bled\b|refletor|luz", "Cantinho escuro em casa?"),
-    (r"fone|headphone|headset|earbud|\btws\b", "Cansou de fone ruim?"),
-    (r"caixa de som|soundbar|speaker", "Rolê sem som bom?"),
-    (r"power ?bank|carregador|bateria externa", "Celular morrendo antes do almoço?"),
-    (r"c[âa]mera de seguran|c[âa]mera ip|babá eletr", "Quer ver sua casa de qualquer lugar?"),
-    (r"microfone|lapela", "Áudio dos seus vídeos tá ruim?"),
-    (r"projetor", "Quer uma tela de cinema em casa?"),
-    (r"mouse|teclado|monitor|suporte de notebook", "Seu setup tá pedindo upgrade?"),
-    (r"smartwatch|rel[óo]gio inteligente|smartband", "Ainda sem relógio inteligente?"),
-    (r"celular|smartphone", "Celular lento te irritando?"),
-    (r"cafeteira|caf[ée]", "Café de manhã demorando demais?"),
-    (r"liquidificador|mixer|processador", "Cansou de cortar tudo na mão?"),
-    (r"garrafa|squeeze|t[ée]rmica|copo", "Sua água esquenta rápido?"),
-    (r"travesseiro|colch[ãa]o|len[çc]ol", "Dormindo mal?"),
-    (r"toalha|tapete|cortina", "Casa sem aquele toque caprichado?"),
-    (r"secador|chapinha|escova alisadora|modelador", "Cabelo dando trabalho todo dia?"),
-    (r"perfume|col[ôo]nia|body splash", "Querendo um cheiro marcante?"),
-    (r"t[êe]nis|sapat|sand[áa]lia", "Pé doendo no fim do dia?"),
-    (r"mochila|mala|bolsa", "Bolsa que não cabe nada?"),
-    (r"ra[çc][ãa]o|petisco|arranhador|comedouro|coleira|caminha", "Seu pet merece um mimo?"),
-    (r"halter|anilha|el[áa]stico|tapete de yoga|corda de pular|academia", "Sem tempo pra academia?"),
-    (r"fralda|len[çc]o umedecido|mamadeira|chupeta|beb[êe]", "Bebê dando trabalho?"),
-    (r"livro|romance|mang[áa]|box", "Procurando a próxima leitura?"),
+# "Troque X… por isso": o que o produto substitui (expressão no nome, coisa velha)
+TROCAS = [
+    (r"air ?fryer|fritadeira", "a fritura no óleo"),
+    (r"\bmop\b|esfreg|rodo", "o pano de chão"),
+    (r"aspirador", "a vassoura"),
+    (r"organizador|gaveteiro|sapateira|prateleira|cesto", "a bagunça"),
+    (r"fone|earbud|\btws\b", "o fone com fio"),
+    (r"power ?bank|bateria externa", "a caça por tomada"),
+    (r"ventilador|climatizador|circulador", "o calorão"),
+    (r"lanterna|lumin[áa]ria|refletor|l[âa]mpada", "a lanterna do celular"),
+    (r"garrafa|squeeze|t[ée]rmica", "o copo descartável"),
+    (r"panela|frigideira|antiaderente", "a panela que gruda"),
+    (r"mouse|teclado", "o mouse velho"),
+    (r"smartwatch|rel[óo]gio inteligente|smartband", "o relógio comum"),
+    (r"cafeteira", "o café coado na pressa"),
+    (r"escova (el[ée]trica|alisadora)|secador|chapinha", "a escova comum"),
+    (r"carregador", "o carregador lento"),
 ]
-GANCHO_NICHO = {
-    "casa": "Sua casa tá pedindo isso?", "tech": "Seu setup tá pedindo isso?",
-    "moda": "Sem nada pra vestir?", "beleza": "Rotina de beleza sem graça?",
-    "pet": "Seu pet merece um mimo?", "fitness": "Treino sem resultado?",
-    "baby": "Bebê dando trabalho?", "livros": "Procurando a próxima leitura?",
-}
+# quem vai amar o presente / quem não pode ver, por nicho
+PESSOA_PRESENTE = {"casa": "sua mãe", "tech": "seu namorado", "beleza": "sua melhor amiga",
+                   "moda": "sua irmã", "pet": "todo dono de pet", "fitness": "seu amigo da academia",
+                   "baby": "toda mamãe", "livros": "quem ama ler"}
+NAO_VEJAM = {"baby": "as crianças", "tech": "seu chefe", "pet": "seu cachorro",
+             "beleza": "sua irmã", "moda": "sua irmã"}
+_INFANTIL = r"infantil|crian[çc]a|brinquedo|beb[êe]|kids|boneca|carrinho de controle"
+
+
+def _texto_produto(p: dict) -> str:
+    return " ".join(str(p.get(k) or "") for k in ("productName", "_nome"))
+
+
+def _troca(p: dict) -> str | None:
+    nome = _texto_produto(p)
+    for padrao, velho in TROCAS:
+        if re.search(padrao, nome, re.I):
+            return velho
+    return None
+
+
+def modelos_possiveis(p: dict) -> list:
+    """Modelos que fazem sentido para o produto ("Troque…" só quando sabemos o que ele substitui)."""
+    return [m["id"] for m in MODELOS_GANCHO if m["id"] != "troque" or _troca(p)]
+
+
+def escolher_modelo(p: dict, evitar: str | None = None, rng=None) -> str:
+    """Sorteia o modelo de gancho, nunca o mesmo do vídeo anterior (`evitar`)."""
+    import random
+    rng = rng or random
+    opcoes = [m for m in modelos_possiveis(p) if m != evitar] or [m for m in _MODELO if m != evitar]
+    return rng.choice(opcoes)
+
+
+def gancho_regras(p: dict, canal: str | None, modelo: str) -> str:
+    """O modelo preenchido sem IA."""
+    canal = canal or p.get("_canal")
+    if modelo == "presente":
+        return f"POV: você encontrou o presente que {PESSOA_PRESENTE.get(canal or '', 'quem você ama')} vai amar"
+    if modelo == "troque":
+        return f"Troque {_troca(p) or 'o de sempre'}... por isso"
+    if modelo == "nao_vejam":
+        quem = "as crianças" if re.search(_INFANTIL, _texto_produto(p), re.I) else NAO_VEJAM.get(canal or "", "sua mãe")
+        verbo = "vejam" if quem.startswith(("as ", "os ")) else "veja"
+        return f"Que {quem} não {verbo} isso 😱"
+    return _MODELO[modelo]["molde"]
+
+
+def destaque_do_gancho(gancho: str, modelo: str | None) -> str:
+    """A palavra que vai na caixa colorida: a do modelo; se sumiu, a palavra mais longa."""
+    from identidade import sem_emoji
+    alvo = _MODELO.get(modelo or "", {}).get("destaque")
+    palavras = re.findall(r"[\wÀ-ÿ]+", sem_emoji(gancho))
+    if alvo and any(w.lower() == alvo for w in palavras):
+        return alvo
+    return max(palavras, key=len) if palavras else ""
+
+
+def fala_do_gancho(gancho: str) -> str:
+    """Como o gancho é falado: sem emoji e sem o "POV:" (que a voz lê mal)."""
+    from identidade import sem_emoji
+    fala = re.sub(r"^\s*POV\s*:\s*", "", sem_emoji(gancho), flags=re.I).strip()
+    fala = re.sub(r"\s*(\.\.\.|…)\s*", ", ", fala)
+    fala = fala[:1].upper() + fala[1:]
+    return fala if fala.endswith(("!", "?", ".")) else fala + "!"
+
 
 # benefícios por regras: (expressão no nome, texto; \\1 = número achado)
 BENEFICIOS_REGRAS = [
@@ -181,30 +252,73 @@ def _beneficios_regras(p: dict) -> list:
     return achados[:3]
 
 
-def _gancho_regras(p: dict, canal: str | None) -> str:
-    nome = " ".join(str(p.get(k) or "") for k in ("productName", "_nome"))
-    for padrao, gancho in GANCHOS:
-        if re.search(padrao, nome, re.I):
-            return gancho
-    return GANCHO_NICHO.get(canal or "", "Olha o que eu achei pra você!")
+LOJAS = {"aliexpress": "aliexpress", "amazon": "amazon", "shopee": "shopee", "lomadee": "lomadee",
+         "ml": "mercado livre", "mercadolivre": "mercado livre"}
+PALAVRAS_NICHO = {"casa": ["casa", "utilidades"], "tech": ["tecnologia", "gadgets"], "beleza": ["beleza", "autocuidado"],
+                  "moda": ["moda", "look"], "pet": ["pet", "cachorro"], "fitness": ["fitness", "treino"],
+                  "baby": ["bebê", "maternidade"], "livros": ["livros", "leitura"]}
 
 
-def validar_roteiro_ia(dados: dict, p: dict) -> dict | None:
-    """Confere a resposta do Gemini; None se não servir (aí entra o roteiro por regras)."""
+def _tipo_produto(p: dict) -> str:
+    """Primeiras palavras do nome ("air fryer", "ventilador"), para a busca."""
+    from identidade import sem_emoji
+    nome = re.sub(r"[^\wÀ-ÿ ]", " ", sem_emoji(_texto_produto(p))).lower().split()
+    nome = [w for w in nome if not w.isdigit() and w not in _SOLTAS and len(w) > 2][:1]
+    return " ".join(nome)
+
+
+def palavras_regras(p: dict, canal: str | None) -> list:
+    canal = canal or p.get("_canal")
+    saida = ["achadinhos"]
+    loja = LOJAS.get(str(p.get("fonte") or "").lower()) or str(p.get("_loja") or "").lower()
+    if loja:
+        saida.append(loja)
+    tipo = _tipo_produto(p)
+    if tipo:
+        saida.append(tipo)
+    saida += PALAVRAS_NICHO.get(canal or "", [])
+    saida.append("presente")
+    vistos, final = set(), []
+    for w in saida:
+        if w and w not in vistos:
+            vistos.add(w)
+            final.append(w)
+    return final[:6]
+
+
+def descricao_regras(p: dict, beneficios: list) -> str:
+    palavras = []
+    for w in (p.get("_nome") or p.get("productName") or "").split():
+        if any(c.isdigit() for c in w) or len(palavras) == 6:
+            break  # corta na especificação ("40cm", "4L", "5.4")
+        palavras.append(w)
+    nome = _nome_curto(" ".join(palavras), 6) or "Esse achado"
+    bens = [b[:1].lower() + b[1:] for b in beneficios]
+    lista = bens[0] if len(bens) == 1 else ", ".join(bens[:-1]) + " e " + bens[-1]
+    return f"{nome}: {lista}.\nAchei e precisava te mostrar."
+
+
+def validar_roteiro_ia(dados: dict, p: dict, modelo: str | None = None) -> dict | None:
+    """Confere a resposta do Gemini; None se não servir (aí entra o roteiro por regras).
+    O gancho tem que manter o núcleo do modelo pedido; descrição/palavras ruins são trocadas
+    pelas de regras (não derrubam o roteiro)."""
     from identidade import sem_emoji
     if not isinstance(dados, dict):
         return None
-    gancho = sem_emoji(dados.get("gancho") or "").strip()
+    gancho = re.sub(r"\s+", " ", str(dados.get("gancho") or "")).strip()
     bens = dados.get("beneficios") or []
-    if not gancho or len(gancho) > GANCHO_MAX + 6 or not isinstance(bens, list):
+    if not sem_emoji(gancho) or len(gancho) > GANCHO_MAX + 6 or not isinstance(bens, list):
         return None
     if re.search(r"\d|r\$|reais|%|desconto", gancho, re.I):
         return None  # preço/número no gancho: o preço vem por último
-    nomes = " ".join(str(p.get(k) or "") for k in ("productName", "_nome"))
-    permitidos = _numeros(nomes)
+    if "{" in gancho or "}" in gancho:
+        return None  # lacuna do modelo sem preencher
+    if modelo and not re.search(_MODELO[modelo]["nucleo"], sem_emoji(gancho), re.I):
+        return None  # fugiu do modelo
+    permitidos = _numeros(_texto_produto(p))
     limpos = []
     for b in bens:
-        b = sem_emoji(b).strip().rstrip(".!")
+        b = sem_emoji(str(b)).strip().rstrip(".!")
         if not b or len(b) > BENEFICIO_MAX + 4 or re.search(r"r\$|reais|%|desconto|frete", b, re.I):
             continue
         if not _numeros(b) <= permitidos:
@@ -213,24 +327,34 @@ def validar_roteiro_ia(dados: dict, p: dict) -> dict | None:
             limpos.append(b)
     if len(limpos) < 2:
         return None
-    if not gancho.endswith(("?", "!")):
-        gancho += "?"
-    return {"gancho": gancho, "beneficios": limpos[:3]}
+    saida = {"gancho": gancho, "beneficios": limpos[:3]}
+    desc = re.sub(r"[ \t]+", " ", sem_emoji(str(dados.get("descricao") or ""))).strip()
+    if (desc and len(desc) <= 300 and not re.search(r"r\$|reais|%|desconto|#", desc, re.I)
+            and _numeros(desc) <= permitidos):
+        saida["descricao"] = desc
+    pal = dados.get("palavras")
+    if isinstance(pal, list):
+        pal = [re.sub(r"[^\wÀ-ÿ ]", "", str(w)).strip().lower() for w in pal]
+        pal = [w for w in pal if w and len(w) <= 30][:6]
+        if len(pal) >= 3:
+            saida["palavras"] = pal
+    return saida
 
 
-def _roteiro_ia(p: dict, canal: str | None) -> dict | None:
+def _roteiro_ia(p: dict, canal: str | None, modelo: str) -> dict | None:
     chave = os.getenv("GEMINI_API_KEY", "").strip()
     if not chave:
         return None
     from classificador import GEMINI_MODELO, GEMINI_RESERVA, _post
     import json
     nome = (p.get("productName") or "")[:200]
-    pedido = f"{SISTEMA_ROTEIRO}\n\nNicho: {canal or 'geral'}\nProduto: {nome}"
+    pedido = (f"{SISTEMA_ROTEIRO}\n\nMODELO DE GANCHO: {_MODELO[modelo]['molde']}\n"
+              f"Nicho: {canal or 'geral'}\nProduto: {nome}")
     if p.get("_chamada"):
         pedido += f"\nChamada do redator (pode inspirar o benefício): {p['_chamada']}"
-    for modelo in (GEMINI_MODELO, GEMINI_RESERVA):
-        resp = _post(f"Roteiro Gemini ({modelo})",
-                     f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+    for m in (GEMINI_MODELO, GEMINI_RESERVA):
+        resp = _post(f"Roteiro Gemini ({m})",
+                     f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                      {"x-goog-api-key": chave, "Content-Type": "application/json"},
                      {"contents": [{"parts": [{"text": pedido}]}],
                       "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}},
@@ -243,7 +367,7 @@ def _roteiro_ia(p: dict, canal: str | None) -> dict | None:
         except Exception as e:  # noqa: BLE001
             print(f"[Roteiro] Resposta inesperada ({e})")
             continue
-        ok = validar_roteiro_ia(dados, p)
+        ok = validar_roteiro_ia(dados, p, modelo)
         if ok:
             return ok
         print(f"[Roteiro] Resposta fora das regras, usando o roteiro por regras: {dados}")
@@ -266,23 +390,31 @@ def fala_preco(p: dict) -> str:
     return f"Aqui, sai por só {aqui}!"
 
 
-FALA_CTA = "Salva pra não perder. Link na bio!"
+FALA_CTA = "Comenta quero que eu te mando o link!"
 
 
-def roteiro_video(p: dict, canal: str | None = None, usar_ia: bool = True) -> dict:
-    """{gancho, beneficios[2-3], preco (fala), falas[...], fonte: 'ia'|'regras'}.
-    falas = gancho, um benefício por fala, preço e chamada final (uma cena cada)."""
+def roteiro_video(p: dict, canal: str | None = None, usar_ia: bool = True,
+                  evitar_modelo: str | None = None, modelo: str | None = None, rng=None) -> dict:
+    """{gancho, destaque, modelo, beneficios[2-3], preco (fala), falas[...], descricao, palavras,
+    fonte: 'ia'|'regras'}.
+    falas = gancho, um benefício por fala, preço e chamada final (uma cena cada).
+    modelo: um de MODELOS_GANCHO; se não vier, sorteia um diferente de `evitar_modelo`."""
     canal = canal or p.get("_canal")
-    base = _roteiro_ia(p, canal) if usar_ia else None
+    modelo = modelo if modelo in _MODELO else escolher_modelo(p, evitar_modelo, rng)
+    base = _roteiro_ia(p, canal, modelo) if usar_ia else None
     fonte = "ia" if base else "regras"
     if not base:
-        base = {"gancho": _gancho_regras(p, canal), "beneficios": _beneficios_regras(p)}
+        base = {"gancho": gancho_regras(p, canal, modelo), "beneficios": _beneficios_regras(p)}
+    base.setdefault("descricao", descricao_regras(p, base["beneficios"]))
+    base.setdefault("palavras", palavras_regras(p, canal))
     preco = fala_preco(p)
-    falas = [base["gancho"]] + [b if b.endswith(("!", "?", ".")) else b + "." for b in base["beneficios"]]
+    falas = [fala_do_gancho(base["gancho"])]
+    falas += [b if b.endswith(("!", "?", ".")) else b + "." for b in base["beneficios"]]
     falas += [preco, FALA_CTA]
-    print(f"[Roteiro] ({fonte}) {' | '.join(falas)}")
-    return {"gancho": base["gancho"], "beneficios": base["beneficios"], "preco": preco,
-            "falas": falas, "fonte": fonte}
+    print(f"[Roteiro] ({fonte}, modelo {modelo}) {' | '.join(falas)}")
+    return {"gancho": base["gancho"], "destaque": destaque_do_gancho(base["gancho"], modelo),
+            "modelo": modelo, "beneficios": base["beneficios"], "preco": preco, "falas": falas,
+            "descricao": base["descricao"], "palavras": base["palavras"], "fonte": fonte}
 
 
 def _duracao_wav(arquivo: str) -> float:

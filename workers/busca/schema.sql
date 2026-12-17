@@ -53,3 +53,24 @@ CREATE TABLE IF NOT EXISTS avisos (
   PRIMARY KEY (pedido_id, item_id)
 );
 CREATE INDEX IF NOT EXISTS idx_avisos_user ON avisos (user_id, criado);
+
+-- "Comenta QUERO": cada post do Instagram/Facebook tem um número ("POST 123") e os links dele.
+-- ig/fb = ids publicados (ligados depois de publicar). links = JSON [{nome, link}]
+CREATE TABLE IF NOT EXISTS posts (
+  numero INTEGER PRIMARY KEY AUTOINCREMENT,
+  tipo TEXT NOT NULL DEFAULT 'video',
+  titulo TEXT,
+  links TEXT NOT NULL,
+  ig TEXT,
+  fb TEXT,
+  criado INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_posts_ig ON posts (ig);
+CREATE INDEX IF NOT EXISTS idx_posts_fb ON posts (fb);
+
+-- Comentários/mensagens já respondidos (a Meta reenvia eventos; cada um responde uma vez)
+CREATE TABLE IF NOT EXISTS respostas (
+  id TEXT PRIMARY KEY,
+  numero INTEGER,
+  criado INTEGER NOT NULL
+);

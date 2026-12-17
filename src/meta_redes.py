@@ -227,7 +227,8 @@ def publicar(arquivo: Path, video_url: str, textos: dict) -> tuple[list, dict]:
     """Instagram e Facebook. Nunca levanta erro: ([(rede, ok, detalhe)], { rede: id })."""
     if not ativo():
         return [], {}
-    legenda = cortar(textos.get("legenda", ""))
+    # legenda_meta: a do "Comenta QUERO" (legendas.py); legenda: a das outras redes
+    legenda = cortar(textos.get("legenda_meta") or textos.get("legenda", ""))
     res, ids = [], {}
     for rede, fazer in (("instagram", lambda: publicar_instagram(arquivo, video_url, legenda)),
                         ("facebook", lambda: publicar_facebook(arquivo, legenda))):

@@ -23,7 +23,7 @@ import re
 
 from publisher import link_oferta
 
-ORIGENS = ("tg", "bio", "video", "busca")  # busca-bot: links do @fafitobuscabot (Worker)
+ORIGENS = ("tg", "bio", "video", "busca", "carrossel", "stories")  # busca: @fafitobuscabot (Worker)
 
 
 def sub_id(origem: str, canal: str) -> str:

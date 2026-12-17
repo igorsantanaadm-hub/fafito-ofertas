@@ -51,6 +51,7 @@ jobs:
         run: |
           python tests/teste_roteiro.py
           python tests/teste_audio.py
+          python tests/teste_formato.py
 
       - name: Gerar e mandar os vídeos
         run: |

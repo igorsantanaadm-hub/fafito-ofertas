@@ -1,0 +1,163 @@
+// Testes do "Comenta QUERO" (quero.js): números dos posts, assinatura do webhook da Meta,
+// resposta privada a comentário, "POST 123" no direct e repetição de eventos.
+
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { createHmac } from "node:crypto";
+
+import worker from "../src/index.js";
+import { tratarMeta, textoLinks } from "../src/quero.js";
+
+function d1Falso() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../schema.sql", import.meta.url), "utf8"));
+  return {
+    raw: db,
+    prepare(sql) {
+      let args = [];
+      const st = {
+        bind(...a) { args = a.map((v) => (typeof v === "boolean" ? Number(v) : v)); return st; },
+        async first() { return db.prepare(sql).get(...args) ?? null; },
+        async all() { return { results: db.prepare(sql).all(...args) }; },
+        async run() { const r = db.prepare(sql).run(...args); return { meta: { last_row_id: Number(r.lastInsertRowid) } }; },
+      };
+      return st;
+    },
+  };
+}
+
+const IG = "17841400000000001";
+const PAGINA = "100000000000002";
+let env, chamadas, legendas, pendentes;
+const ctx = { waitUntil(p) { pendentes.push(p); } };
+
+beforeEach(() => {
+  chamadas = [];
+  legendas = {};
+  pendentes = [];
+  globalThis.fetch = async (url, op = {}) => {
+    url = String(url);
+    if (!url.startsWith("https://graph.facebook.com/v23.0/")) throw new Error("URL inesperada: " + url);
+    const caminho = url.slice("https://graph.facebook.com/v23.0/".length).split("?")[0];
+    const metodo = op.method || "GET";
+    chamadas.push({ metodo, caminho, corpo: op.body ? JSON.parse(op.body) : null });
+    if (metodo === "GET") return Response.json(legendas[caminho] || {});
+    return Response.json({ id: "ok" });
+  };
+  env = { DB: d1Falso(), WEBHOOK_SECRET: "s", META_TOKEN: "tk", META_APP_SECRET: "app", META_VERIFY_TOKEN: "verifica" };
+});
+
+async function registrar(links, cabecalho = { "X-Fafito-Secret": "s" }) {
+  const r = await worker.fetch(new Request("https://w/posts", {
+    method: "POST", headers: cabecalho, body: JSON.stringify({ tipo: "video", titulo: "Air fryer", links }),
+  }), env, ctx);
+  return { status: r.status, corpo: r.status === 200 ? await r.json() : null };
+}
+
+function comentarioIG(id, texto, midia, autor = "999") {
+  return { object: "instagram", entry: [{ id: IG, time: 1, changes: [{ field: "comments", value: {
+    id, text: texto, from: { id: autor, username: "fulano" }, media: { id: midia, media_product_type: "REELS" } } }] }] };
+}
+
+test("POST /posts numera e exige o segredo", async () => {
+  assert.equal((await registrar([{ nome: "x", link: "https://a.co/1" }], {})).status, 403);
+  const a = await registrar([{ nome: "Air fryer", link: "https://a.co/1" }]);
+  const b = await registrar([{ nome: "Fone", link: "https://a.co/2" }]);
+  assert.equal(a.status, 200);
+  assert.equal(b.corpo.numero, a.corpo.numero + 1);
+  assert.equal((await registrar([{ nome: "sem https", link: "http://x" }])).status, 400);
+});
+
+test("comentário com QUERO recebe o link no direct (uma vez) + resposta pública", async () => {
+  const { corpo } = await registrar([{ nome: "Air fryer", link: "https://a.co/1" }]);
+  await worker.fetch(new Request(`https://w/posts/${corpo.numero}/midia`, {
+    method: "POST", headers: { "X-Fafito-Secret": "s" }, body: JSON.stringify({ ig: "M1", fb: "V1" }),
+  }), env, ctx);
+  await tratarMeta(comentarioIG("C1", "Quero!! 😍", "M1"), env);
+  const dm = chamadas.find((c) => c.caminho === `${IG}/messages`);
+  assert.deepEqual(dm.corpo.recipient, { comment_id: "C1" });
+  assert.match(dm.corpo.message.text, /POST \d+/);
+  assert.match(dm.corpo.message.text, /https:\/\/a\.co\/1/);
+  assert.match(dm.corpo.message.text, /#publi · link de afiliado/);
+  assert.ok(chamadas.some((c) => c.caminho === "C1/replies" && c.corpo.message));
+  // a Meta reenvia o mesmo evento: não responde de novo
+  chamadas = [];
+  await tratarMeta(comentarioIG("C1", "Quero!! 😍", "M1"), env);
+  assert.equal(chamadas.length, 0);
+});
+
+test("sem QUERO, do próprio perfil ou de post desconhecido: nada", async () => {
+  await registrar([{ nome: "x", link: "https://a.co/1" }]);
+  await tratarMeta(comentarioIG("C2", "que lindo", "M1"), env);
+  await tratarMeta(comentarioIG("C3", "quero", "M1", IG), env);
+  await tratarMeta(comentarioIG("C4", "queroo", "MX"), env); // mídia sem POST na legenda
+  assert.ok(!chamadas.some((c) => c.metodo === "POST"));
+  assert.ok(!/\bquero\b/i.test("conquero")); // palavra inteira
+});
+
+test("mídia ainda não ligada: acha o número pela legenda", async () => {
+  const { corpo } = await registrar([{ nome: "Fone", link: "https://a.co/9" }]);
+  legendas["M7"] = { caption: `Comenta "QUERO" que te mando o link no direct 🧡\n...\nPOST ${corpo.numero}` };
+  await tratarMeta(comentarioIG("C5", "QUERO", "M7"), env);
+  const dm = chamadas.find((c) => c.caminho === `${IG}/messages`);
+  assert.match(dm.corpo.message.text, /https:\/\/a\.co\/9/);
+});
+
+test("Facebook: comentário no feed responde pela Página", async () => {
+  const { corpo } = await registrar([{ nome: "Air fryer", link: "https://a.co/1" }]);
+  legendas[`${PAGINA}_55`] = { message: `blá\nPOST ${corpo.numero}` };
+  await tratarMeta({ object: "page", entry: [{ id: PAGINA, changes: [{ field: "feed", value: {
+    item: "comment", verb: "add", comment_id: "55_1", post_id: `${PAGINA}_55`, message: "quero", from: { id: "7" } } }] }] }, env);
+  assert.ok(chamadas.some((c) => c.caminho === `${PAGINA}/messages` && c.corpo.recipient.comment_id === "55_1"));
+  assert.ok(chamadas.some((c) => c.caminho === "55_1/comments"));
+});
+
+test("direct com POST 123 recebe os links; eco e número desconhecido não", async () => {
+  const { corpo } = await registrar([{ nome: "A", link: "https://a.co/1" }, { nome: "B", link: "https://a.co/2" }]);
+  const msg = (texto, extra = {}) => ({ object: "instagram", entry: [{ id: IG, messaging: [{
+    sender: { id: "u1" }, recipient: { id: IG }, timestamp: 5, message: { mid: "mid-" + texto, text: texto, ...extra } }] }] });
+  await tratarMeta(msg(`oi, post ${corpo.numero}`), env);
+  const dm = chamadas.find((c) => c.caminho === `${IG}/messages`);
+  assert.deepEqual(dm.corpo.recipient, { id: "u1" });
+  assert.match(dm.corpo.message.text, /1\. A: https:\/\/a\.co\/1/);
+  assert.match(dm.corpo.message.text, /2\. B: https:\/\/a\.co\/2/);
+  chamadas = [];
+  await tratarMeta(msg("POST 99999"), env);
+  await tratarMeta(msg(`POST ${corpo.numero}`, { is_echo: true }), env);
+  assert.equal(chamadas.length, 0);
+});
+
+test("webhook: verificação GET e assinatura do POST", async () => {
+  const ok = await worker.fetch(new Request("https://w/meta?hub.mode=subscribe&hub.verify_token=verifica&hub.challenge=123"), env, ctx);
+  assert.equal(await ok.text(), "123");
+  const ruim = await worker.fetch(new Request("https://w/meta?hub.mode=subscribe&hub.verify_token=x&hub.challenge=1"), env, ctx);
+  assert.equal(ruim.status, 403);
+
+  const { corpo } = await registrar([{ nome: "x", link: "https://a.co/1" }]);
+  await env.DB.prepare("UPDATE posts SET ig = 'M1' WHERE numero = ?").bind(corpo.numero).run();
+  const json = JSON.stringify(comentarioIG("C9", "quero", "M1"));
+  const falsa = await worker.fetch(new Request("https://w/meta", {
+    method: "POST", headers: { "X-Hub-Signature-256": "sha256=" + "0".repeat(64) }, body: json }), env, ctx);
+  assert.equal(falsa.status, 403);
+  const assinatura = createHmac("sha256", "app").update(json).digest("hex");
+  const certa = await worker.fetch(new Request("https://w/meta", {
+    method: "POST", headers: { "X-Hub-Signature-256": "sha256=" + assinatura }, body: json }), env, ctx);
+  assert.equal(certa.status, 200);
+  await Promise.all(pendentes);
+  assert.ok(chamadas.some((c) => c.caminho === `${IG}/messages`));
+});
+
+test("sem segredos da Meta, /meta fica desligado", async () => {
+  delete env.META_APP_SECRET;
+  const r = await worker.fetch(new Request("https://w/meta", { method: "POST", body: "{}" }), env, ctx);
+  assert.equal(r.status, 503);
+});
+
+test("texto do direct cabe no limite com muitos links", () => {
+  const links = Array.from({ length: 12 }, (_, i) => ({ nome: "Produto com nome bem comprido " + i, link: "https://fafito.workers.dev/ir/abcdefgh" + i }));
+  const t = textoLinks({ numero: 7, links: JSON.stringify(links) });
+  assert.ok(t.length <= 1000, String(t.length));
+  assert.match(t, /#publi · link de afiliado$/);
+});

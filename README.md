@@ -103,18 +103,39 @@ Identidade única do Fafito em tudo (`src/identidade.py`): paleta fixa tirada do
 
 | O quê | Arquivo | Quando |
 |---|---|---|
-| **Achado único** (10 a 14 s): gancho com o problema → 2-3 benefícios → "Na loja" riscado → "Aqui" com efeito sonoro → "Salva pra não perder · link na bio" com o Fafito; o fim emenda no começo (loop) | `src/video_oferta.py` + roteiro em `src/narracao.py` | 12h07 e 20h23 (2 por dia) |
+| **Achado único** (10 a 14 s): gancho num modelo de achadinhos → 2-3 benefícios → "Na loja" riscado → "Aqui" com efeito sonoro → "Comenta QUERO · ou link na bio" com o Fafito; o fim emenda no começo (loop). Com o **vídeo oficial do anúncio**, a base são trechos dele; sem, a foto | `src/video_oferta.py` + roteiro em `src/narracao.py` | 12h07 e 20h23 (2 por dia) |
 | **Top 5 temático** (20 a 30 s): contagem 5→1 com gancho na capa ("5 PRESENTES ATÉ R$ 50") | `src/top5.py` | domingo 19h e quarta 21h41 |
-| **Carrossel** no Instagram (4:5, 1080x1350): capa, 1 produto por slide, "salva + link na bio" | `src/carrossel.py` (workflow **Carrossel no Instagram**) | seg, qua e sex 18h47 |
-| **Story "oferta do dia"** no Instagram e Facebook | `src/stories.py` + `src/story_arte.py` | 10h30 (1 por dia) |
+| **Carrossel "Achados do Fafito #N"** no Instagram (4:5): capa com gancho, 8 produtos (1 por slide, frase curta, sem preço), "Comenta QUERO que te mando todos os links" | `src/carrossel.py` (workflow **Carrossel no Instagram**) | seg, qua e sex 18h47 |
+| **Story "oferta do dia"** no Instagram e Facebook (automático) | `src/stories.py` + `src/story_arte.py` | 10h30 (1 por dia) |
+| **Pacote de stories** para postar à mão: os 5 melhores no chat de alertas (vídeo do anúncio ou arte, frase do topo, link de afiliado), com a figurinha "LINK DE COMPRA AQUI 👈" | `src/stories_pacote.py` (workflow **Pacote de stories**) | 9h13 (todo dia) |
 
-O roteiro do vídeo é escrito pelo Gemini (gancho + benefícios; o preço é montado com os números da loja). Sem `GEMINI_API_KEY` ou com resposta fora das regras (número que não está no nome do produto, preço no gancho), entra um roteiro por regras.
+O roteiro do vídeo é escrito pelo Gemini (gancho + benefícios + descrição e palavras-chave da legenda; o preço é montado com os números da loja). O **gancho** segue um de 6 modelos ("Coisas que comprei achando que era porcaria mas me apaixonei", "Me chamaram de doido por comprar, agora todo mundo pede o link", "POV: você encontrou o presente que [pessoa] vai amar", "Troque isso… por isso", "Que [as crianças / sua mãe] não vejam isso 😱", "Julguei antes, mas depois que testei não vivo mais sem"): o código sorteia o modelo, nunca o mesmo do vídeo anterior, e o Gemini só preenche as lacunas. Na tela, o gancho sai em letras grandes e grossas (fonte Anton, licença OFL em `assets/fontes/`) com a palavra-chave numa caixa amarela. Sem `GEMINI_API_KEY` ou com resposta fora das regras (número que não está no nome do produto, preço no gancho, gancho fora do modelo), o mesmo modelo é preenchido por regras. O preço só aparece no fim do vídeo.
+
+**Vídeo do anúncio.** Das APIs que o robô usa, só o **AliExpress** devolve o vídeo do produto (`product_video_url`, em cerca de 0 a 14% dos produtos, conforme a busca; diagnóstico de 17/12/2026). Shopee (`productOfferV2`, 25 campos), Lomadee e Amazon (Creators API) só têm imagens. A URL fica no produto (`p["video"]`) e só é aceita se for dos servidores da própria loja (`aliexpress_fetch.video_oficial`): nunca vídeo de terceiros (TikTok, Reels de outros perfis). O som original do anúncio não é usado.
+
+**Legenda em 3 partes** (`src/legendas.py`), igual no Instagram, Facebook, TikTok e YouTube: 1ª linha com a chamada (`Comenta "QUERO" que te mando o link no direct 🧡` no Instagram/Facebook; `🔗 Link na bio` no TikTok/YouTube), 2-3 linhas sobre o produto, 1 linha de palavras-chave de busca e o fim `#publi · link de afiliado`.
 
 **Música de fundo** (`src/audio.py`): faixas que você baixa à mão do Pixabay Music ou da Biblioteca de Áudio do YouTube (só sem atribuição) e coloca em `assets/musica/`, com uma linha em `assets/musica/CREDITOS.md` (faixa fora da lista não toca). Uma faixa sorteada por vídeo, começo aleatório, fade de 0,5 s, -20 dB sob a voz e -10 dB sem narração. Pasta vazia: o vídeo sai só com a voz e um aviso no log.
 
 Para renderizar exemplos sem publicar: `python src/exemplos.py <pasta>` (ou o workflow **Vídeos** com `publicar = nao`).
 
-Testes sem internet: `python tests/teste_roteiro.py` e `python tests/teste_audio.py`.
+Testes sem internet: `python tests/teste_roteiro.py`, `python tests/teste_audio.py` e `python tests/teste_formato.py`.
+
+### Comenta "QUERO" → link no direct
+
+Cada post do Instagram/Facebook ganha um número (`📌 POST 123` na legenda). Antes de publicar, o robô registra no Worker (`POST /posts`, tabela `posts` do D1) o número e os links de afiliado; depois, liga o número aos ids publicados. O Worker recebe o webhook da Meta em `/meta` (`workers/busca/src/quero.js`):
+- comentário com "quero" (maiúscula ou minúscula) num post do Fafito → **resposta privada** no direct com o link daquele post (uma vez por comentário) e uma resposta pública "Te mandei no direct! 🧡" (desliga com `META_RESPOSTA_PUBLICA=nao`);
+- quem manda `POST 123` no direct recebe os links do post 123.
+
+**O que a Meta exige** (app em developers.facebook.com, o mesmo do `META_TOKEN`):
+1. Permissões: `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`, `pages_show_list`, `pages_read_engagement` e, para o Facebook, `pages_messaging` e `pages_manage_engagement` (resposta pública). Gere o token da Página de novo depois de adicionar as permissões e atualize o secret `META_TOKEN`.
+2. No Instagram do Fafito: Configurações → Mensagens e respostas → Ferramentas conectadas → ligar **Permitir acesso às mensagens**.
+3. Webhooks do app: produto **Instagram**, campos `comments` e `messages`; produto **Página**, campos `feed` e `messages`. URL de callback: `https://<seu worker>/meta`; token de verificação: o mesmo texto do secret `META_VERIFY_TOKEN`. Assine a Página no app (Webhooks → Página → Assinar).
+4. Secrets no GitHub: `META_APP_SECRET` (Configurações do app → Básico → Chave secreta do app) e `META_VERIFY_TOKEN` (um texto que você inventa). Rode o workflow **Deploy do bot de busca (Cloudflare)**.
+5. **Análise do app (App Review)**: com o app em modo de desenvolvimento, só quem tem função no app (você) recebe a resposta. Para responder a qualquer seguidor, o app precisa de **Acesso Avançado** a `instagram_manage_messages`, `instagram_manage_comments` e `pages_messaging`, o que pede a análise da Meta (vídeo mostrando o fluxo, política de privacidade publicada) e, em geral, a **verificação da empresa** no Business Manager. Leva de alguns dias a algumas semanas.
+6. Limites da Meta: 1 resposta privada por comentário, até 7 dias depois dele; mensagens seguintes só se a pessoa responder, dentro de 24 h.
+
+**Enquanto a análise não sai: ManyChat.** O ManyChat já é parceiro aprovado da Meta e faz o mesmo fluxo sem App Review: conecte o Instagram, crie uma automação "Comentário no post → palavra-chave QUERO → enviar DM" com o link da oferta (o link de cada post fica no log do vídeo/carrossel e na página da bio). O plano grátis cobre o básico; o Pro (pago) libera a automação em todos os posts. Nesse caso, deixe `META_APP_SECRET` sem preencher: o `/meta` do Worker fica desligado e nada responde em dobro.
 
 Testes sem internet: `python tests/teste_novidades.py` e, no Worker, `npm test`.
 

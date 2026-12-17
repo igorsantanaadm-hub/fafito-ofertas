@@ -51,33 +51,75 @@ confere("ref sem desconto", idv.preco_referencia(dict(VENTILADOR, priceDiscountR
 confere("ref 100%", idv.preco_referencia(dict(VENTILADOR, priceDiscountRate=1.0)), None)
 
 # --- roteiro por regras (sem chave do Gemini)
-r = narracao.roteiro_video(VENTILADOR, "casa")
+r = narracao.roteiro_video(VENTILADOR, "casa", modelo="troque")
 confere("fonte regras", r["fonte"], "regras")
-confere("gancho = problema", r["gancho"], "Tá derretendo de calor?")
+confere("gancho no modelo 'troque'", r["gancho"], "Troque o calorão... por isso")
+confere("fala do gancho", r["falas"][0], "Troque o calorão, por isso!")
+confere("destaque do gancho", r["destaque"], "isso")
+confere("modelo guardado", r["modelo"], "troque")
 confere("benefícios do nome", r["beneficios"][:2], ["6 pás", "Silencioso"])
 verdade("2 a 3 benefícios", 2 <= len(r["beneficios"]) <= 3, str(r["beneficios"]))
 confere("falas = gancho + benefícios + preço + chamada", len(r["falas"]), 1 + len(r["beneficios"]) + 2)
 confere("preço por último", r["falas"][-2], "Na loja, 345 reais. Aqui, só 189 e 90!")
-confere("chamada final", r["falas"][-1], "Salva pra não perder. Link na bio!")
+confere("chamada final", r["falas"][-1], "Comenta quero que eu te mando o link!")
 verdade("não lê o título", all("Mondial" not in f for f in r["falas"]), str(r["falas"]))
 
-r = narracao.roteiro_video(FONE, "tech")
-confere("gancho fone", r["gancho"], "Cansou de fone ruim?")
+r = narracao.roteiro_video(FONE, "tech", modelo="presente")
+confere("gancho fone (presente)", r["gancho"], "POV: você encontrou o presente que seu namorado vai amar")
+confere("POV não é falado", r["falas"][0], "Você encontrou o presente que seu namorado vai amar!")
 verdade("sem 'Na loja' acima de 60%", "loja" not in r["preco"].lower(), r["preco"])
 confere("preço sem referência", r["preco"], "Aqui, sai por só 40 e 19!")
 verdade("bluetooth do nome", "Bluetooth 5.4" in r["beneficios"], str(r["beneficios"]))
 
-r = narracao.roteiro_video({"productName": "Coisa Genérica XPTO", "priceMin": 1_000_000, "priceDiscountRate": 0.2},
-                           "pet")
-confere("gancho do nicho", r["gancho"], "Seu pet merece um mimo?")
+GENERICO = {"productName": "Coisa Genérica XPTO", "priceMin": 1_000_000, "priceDiscountRate": 0.2}
+r = narracao.roteiro_video(GENERICO, "pet", modelo="nao_vejam")
+confere("gancho do nicho", r["gancho"], "Que seu cachorro não veja isso 😱")
+confere("infantil: as crianças", narracao.gancho_regras({"productName": "Boneca infantil"}, "casa", "nao_vejam"),
+        "Que as crianças não vejam isso 😱")
+verdade("'troque' só quando sabe o que troca", "troque" not in narracao.modelos_possiveis(GENERICO))
+verdade("'troque' para air fryer", "troque" in narracao.modelos_possiveis({"productName": "Air Fryer 4L"}))
 verdade("completa 2 benefícios", len(r["beneficios"]) >= 2, str(r["beneficios"]))
 confere("centavos curtos", narracao.fala_preco({"priceMin": 3_703_000, "priceDiscountRate": 0.47}),
         "Na loja, 70 reais. Aqui, só 37 reais e 3 centavos!")
 
+# --- modelos de gancho: os 6 do pedido, rodízio sem repetir o anterior
+confere("6 modelos", [m["id"] for m in narracao.MODELOS_GANCHO],
+        ["porcaria", "doido", "presente", "troque", "nao_vejam", "julguei"])
+import random  # noqa: E402
+rng = random.Random(7)
+anterior = None
+for _ in range(60):
+    m = narracao.escolher_modelo(VENTILADOR, anterior, rng)
+    verdade("nunca repete o modelo anterior", m != anterior, f"{m} depois de {anterior}")
+    anterior = m
+usados = {narracao.escolher_modelo(VENTILADOR, None, random.Random(i)) for i in range(80)}
+confere("rodízio usa todos os modelos", usados, {m["id"] for m in narracao.MODELOS_GANCHO})
+for m in narracao.MODELOS_GANCHO:
+    g = narracao.gancho_regras(VENTILADOR, "casa", m["id"])
+    verdade(f"modelo {m['id']} sem número/preço", not any(c.isdigit() for c in g) and "R$" not in g, g)
+    verdade(f"modelo {m['id']} cabe", len(g) <= narracao.GANCHO_MAX, g)
+    verdade(f"modelo {m['id']} tem a palavra destacada",
+            narracao.destaque_do_gancho(g, m["id"]) == m["destaque"], g)
+confere("descrição por regras", narracao.descricao_regras(VENTILADOR, ["6 pás", "Silencioso"]),
+        "Ventilador de Mesa Mondial: 6 pás e silencioso.\nAchei e precisava te mostrar.")
+verdade("palavras-chave", narracao.palavras_regras(dict(VENTILADOR, fonte="shopee"), "casa")[:3] ==
+        ["achadinhos", "shopee", "ventilador"], str(narracao.palavras_regras(dict(VENTILADOR, fonte="shopee"), "casa")))
+
 # --- resposta do Gemini: validação
-ok = narracao.validar_roteiro_ia({"gancho": "Calor te derrubando", "beneficios": ["6 pás", "Turbo", "Silencioso"]},
-                                 VENTILADOR)
-confere("ia válida", ok, {"gancho": "Calor te derrubando?", "beneficios": ["6 pás", "Turbo", "Silencioso"]})
+ok = narracao.validar_roteiro_ia({"gancho": "Troque o calor... por isso", "beneficios": ["6 pás", "Turbo", "Silencioso"],
+                                  "descricao": "Ventilador forte e silencioso.", "palavras": ["achadinhos", "casa", "ventilador"]},
+                                 VENTILADOR, "troque")
+confere("ia válida", ok, {"gancho": "Troque o calor... por isso", "beneficios": ["6 pás", "Turbo", "Silencioso"],
+                          "descricao": "Ventilador forte e silencioso.", "palavras": ["achadinhos", "casa", "ventilador"]})
+confere("fugiu do modelo recusa",
+        narracao.validar_roteiro_ia({"gancho": "Calor te derrubando?", "beneficios": ["6 pás", "Turbo"]},
+                                    VENTILADOR, "doido"), None)
+confere("lacuna sem preencher recusa",
+        narracao.validar_roteiro_ia({"gancho": "POV: você encontrou o presente que {pessoa} vai amar",
+                                     "beneficios": ["6 pás", "Turbo"]}, VENTILADOR, "presente"), None)
+ok = narracao.validar_roteiro_ia({"gancho": "Julguei antes, mas agora não vivo sem", "beneficios": ["6 pás", "Turbo"],
+                                  "descricao": "Só R$ 10!", "palavras": "x"}, VENTILADOR, "julguei")
+verdade("descrição com preço e palavras ruins ficam de fora", "descricao" not in ok and "palavras" not in ok, str(ok))
 ok = narracao.validar_roteiro_ia({"gancho": "Calor?", "beneficios": ["1500 W", "6 pás", "Turbo"]}, VENTILADOR)
 confere("número inventado sai", ok["beneficios"], ["6 pás", "Turbo"])
 confere("preço no gancho recusa",
@@ -99,14 +141,26 @@ class Resp:
 original = classificador._post
 try:
     os.environ["GEMINI_API_KEY"] = "teste"
-    classificador._post = lambda *a, **k: Resp('{"gancho": "Tá derretendo de calor?", '
-                                               '"beneficios": ["6 pás", "Modo turbo", "Bem silencioso"]}')
-    r = narracao.roteiro_video(VENTILADOR, "casa")
+    pedidos = []
+
+    def falso(*a, **k):
+        pedidos.append(a[3]["contents"][0]["parts"][0]["text"])
+        return Resp('{"gancho": "Me chamaram de doido por comprar, agora todo mundo pede o link", '
+                    '"beneficios": ["6 pás", "Modo turbo", "Bem silencioso"], '
+                    '"descricao": "Ventilador de mesa que gela e não faz barulho.", '
+                    '"palavras": ["achadinhos", "ventilador", "casa", "calor"]}')
+    classificador._post = falso
+    r = narracao.roteiro_video(VENTILADOR, "casa", modelo="doido")
     confere("fonte ia", r["fonte"], "ia")
+    verdade("pedido leva o modelo", "MODELO DE GANCHO: Me chamaram de doido" in pedidos[-1], pedidos[-1][-300:])
+    confere("descrição ia", r["descricao"], "Ventilador de mesa que gela e não faz barulho.")
+    confere("destaque ia", r["destaque"], "doido")
     confere("benefícios ia", r["beneficios"], ["6 pás", "Modo turbo", "Bem silencioso"])
     verdade("preço sempre do código", "189 e 90" in r["preco"], r["preco"])
     classificador._post = lambda *a, **k: Resp('{"gancho": "Por R$ 10?", "beneficios": []}')
-    confere("ia fora das regras → regras", narracao.roteiro_video(VENTILADOR, "casa")["fonte"], "regras")
+    r = narracao.roteiro_video(VENTILADOR, "casa", modelo="julguei")
+    confere("ia fora das regras → regras", r["fonte"], "regras")
+    confere("regras no mesmo modelo", r["gancho"], "Julguei antes, mas depois que testei não vivo mais sem")
     classificador._post = lambda *a, **k: None  # Gemini fora do ar
     confere("ia fora do ar → regras", narracao.roteiro_video(VENTILADOR, "casa")["fonte"], "regras")
 finally:

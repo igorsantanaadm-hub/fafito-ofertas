@@ -11,6 +11,7 @@ import { html, reais, normalizar } from "./texto.js";
 import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js";
 import { guardarBio, mostrarBio } from "./bio.js";
 import { postar } from "./postar.js";
+import { registrarPost, ligarMidia, verificarWebhook, receberWebhook } from "./quero.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
@@ -45,6 +46,14 @@ export default {
     if (request.method === "POST" && url.pathname === "/curto") return criarCurto(request, env);
     if (request.method === "POST" && url.pathname === "/bio") return guardarBio(request, env);
     if (request.method === "GET" && (url.pathname === "/bio" || url.pathname === "/")) return mostrarBio(env, url);
+    // "Comenta QUERO": números dos posts e webhook da Meta (quero.js)
+    if (request.method === "POST" && url.pathname === "/posts") return registrarPost(request, env);
+    const midia = /^\/posts\/(\d+)\/midia$/.exec(url.pathname);
+    if (request.method === "POST" && midia) return ligarMidia(request, env, midia[1]);
+    if (url.pathname === "/meta") {
+      if (request.method === "GET") return verificarWebhook(url, env);
+      if (request.method === "POST") return receberWebhook(request, env, ctx);
+    }
     if (url.pathname.startsWith("/ir/")) return seguirCurto(env, url.pathname.slice(4));
     if (url.pathname.startsWith("/midia/")) {
       const nome = url.pathname.slice("/midia/".length);
