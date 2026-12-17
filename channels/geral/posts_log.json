@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "lmd-6894efc2071901eb48fcef3e",
-    "nome": "Fralda Pampers Premium Care 56 Un XXG",
-    "score": 85,
-    "canal": "baby",
-    "postado_em": "2026-11-28T14:21:14+00:00"
-  },
-  {
-    "itemId": "lmd-6b0489392fc811261f84a40f",
-    "nome": "Bíblia Infantil Livro Quebra-Cabeça",
-    "score": 100,
-    "canal": "livros",
-    "postado_em": "2026-11-28T14:21:15+00:00"
-  },
-  {
-    "itemId": "ali-1005006667923301",
-    "nome": "GameSir Nova Lite Controle Sem Fio, Controlador de Jogos Blu",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-11-28T14:21:16+00:00"
-  },
-  {
-    "itemId": "ali-1005008077655079",
-    "nome": "Conjunto Profissional de Manicure e Pedicure em Aço Inoxidáv",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-11-28T14:21:16+00:00"
-  },
-  {
-    "itemId": "ali-1005013393336473",
-    "nome": "Suporte de toalhas retrátil automático, sem necessidade de p",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-11-28T14:21:17+00:00"
-  },
-  {
     "itemId": "ali-1005013265808971",
     "nome": "Gato interativo bola treinamento auto-movimento gatinho elét",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 100,
     "canal": "tech",
     "postado_em": "2026-12-17T03:22:42+00:00"
+  },
+  {
+    "itemId": "shp-45900836714",
+    "nome": "Princesas - Livro Fofo - Cute e Comfy Kids",
+    "score": 85,
+    "canal": "livros",
+    "postado_em": "2026-12-17T18:34:32+00:00"
+  },
+  {
+    "itemId": "shp-23294741602",
+    "nome": "Tênis Feminino Corrida Run Esportivo Caminhada Casual Academ",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-17T18:34:33+00:00"
+  },
+  {
+    "itemId": "shp-55050251437",
+    "nome": "KIT BODY SPLASH MASCULINO BARBARIUS E MIDTOWN 200ML - PRIMAC",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-17T18:34:34+00:00"
+  },
+  {
+    "itemId": "amz-B0BH59HP23",
+    "nome": "God of War Ragnarök PS5 atinge menor preço com 67% de descon",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-17T18:34:34+00:00"
+  },
+  {
+    "itemId": "amz-B0DCM31SDG",
+    "nome": "Fogão Elétrico Portátil Elgin Cooktop 2 Bocas 110v",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-17T18:34:35+00:00"
   }
 ]
