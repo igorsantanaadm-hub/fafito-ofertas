@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad859245c596a967db086",
-    "nome": "Galinha Pintadinha Livro Cantando o ABC - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6a9ad859245c596a967db086",
-      "productName": "Galinha Pintadinha Livro Cantando o ABC - Ciranda Cultural",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.499,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/QgelkcxKRyXZ",
-      "productLink": "https://www.toymania.com.br/galinha-pintadinha-livro-cantando-o-abc-ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016311/3012-Image-1.jpg?v=639149680339630000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad859245c596a967db0f8",
     "nome": "Livro Interativo Futebol Brasil x Argentina - Ciranda Cultur",
     "score": 80,
@@ -5015,6 +4994,39 @@
       "_chamada": "PRO DIA A DIA NA PRÉ-HISTÓRIA 🦴",
       "_sinopse": "Acompanhe as novas e divertidas aventuras da família mais famosa de Bedrock em mais uma edição repleta de humor ácido e sátira do cotidiano moderno adaptado à Idade da Pedra.",
       "_link_bio": "https://s.shopee.com.br/115KKUCYrY"
+    }
+  },
+  {
+    "itemId": "shp-45900836714",
+    "nome": "Princesas - Livro Fofo - Cute e Comfy Kids",
+    "score": 85,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-17T17:21:33+00:00",
+    "produto_data": {
+      "itemId": "shp-45900836714",
+      "productName": "Princesas - Livro Fofo - Cute e Comfy Kids",
+      "priceMin": 1000000,
+      "priceMax": "10",
+      "priceDiscountRate": 0.67,
+      "ratingStar": 5.0,
+      "sales": 1489,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-821cy-mgnztheoosul4e",
+      "productLink": "https://shopee.com.br/product/482840775/45900836714",
+      "offerLink": "https://s.shopee.com.br/6fjhmsh2Gr",
+      "commissionRate": "0.08",
+      "shopName": "Online Editora",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "livro de colorir",
+      "_score": 85,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/6fjhmsh2Gr",
+        "bio-livros": "https://s.shopee.com.br/4VfDCuFgNi"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "LIVRINHO FOFO PARA AS CRIANÇAS 👑",
+      "_link_bio": "https://s.shopee.com.br/4VfDCuFgNi"
     }
   }
 ]
