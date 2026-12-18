@@ -126,6 +126,15 @@ def normalizar(bruto: dict) -> dict:
     return numeros
 
 
+def _reais_br(v) -> str:
+    """12.5 → 'R$ 12,50' (padrão brasileiro)."""
+    try:
+        from identidade import reais
+        return reais(float(v or 0))
+    except Exception:  # noqa: BLE001 — sem Pillow (identidade usa), cai no formato simples
+        return f"R$ {float(v or 0):.2f}".replace(".", ",")
+
+
 def titulo_do_texto(texto: str) -> str:
     """Primeira linha com letras do texto do post, sem emoji no começo, até 90 caracteres."""
     for linha in str(texto or "").splitlines():
@@ -677,7 +686,7 @@ def coletar_afiliados(agora: datetime) -> list:
             linha = resumo_pedidos(buscar(), loja, de, ate, agora)
         except Exception as e:  # noqa: BLE001 — uma loja fora do ar não para as outras
             linha = {"data": agora.isoformat(), "loja": loja, "de": de, "ate": ate, "erro": _limpar(e)}
-        print(f"{loja}: " + (linha.get("erro") or f"{linha['pedidos']} pedido(s), comissão R$ {linha['comissao']:.2f}"))
+        print(f"{loja}: " + (linha.get("erro") or f"{linha['pedidos']} pedido(s), comissão {_reais_br(linha['comissao'])}"))
         linhas.append(linha)
     return linhas
 

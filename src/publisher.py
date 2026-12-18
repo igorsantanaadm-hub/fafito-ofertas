@@ -89,8 +89,10 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     rating = p.get("ratingStar")
     link = link_oferta(p)
 
-    preco_str = _esc(f"R$ {preco:.2f}")
-    original_str = _esc(f"R$ {preco_original:.2f}")
+    # padrão brasileiro: R$ 1.197,14 (nunca 1197.14)
+    from identidade import reais
+    preco_str = _esc(reais(preco))
+    original_str = _esc(reais(preco_original))
     # De onde sai (nacional chega rápido e sem taxa de importação) e a nota,
     # só quando a fonte informa (a Lomadee não informa)
     envio = {True: "🇧🇷 Envio nacional", False: "📦✈️ Envio internacional"}.get(envio_nacional(p))

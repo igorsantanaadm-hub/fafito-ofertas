@@ -105,6 +105,17 @@ def main():
         if dado:
             print(f"   - {dado.get('shortLink')}")
 
+    # Vídeo do anúncio: a Shopee não documenta publicamente os campos; pergunta ao próprio esquema
+    resp = chamar("""query { __type(name: "ProductOfferV2") { fields { name } } }""")
+    tipo = ((resp.get("data") or {}).get("__type") or {})
+    campos = [f.get("name") for f in tipo.get("fields") or []]
+    if campos:
+        video = [c for c in campos if "video" in c.lower()]
+        print(f"ℹ️ campos do ProductOfferV2 ({len(campos)}): {', '.join(campos)}")
+        print(f"ℹ️ vídeo do anúncio: {', '.join(video) if video else 'nenhum campo de vídeo'}")
+    else:
+        print(f"ℹ️ a API não respondeu à pergunta sobre os campos: {(resp.get('errors') or [{}])[0].get('message')}")
+
     agora = int(time.time())
     dado = mostrar("relatório de conversões (7 dias)",
                    chamar(CONVERSOES, {"inicio": agora - 7 * 86400, "fim": agora}), "conversionReport")

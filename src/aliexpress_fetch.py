@@ -99,6 +99,17 @@ def _num(valor) -> float:
         return 0.0
 
 
+def video_oficial(url) -> str:
+    """URL do vídeo do anúncio, só https e só dos servidores do próprio AliExpress/Alibaba
+    (nunca vídeo de terceiros)."""
+    url = str(url or "").strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    host = url.split("/")[2].lower() if url.startswith("https://") and url.count("/") >= 3 else ""
+    oficiais = ("aliexpress-media.com", "aliexpress.com", "alicdn.com", "taobao.com", "alibaba.com", "aliyuncs.com")
+    return url if any(host == d or host.endswith("." + d) for d in oficiais) else ""
+
+
 def _normalizar(item: dict, preco_minimo: float = PRECO_MINIMO_PADRAO) -> dict | None:
     link = item.get("promotion_link")
     if not link:
@@ -128,6 +139,8 @@ def _normalizar(item: dict, preco_minimo: float = PRECO_MINIMO_PADRAO) -> dict |
         "offerLink": link,
         "productLink": item.get("product_detail_url") or link,
         "imagem": item.get("product_main_image_url", ""),
+        # vídeo oficial do anúncio (campo "product_video_url" da API de afiliados); "" se não tiver
+        "video": video_oficial(item.get("product_video_url")),
         "fonte": "aliexpress",
     }
 

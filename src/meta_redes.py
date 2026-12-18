@@ -189,6 +189,35 @@ def publicar_story(imagem_url: str) -> tuple[list, dict]:
     return res, ids
 
 
+def _esperar_container(id_: str, tk: str, espera: float, vezes: int = 30) -> None:
+    for _ in range(vezes):
+        s = api(f"/{id_}", {"fields": "status_code"}, "GET", tk)
+        if s.get("status_code") in (None, "FINISHED"):
+            return
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError("o Instagram recusou uma imagem do carrossel")
+        time.sleep(espera)
+    raise RuntimeError("o Instagram não terminou de processar o carrossel")
+
+
+def publicar_carrossel(imagens_url: list, legenda: str, espera: float = 3.0) -> str:
+    """Carrossel de imagens (2 a 10, 4:5) no Instagram: um container por imagem
+    (is_carousel_item), o container CAROUSEL com os filhos e a legenda, e o publish. Devolve o id."""
+    if not 2 <= len(imagens_url) <= 10:
+        raise RuntimeError(f"carrossel precisa de 2 a 10 imagens (veio {len(imagens_url)})")
+    c = contas()
+    tk = c["token"]
+    filhos = []
+    for url in imagens_url:
+        f = api(f"/{c['ig']}/media", {"image_url": url, "is_carousel_item": "true"}, "POST", tk)
+        _esperar_container(f["id"], tk, espera)
+        filhos.append(f["id"])
+    cont = api(f"/{c['ig']}/media", {"media_type": "CAROUSEL", "children": ",".join(filhos),
+                                     "caption": cortar(legenda)}, "POST", tk)
+    _esperar_container(cont["id"], tk, espera)
+    return str(api(f"/{c['ig']}/media_publish", {"creation_id": cont["id"]}, "POST", tk)["id"])
+
+
 def cortar(texto: str, maximo: int = LEGENDA_MAX) -> str:
     texto = str(texto or "").strip()
     return texto if len(texto) <= maximo else texto[: maximo - 1].rstrip() + "…"
@@ -198,7 +227,8 @@ def publicar(arquivo: Path, video_url: str, textos: dict) -> tuple[list, dict]:
     """Instagram e Facebook. Nunca levanta erro: ([(rede, ok, detalhe)], { rede: id })."""
     if not ativo():
         return [], {}
-    legenda = cortar(textos.get("legenda", ""))
+    # legenda_meta: a do "Comenta QUERO" (legendas.py); legenda: a das outras redes
+    legenda = cortar(textos.get("legenda_meta") or textos.get("legenda", ""))
     res, ids = [], {}
     for rede, fazer in (("instagram", lambda: publicar_instagram(arquivo, video_url, legenda)),
                         ("facebook", lambda: publicar_facebook(arquivo, legenda))):

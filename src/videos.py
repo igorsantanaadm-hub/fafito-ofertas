@@ -27,7 +27,8 @@ import buffer_redes
 import meta_redes
 import vip
 from rastreio import link_com_origem
-from publisher import HASHTAGS, _enviar, link_oferta
+from publisher import _enviar, link_oferta
+from identidade import preco_referencia
 from video_oferta import gerar_video, sem_emoji, _reais
 
 RAIZ = Path(__file__).parent.parent
@@ -77,34 +78,51 @@ def escolher(lista: list, n: int) -> list:
     return escolhidos
 
 
-def legenda(p: dict, canal: str) -> str:
-    """Texto para colar no TikTok / Shorts (sem link: lá o link fica na bio)."""
-    preco = p["priceMin"] / 100_000
-    desc = p.get("priceDiscountRate") or 0
-    nome = sem_emoji(p.get("_nome") or p.get("productName") or "")[:90]
-    linhas = [p.get("_chamada") or "ACHADO DO DIA", "", nome]
-    if 0 < desc < 1:
-        linhas.append(f"De {_reais(preco / (1 - desc))} por {_reais(preco)} (-{round(desc * 100)}%)")
-    else:
-        linhas.append(f"Por {_reais(preco)}")
-    tags = ["achadinhos", "ofertas", "promocao", "fafitoofertas"] + [
-        t for t in HASHTAGS.get(canal, []) if t != "oferta"]
-    linhas += ["", "🔗 Link na bio: ofertas todo dia no Telegram", "", " ".join("#" + t for t in tags)]
-    return "\n".join(linhas)
+def _nome_legenda(p: dict) -> str:
+    """Nome limpo para legenda: o do redator (_nome) ou o título cortado na especificação."""
+    import narracao
+    return narracao._nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""), 8)
 
 
-def textos_redes(p: dict, canal: str, link: str = "") -> dict:
-    """legenda (TikTok/YouTube), curto com o link da oferta (X: link clicável) e título."""
+def _linha_preco(p: dict) -> str:
+    """'Na loja: R$ 345,27 → Aqui: R$ 189,90' (sem 'Na loja' se o desconto passar de 60%)."""
     preco = p["priceMin"] / 100_000
-    desc = p.get("priceDiscountRate") or 0
-    nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
-    chamada = (p.get("_chamada") or "").strip()
-    pct = f" (-{round(desc * 100)}%)" if 0 < desc < 1 else ""
+    ref = preco_referencia(p)
+    return f"Na loja: {_reais(ref)} → Aqui: {_reais(preco)}" if ref else f"Aqui: {_reais(preco)}"
+
+
+def legenda(p: dict, canal: str, rot: dict | None = None, rede: str = "bio", numero: int | None = None) -> str:
+    """Legenda em 3 partes (legendas.py): chamada (QUERO no Instagram/Facebook, link na bio no
+    TikTok/YouTube), 2-3 linhas sobre o produto, palavras-chave de busca e "#publi · link de afiliado".
+    O preço não vai na legenda: aparece no fim do vídeo."""
+    import legendas
+    import narracao
+    rot = rot or {}
+    descricao = rot.get("descricao") or narracao.descricao_regras(p, rot.get("beneficios") or ["Achado do dia"])
+    palavras = rot.get("palavras") or narracao.palavras_regras(p, canal)
+    return legendas.montar(descricao, palavras, rede, numero)
+
+
+def textos_redes(p: dict, canal: str, link: str = "", rot: dict | None = None,
+                 numero: int | None = None) -> dict:
+    """legenda (TikTok/YouTube), legenda_meta (Instagram/Facebook, com o "Comenta QUERO" quando há
+    número do post), curto com o link da oferta (X: link clicável) e título."""
+    nome = _nome_legenda(p)
+    chamada = (p.get("_chamada") or (rot or {}).get("gancho") or "").strip()
     # X: encurta o nome se precisar, nunca o link (buffer_redes.texto_x)
-    curto = buffer_redes.texto_x(f"{chamada}\n\n" if chamada else "", nome[:90],
-                                 f"\nPor {_reais(preco)}{pct}\n\n👉 {link or link_oferta(p)}\n\n#ofertas #fafitoofertas")
-    titulo = f"{nome[:60]} por {_reais(preco)}{pct}"
-    return {"legenda": legenda(p, canal), "curto": curto.strip(), "titulo": titulo}
+    curto = buffer_redes.texto_x(f"{sem_emoji(chamada)}\n\n" if chamada else "", nome[:90],
+                                 f"\n{_linha_preco(p)}\n\n👉 {link or link_oferta(p)}\n\n#publi #fafitoofertas")
+    titulo = f"{sem_emoji((rot or {}).get('gancho') or chamada)} | {nome}"
+    return {"legenda": legenda(p, canal, rot, "bio"), "legenda_meta": legenda(p, canal, rot, "meta", numero),
+            "curto": curto.strip(), "titulo": titulo[:100].strip(), "post": numero}
+
+
+def _modelo_anterior(log: list) -> str | None:
+    """Modelo de gancho do último vídeo (o próximo não repete)."""
+    for x in reversed(log):
+        if x.get("modelo"):
+            return x["modelo"]
+    return None
 
 
 def encurtar(url: str) -> str:
@@ -147,16 +165,29 @@ def main():
     pasta.mkdir(parents=True, exist_ok=True)
     for canal, p in escolhidos:
         arquivo = pasta / f"{canal}-{str(p['itemId']).replace('/', '_')}.mp4"
-        if not gerar_video(p, str(arquivo), canal):
+        import legendas
+        import narracao
+        rot = narracao.roteiro_video(p, canal, evitar_modelo=_modelo_anterior(log))
+        if not gerar_video(p, str(arquivo), canal, rot=rot):
             print(f"[Vídeos] ffmpeg falhou: {p.get('productName', '')[:50]}")
             continue
-        texto = legenda(p, canal)
+        texto = legenda(p, canal, rot)
         print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{texto}\n")
-        # link com o sub-ID dos vídeos (video-<canal>), quando a loja aceita: métrica por origem
-        ids_meta = publicar_e_avisar(arquivo, lambda: textos_redes(p, canal, encurtar(link_com_origem(p, "video", canal))),
-                                     f"{texto}\n\n— oferta: {link_oferta(p)}", chat)
-        entrada = {"itemId": str(p["itemId"]), "canal": canal, "nome": p.get("productName", "")[:60],
+        def textos(p=p, canal=canal, rot=rot):
+            # link com o sub-ID dos vídeos (video-<canal>), quando a loja aceita: métrica por origem
+            direto = link_com_origem(p, "video", canal)
+            # no direct vai o link da loja (sem o /ir/: a Amazon não aceita redirecionador)
+            numero = (legendas.registrar_post("video", _nome_legenda(p), [(_nome_legenda(p), direto)])
+                      if meta_redes.ativo() else None)
+            return textos_redes(p, canal, encurtar(direto), rot, numero)
+        textos = legendas.uma_vez(textos)
+        ids_meta = publicar_e_avisar(arquivo, textos, f"{texto}\n\n— oferta: {link_oferta(p)}", chat)
+        entrada = {"itemId": str(p["itemId"]), "canal": canal, "nome": _nome_legenda(p)[:60],
+                   "gancho": rot["gancho"], "modelo": rot["modelo"], "roteiro": rot["fonte"],
+                   "video_anuncio": bool(p.get("video")),
                    "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if ids_meta and textos().get("post"):
+            entrada["post"] = textos()["post"]
         if ids_meta:
             entrada["meta"] = ids_meta  # ids no Instagram/Facebook: a coleta de métricas lê daqui
         log.append(entrada)
@@ -180,6 +211,8 @@ def publicar_e_avisar(arquivo: Path, textos, texto_alerta: str, chat: str) -> di
             # Instagram/Facebook não dependem do link: sem ele, o vídeo vai como arquivo
             r_meta, ids_meta = meta_redes.publicar(arquivo, url, textos())
             res += r_meta
+            import legendas
+            legendas.ligar_midia(textos().get("post"), ids_meta)
         resultado = "\n".join(f"{'✅' if ok else '❌'} {rede}: {'publicado' if ok else det}" for rede, ok, det in res)
         print(f"[Vídeos] Redes:\n{resultado}")
     aviso = aviso_do_video(res, publicou=bool(usa_buffer or usa_meta))
@@ -210,46 +243,63 @@ def aviso_do_video(res: list, publicou: bool) -> str:
         "\n".join(f"❌ {rede}: {det}" for rede, det in falhas)
 
 
-def textos_top5(itens: list) -> dict:
-    """Legenda do Top 5 (TikTok/YouTube), texto curto (X, sem link: cada link é longo) e título."""
-    linhas, curtas = [], []
+def textos_top5(tema: dict, itens: list, numero: int | None = None) -> dict:
+    """Legenda do Top 5 em 3 partes (TikTok/YouTube e Instagram/Facebook), texto curto (X) e título."""
+    import legendas
+    import narracao
+    curtas, nomes = [], []
     for i, (canal, p) in enumerate(itens):
         pos = len(itens) - i
-        nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
-        preco = _reais(p["priceMin"] / 100_000)
-        pct = round((p.get("priceDiscountRate") or 0) * 100)
-        linhas.append(f"#{pos} {nome[:70]}: {preco} (-{pct}%)")
-        import narracao
-        curtas.append(f"{pos}. {narracao._nome_curto(nome, 4)[:30]}: {preco}")
-    hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m")
-    tags = "#achadinhos #ofertas #promocao #top5 #fafitoofertas"
-    legenda_ = ("🔥 TOP 5 ACHADOS DA SEMANA\n\n" + "\n".join(linhas[::-1]) +
-                f"\n\n🔗 Todos os links na bio: ofertas todo dia no Telegram\n"
-                f"Preços de {hoje}, sujeitos a alteração.\n\n{tags}")
-    curto = "🔥 TOP 5 da semana do Fafito\n\n" + "\n".join(curtas[::-1]) + "\n\nLinks no perfil 👆 #ofertas #fafitoofertas"
-    return {"legenda": legenda_, "curto": curto, "titulo": "Top 5 achados da semana"}
+        nome = _nome_legenda(p)
+        nomes.append(f"#{pos} {narracao._nome_curto(nome, 5)}")
+        curtas.append(f"{pos}. {narracao._nome_curto(nome, 4)[:30]}: {_reais(p['priceMin'] / 100_000)}")
+    titulo = tema["gancho"].capitalize().replace("r$", "R$")
+    descricao = (f"{titulo}: do 5º ao 1º, o melhor que passou pelo Fafito.\n" + " · ".join(nomes[::-1]))
+    palavras = ["achadinhos", "top 5"] + [w for w in TOP5_PALAVRAS.get(tema["id"], []) if w] + ["promoção"]
+    curto = f"🔥 {titulo}\n\n" + "\n".join(curtas[::-1]) + "\n\nLinks no perfil 👆 #publi #fafitoofertas"
+    return {"legenda": legendas.montar(descricao, palavras, "bio"),
+            "legenda_meta": legendas.montar(descricao, palavras, "meta", numero, varios=True),
+            "curto": curto, "titulo": titulo, "post": numero}
+
+
+TOP5_PALAVRAS = {"presentes50": ["presente", "presente barato"], "presentes100": ["presente", "ideias de presente"],
+                 "casa100": ["casa", "utilidades"], "tech150": ["tecnologia", "gadgets"],
+                 "cozinha": ["cozinha", "utilidades"], "beleza80": ["beleza", "autocuidado"],
+                 "abaixo30": ["barato", "até 30 reais"], "descontos": ["descontos", "oferta"]}
 
 
 def main_top5():
     import top5
     chat = os.getenv("ALERT_CHAT_ID", "").strip()
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
-    ano, semana, _ = datetime.now(timezone.utc).isocalendar()
-    chave = f"top5-{ano}-{semana:02d}"
+    hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+    chave = f"top5-{hoje}"
     if chave in {str(x.get("itemId")) for x in log} and os.getenv("FORCAR_TOP5", "") != "sim":
-        print(f"[Top 5] {chave} já saiu nesta semana")
+        print(f"[Top 5] {chave} já saiu hoje")
         return
+    # itens dos 2 últimos Top 5 não se repetem
+    evitar = {i for x in [e for e in log if e.get("canal") == "top5"][-2:] for i in x.get("itens", [])}
     pasta = Path(os.getenv("VIDEOS_DIR") or tempfile.mkdtemp())
     pasta.mkdir(parents=True, exist_ok=True)
     arquivo = pasta / f"{chave}.mp4"
-    ok, itens = top5.gerar_top5(str(arquivo))
+    ok, tema, itens = top5.gerar_top5(str(arquivo), evitar=evitar)
     if not ok:
         return
-    textos = textos_top5(itens)
+    import legendas
     links = "\n".join(f"#{len(itens) - i} {link_oferta(p)}" for i, (_, p) in enumerate(itens))
-    print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{textos['legenda']}\n")
-    ids_meta = publicar_e_avisar(arquivo, lambda: textos, f"{textos['legenda']}\n\n— links:\n{links}", chat)
-    entrada = {"itemId": chave, "canal": "top5", "nome": "Top 5 da semana",
+
+    def textos():
+        numero = None
+        if meta_redes.ativo():
+            pares = [(f"#{len(itens) - i} {_nome_legenda(p)[:60]}", link_com_origem(p, "video", c))
+                     for i, (c, p) in enumerate(itens)][::-1]
+            numero = legendas.registrar_post("top5", tema["gancho"], pares)
+        return textos_top5(tema, itens, numero)
+    textos = legendas.uma_vez(textos)
+    previa = textos_top5(tema, itens)["legenda"]
+    print(f"[Vídeos] {arquivo.name} ({arquivo.stat().st_size // 1024} KB)\n{previa}\n")
+    ids_meta = publicar_e_avisar(arquivo, textos, f"{previa}\n\n— links:\n{links}", chat)
+    entrada = {"itemId": chave, "canal": "top5", "nome": tema["gancho"], "tema": tema["id"],
                "itens": [str(p["itemId"]) for _, p in itens],
                "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if ids_meta:

@@ -74,6 +74,21 @@ def main():
         except Exception as e:
             print(f"  {dias} dias: erro {e}")
 
+    secao("6. VÍDEO DO ANÚNCIO (product_video_url)")
+    for termo in ("ventilador", "fone bluetooth", "air fryer", "organizador", "luminaria"):
+        try:
+            itens = A.buscar_keyword(termo)
+            com = [i for i in itens if i.get("product_video_url")]
+            print(f"  {termo}: {len(com)} de {len(itens)} produtos com vídeo")
+            for i in com[:3]:
+                n = A._normalizar(i, 0) or {}
+                print("    " + json.dumps({"product_id": i.get("product_id"), "titulo": str(i.get("product_title"))[:80],
+                                           "preco": i.get("target_sale_price"), "original": i.get("target_original_price"),
+                                           "imagem": i.get("product_main_image_url"), "video": i.get("product_video_url"),
+                                           "video_aceito": n.get("video", "")}, ensure_ascii=False))
+        except Exception as e:
+            print(f"  {termo}: erro {e}")
+
     secao("5. PROMOÇÕES EM DESTAQUE")
     try:
         for p in A.listar_promocoes():

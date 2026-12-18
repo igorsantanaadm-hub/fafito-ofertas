@@ -1,0 +1,97 @@
+name: Carrossel no Instagram
+
+# Carrossel 4:5 (1080x1350) no Instagram pela Meta, 3 por semana: capa com o gancho do tema,
+# 1 produto por slide e o último "salva + link na bio". Sem META_TOKEN (ou com publicar=nao),
+# os slides vão para o chat de alertas para postar à mão.
+on:
+  schedule:
+    # 3 por semana: segunda, quarta e sexta
+    - cron: '47 21 * * 1,3,5'   # 18h47 horário de Brasília
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar no Instagram (sim/nao)'
+        required: false
+        default: 'sim'
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  carrossel:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar dependências
+        run: pip install -r requirements.txt imageio-ffmpeg==0.6.0   # ffmpeg: quadro do vídeo do anúncio
+
+      - name: Gerar e publicar o carrossel
+        run: python src/carrossel.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}    # link público da imagem (Worker)
+          META_TOKEN: ${{ secrets.META_TOKEN }}              # Instagram / Facebook
+          PUBLICAR_REDES: ${{ inputs.publicar || 'sim' }}
+
+      - name: Salvar o histórico de carrosséis
+        run: |
+          git config user.email "bot@fafito-ofertas"
+          git config user.name "Fafito Ofertas Bot"
+          [ -f channels/carrosseis_log.json ] && git add channels/carrosseis_log.json || true
+          git diff --cached --quiet || git commit -m "log: carrossel $(date +%Y-%m-%d-%H%M)"
+          for tentativa in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "Push recusado (tentativa $tentativa), tentando de novo..."
+            sleep $((tentativa * 5 + RANDOM % 5))
+          done
+          exit 1
+
+      # Vigia de riscos (10/12/2026): soma o uso das cotas grátis e o resultado desta rodada em dados/cotas.json
+      # (a Central só lê esse arquivo). Passo separado, depois do salvamento normal, e sem ❌: se não conseguir
+      # salvar, nada mais é afetado e a próxima rodada soma de novo.
+      - name: Salvar cotas (vigia da Central)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "Fafito Ofertas Bot"
+          git config user.email "bot@fafito-ofertas"
+          [ -f .cotas-rodada.json ] && cp .cotas-rodada.json "$RUNNER_TEMP/cotas-rodada.json"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            # parte sempre da versão mais nova do GitHub (sem ela, do zero)
+            git checkout -q origin/main -- dados/cotas.json 2>/dev/null || rm -f dados/cotas.json
+            [ -f "$RUNNER_TEMP/cotas-rodada.json" ] && cp "$RUNNER_TEMP/cotas-rodada.json" .cotas-rodada.json
+            python src/cotas.py --gravar
+            [ -f dados/cotas.json ] || exit 0
+            git add dados/cotas.json
+            # compara o que vai ser salvo com o GitHub (depois do add, para enxergar também o arquivo novo)
+            git diff --cached --quiet origin/main -- dados/cotas.json && exit 0
+            git commit -q -m "cotas: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)"
+            if git rebase -q -X theirs origin/main && git push -q origin HEAD:main; then echo "cotas salvas"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git reset -q --soft HEAD~1 && git reset -q dados/cotas.json   # desfaz só o commit das cotas e tenta de novo
+            sleep $((i * 5))
+          done
+          echo "cotas: não salvei desta vez (a próxima rodada soma de novo)"
+
+      - name: Avisar erro no Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$ALERT_CHAT_ID" ]; then exit 0; fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${ALERT_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Fafito: o workflow '${{ github.workflow }}' falhou. Log: ${RUN_URL}" > /dev/null

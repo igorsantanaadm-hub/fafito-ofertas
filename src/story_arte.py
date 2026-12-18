@@ -1,10 +1,10 @@
 """
-story_arte.py — Arte de story (1080x1920, JPG) de uma oferta, para Instagram e Facebook.
+story_arte.py — Arte do story "OFERTA DO DIA" (1080x1920, JPG), para Instagram e Facebook.
 
-Layout inspirado na arte de story do pega-oferta (github.com/matheusmongarde/pega-oferta, MIT),
-refeito em Pillow com a cara do Fafito: fundo na cor do canal, a foto do produto num cartão
-branco, o desconto em selo, "de R$ X por R$ Y", a chamada do redator e "LINK NA BIO" com o
-Fafito no rodapé. A API do Instagram não põe figurinha de link no story: o link fica na bio
+Mesma identidade dos vídeos (identidade.py): fundo com a própria foto desfocada no azul do
+Fafito, a foto grande, a chamada do redator, "Na loja" riscado → "Aqui" (sem o "Na loja"
+quando o desconto passa de 60%) e "LINK NA BIO" com o Fafito. O nicho aparece só numa
+etiqueta pequena. A API do Instagram não põe figurinha de link no story: o link fica na bio
 (página do Worker, bio.py).
 
 gerar(p, canal) devolve os bytes do JPG, ou None se faltar o Pillow ou a foto.
@@ -12,31 +12,21 @@ gerar(p, canal) devolve os bytes do JPG, ou None se faltar o Pillow ou a foto.
 
 import io
 
-from cupom_arte import Image, ImageDraw, _escurecer, _fonte, _mascote_original, _quebrar
+import identidade as idv
+from cupom_arte import Image, _mascote_original
+from identidade import AMARELO, BRANCO, CREME, LARANJA, VERMELHO, colar, reais, sem_emoji
 from publisher import _foto_jpg, imagem_oferta
-from video_oferta import _reais, sem_emoji
 
 L, A = 1080, 1920
 MARGEM = 80
-ARROBA = "@fafitoofertas"
-
-# Cor de cada canal (mesma família das artes de cupom)
-CORES = {"tech": "#1D4ED8", "casa": "#C2410C", "beleza": "#BE185D", "moda": "#7E22CE",
-         "pet": "#15803D", "fitness": "#B91C1C", "baby": "#0E7490", "livros": "#A16207",
-         "relogios": "#334155"}
+ARROBA = idv.ARROBA
+_reais = reais
 
 
-def _centro(d, y, texto, fonte, cor="white"):
-    d.text(((L - d.textlength(texto, font=fonte)) / 2, y), texto, font=fonte, fill=cor)
-
-
-def _ajustar(d, texto, tamanho, largura, minimo=40):
-    while tamanho > minimo and d.textlength(texto, font=_fonte(tamanho)) > largura:
-        tamanho -= 4
-    return _fonte(tamanho)
-
-
-def gerar(p: dict, canal: str = "", foto: bytes | None = None) -> bytes | None:
+def gerar(p: dict, canal: str = "", foto: bytes | None = None, frase: str | None = None,
+          manual: bool = False) -> bytes | None:
+    """JPG 1080x1920. frase: texto de capa no topo (no lugar da chamada). manual: story para postar
+    à mão, sem o "LINK NA BIO" (no lugar entra a figurinha "LINK DE COMPRA AQUI 👈" do Instagram)."""
     if Image is None:
         return None
     try:
@@ -44,74 +34,67 @@ def gerar(p: dict, canal: str = "", foto: bytes | None = None) -> bytes | None:
         if not foto:
             print("[Story] Oferta sem foto: sem arte")
             return None
-        return _desenhar(p, canal, foto)
+        return _desenhar(p, canal, foto, frase, manual)
     except Exception as e:  # noqa: BLE001 — a arte é extra
         print(f"[Story] Não gerou a arte: {e}")
         return None
 
 
-def _desenhar(p: dict, canal: str, foto: bytes) -> bytes:
-    cor = CORES.get(canal, "#C2410C")
-    img = Image.new("RGB", (L, A), cor)
-    d = ImageDraw.Draw(img)
+def _desenhar(p: dict, canal: str, foto: bytes, frase: str | None = None, manual: bool = False) -> bytes:
+    from PIL import ImageDraw
+    produto = Image.open(io.BytesIO(foto)).convert("RGBA")
+    img = idv.fundo_desfocado(produto, L, A)
     util = L - 2 * MARGEM
 
-    # Topo: chamada do redator (ou "ACHADO DO DIA")
-    chamada = sem_emoji(p.get("_chamada") or "").upper()[:40] or "ACHADO DO DIA"
-    f_cham = _ajustar(d, chamada, 64, util - 80, 40)
-    w = d.textlength(chamada, font=f_cham)
-    x0, y0 = (L - w) / 2 - 40, 220  # abaixo do nome do perfil, que o Instagram põe no topo
-    d.rounded_rectangle([x0, y0, x0 + w + 80, y0 + 100], radius=50, fill="white")
-    d.text((x0 + 40, y0 + (100 - f_cham.size) / 2 - 6), chamada, font=f_cham, fill=cor)
+    # topo (abaixo do nome do perfil, que o Instagram põe no topo): selo + etiqueta do nicho
+    colar(img, idv.pilula("OFERTA DO DIA", 54, fundo=LARANJA, cor=BRANCO, pad_x=40, pad_y=20), L / 2, 250)
+    etq = idv.etiqueta(canal)
+    colar(img, etq, L / 2, 340)
+    chamada = sem_emoji(p.get("_chamada") or "").upper()[:48]
+    y = 420
+    if frase:
+        t = idv.capa_texto(frase, None, 84, util, 3, reduzir_ate=60)
+        colar(img, t, L / 2, y + t.height / 2)
+        y += t.height + 30
+    elif chamada:
+        t = idv.texto(chamada, 64, util, 2, cor=BRANCO, reduzir_ate=48)
+        colar(img, t, L / 2, y + t.height / 2)
+        y += t.height + 30
 
-    # Cartão branco com a foto (ocupa o meio da tela)
-    cartao = [MARGEM, 370, L - MARGEM, 1030]
-    d.rounded_rectangle(cartao, radius=48, fill="white")
-    produto = Image.open(io.BytesIO(foto)).convert("RGB")
-    produto.thumbnail((cartao[2] - cartao[0] - 80, cartao[3] - cartao[1] - 80))
-    img.paste(produto, (int((L - produto.width) / 2), int((cartao[1] + cartao[3] - produto.height) / 2)))
+    # a foto grande
+    caixa_h = 1090 - y
+    f = idv.sombra(idv.foto_recortada(produto, util, caixa_h), raio=22, alfa=170)
+    colar(img, f, L / 2, y + caixa_h / 2)
 
-    # Selo do desconto, no canto do cartão
-    desc = p.get("priceDiscountRate") or 0
-    if 0.05 <= desc < 1:
-        selo = f"-{round(desc * 100)}%"
-        f_selo = _fonte(76)
-        cx, cy, r = L - MARGEM - 50, 400, 110
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#FACC15", outline="white", width=8)
-        d.text((cx - d.textlength(selo, font=f_selo) / 2, cy - 48), selo, font=f_selo, fill="#1c1917")
-
-    # Nome (2 linhas), "de" riscado e o preço grande
-    y = 1060
-    nome = sem_emoji(p.get("_nome") or p.get("productName") or "")
-    for linha in _quebrar(d, nome, _fonte(54), util, 2):
-        _centro(d, y, linha, _fonte(54))
-        y += 68
-    preco = (p.get("priceMin") or 0) / 100_000
-    y += 20
-    if 0 < desc < 1:
-        de = f"de {_reais(preco / (1 - desc))}"
-        f_de = _fonte(50)
-        w = d.textlength(de, font=f_de)
-        _centro(d, y, de, f_de, "#FFFFFFB3")
-        d.line([(L - w) / 2, y + 32, (L + w) / 2, y + 32], fill="#FFFFFFB3", width=5)
-        y += 70
-    por = _reais(preco)
-    _centro(d, y, por, _ajustar(d, por, 150, util, 80))
-    y += 170
+    # nome, "Na loja" riscado e o "Aqui"
+    import narracao
+    nome = idv.texto(narracao._nome_curto(sem_emoji(p.get("_nome") or p.get("productName") or ""), 9),
+                     50, util, 2, cor=CREME)
+    colar(img, nome, L / 2, 1155)
+    y = 1268
+    ref = idv.preco_referencia(p)
+    if ref:
+        na_loja = idv.texto(f"Na loja: {reais(ref)}", 54, util, 1, cor=CREME)
+        colar(img, na_loja, L / 2, y)
+        x0 = L / 2 - na_loja.width / 2
+        ImageDraw.Draw(img).line([x0 - 8, y + 6, x0 + na_loja.width + 8, y - 4], fill=VERMELHO + (255,), width=10)
+        y += 105
+    aqui = idv.texto(f"Aqui: {reais((p.get('priceMin') or 0) / 100_000)}", 112, util, 1, cor=AMARELO,
+                     reduzir_ate=80, espessura=9)
+    colar(img, aqui, L / 2, y + 10)
     if p.get("_preco_em"):  # Amazon: preço com data e hora (política do Associados)
-        _centro(d, y, f"Preço de {p['_preco_em']}, pode mudar", _fonte(34), "#FFFFFFCC")
+        colar(img, idv.texto(f"Preço de {p['_preco_em']}, pode mudar", 34, util, 1, cor=CREME, espessura=3),
+              L / 2, y + 100)
 
-    # Rodapé: faixa escura, LINK NA BIO e o Fafito (acima da caixa de resposta do story)
-    d.rectangle([0, A - 400, L, A], fill=_escurecer(cor, 0.6))
+    # rodapé (acima da caixa de resposta do story): LINK NA BIO + Fafito
+    if not manual:  # no manual, esse espaço fica para a figurinha de link
+        colar(img, idv.pilula("LINK NA BIO", 72, fundo=LARANJA, cor=BRANCO, pad_x=44, pad_y=22), 380, A - 330)
+    colar(img, idv.texto(ARROBA, 42, 560, 1, cor=CREME, espessura=3), 380, A - 235)
     mascote = _mascote_original()
-    texto_x = MARGEM
     if mascote is not None:
-        mascote = mascote.resize((round(mascote.width * 430 / mascote.height), 430), Image.LANCZOS)
-        img.paste(mascote, (L - mascote.width - 30, A - mascote.height), mascote)
-    d.text((texto_x, A - 370), "LINK NA BIO", font=_fonte(88), fill="white")
-    d.text((texto_x, A - 262), ARROBA, font=_fonte(50), fill="#FFFFFFCC")
-    d.text((texto_x, A - 200), "Preços sujeitos a alteração", font=_fonte(32), fill="#FFFFFF99")
+        mascote = mascote.resize((round(mascote.width * 330 / mascote.height), 330), Image.LANCZOS)
+        img.alpha_composite(mascote, (L - mascote.width - 40, A - mascote.height - 110))
 
     saida = io.BytesIO()
-    img.save(saida, "JPEG", quality=90)
+    img.convert("RGB").save(saida, "JPEG", quality=90)
     return saida.getvalue()
