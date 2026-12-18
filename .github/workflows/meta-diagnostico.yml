@@ -51,4 +51,4 @@ jobs:
       - name: Logs ao vivo (comente "quero" agora)
         continue-on-error: true
         working-directory: workers/busca
-        run: timeout "$(( ${{ inputs.minutos || 8 }} * 60 ))" $WRANGLER tail fafito-busca --format pretty || true
+        run: timeout "$(( ${{ inputs.minutos || 15 }} * 60 ))" $WRANGLER tail fafito-busca --format pretty || true
