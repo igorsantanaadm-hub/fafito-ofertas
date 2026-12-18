@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad859245c596a967db0f8",
-    "nome": "Livro Interativo Futebol Brasil x Argentina - Ciranda Cultur",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6a9ad859245c596a967db0f8",
-      "productName": "Livro Interativo Futebol Brasil x Argentina - Ciranda Cultural",
-      "priceMin": 3999000,
-      "priceDiscountRate": 0.4279,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/0giEUNjKs9a5",
-      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-argentina-ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016188/86611-Image-1.jpg?v=639147952152770000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad85a245c596a967db0fd",
     "nome": "Livro Interativo Futebol Brasil x Itália -  Ciranda Cultural",
     "score": 80,
@@ -5027,6 +5006,40 @@
       "_canal": "livros",
       "_chamada": "LIVRINHO FOFO PARA AS CRIANÇAS 👑",
       "_link_bio": "https://s.shopee.com.br/4VfDCuFgNi"
+    }
+  },
+  {
+    "itemId": "shp-22697778593",
+    "nome": "Livro Juntas | Capa Dura | Camila Barros | Midian Lima | Raq",
+    "score": 70,
+    "score_partes": "desconto 24/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-18T05:57:18+00:00",
+    "produto_data": {
+      "itemId": "shp-22697778593",
+      "productName": "Livro Juntas | Capa Dura | Camila Barros | Midian Lima | Raquel Lima | Gabriela Lopes",
+      "priceMin": 2997000,
+      "priceMax": "29.97",
+      "priceDiscountRate": 0.33,
+      "ratingStar": 5.0,
+      "sales": 112,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-m8dw2i3ao5ipb8",
+      "productLink": "https://shopee.com.br/product/386229377/22697778593",
+      "offerLink": "https://s.shopee.com.br/80F6DDVuOT",
+      "commissionRate": "0.13",
+      "shopName": "Cordeiro Bookstore",
+      "comissao": 13.0,
+      "fonte": "shopee",
+      "_termo": "biografia",
+      "_score": 70,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/80F6DDVuOT",
+        "bio-livros": "https://s.shopee.com.br/W95HSFaRp"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA LER COM AS AMIGAS 📖",
+      "_sinopse": "Uma obra inspiradora que reúne reflexões de grandes nomes da liderança feminina cristã atual. O livro aborda temas sobre fé, comunhão e a força da união entre mulheres na caminhada espiritual e no cotidiano.",
+      "_link_bio": "https://s.shopee.com.br/W95HSFaRp"
     }
   }
 ]
