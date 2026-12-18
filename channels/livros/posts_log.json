@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad85a245c596a967db0fd",
-    "nome": "Livro Interativo Futebol Brasil x Itália -  Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6a9ad85a245c596a967db0fd",
-      "productName": "Livro Interativo Futebol Brasil x Itália -  Ciranda Cultural",
-      "priceMin": 3999000,
-      "priceDiscountRate": 0.4279,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/JLWZvBho9WlE",
-      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-italia-ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016191/86635-Image-1.jpg?v=639147966031630000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad859245c596a967db0f7",
     "nome": "Boruto Conheca A Turma: Livro Para Colorir Com Adesivos - Ci",
     "score": 80,
@@ -5040,6 +5019,39 @@
       "_chamada": "PARA LER COM AS AMIGAS 📖",
       "_sinopse": "Uma obra inspiradora que reúne reflexões de grandes nomes da liderança feminina cristã atual. O livro aborda temas sobre fé, comunhão e a força da união entre mulheres na caminhada espiritual e no cotidiano.",
       "_link_bio": "https://s.shopee.com.br/W95HSFaRp"
+    }
+  },
+  {
+    "itemId": "shp-19977394052",
+    "nome": "Livro Box com 6 Minilivros Minha primeira biblioteca",
+    "score": 81,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-18T16:57:56+00:00",
+    "produto_data": {
+      "itemId": "shp-19977394052",
+      "productName": "Livro Box com 6 Minilivros Minha primeira biblioteca",
+      "priceMin": 2495000,
+      "priceMax": "24.95",
+      "priceDiscountRate": 0.44,
+      "ratingStar": 5.0,
+      "sales": 1610,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7qvfo-lf5p328sadyn74",
+      "productLink": "https://shopee.com.br/product/386229377/19977394052",
+      "offerLink": "https://s.shopee.com.br/40iyBCBZMX",
+      "commissionRate": "0.13",
+      "shopName": "Cordeiro Bookstore",
+      "comissao": 13.0,
+      "fonte": "shopee",
+      "_termo": "box livros",
+      "_score": 81,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/40iyBCBZMX",
+        "bio-livros": "https://s.shopee.com.br/3LTHO1uTpa"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PERFEITO PRA LEVAR NA BOLSA 📚",
+      "_link_bio": "https://s.shopee.com.br/3LTHO1uTpa"
     }
   }
 ]
