@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9adaa5245c596a967dc34d",
-    "nome": "Vaso Vidro 27cm Transparente Florarte",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-11-29T17:21:08+00:00"
-  },
-  {
-    "itemId": "ali-1005011735727412",
-    "nome": "Controle GameSir X5 Lite para Jogos Móveis, Gamepads para iP",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-11-29T17:21:09+00:00"
-  },
-  {
-    "itemId": "ali-1005006904740326",
-    "nome": "Kit profissional de cuidados com unhas com estojo de viagem ",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-11-30T00:11:04+00:00"
-  },
-  {
-    "itemId": "ali-1005009649299080",
-    "nome": "Controle de Jogo Bluetooth Multiplataforma com Joystick Hall",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-11-30T00:11:05+00:00"
-  },
-  {
     "itemId": "ali-1005013002496793",
     "nome": "Conjunto de chaves de soquete 16 em 1, com cabeça giratória ",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 100,
     "canal": "tech",
     "postado_em": "2026-12-18T18:16:15+00:00"
+  },
+  {
+    "itemId": "shp-28781088643",
+    "nome": "Chinelo Ortopédico Modare com Esferas Massageadoras (34 ao 4",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-18T20:44:55+00:00"
+  },
+  {
+    "itemId": "shp-23497730832",
+    "nome": "Mini Ciclo Bicicleta Ergométrica Mini Bike Fisioterapia Idos",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-18T20:44:56+00:00"
+  },
+  {
+    "itemId": "amz-B0D4ZLWZBW",
+    "nome": "Kit Mesh Wi-Fi 6 TP-Link Deco X50 (2 Un.) - Cobertura de 230",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-18T20:44:57+00:00"
+  },
+  {
+    "itemId": "ali-1005013265968477",
+    "nome": "Prateleira de Armazenamento para Casa, Suporte de Parede par",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-18T20:44:58+00:00"
   }
 ]
