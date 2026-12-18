@@ -48,7 +48,22 @@ jobs:
           sed -i "s/__D1_ID__/$id/" wrangler.toml
           $WRANGLER d1 execute fafito-busca --remote --command "SELECT numero, tipo, titulo, ig, fb, criado FROM posts ORDER BY numero DESC LIMIT 5"
           $WRANGLER d1 execute fafito-busca --remote --command "SELECT * FROM respostas ORDER BY criado DESC LIMIT 10"
+      - name: Diário do webhook (o que a Meta entregou nos últimos 7 dias)
+        continue-on-error: true
+        working-directory: workers/busca
+        run: |
+          kv=$($WRANGLER kv namespace list 2>/dev/null | python3 -c "
+          import json, sys
+          t = sys.stdin.read()
+          print(next((n['id'] for n in json.loads(t[t.find('['):]) if str(n.get('title', '')).endswith('fafito-midia')), ''))")
+          $WRANGLER kv key get "meta:diario" --namespace-id "$kv" --remote 2>/dev/null | python3 -c "
+          import json, sys
+          t = sys.stdin.read().strip()
+          lista = json.loads(t) if t.startswith('[') else []
+          print(f'{len(lista)} registro(s)' if lista else 'Nenhum aviso da Meta registrado ainda.')
+          for r in lista:
+              print(' ', r.pop('quando'), '·', ' · '.join(f'{k}={v}' for k, v in r.items()))"
       - name: Logs ao vivo (comente "quero" agora)
         continue-on-error: true
         working-directory: workers/busca
-        run: timeout "$(( ${{ inputs.minutos || 15 }} * 60 ))" $WRANGLER tail fafito-busca --format pretty || true
+        run: timeout "$(( ${{ inputs.minutos || 2 }} * 60 ))" $WRANGLER tail fafito-busca --format pretty || true
