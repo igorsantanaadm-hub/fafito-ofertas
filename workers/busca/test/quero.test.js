@@ -161,3 +161,12 @@ test("texto do direct cabe no limite com muitos links", () => {
   assert.ok(t.length <= 1000, String(t.length));
   assert.match(t, /#publi · link de afiliado$/);
 });
+
+test("páginas da Meta: privacidade e exclusão de dados", async () => {
+  for (const [caminho, texto] of [["/privacidade", /Política de privacidade/], ["/exclusao-de-dados", /EXCLUIR/]]) {
+    const r = await worker.fetch(new Request("https://w" + caminho), env, ctx);
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("Content-Type"), "text/html; charset=utf-8");
+    assert.match(await r.text(), texto);
+  }
+});
