@@ -1,0 +1,21 @@
+name: "Meta: ligar webhooks (QUERO)"
+
+# Rode à mão uma vez (e de novo se trocar o META_TOKEN): assina a Página do Fafito no app da Meta
+# (feed e messages), para os comentários e o direct chegarem ao Worker (/meta), e confere as
+# permissões do token. Não publica nada. Ver README, seção "Comenta QUERO".
+on:
+  workflow_dispatch:
+
+jobs:
+  ligar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Assinar a Página e conferir permissões
+        run: python src/meta_webhook.py
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
