@@ -166,7 +166,10 @@ async function responderMensagem(env, contaId, ev) {
   });
 }
 
+const RETENCAO_MS = 90 * 24 * 3600 * 1000; // política de privacidade (/privacidade): até 90 dias
+
 export async function tratarMeta(dados, env) {
+  await env.DB.prepare("DELETE FROM respostas WHERE criado < ?").bind(Date.now() - RETENCAO_MS).run();
   const rede = dados?.object === "instagram" ? "instagram" : dados?.object === "page" ? "facebook" : null;
   if (!rede) return;
   for (const entrada of dados.entry || []) {

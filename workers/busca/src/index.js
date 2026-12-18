@@ -138,6 +138,10 @@ async function buscar(env, orcamento, chatId, userId, termo) {
   const registro = await env.DB.prepare("INSERT INTO buscas (user_id, termo, resultados, criado) VALUES (?, ?, ?, ?)")
     .bind(userId, termoNormalizado(termo), itens.length, Date.now()).run();
   const buscaId = registro?.meta?.last_row_id;
+  // política de privacidade (/privacidade): buscas e avisos com mais de 90 dias são apagados
+  const antigo = Date.now() - 90 * 24 * 3600 * 1000;
+  await env.DB.prepare("DELETE FROM buscas WHERE criado < ?").bind(antigo).run();
+  await env.DB.prepare("DELETE FROM avisos WHERE criado < ?").bind(antigo).run();
 
   if (!itens.length) {
     const motivo = ofertas.length

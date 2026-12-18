@@ -170,3 +170,10 @@ test("páginas da Meta: privacidade e exclusão de dados", async () => {
     assert.match(await r.text(), texto);
   }
 });
+
+test("respostas com mais de 90 dias são apagadas", async () => {
+  await env.DB.prepare("INSERT INTO respostas (id, numero, criado) VALUES ('velha', 1, ?), ('nova', 1, ?)")
+    .bind(Date.now() - 91 * 24 * 3600 * 1000, Date.now()).run();
+  await tratarMeta({ object: "instagram", entry: [] }, env);
+  assert.deepEqual(env.DB.raw.prepare("SELECT id FROM respostas").all().map((r) => r.id), ["nova"]);
+});
