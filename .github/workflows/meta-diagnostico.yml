@@ -5,6 +5,9 @@ name: "Meta: diagnóstico do QUERO"
 # Rode, comente "quero" no post enquanto ele roda e veja o log do passo "Logs ao vivo".
 
 on:
+  push:  # temporário: roda a cada push neste branch (tirar antes de integrar)
+    branches: [claude/meta-webhook-sem-messenger]
+    paths: [".github/workflows/meta-diagnostico.yml"]
   workflow_dispatch:
     inputs:
       minutos:
@@ -48,4 +51,4 @@ jobs:
       - name: Logs ao vivo (comente "quero" agora)
         continue-on-error: true
         working-directory: workers/busca
-        run: timeout "$(( ${{ inputs.minutos || 5 }} * 60 ))" $WRANGLER tail fafito-busca --format pretty || true
+        run: timeout "$(( ${{ inputs.minutos || 8 }} * 60 ))" $WRANGLER tail fafito-busca --format pretty || true
