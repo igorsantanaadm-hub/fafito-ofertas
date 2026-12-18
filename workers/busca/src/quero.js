@@ -76,16 +76,42 @@ function iguais(a, b) {
   return d === 0;
 }
 
+/**
+ * Diário do webhook (KV "meta:diario", últimos 30 registros, 7 dias): quando chegou, o resultado e o
+ * tipo do evento ou o erro da Graph API. Sem texto de comentário nem id de pessoa. Serve para o
+ * workflow "Meta: diagnóstico do QUERO" mostrar se a Meta está entregando os eventos.
+ */
+export async function anotar(env, registro) {
+  if (!env.MIDIA) return;
+  try {
+    const lista = JSON.parse((await env.MIDIA.get("meta:diario")) || "[]");
+    lista.unshift({ quando: new Date().toISOString(), ...registro });
+    await env.MIDIA.put("meta:diario", JSON.stringify(lista.slice(0, 30)), { expirationTtl: 7 * 24 * 3600 });
+  } catch (e) {
+    console.log("[Meta] diário:", e?.message || e);
+  }
+}
+
+function resumo(dados) {
+  const campos = (dados?.entry || []).flatMap((e) => [
+    ...(e.changes || []).map((m) => m.field),
+    ...(e.messaging || []).map(() => "messaging"),
+  ]);
+  return { objeto: dados?.object || null, campos: [...new Set(campos)] };
+}
+
 /** POST /meta: eventos da Meta. Responde 200 na hora e trata em segundo plano. */
 export async function receberWebhook(request, env, ctx) {
   if (!env.META_APP_SECRET || !env.META_TOKEN) return new Response("meta desligada", { status: 503 });
   const corpo = await request.text();
   const recebida = (request.headers.get("X-Hub-Signature-256") || "").replace(/^sha256=/, "");
   if (!recebida || !iguais(recebida, await hmacHex(env.META_APP_SECRET, corpo))) {
+    ctx.waitUntil(anotar(env, { resultado: recebida ? "assinatura inválida" : "sem assinatura" }));
     return new Response("assinatura", { status: 403 });
   }
   let dados;
   try { dados = JSON.parse(corpo); } catch { return new Response("json?", { status: 400 }); }
+  ctx.waitUntil(anotar(env, { resultado: "recebido", ...resumo(dados) }));
   ctx.waitUntil(tratarMeta(dados, env).catch((e) => console.log("[Meta] erro:", e?.stack || e)));
   return new Response("ok");
 }
@@ -96,7 +122,11 @@ async function graph(env, caminho, metodo = "GET", corpo = null) {
     method: metodo, headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
   });
   const json = await resp.json().catch(() => ({}));
-  if (!resp.ok || json.error) console.log(`[Meta] ${metodo} ${caminho.split("?")[0]}: ${resp.status} ${json.error?.message || ""}`);
+  if (!resp.ok || json.error) {
+    const erro = `${metodo} ${caminho.split("?")[0].replace(/\d{6,}/g, "<id>")}: ${resp.status} ${json.error?.message || ""}`;
+    console.log(`[Meta] ${erro}`);
+    await anotar(env, { resultado: "erro na Graph API", erro: erro.slice(0, 300) });
+  }
   return resp.ok ? json : null;
 }
 
@@ -141,8 +171,9 @@ async function responderComentario(env, rede, contaId, comentarioId, autorId, te
   if (!comentarioId || !QUERO.test(texto || "")) return;
   if (autorId && String(autorId) === String(contaId)) return; // o próprio perfil
   const post = await postDaMidia(env, rede, midiaId);
-  if (!post) return;
+  if (!post) return anotar(env, { resultado: "comentário QUERO num post sem número", rede });
   if (!(await primeiraVez(env, `c:${comentarioId}`, post.numero))) return;
+  await anotar(env, { resultado: "respondendo QUERO", rede, post: post.numero });
   // resposta privada: 1 mensagem por comentário, até 7 dias depois dele
   await graph(env, `${contaId}/messages`, "POST", {
     recipient: { comment_id: comentarioId }, message: { text: textoLinks(post) },
