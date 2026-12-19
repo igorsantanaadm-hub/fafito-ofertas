@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "ali-1005012978001229",
-    "nome": "Carregador de celular 240W GaN 5 em 1 com carregamento rápid",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-02T15:42:02+00:00"
-  },
-  {
-    "itemId": "lmd-695bc65492cb117565567113",
-    "nome": "Protetor Solar Nivea Sun Protect & Hidrata - FPS70 - 200ml",
-    "score": 85,
-    "canal": "beleza",
-    "postado_em": "2026-12-02T18:26:57+00:00"
-  },
-  {
-    "itemId": "ali-1005012977957557",
-    "nome": "Suporte de parede autoadesivo dobrável para fones de ouvido,",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-02T18:26:58+00:00"
-  },
-  {
-    "itemId": "ali-1005012978041231",
-    "nome": "Conjunto de 6 Peças de Extratores de Parafusos HSS de Dupla ",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-03T01:20:27+00:00"
-  },
-  {
     "itemId": "ali-1005006994667374",
     "nome": "Suporte ajustável e dobrável para portátil – base ergonómica",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 100,
     "canal": "fitness",
     "postado_em": "2026-12-19T17:46:47+00:00"
+  },
+  {
+    "itemId": "amz-B076N2S8FV",
+    "nome": "Sparta maleta de ferramentas 129 peças tem forte redução de ",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-19T19:56:02+00:00"
+  },
+  {
+    "itemId": "shp-23699524199",
+    "nome": "Sérum Mix-01：Reduz poros e oleosidade, clareia manchas",
+    "score": 85,
+    "canal": "beleza",
+    "postado_em": "2026-12-19T19:56:03+00:00"
+  },
+  {
+    "itemId": "ali-1005004786288333",
+    "nome": "QCY HT05 MeloBuds ANC fone de ouvido sem fio 40dB cancelamen",
+    "score": 93,
+    "canal": "tech",
+    "postado_em": "2026-12-19T19:56:04+00:00"
+  },
+  {
+    "itemId": "shp-58261885368",
+    "nome": "Elástico Extensor de Exercícios Pull Reducer Multi Função Ac",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-19T19:56:05+00:00"
   }
 ]
