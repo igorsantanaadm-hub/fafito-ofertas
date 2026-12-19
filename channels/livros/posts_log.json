@@ -1,47 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad859245c596a967db0f7",
-    "nome": "Boruto Conheca A Turma: Livro Para Colorir Com Adesivos - Ci",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6a9ad859245c596a967db0f7",
-      "productName": "Boruto Conheca A Turma: Livro Para Colorir Com Adesivos - Ciranda Cultural",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.4272,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/clOHBpa6J7Cw",
-      "productLink": "https://www.toymania.com.br/boruto-conheca-a-turma-livro-para-colorir-com-adesivos-ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016366/20064-Image-1.jpg?v=639149810044000000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
-    "itemId": "lmd-6a9ad85a245c596a967db0fe",
-    "nome": "Livro Interativo Futebol Brasil X França - Ciranda Cultural",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-6a9ad85a245c596a967db0fe",
-      "productName": "Livro Interativo Futebol Brasil X França - Ciranda Cultural",
-      "priceMin": 3999000,
-      "priceDiscountRate": 0.4279,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/FA4SYbrk0t5Z",
-      "productLink": "https://www.toymania.com.br/livro-interativo-futebol-com-jogadores-brasil-x-franca-ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016189/86642-Image-1.jpg?v=639147958597830000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad85a245c596a967db0ff",
     "nome": "Livro Interativo Futebol Brasil x Alemanha - Ciranda Cultura",
     "score": 80,
@@ -5052,6 +5010,71 @@
       "_canal": "livros",
       "_chamada": "PERFEITO PRA LEVAR NA BOLSA 📚",
       "_link_bio": "https://s.shopee.com.br/3LTHO1uTpa"
+    }
+  },
+  {
+    "itemId": "shp-25294588996",
+    "nome": "Do dia para a noite | Bobbie Goods | Livro De colorir Oficia",
+    "score": 76,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 4/10 · envio nacional 15/15",
+    "postado_em": "2026-12-19T05:48:03+00:00",
+    "produto_data": {
+      "itemId": "shp-25294588996",
+      "productName": "Do dia para a noite | Bobbie Goods | Livro De colorir Oficial",
+      "priceMin": 1990000,
+      "priceMax": "19.9",
+      "priceDiscountRate": 0.4,
+      "ratingStar": 4.9,
+      "sales": 1169,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-81zve-mmlsgh8wnfup13",
+      "productLink": "https://shopee.com.br/product/217167158/25294588996",
+      "offerLink": "https://s.shopee.com.br/8fUoaeOi07",
+      "commissionRate": "0.06",
+      "shopName": "Livraria Cordeiro",
+      "comissao": 6.0,
+      "fonte": "shopee",
+      "_termo": "livro de colorir",
+      "_score": 76,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/8fUoaeOi07",
+        "bio-livros": "https://s.shopee.com.br/2gDbRpX9gg"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "LIVRO DE COLORIR PRA RELAXAR 🖍️",
+      "_link_bio": "https://s.shopee.com.br/2gDbRpX9gg"
+    }
+  },
+  {
+    "itemId": "shp-8083746772",
+    "nome": "Livro - A chave do autocontrole - Capa comum - Principis",
+    "score": 72,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 5/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-19T05:50:06+00:00",
+    "produto_data": {
+      "itemId": "shp-8083746772",
+      "productName": "Livro - A chave do autocontrole - Capa comum - Principis",
+      "priceMin": 1194000,
+      "priceMax": "11.94",
+      "priceDiscountRate": 0.4,
+      "ratingStar": 4.9,
+      "sales": 56,
+      "imageUrl": "https://cf.shopee.com.br/file/1f7bd79f7ce0c7d1d4a93725663da171",
+      "productLink": "https://shopee.com.br/product/458071934/8083746772",
+      "offerLink": "https://s.shopee.com.br/A00CBAMPry",
+      "commissionRate": "0.13",
+      "shopName": "Ciranda Cultural",
+      "comissao": 13.0,
+      "fonte": "shopee",
+      "_termo": "livro autoajuda",
+      "_score": 72,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/A00CBAMPry",
+        "bio-livros": "https://s.shopee.com.br/2qX1e8WWLj"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_link_bio": "https://s.shopee.com.br/2qX1e8WWLj"
     }
   }
 ]
