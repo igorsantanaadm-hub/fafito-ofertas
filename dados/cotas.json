@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "2026-12-19T05:41:45.170Z",
+  "atualizado_em": "2026-12-19T05:50:14.366Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 89,
+      "usado": 91,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-19T08:00:00.000Z",
-      "esgotada_em": "2026-12-19T05:39:24.210Z",
+      "esgotada_em": "2026-12-19T05:48:05.849Z",
       "conta": "gemini-f70525"
     },
     {
@@ -21,7 +21,7 @@
     }
   ],
   "producao": {
-    "ultima_ok": "2026-12-19T05:41:45.170Z",
+    "ultima_ok": "2026-12-19T05:50:14.366Z",
     "falhas_seguidas": 0,
     "ultimo_erro": ""
   }
