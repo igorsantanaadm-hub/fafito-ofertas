@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005008830592889",
-    "nome": "5/10/20/50 pçs pano de limpeza de microfibra, pano de lavar ",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-01T15:40:34+00:00"
-  },
-  {
-    "itemId": "ali-1005006356702381",
-    "nome": "Fifine microfone dinâmico usb/xlr com controle rgb/jack de f",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-01T18:27:02+00:00"
-  },
-  {
-    "itemId": "ali-1005013082539659",
-    "nome": "3/10 unidades de panos de microfibra para limpeza, panos par",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-01T18:27:03+00:00"
-  },
-  {
-    "itemId": "ali-1005007097302001",
-    "nome": "Fones de ouvido Lenovo LP40Pro TWS Bluetooth 5.1 com conexão",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-02T01:03:43+00:00"
-  },
-  {
-    "itemId": "ali-1005006995198411",
-    "nome": "Pacotes de Luzes de Natal LED Solares 1 2 3 4 5, Luzes de Fa",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-02T01:03:44+00:00"
-  },
-  {
     "itemId": "ali-1005012978001229",
     "nome": "Carregador de celular 240W GaN 5 em 1 com carregamento rápid",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 85,
     "canal": "casa",
     "postado_em": "2026-12-19T02:24:34+00:00"
+  },
+  {
+    "itemId": "shp-27794250681",
+    "nome": "Jogo de Lençol 400 Fios ponto palito Tecido Leve Suave Berço",
+    "score": 92,
+    "canal": "baby",
+    "postado_em": "2026-12-19T17:46:44+00:00"
+  },
+  {
+    "itemId": "ali-1005010044081002",
+    "nome": "Esmalte em gel Hassleless Pudding Milky White, esmalte em ge",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-19T17:46:44+00:00"
+  },
+  {
+    "itemId": "shp-22993543152",
+    "nome": "Bolinha Com Guizo Brinquedo Para Gato Colorido",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-19T17:46:45+00:00"
+  },
+  {
+    "itemId": "shp-40684581273",
+    "nome": "Vestido Camisetão Feminino Oversized Estampa Coração Duplo M",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-19T17:46:46+00:00"
+  },
+  {
+    "itemId": "lmd-6b171e9a147f8c126f13427b",
+    "nome": "Bermuda Cós Elástico Dense Viscose Masculina",
+    "score": 100,
+    "canal": "fitness",
+    "postado_em": "2026-12-19T17:46:47+00:00"
   }
 ]
