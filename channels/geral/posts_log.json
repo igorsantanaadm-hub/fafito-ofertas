@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005010044181535",
-    "nome": "Kit profissional de cuidados com as unhas, 7-18 peças, aço i",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-05T00:19:27+00:00"
-  },
-  {
-    "itemId": "ali-1005010044074133",
-    "nome": "Tesoura de Poda Reta de 190mm em Aço Inoxidável com Cabo Ant",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-05T00:19:27+00:00"
-  },
-  {
-    "itemId": "ali-1005006678037591",
-    "nome": "Lenovo-Fones de Ouvido Esportivos Sem Fio com Microfone, Con",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-05T00:19:28+00:00"
-  },
-  {
-    "itemId": "ali-1005006677984952",
-    "nome": "Fone de ouvido gamer Choice Lenovo XT53 com display digital ",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-05T14:25:25+00:00"
-  },
-  {
-    "itemId": "ali-1005010037279539",
-    "nome": "Batom brilho labial fácil de colorir, à prova d'água, fácil ",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-05T17:21:34+00:00"
-  },
-  {
     "itemId": "ali-1005013082537711",
     "nome": "Carregador USB C PD 120W com 4 Portas, Carregamento Rápido 3",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "beleza",
     "postado_em": "2026-12-20T17:53:13+00:00"
+  },
+  {
+    "itemId": "shp-58201979459",
+    "nome": "20 a 4kg areia sanitaria higienica mimocat super premium arg",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-20T20:15:52+00:00"
+  },
+  {
+    "itemId": "ali-1005006995198411",
+    "nome": "Pacotes de Luzes de Natal LED Solares 1 2 3 4 5, Luzes de Fa",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-20T20:15:52+00:00"
+  },
+  {
+    "itemId": "shp-58210003056",
+    "nome": "Relógio Feminino Prova D´agua de Quartzo Pulseira Elástica A",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-20T20:15:53+00:00"
+  },
+  {
+    "itemId": "shp-18622911027",
+    "nome": "Creatina Pura Monohidratada Hardcore 300g 150g Original - In",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-20T20:15:58+00:00"
+  },
+  {
+    "itemId": "ali-1005012061024710",
+    "nome": "Suporte universal para celular à prova d'água e antiembaçant",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-20T20:15:58+00:00"
   }
 ]
