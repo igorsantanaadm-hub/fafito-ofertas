@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-692f21f97c5e746f626c550a",
-    "nome": "Super Massa Livro O Leão que Não Queria Ser Rei - Estrela",
-    "score": 80,
-    "produto_data": {
-      "itemId": "lmd-692f21f97c5e746f626c550a",
-      "productName": "Super Massa Livro O Leão que Não Queria Ser Rei - Estrela",
-      "priceMin": 4799000,
-      "priceDiscountRate": 0.4001,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/3MVUbcHDg9ng",
-      "productLink": "https://www.toymania.com.br/livro-o-leao-que-nao-queria-ser-rei-massa-estrela-kit-zoolog/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1010885/Super-Massa-Livro-O-Le-o-que-N-o-Queria-Ser-Rei---Estrela-0.jpg?v=638943379320000000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 80,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-689f700cf10b88eba388f37d",
     "nome": "Livro de Colorir Comfy Vibes - Ciranda Cultural",
     "score": 60,
@@ -5101,6 +5080,40 @@
       "_chamada": "PARA LER COM OS FILHOS 📚",
       "_sinopse": "Divirta-se com as confusões clássicas dos personagens mais amados dos desenhos animados nesta edição em quadrinhos cheia de humor, perfeita para leitores de todas as idades.",
       "_link_bio": "https://s.shopee.com.br/6VQMJ5cffz"
+    }
+  },
+  {
+    "itemId": "shp-23792958244",
+    "nome": "Livro Poder e Manipulação - Jacob Petry A Versão moderna de ",
+    "score": 70,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-20T20:47:30+00:00",
+    "produto_data": {
+      "itemId": "shp-23792958244",
+      "productName": "Livro Poder e Manipulação - Jacob Petry A Versão moderna de O Príncipe de Maquiavel",
+      "priceMin": 2574000,
+      "priceMax": "25.74",
+      "priceDiscountRate": 0.48,
+      "ratingStar": 5.0,
+      "sales": 223,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lu0ows5uv6okaf",
+      "productLink": "https://shopee.com.br/product/285652717/23792958244",
+      "offerLink": "https://s.shopee.com.br/5frFbk4EWn",
+      "commissionRate": "0.03",
+      "shopName": "Livraria_DNR",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "livro autoajuda",
+      "_score": 70,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/5frFbk4EWn",
+        "bio-livros": "https://s.shopee.com.br/1BOqFb0XAb"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "VERSÃO MODERNA DE O PRÍNCIPE 📖",
+      "_sinopse": "Inspirado no clássico de Maquiavel, Jacob Petry desvenda os bastidores das relações humanas e dos jogos de poder. A obra apresenta ferramentas práticas para identificar manipulações e agir com inteligência estratégica no dia a dia.",
+      "_link_bio": "https://s.shopee.com.br/1BOqFb0XAb"
     }
   }
 ]
