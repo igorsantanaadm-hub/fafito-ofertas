@@ -68,5 +68,40 @@
     "tipo": "arte",
     "frase": "SALVA O SOFÁ DOS GATO",
     "gerado_em": "2026-12-19T16:57:55+00:00"
+  },
+  {
+    "itemId": "lmd-6b05dc8e2fc811261f853658",
+    "canal": "moda",
+    "tipo": "arte",
+    "frase": "Fácil de usar",
+    "gerado_em": "2026-12-20T17:15:35+00:00"
+  },
+  {
+    "itemId": "ali-1005007168407889",
+    "canal": "tech",
+    "tipo": "arte",
+    "frase": "PARA CARREGAR TUDO RÁPIDO",
+    "gerado_em": "2026-12-20T17:15:37+00:00"
+  },
+  {
+    "itemId": "shp-55114813058",
+    "canal": "fitness",
+    "tipo": "arte",
+    "frase": "PRA CORRER MAIS RÁPIDO",
+    "gerado_em": "2026-12-20T17:15:40+00:00"
+  },
+  {
+    "itemId": "ali-1005009508968051",
+    "canal": "casa",
+    "tipo": "arte",
+    "frase": "PARA LIMPAR O MATO DO JARDIM",
+    "gerado_em": "2026-12-20T17:15:43+00:00"
+  },
+  {
+    "itemId": "ali-1005007805543979",
+    "canal": "beleza",
+    "tipo": "arte",
+    "frase": "PARA FAZER A UNHA EM CASA",
+    "gerado_em": "2026-12-20T17:15:45+00:00"
   }
 ]
