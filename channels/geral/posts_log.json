@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005006994667374",
-    "nome": "Suporte ajustável e dobrável para portátil – base ergonómica",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-03T01:20:28+00:00"
-  },
-  {
-    "itemId": "lmd-6851c195cd2fe4fb974f9ed2",
-    "nome": "Churrasqueira Elétrica Mallory Montana 2000 W Preto 220V B96",
-    "score": 85,
-    "canal": "casa",
-    "postado_em": "2026-12-03T15:58:16+00:00"
-  },
-  {
-    "itemId": "ali-1005004579780982",
-    "nome": "Tripé e monopé extensíveis para câmera de ação Ulanzi MT-58,",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-03T15:58:17+00:00"
-  },
-  {
-    "itemId": "ali-1005007115987093",
-    "nome": "GameSir Nova Lite Controle Sem Fio, Controle de Jogo para Sw",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-03T18:31:13+00:00"
-  },
-  {
-    "itemId": "ali-1005009806763573",
-    "nome": "Lápis de Contorno Labial Vermelho Cônico com Espelho e Gloss",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-04T01:33:17+00:00"
-  },
-  {
     "itemId": "ali-1005008923843215",
     "nome": "Essager mini 30w tipo c carregador pd qc3.0 rápido tipo c ca",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 85,
     "canal": "fitness",
     "postado_em": "2026-12-19T19:56:05+00:00"
+  },
+  {
+    "itemId": "lmd-6b05dc8e2fc811261f853658",
+    "nome": "Bermuda Dense Algodão Masculina",
+    "score": 100,
+    "canal": "moda",
+    "postado_em": "2026-12-20T02:02:55+00:00"
+  },
+  {
+    "itemId": "shp-18197089486",
+    "nome": "Camisa De Cachorro Estampada Com Desenho Animado Gato Malha ",
+    "score": 85,
+    "canal": "pet",
+    "postado_em": "2026-12-20T02:02:56+00:00"
+  },
+  {
+    "itemId": "ali-1005005470604431",
+    "nome": "8BitDo - Novo controlador de jogos sem fio Ultimate 2C para ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-20T02:02:56+00:00"
+  },
+  {
+    "itemId": "ali-1005007805543979",
+    "nome": "Conjunto de brocas elétricas 6 em 1 para unhas, ferramenta p",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-20T02:02:57+00:00"
+  },
+  {
+    "itemId": "ali-1005009508968051",
+    "nome": "Ferramenta de Aço Inoxidável para Remoção de Ervas Daninhas,",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-20T02:02:57+00:00"
   }
 ]
