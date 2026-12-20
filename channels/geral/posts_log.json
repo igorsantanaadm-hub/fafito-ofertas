@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005008923843215",
-    "nome": "Essager mini 30w tipo c carregador pd qc3.0 rápido tipo c ca",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-04T01:33:18+00:00"
-  },
-  {
-    "itemId": "ali-1005007168495742",
-    "nome": "Suporte do telefone móvel flexível ajustável suporte de celu",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-04T14:43:11+00:00"
-  },
-  {
-    "itemId": "ali-1005008830684400",
-    "nome": "Aparador de cabelo elétrico com lâmina ajustável e carregame",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-04T17:29:42+00:00"
-  },
-  {
-    "itemId": "ali-1005006864399184",
-    "nome": "Suporte de toalha de papel de cozinha adesivo cabide de teci",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-04T17:29:42+00:00"
-  },
-  {
-    "itemId": "ali-1005006081838553",
-    "nome": "Tripé extensível Ulanzi MT-79 com parafuso de 1/4 '' para câ",
-    "score": 93,
-    "canal": "tech",
-    "postado_em": "2026-12-04T17:29:43+00:00"
-  },
-  {
     "itemId": "ali-1005010044181535",
     "nome": "Kit profissional de cuidados com as unhas, 7-18 peças, aço i",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-20T02:02:57+00:00"
+  },
+  {
+    "itemId": "shp-48612636407",
+    "nome": "Coleção Dostoiévski - Box com 2 Livros - Edição de Luxo",
+    "score": 85,
+    "canal": "livros",
+    "postado_em": "2026-12-20T17:53:11+00:00"
+  },
+  {
+    "itemId": "ali-1005007168407889",
+    "nome": "Toocki 100w tipo c para tipo c cabo pd carregador de carrega",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-20T17:53:12+00:00"
+  },
+  {
+    "itemId": "shp-55114813058",
+    "nome": "Tênis de corrida, solado de borracha com placa de carbono, c",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-20T17:53:12+00:00"
+  },
+  {
+    "itemId": "shp-23494198405",
+    "nome": "Papete feminina Pérolas de strass de luxo sandália diferente",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-20T17:53:13+00:00"
+  },
+  {
+    "itemId": "ali-1005009873859885",
+    "nome": "Rhod bolso blush lábio vara lábio e bochecha hidratante vara",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-20T17:53:13+00:00"
   }
 ]
