@@ -191,6 +191,15 @@ verdade("pacote: link de afiliado", "https://s.click.aliexpress.com/e/_x" in txt
 verdade("pacote: frase do topo", "Frase do topo: Não gruda nada" in txt)
 verdade("pacote: figurinha", "LINK DE COMPRA AQUI 👈" in txt)
 
+# --- vídeo do dia: quem tem vídeo oficial do anúncio ganha preferência ---
+import videos  # noqa: E402
+VID = "https://video.aliexpress-media.com/play/u/ae_sg_item/1/p/1/e/6/t/10301/123.mp4"
+confere("nota: bônus com vídeo oficial", videos.nota_video({"score": 84}, {"video": VID}), 84 + videos.BONUS_VIDEO)
+confere("nota: vídeo de fora não ganha bônus", videos.nota_video({"score": 84}, {"video": "https://www.tiktok.com/x.mp4"}), 84)
+confere("nota: sem vídeo", videos.nota_video({"score": 84}, {}), 84)
+confere("com vídeo passa à frente de nota parecida", videos.nota_video({"score": 83}, {"video": VID}) > 87, True)
+confere("sem vídeo muito melhor continua na frente", videos.nota_video({"score": 83}, {"video": VID}) < 95, True)
+
 if falhas:
     print("FALHOU:\n" + "\n".join(falhas))
     sys.exit(1)

@@ -35,6 +35,9 @@ RAIZ = Path(__file__).parent.parent
 LOG = RAIZ / "channels" / "videos_log.json"
 CANAIS = ["tech", "casa", "beleza", "moda", "pet", "fitness", "baby", "livros"]
 JANELA_HORAS = 36
+# Bônus na nota de quem tem vídeo oficial do anúncio (AliExpress): a nota típica vai de ~80 a 90,
+# então o bônus põe o produto com vídeo na frente dos parecidos sem tirar a vez de uma oferta muito melhor.
+BONUS_VIDEO = 6
 
 
 def _data(texto: str):
@@ -45,8 +48,15 @@ def _data(texto: str):
         return None
 
 
+def nota_video(e: dict, p: dict) -> float:
+    """Nota da oferta para o vídeo do dia: a do post + BONUS_VIDEO se o anúncio tem vídeo oficial."""
+    from aliexpress_fetch import video_oficial
+    return (e.get("score") or 0) + (BONUS_VIDEO if video_oficial(p.get("video")) else 0)
+
+
 def candidatos(feitos: set) -> list:
-    """Ofertas das últimas JANELA_HORAS horas, ainda sem vídeo, da melhor nota para a pior."""
+    """Ofertas das últimas JANELA_HORAS horas, ainda sem vídeo, da melhor nota para a pior
+    (quem tem vídeo oficial do anúncio ganha BONUS_VIDEO)."""
     limite = datetime.now(timezone.utc) - timedelta(hours=JANELA_HORAS)
     saida = []
     for canal in CANAIS:
@@ -60,7 +70,7 @@ def candidatos(feitos: set) -> list:
                 continue
             if not p.get("priceMin") or not (p.get("imagem") or p.get("imageUrl")):
                 continue
-            saida.append((e.get("score", 0), quando, canal, dict(p, _canal=canal)))
+            saida.append((nota_video(e, p), quando, canal, dict(p, _canal=canal)))
     saida.sort(key=lambda x: (-x[0], -x[1].timestamp()))
     return saida
 
@@ -304,6 +314,7 @@ def main_top5():
                "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if ids_meta:
         entrada["meta"] = ids_meta  # ids no Instagram/Facebook: a coleta de métricas lê daqui
+        entrada["post"] = textos().get("post")  # número do "Comenta QUERO" (já registrado na publicação)
     log.append(entrada)
     LOG.write_text(json.dumps(log[-300:], ensure_ascii=False, indent=2), encoding="utf-8")
 
