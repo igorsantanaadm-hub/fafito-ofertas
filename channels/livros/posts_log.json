@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-689f700cf10b88eba388f37d",
-    "nome": "Livro de Colorir Comfy Vibes - Ciranda Cultural",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-689f700cf10b88eba388f37d",
-      "productName": "Livro de Colorir Comfy Vibes - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.3009,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/MCpO8pt02YqV",
-      "productLink": "https://www.toymania.com.br/comfy-vibes---livro-de-colorir/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006849/Comfy-Vibes---Livro-de-Colorir---Ciranda-0.jpg?v=638874919487170000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 60,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-689f700cf10b88eba388f378",
     "nome": "Livro Patrulha Canina Filhotes em Ação - Ciranda Cultural",
     "score": 60,
@@ -5114,6 +5093,40 @@
       "_chamada": "VERSÃO MODERNA DE O PRÍNCIPE 📖",
       "_sinopse": "Inspirado no clássico de Maquiavel, Jacob Petry desvenda os bastidores das relações humanas e dos jogos de poder. A obra apresenta ferramentas práticas para identificar manipulações e agir com inteligência estratégica no dia a dia.",
       "_link_bio": "https://s.shopee.com.br/1BOqFb0XAb"
+    }
+  },
+  {
+    "itemId": "shp-21999382034",
+    "nome": "Biblioteca Estoica Grandes Mestres Vol. 01 - Box com 4 Livro",
+    "score": 77,
+    "score_partes": "desconto 32/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 10/10 · envio nacional 15/15",
+    "postado_em": "2026-12-21T20:28:30+00:00",
+    "produto_data": {
+      "itemId": "shp-21999382034",
+      "productName": "Biblioteca Estoica Grandes Mestres Vol. 01 - Box com 4 Livros",
+      "priceMin": 4990000,
+      "priceMax": "49.9",
+      "priceDiscountRate": 0.44,
+      "ratingStar": 5.0,
+      "sales": 980,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rdxy-lzrsh515lzkye2",
+      "productLink": "https://shopee.com.br/product/482840775/21999382034",
+      "offerLink": "https://s.shopee.com.br/9fNPwnJKxY",
+      "commissionRate": "0.11",
+      "shopName": "Online Editora",
+      "comissao": 11.0,
+      "fonte": "shopee",
+      "_termo": "box livros",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/9fNPwnJKxY",
+        "bio-livros": "https://s.shopee.com.br/9V3zkUskwu"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA LER COM CALMA 📚",
+      "_sinopse": "Este box reúne quatro obras fundamentais da filosofia estoica, trazendo reflexões profundas sobre sabedoria, resiliência e controle emocional de grandes pensadores da antiguidade. Uma leitura essencial para o autoconhecimento e para lidar com os desafios do dia a dia com serenidade.",
+      "_link_bio": "https://s.shopee.com.br/9V3zkUskwu"
     }
   }
 ]
