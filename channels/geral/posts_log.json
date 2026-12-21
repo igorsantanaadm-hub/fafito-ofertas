@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "ali-1005007469003552",
-    "nome": "Ulanzi A100 Microfone de lapela sem fio profissional 20M Áud",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-06T14:21:23+00:00"
-  },
-  {
-    "itemId": "ali-1005010759531551",
-    "nome": "HTMCK Chuveiro de mão com filtro e interruptor liga/desliga,",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-06T17:21:15+00:00"
-  },
-  {
-    "itemId": "ali-1005004656695206",
-    "nome": "Tribit portátil bluetooth alto-falante 90w stormbox explosão",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-06T17:21:16+00:00"
-  },
-  {
-    "itemId": "lmd-693b2e8f7c5e746f626c9aca",
-    "nome": "Panela de Pressão Indução Brinox Pressure Antiaderente Ceram",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-07T00:10:03+00:00"
-  },
-  {
     "itemId": "ali-1005007174443966",
     "nome": "Ulanzi UA12/UA20 Tubo de ar portátil 12W Luz de preenchiment",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 85,
     "canal": "moda",
     "postado_em": "2026-12-21T02:24:26+00:00"
+  },
+  {
+    "itemId": "shp-40682289936",
+    "nome": "Tênis Feminino Esportivo Academia Treino Caminhada Corrida E",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-21T21:46:54+00:00"
+  },
+  {
+    "itemId": "shp-15295040993",
+    "nome": "FADVAN Cílios Volume Formato YY 0,05 0,07 C D L M 6-15MM Olh",
+    "score": 85,
+    "canal": "beleza",
+    "postado_em": "2026-12-21T21:46:55+00:00"
+  },
+  {
+    "itemId": "amz-B07RRDLZQY",
+    "nome": "Liquidificador Philips Walita Daily 2L 550W 220v",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-21T21:46:55+00:00"
+  },
+  {
+    "itemId": "amz-B0FG7K23NS",
+    "nome": "Placa de Som USB Q-12 Profissional com Monitor",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-21T21:46:56+00:00"
   }
 ]
