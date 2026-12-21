@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { createHmac } from "node:crypto";
 
 import worker from "../src/index.js";
-import { tratarMeta, textoLinks } from "../src/quero.js";
+import { tratarMeta, textoLinks, receberWebhook } from "../src/quero.js";
 
 function d1Falso() {
   const db = new DatabaseSync(":memory:");
@@ -177,3 +177,27 @@ test("respostas com mais de 90 dias são apagadas", async () => {
   await tratarMeta({ object: "instagram", entry: [] }, env);
   assert.deepEqual(env.DB.raw.prepare("SELECT id FROM respostas").all().map((r) => r.id), ["nova"]);
 });
+
+test("diário do webhook: anota a chegada e a assinatura inválida, sem texto do comentário", async () => {
+  const kv = new Map();
+  const midia = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } };
+  const esperas = [];
+  const ctx = { waitUntil: (p) => esperas.push(p) };
+  const e = { ...env, MIDIA: midia };
+  const ruim = new Request("https://x/meta", { method: "POST", body: "{}", headers: { "X-Hub-Signature-256": "sha256=00" } });
+  assert.equal((await receberWebhook(ruim, e, ctx)).status, 403);
+  await Promise.all(esperas.splice(0));
+  const corpo = JSON.stringify({ object: "instagram", entry: [{ id: "1", changes: [{ field: "comments", value: { text: "quero segredo" } }] }] });
+  const ok = new Request("https://x/meta", { method: "POST", body: corpo, headers: { "X-Hub-Signature-256": "sha256=" + await assinar("app", corpo) } });
+  assert.equal((await receberWebhook(ok, e, ctx)).status, 200);
+  await Promise.all(esperas.splice(0));
+  const diario = JSON.parse(kv.get("meta:diario"));
+  assert.ok(diario.some((r) => r.resultado === "assinatura inválida"));
+  const recebido = diario.find((r) => r.resultado === "recebido");
+  assert.deepEqual([recebido.objeto, recebido.campos], ["instagram", ["comments"]]);
+  assert.ok(!kv.get("meta:diario").includes("segredo"));
+});
+
+function assinar(segredo, corpo) {
+  return createHmac("sha256", segredo).update(corpo).digest("hex");
+}
