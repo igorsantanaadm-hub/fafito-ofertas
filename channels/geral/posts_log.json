@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "ali-1005007174443966",
-    "nome": "Ulanzi UA12/UA20 Tubo de ar portátil 12W Luz de preenchiment",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-07T00:10:03+00:00"
-  },
-  {
-    "itemId": "lmd-68c370d97d03f9fb1c63afb0",
-    "nome": "Body Splash Hidratante Corpo E Cabelo Amor De Verão Carmed -",
-    "score": 100,
-    "canal": "beleza",
-    "postado_em": "2026-12-08T03:06:51+00:00"
-  },
-  {
-    "itemId": "lmd-693b2e8f7c5e746f626c9adf",
-    "nome": "Panela de Pressão Indução Brinox Antiaderente Ceramic Life P",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-08T03:06:51+00:00"
-  },
-  {
-    "itemId": "ali-1005006244357823",
-    "nome": "Ulanzi reversível Leg Light Stand, alumínio liga tripé, proj",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-08T03:06:52+00:00"
-  },
-  {
     "itemId": "lmd-6a9acca71582b1e4ba1c5954",
     "nome": "Shampoo Elseve Collagen Lifter 200ml",
     "score": 85,
@@ -1398,5 +1370,33 @@
     "score": 100,
     "canal": "tech",
     "postado_em": "2026-12-21T21:46:56+00:00"
+  },
+  {
+    "itemId": "shp-20198037741",
+    "nome": "Corda de Pular Profissional Crossfit Treino",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-21T23:13:04+00:00"
+  },
+  {
+    "itemId": "amz-B09FTL6HQW",
+    "nome": "Horizon Forbidden West PS5 em Oferta!",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-21T23:13:04+00:00"
+  },
+  {
+    "itemId": "amz-B08YZF9RK5",
+    "nome": "Hidratante Corporal Neutrogena Body Care Hidrata & Revitaliz",
+    "score": 100,
+    "canal": "beleza",
+    "postado_em": "2026-12-21T23:13:05+00:00"
+  },
+  {
+    "itemId": "shp-18698029708",
+    "nome": "Ventilador de Teto PRO com LED e Controle Remoto",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-21T23:13:06+00:00"
   }
 ]
