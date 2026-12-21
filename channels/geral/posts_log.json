@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "ali-1005013082537711",
-    "nome": "Carregador USB C PD 120W com 4 Portas, Carregamento Rápido 3",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-05T17:21:34+00:00"
-  },
-  {
-    "itemId": "ali-1005013255235887",
-    "nome": "Conjunto de ferramentas para fazer roscas em tubos de PVC, p",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-06T00:06:02+00:00"
-  },
-  {
-    "itemId": "ali-1005010037251642",
-    "nome": "Novo Alto-falante Bluetooth LED Sem Fio à Prova D'Água para ",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-06T00:06:02+00:00"
-  },
-  {
-    "itemId": "ali-1005013393446172",
-    "nome": "Dispensador de sacos plásticos de rede cinza para montagem n",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-06T14:21:22+00:00"
-  },
-  {
     "itemId": "ali-1005007469003552",
     "nome": "Ulanzi A100 Microfone de lapela sem fio profissional 20M Áud",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-20T20:15:58+00:00"
+  },
+  {
+    "itemId": "amz-B0D6SGVZSV",
+    "nome": "Creme Hidratante Intensivo Darrow Nutriol 400g",
+    "score": 100,
+    "canal": "beleza",
+    "postado_em": "2026-12-21T02:24:23+00:00"
+  },
+  {
+    "itemId": "shp-23393954691",
+    "nome": "Batedor Misturador Mixer Elétrico para Bebidas Leite Café Cl",
+    "score": 89,
+    "canal": "casa",
+    "postado_em": "2026-12-21T02:24:24+00:00"
+  },
+  {
+    "itemId": "ali-1005004193115981",
+    "nome": "Fone de ouvido para jogos RGB dinâmico Fifine com microfone ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-21T02:24:24+00:00"
+  },
+  {
+    "itemId": "lmd-6b020b8b694c4a04caf7b983",
+    "nome": "Camiseta Pima Raglan Feminina",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-21T02:24:26+00:00"
   }
 ]
