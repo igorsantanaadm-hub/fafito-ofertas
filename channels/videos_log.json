@@ -593,5 +593,20 @@
       "instagram": "18096675470222063",
       "facebook": "1572980309233517"
     }
+  },
+  {
+    "itemId": "lmd-689f700cf10b88eba388f37e",
+    "canal": "livros",
+    "nome": "Livro de Colorir Comfy and Fluffy Red",
+    "gancho": "POV: você encontrou o presente que quem ama colorir vai amar",
+    "modelo": "presente",
+    "roteiro": "ia",
+    "video_anuncio": false,
+    "gerado_em": "2026-12-22T20:51:28+00:00",
+    "post": 13,
+    "meta": {
+      "instagram": "17934550653442246",
+      "facebook": "1944925326920161"
+    }
   }
 ]
