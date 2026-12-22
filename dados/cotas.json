@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-22T20:43:05.626Z",
+  "atualizado_em": "2026-12-22T20:51:32.155Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 36,
+      "usado": 37,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-23T08:00:00.000Z",
@@ -16,7 +16,7 @@
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-23T08:00:00.000Z",
-      "esgotada_em": "2026-12-15T17:41:11.173Z",
+      "esgotada_em": "2026-12-22T20:49:41.685Z",
       "conta": "gemini-f70525"
     }
   ],
