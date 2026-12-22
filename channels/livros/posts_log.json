@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-689f700cf10b88eba388f378",
-    "nome": "Livro Patrulha Canina Filhotes em Ação - Ciranda Cultural",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-689f700cf10b88eba388f378",
-      "productName": "Livro Patrulha Canina Filhotes em Ação - Ciranda Cultural",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.3334,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/niMW4Vurkmn0",
-      "productLink": "https://www.toymania.com.br/patrulha-canina---filhotes-em-acao/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006494/Livro-Patrulha-Canina-Filhotes-em-A--o---Ciranda-Cultural-0.jpg?v=638850734495230000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 60,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-689f700df10b88eba388f380",
     "nome": "Livro de Colorir Cute and Cozy Orange - Ciranda Cultural",
     "score": 60,
@@ -5127,6 +5106,40 @@
       "_chamada": "PARA LER COM CALMA 📚",
       "_sinopse": "Este box reúne quatro obras fundamentais da filosofia estoica, trazendo reflexões profundas sobre sabedoria, resiliência e controle emocional de grandes pensadores da antiguidade. Uma leitura essencial para o autoconhecimento e para lidar com os desafios do dia a dia com serenidade.",
       "_link_bio": "https://s.shopee.com.br/9V3zkUskwu"
+    }
+  },
+  {
+    "itemId": "shp-21997665843",
+    "nome": "Tom & Jerry Revista em Quadrinhos Edição 05",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 5/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-22T07:05:11+00:00",
+    "produto_data": {
+      "itemId": "shp-21997665843",
+      "productName": "Tom & Jerry Revista em Quadrinhos Edição 05",
+      "priceMin": 790000,
+      "priceMax": "7.9",
+      "priceDiscountRate": 1.0,
+      "ratingStar": 4.9,
+      "sales": 76,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7rd3p-lu7xs0g5dhz49c",
+      "productLink": "https://shopee.com.br/product/482840775/21997665843",
+      "offerLink": "https://s.shopee.com.br/9pgqqosfAv",
+      "commissionRate": "0.08",
+      "shopName": "Online Editora",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "hq quadrinhos",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/9pgqqosfAv",
+        "bio-livros": "https://s.shopee.com.br/8poJeznGb8"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA QUEM AMA ESSES DOIS 🐱",
+      "_sinopse": "Divirta-se com as confusões clássicas do gato Tom e do rato Jerry nesta edição em quadrinhos cheia de perseguições, armadilhas e muitas risadas para todas as idades.",
+      "_link_bio": "https://s.shopee.com.br/8poJeznGb8"
     }
   }
 ]
