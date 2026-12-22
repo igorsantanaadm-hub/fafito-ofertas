@@ -138,5 +138,40 @@
     "tipo": "arte",
     "frase": "AREIA QUE NÃO FAZ BAGUNÇA",
     "gerado_em": "2026-12-21T21:02:55+00:00"
+  },
+  {
+    "itemId": "lmd-689f700cf10b88eba388f37e",
+    "canal": "livros",
+    "tipo": "arte",
+    "frase": "PARA RELAXAR COLORINHO",
+    "gerado_em": "2026-12-22T19:14:47+00:00"
+  },
+  {
+    "itemId": "ali-1005002542300503",
+    "canal": "tech",
+    "tipo": "vídeo do anúncio",
+    "frase": "LUZ BOA PARA GRAVAR VÍDEO",
+    "gerado_em": "2026-12-22T19:14:59+00:00"
+  },
+  {
+    "itemId": "ali-1005006996327742",
+    "canal": "beleza",
+    "tipo": "vídeo do anúncio",
+    "frase": "PRA LEVAR NA BOLSA",
+    "gerado_em": "2026-12-22T19:15:11+00:00"
+  },
+  {
+    "itemId": "shp-22999247409",
+    "canal": "casa",
+    "tipo": "arte",
+    "frase": "NÃO ESPANA O PARAFUSO",
+    "gerado_em": "2026-12-22T19:15:13+00:00"
+  },
+  {
+    "itemId": "shp-23498724368",
+    "canal": "fitness",
+    "tipo": "arte",
+    "frase": "PARA TREINAR EM QUALQUER LUGAR",
+    "gerado_em": "2026-12-22T19:15:15+00:00"
   }
 ]
