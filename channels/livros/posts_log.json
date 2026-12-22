@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad859245c596a967db07a",
-    "nome": "Livro de Atividades Os Monstrinhos das Emoções - Ciranda Cul",
-    "score": 60,
-    "produto_data": {
-      "itemId": "lmd-6a9ad859245c596a967db07a",
-      "productName": "Livro de Atividades Os Monstrinhos das Emoções - Ciranda Cultural",
-      "priceMin": 9999000,
-      "priceDiscountRate": 0.3747,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/VsSHCBVe8C9X",
-      "productLink": "https://www.toymania.com.br/livro-de-atividades-os-monstrinhos-das-emocoes-e-sentimentos-ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1016246/20590-Image-1.jpg?v=639148836124170000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 60,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-689f700df10b88eba388f382",
     "nome": "Livro de Colorir Cozy Time - Ciranda Cultural",
     "score": 40,
@@ -5148,6 +5127,39 @@
         "bio-livros": "https://lmdee.link/UM4QIAmATFot?mdasc=bio-livros"
       },
       "_link_bio": "https://lmdee.link/UM4QIAmATFot?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "shp-40880694940",
+    "nome": "Quarta Asa Fantasia Romance Esmalte Pino Dragão Livro Temáti",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 5/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-22T22:28:15+00:00",
+    "produto_data": {
+      "itemId": "shp-40880694940",
+      "productName": "Quarta Asa Fantasia Romance Esmalte Pino Dragão Livro Temático Broche Lapela Emblemas Mochila Acessórios Presente Para A",
+      "priceMin": 672000,
+      "priceMax": "6.72",
+      "priceDiscountRate": 0.66,
+      "ratingStar": 5.0,
+      "sales": 23,
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134207-820l4-mo592ne2f9j74c",
+      "productLink": "https://shopee.com.br/product/575929988/40880694940",
+      "offerLink": "https://s.shopee.com.br/2gDhL2tzs1",
+      "commissionRate": "0.08",
+      "shopName": "broche,pins,badges,jewelry",
+      "comissao": 8.0,
+      "fonte": "shopee",
+      "_termo": "livro fantasia",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/2gDhL2tzs1",
+        "bio-livros": "https://s.shopee.com.br/70MgV0zZG1"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PRA QUEM AMA ESSA HISTÓRIA 🐉",
+      "_link_bio": "https://s.shopee.com.br/70MgV0zZG1"
     }
   }
 ]
