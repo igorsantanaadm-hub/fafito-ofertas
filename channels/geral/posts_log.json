@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "ali-1005013100827732",
-    "nome": "Novo Conjunto de Brilho Labial Elf: Manga-Melancia, Menta-Ch",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-09T00:14:24+00:00"
-  },
-  {
-    "itemId": "shp-22597840562",
-    "nome": "Arranhador para Gatos Redondo com Bolinha Interativo Relax A",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-09T02:03:36+00:00"
-  },
-  {
-    "itemId": "shp-54905119793",
-    "nome": "Short Saia Academia Feminino Cintura Alta Legging Fitness",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-09T02:03:37+00:00"
-  },
-  {
     "itemId": "shp-19044723152",
     "nome": "Sapato Social Masculino Confortável Elegante com Carteira Ci",
     "score": 85,
@@ -1398,5 +1377,26 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-22T19:58:55+00:00"
+  },
+  {
+    "itemId": "ali-1005007010195962",
+    "nome": "NASCIDO PRETTY-Gel Base para Unhas, Top Coat, Borracha, Refo",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-22T21:38:27+00:00"
+  },
+  {
+    "itemId": "amz-B07XQR5LR6",
+    "nome": "Climatizador Mondial 4 em 1 com Timer",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-22T21:38:28+00:00"
+  },
+  {
+    "itemId": "ali-1005006243272685",
+    "nome": "Ulanzi TT43 TT43 II, tripé de luz com pernas reversíveis em ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-22T21:38:29+00:00"
   }
 ]
