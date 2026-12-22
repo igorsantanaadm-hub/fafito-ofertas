@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9acca71582b1e4ba1c5954",
-    "nome": "Shampoo Elseve Collagen Lifter 200ml",
-    "score": 85,
-    "canal": "beleza",
-    "postado_em": "2026-12-08T05:22:24+00:00"
-  },
-  {
-    "itemId": "ali-1005008248128359",
-    "nome": "Luz solar led ao ar livre luzes de natal 8 modos fio cobre g",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-08T05:22:24+00:00"
-  },
-  {
-    "itemId": "ali-1005007907781450",
-    "nome": "Ulanzi FALCAM F38 Universal Arca-Swiss Slot Sistema de Liber",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-08T05:22:25+00:00"
-  },
-  {
-    "itemId": "ali-1005002996690653",
-    "nome": "Ulanzi metal super braçadeira com cabeça esférica dupla braç",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-08T08:22:15+00:00"
-  },
-  {
     "itemId": "ali-1005006995294624",
     "nome": "KZ-EDX Pro X Dynamic Drive Fone de ouvido, HiFi Bass, Música",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 100,
     "canal": "casa",
     "postado_em": "2026-12-21T23:13:06+00:00"
+  },
+  {
+    "itemId": "ali-1005012910515325",
+    "nome": "Maquiagem, blush para bochechas, blush cremoso, bastão de bl",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-22T03:59:59+00:00"
+  },
+  {
+    "itemId": "shp-22999247409",
+    "nome": "Jogo 6 Ponteiras Philips Magnéticos PH2 de Impacto Anti Derr",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-22T04:00:00+00:00"
+  },
+  {
+    "itemId": "shp-58268225112",
+    "nome": "Tênis Masculino e Feminino Caminhada Academia Corrida Esport",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-22T04:00:01+00:00"
+  },
+  {
+    "itemId": "ali-1005002542300503",
+    "nome": "Ulanzi VL120 RGB luz de câmera com difusor 2500-9000K CRI 95",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-22T04:00:01+00:00"
   }
 ]
