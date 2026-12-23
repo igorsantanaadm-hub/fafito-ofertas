@@ -1,47 +1,5 @@
 [
   {
-    "itemId": "lmd-689f700df10b88eba388f382",
-    "nome": "Livro de Colorir Cozy Time - Ciranda Cultural",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-689f700df10b88eba388f382",
-      "productName": "Livro de Colorir Cozy Time - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.2649,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/qrTaVF2h4jzf",
-      "productLink": "https://www.toymania.com.br/cozy-time---livro-de-colorir/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006826/Cozy-Time---Livro-de-Colorir---Ciranda-0.jpg?v=638874919132730000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 40,
-      "_canal": "livros"
-    }
-  },
-  {
-    "itemId": "lmd-689f700df10b88eba388f381",
-    "nome": "Livro de Colorir Comfy Days Relaxante - Ciranda Cultural",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-689f700df10b88eba388f381",
-      "productName": "Livro de Colorir Comfy Days Relaxante - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.2649,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/38mRNW69FUgn",
-      "productLink": "https://www.toymania.com.br/comfy-days---livro-de-colorir/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006838/Livro-de-Colorir-Comfy-Days-Relaxante-Ciranda-0.jpg?v=638875905632530000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 40,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-6a9ad881245c596a967dbdda",
     "nome": "Dinossauros Ler, Colorir e Brincar - Ciranda Cultural",
     "score": 40,
@@ -5160,6 +5118,68 @@
       "_canal": "livros",
       "_chamada": "PRA QUEM AMA ESSA HISTÓRIA 🐉",
       "_link_bio": "https://s.shopee.com.br/70MgV0zZG1"
+    }
+  },
+  {
+    "itemId": "shp-22893805959",
+    "nome": "Kit 3 Livro Caixa Decorativo Fake Pequeno",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-23T18:15:52+00:00",
+    "produto_data": {
+      "itemId": "shp-22893805959",
+      "productName": "Kit 3 Livro Caixa Decorativo Fake Pequeno",
+      "priceMin": 2999000,
+      "priceMax": "70",
+      "priceDiscountRate": 0.57,
+      "ratingStar": 4.9,
+      "sales": 588,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134201-820lg-mqy3mli5j01w7e",
+      "productLink": "https://shopee.com.br/product/1473664744/22893805959",
+      "offerLink": "https://s.shopee.com.br/BWNg02cng",
+      "commissionRate": "0.03",
+      "shopName": "CHIC UTILIDADES",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "box livros",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/BWNg02cng",
+        "bio-livros": "https://s.shopee.com.br/3g6FqTNgsW"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA DAR UM UP NA ESTANTE 📚",
+      "_link_bio": "https://s.shopee.com.br/3g6FqTNgsW"
+    }
+  },
+  {
+    "itemId": "lmd-689f700df10b88eba388f380",
+    "nome": "Livro de Colorir Cute and Cozy Orange - Ciranda Cultural",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-23T18:16:17+00:00",
+    "produto_data": {
+      "itemId": "lmd-689f700df10b88eba388f380",
+      "productName": "Livro de Colorir Cute and Cozy Orange - Ciranda Cultural",
+      "priceMin": 1999000,
+      "priceDiscountRate": 0.3057,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/cdUwakt1yaFa?mdasc=tg-livros",
+      "productLink": "https://www.toymania.com.br/cute-and-cozy-orange---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006845/Cute-and-Cozy-Orange---Livro-de-Colorir-0.jpg?v=638874890134430000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA RELAXAR COLORINDO 🖍️",
+      "_links": {
+        "bio-livros": "https://lmdee.link/cdUwakt1yaFa?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/cdUwakt1yaFa?mdasc=bio-livros"
     }
   }
 ]
