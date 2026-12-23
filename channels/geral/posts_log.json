@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "shp-22893738408",
-    "nome": "Jogo de Lençol 400 Fios Extra Macio c/ Fronhas Ponto Palito ",
-    "score": 92,
-    "canal": "baby",
-    "postado_em": "2026-12-10T04:26:11+00:00"
-  },
-  {
-    "itemId": "amz-B0DCCFRMX8",
-    "nome": "Sanduicheira Elgin Brunch Time 2 Em 1 800W 127v",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-10T04:26:12+00:00"
-  },
-  {
-    "itemId": "ali-1005007215908095",
-    "nome": "Ampulheta-Soft Brilho Maquiagem Escova, Cabelo Fibra Macia, ",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-10T04:26:12+00:00"
-  },
-  {
-    "itemId": "shp-21297991332",
-    "nome": "Livro de Colorir Cozy Time Ilustrações Exclusivas 48 Páginas",
-    "score": 88,
-    "canal": "livros",
-    "postado_em": "2026-12-10T04:26:13+00:00"
-  },
-  {
     "itemId": "amz-B0C6V4JGBW",
     "nome": "Roteador Wi-Fi 6 Intelbras W6-1500 - Cobertura 140m²",
     "score": 100,
@@ -1398,5 +1370,33 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-23T19:40:24+00:00"
+  },
+  {
+    "itemId": "shp-22096426333",
+    "nome": "Calça Mom Jeans Cintura Alta Feminina Levanta Bumbum",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-23T21:28:33+00:00"
+  },
+  {
+    "itemId": "ali-1005010037140999",
+    "nome": "Conjunto de 4 peças para lábios - 3 delineadores labiais + 1",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-23T21:28:33+00:00"
+  },
+  {
+    "itemId": "shp-58209797645",
+    "nome": "Suporte Com Rodinhas Para Vaso De Plantas, Botijão de Gás",
+    "score": 85,
+    "canal": "casa",
+    "postado_em": "2026-12-23T21:28:34+00:00"
+  },
+  {
+    "itemId": "ali-1005003302647641",
+    "nome": "Hohem isconstante q handheld cardan estabilizador telefone s",
+    "score": 86,
+    "canal": "tech",
+    "postado_em": "2026-12-23T21:28:34+00:00"
   }
 ]
