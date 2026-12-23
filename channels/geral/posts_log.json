@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "shp-19044723152",
-    "nome": "Sapato Social Masculino Confortável Elegante com Carteira Ci",
-    "score": 85,
-    "canal": "moda",
-    "postado_em": "2026-12-09T02:03:38+00:00"
-  },
-  {
-    "itemId": "shp-19697980846",
-    "nome": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E2",
-    "score": 92,
-    "canal": "casa",
-    "postado_em": "2026-12-09T02:03:38+00:00"
-  },
-  {
-    "itemId": "shp-23099869803",
-    "nome": "Kit Clareador Facial Completo Hidrabene – Sabonete, Sérum Mu",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-09T02:03:39+00:00"
-  },
-  {
-    "itemId": "shp-23498810233",
-    "nome": "Kit Jornal Pet Higiênico 50/100/150/200 Folhas Biodegradável",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-09T07:46:36+00:00"
-  },
-  {
     "itemId": "shp-58201517935",
     "nome": "Livro Interativo com Som Infantil Bilíngue Português Inglês ",
     "score": 85,
@@ -1398,5 +1370,33 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-22T21:38:29+00:00"
+  },
+  {
+    "itemId": "amz-B07XZDZWTG",
+    "nome": "NexGard Antipulgas e Carrapatos para Cães de 4,1 a 10kg, 1 t",
+    "score": 85,
+    "canal": "pet",
+    "postado_em": "2026-12-23T03:27:30+00:00"
+  },
+  {
+    "itemId": "shp-46465538834",
+    "nome": "[B : LAB] Tamanho Da Amostra Matcha Cleanser/CICA Barrier Ap",
+    "score": 85,
+    "canal": "beleza",
+    "postado_em": "2026-12-23T03:27:31+00:00"
+  },
+  {
+    "itemId": "ali-1005002519399773",
+    "nome": "Ulanzi VL120 RGB Câmera Luz de Vídeo Mini Portátil 3100mAh F",
+    "score": 93,
+    "canal": "tech",
+    "postado_em": "2026-12-23T03:27:32+00:00"
+  },
+  {
+    "itemId": "ali-1005010044074133",
+    "nome": "Tesoura de Poda Reta de 190mm em Aço Inoxidável com Cabo Ant",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-23T03:27:32+00:00"
   }
 ]
