@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "shp-58201517935",
-    "nome": "Livro Interativo com Som Infantil Bilíngue Português Inglês ",
-    "score": 85,
-    "canal": "livros",
-    "postado_em": "2026-12-09T07:46:36+00:00"
-  },
-  {
-    "itemId": "lmd-6851c14dcd2fe4fb974f985f",
-    "nome": "Aspirador de Pó Philco com Filtro HEPA Branco e Laranja PAS1",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-09T07:46:38+00:00"
-  },
-  {
-    "itemId": "shp-22099191110",
-    "nome": "Garrafa Térmica WATERSY 500ml - 48h Frio! Perfeita para Acad",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-09T07:46:39+00:00"
-  },
-  {
-    "itemId": "shp-41278843530",
-    "nome": "Boné Masculino Five Panel Bordado Malha para Masculino Femin",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-09T07:46:40+00:00"
-  },
-  {
-    "itemId": "amz-B0BBWPWN9J",
-    "nome": "Suporte Fixo Universal TV 14 a 84 Polegadas",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-10T04:26:11+00:00"
-  },
-  {
     "itemId": "shp-22893738408",
     "nome": "Jogo de Lençol 400 Fios Extra Macio c/ Fronhas Ponto Palito ",
     "score": 92,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-23T03:27:32+00:00"
+  },
+  {
+    "itemId": "shp-46802017676",
+    "nome": "Mordedor P/ Bebê - Alívio Dentição - 100% Natural Super Maci",
+    "score": 88,
+    "canal": "baby",
+    "postado_em": "2026-12-23T19:40:20+00:00"
+  },
+  {
+    "itemId": "shp-58252074262",
+    "nome": "Camiseta Masculina Importada Bo..os Camisa 100% Algodão Moda",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-23T19:40:21+00:00"
+  },
+  {
+    "itemId": "shp-29842873054",
+    "nome": "FTW Whey Protein Concentrado 1kg Refil - 15g Proteína Por Do",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-23T19:40:22+00:00"
+  },
+  {
+    "itemId": "ali-1005010376426423",
+    "nome": "Conjunto de 13/33 Pincéis de Maquiagem Profissionais com Ace",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-23T19:40:23+00:00"
+  },
+  {
+    "itemId": "ali-1005003647752711",
+    "nome": "Ulanzi Link Phone Vídeo Vlog Gaiola com alça ajustável, Cold",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-23T19:40:24+00:00"
   }
 ]
