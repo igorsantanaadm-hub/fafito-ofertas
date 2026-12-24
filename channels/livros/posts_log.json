@@ -1,47 +1,5 @@
 [
   {
-    "itemId": "lmd-692f21ef7c5e746f626c5264",
-    "nome": "Livro Toque e sinta Brincando na Selva - Ciranda Cultural",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-692f21ef7c5e746f626c5264",
-      "productName": "Livro Toque e sinta Brincando na Selva - Ciranda Cultural",
-      "priceMin": 999000,
-      "priceDiscountRate": 0.225,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/Zlk3S7fb07wX",
-      "productLink": "https://www.toymania.com.br/livro-brincando-na-selva-toque-a-barriguinha/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1011011/Livro-Toque-e-sinta-Brincando-na-Selva---Ciranda-Cultural-0.jpg?v=638948510698400000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 40,
-      "_canal": "livros"
-    }
-  },
-  {
-    "itemId": "lmd-686d65845a25501bfcd19da2",
-    "nome": "Bomba Caneta 2.5” 11 Estágios 1/3hp 220V Matsuyama",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-686d65845a25501bfcd19da2",
-      "productName": "Bomba Caneta 2.5” 11 Estágios 1/3hp 220V Matsuyama",
-      "priceMin": 62777000,
-      "priceDiscountRate": 0.2018,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/f8pKDqIF3CHQ",
-      "productLink": "https://www.ferramentaskennedy.com.br/bomba-caneta-25-11-estagios-13hp-220v-matsuyama/p",
-      "imagem": "https://fken.vteximg.com.br/arquivos/ids/281570/bomba-caneta-25-11-estagios-13hp-220v-matsuyama.jpg?v=638555617016930000",
-      "fonte": "lomadee",
-      "_lomadee_org": "7f241a92-3f89-4346-86ab-babace37ef8a",
-      "_score": 40,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-693b2e987c5e746f626ca0de",
     "nome": "Glargilin 100UI/ml Solução Injetável 3ml 1 Caneta - Biomm",
     "score": 40,
@@ -5193,6 +5151,64 @@
       "_chamada": "DOIS CLÁSSICOS PRA LER NO FDS 📖",
       "_sinopse": "Este box reúne histórias marcantes da literatura mundial. Acompanhe a emocionante trajetória e os relatos de Anne Frank na anexa, e encante-se com a delicada e profunda jornada poética do Pequeno Príncipe por diferentes mundos.",
       "_link_bio": "https://s.shopee.com.br/6VQS3GMz5v"
+    }
+  },
+  {
+    "itemId": "lmd-689f700df10b88eba388f382",
+    "nome": "Livro de Colorir Cozy Time - Ciranda Cultural",
+    "score": 56,
+    "score_partes": "desconto 16/40 · envio nacional 15/15",
+    "postado_em": "2026-12-24T17:57:07+00:00",
+    "produto_data": {
+      "itemId": "lmd-689f700df10b88eba388f382",
+      "productName": "Livro de Colorir Cozy Time - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.2649,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/qrTaVF2h4jzf?mdasc=tg-livros",
+      "productLink": "https://www.toymania.com.br/cozy-time---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006826/Cozy-Time---Livro-de-Colorir---Ciranda-0.jpg?v=638874919132730000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 56,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA RELAXAR COLORINDO 🎨",
+      "_links": {
+        "bio-livros": "https://lmdee.link/qrTaVF2h4jzf?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/qrTaVF2h4jzf?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "lmd-689f700df10b88eba388f381",
+    "nome": "Livro de Colorir Comfy Days Relaxante - Ciranda Cultural",
+    "score": 56,
+    "score_partes": "desconto 16/40 · envio nacional 15/15",
+    "postado_em": "2026-12-24T17:57:11+00:00",
+    "produto_data": {
+      "itemId": "lmd-689f700df10b88eba388f381",
+      "productName": "Livro de Colorir Comfy Days Relaxante - Ciranda Cultural",
+      "priceMin": 999000,
+      "priceDiscountRate": 0.2649,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/38mRNW69FUgn?mdasc=tg-livros",
+      "productLink": "https://www.toymania.com.br/comfy-days---livro-de-colorir/p",
+      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/1006838/Livro-de-Colorir-Comfy-Days-Relaxante-Ciranda-0.jpg?v=638875905632530000",
+      "fonte": "lomadee",
+      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "_score": 56,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA RELAXAR PINTANDO 🎨",
+      "_links": {
+        "bio-livros": "https://lmdee.link/38mRNW69FUgn?mdasc=bio-livros"
+      },
+      "_link_bio": "https://lmdee.link/38mRNW69FUgn?mdasc=bio-livros"
     }
   }
 ]
