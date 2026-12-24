@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-6a9ad881245c596a967dbdda",
-    "nome": "Dinossauros Ler, Colorir e Brincar - Ciranda Cultural",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-6a9ad881245c596a967dbdda",
-      "productName": "Dinossauros Ler, Colorir e Brincar - Ciranda Cultural",
-      "priceMin": 1999000,
-      "priceDiscountRate": 0.2309,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/fuLaseZSO8BI",
-      "productLink": "https://www.toymania.com.br/dinossauros-ler-colorir-e-brincar---ciranda-cultural/p",
-      "imagem": "https://toymania.vteximg.com.br/arquivos/ids/988711/1121-93-4811.jpg?v=638475899690370000",
-      "fonte": "lomadee",
-      "_lomadee_org": "d9a040f8-bb54-40d2-804b-150f007305d0",
-      "_score": 40,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "lmd-692f21ef7c5e746f626c5264",
     "nome": "Livro Toque e sinta Brincando na Selva - Ciranda Cultural",
     "score": 40,
@@ -5180,6 +5159,40 @@
         "bio-livros": "https://lmdee.link/cdUwakt1yaFa?mdasc=bio-livros"
       },
       "_link_bio": "https://lmdee.link/cdUwakt1yaFa?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "shp-55812756059",
+    "nome": "Livro Portatil Book Charm O Pequeno Príncipe O Diário de Ann",
+    "score": 72,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 5/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-24T06:47:23+00:00",
+    "produto_data": {
+      "itemId": "shp-55812756059",
+      "productName": "Livro Portatil Book Charm O Pequeno Príncipe O Diário de Anne Frank Outros Titulos Colecionável",
+      "priceMin": 2500000,
+      "priceMax": "28.9",
+      "priceDiscountRate": 0.71,
+      "ratingStar": 4.9,
+      "sales": 57,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lz-mtzou0kfmupv32",
+      "productLink": "https://shopee.com.br/product/420317632/55812756059",
+      "offerLink": "https://s.shopee.com.br/7pvpdheJN6",
+      "commissionRate": "0.03",
+      "shopName": "Magazine Três Marias",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "livro suspense",
+      "_score": 72,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/7pvpdheJN6",
+        "bio-livros": "https://s.shopee.com.br/6VQS3GMz5v"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "DOIS CLÁSSICOS PRA LER NO FDS 📖",
+      "_sinopse": "Este box reúne histórias marcantes da literatura mundial. Acompanhe a emocionante trajetória e os relatos de Anne Frank na anexa, e encante-se com a delicada e profunda jornada poética do Pequeno Príncipe por diferentes mundos.",
+      "_link_bio": "https://s.shopee.com.br/6VQS3GMz5v"
     }
   }
 ]
