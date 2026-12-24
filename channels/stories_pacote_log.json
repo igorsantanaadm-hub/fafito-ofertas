@@ -208,5 +208,40 @@
     "tipo": "arte",
     "frase": "Inox",
     "gerado_em": "2026-12-23T18:58:03+00:00"
+  },
+  {
+    "itemId": "lmd-6b171e9a147f8c126f13427b",
+    "canal": "moda",
+    "tipo": "arte",
+    "frase": "PERFEITA PARA OS DIAS DE CALOR",
+    "gerado_em": "2026-12-24T18:42:00+00:00"
+  },
+  {
+    "itemId": "ali-1005003647752711",
+    "canal": "tech",
+    "tipo": "vídeo do anúncio",
+    "frase": "PRA GRAVAR VLOG COM O CELULAR",
+    "gerado_em": "2026-12-24T18:42:16+00:00"
+  },
+  {
+    "itemId": "ali-1005006904701438",
+    "canal": "baby",
+    "tipo": "vídeo do anúncio",
+    "frase": "Silicone",
+    "gerado_em": "2026-12-24T18:42:29+00:00"
+  },
+  {
+    "itemId": "ali-1005008406387116",
+    "canal": "pet",
+    "tipo": "vídeo do anúncio",
+    "frase": "PARA NÃO PERDER O CÃO NO ESCURO",
+    "gerado_em": "2026-12-24T18:42:43+00:00"
+  },
+  {
+    "itemId": "ali-1005006861829235",
+    "canal": "casa",
+    "tipo": "vídeo do anúncio",
+    "frase": "PRA LIMPAR O MOEDOR DE CAFÉ",
+    "gerado_em": "2026-12-24T18:42:57+00:00"
   }
 ]
