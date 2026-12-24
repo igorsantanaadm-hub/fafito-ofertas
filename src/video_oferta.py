@@ -238,7 +238,8 @@ class Cena:
         self.duracao = limites[-1]
         self.foto = foto
         self.video = video
-        self.fundo = idv.fundo_desfocado(foto)
+        import estilos
+        self.fundo = idv.fundo_desfocado(foto, estilo=estilos.escolher("video", str(p.get("_nome") or p.get("productName") or "")))
         self.preco = p["priceMin"] / 100_000
         self.ref = idv.preco_referencia(p)
         self.pct = round(idv.desconto_valido(p) * 100)
