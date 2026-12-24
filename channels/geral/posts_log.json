@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "shp-51417153718",
-    "nome": "Camiseta Masculino Light T-shirt Insider",
-    "score": 92,
-    "canal": "moda",
-    "postado_em": "2026-12-10T06:24:18+00:00"
-  },
-  {
-    "itemId": "shp-29392573808",
-    "nome": "Whiskas Sachê 85g – 16 Unid +4 Grátis Leve 20",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-10T06:24:19+00:00"
-  },
-  {
-    "itemId": "shp-44213872297",
-    "nome": "Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 m",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-10T06:24:19+00:00"
-  },
-  {
-    "itemId": "shp-58254110507",
-    "nome": "Base Líquida Cushion Corretivo Foundation SACE LADY FPS30 Cr",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-10T11:23:19+00:00"
-  },
-  {
-    "itemId": "shp-9212570285",
-    "nome": "Creatina Suplemento Monohidratada em Pó 100% Pura Importada ",
-    "score": 92,
-    "canal": "fitness",
-    "postado_em": "2026-12-10T11:23:20+00:00"
-  },
-  {
     "itemId": "shp-22698377160",
     "nome": "Kit 10 Petisqueira Barquinha Canoa Petiscos Churrasco Festa ",
     "score": 92,
@@ -1398,5 +1363,40 @@
     "score": 85,
     "canal": "tech",
     "postado_em": "2026-12-24T03:32:03+00:00"
+  },
+  {
+    "itemId": "shp-19472058506",
+    "nome": "Kit Lencol Jogo de Cama Berço Solteiro Casal Queen King 400 ",
+    "score": 87,
+    "canal": "baby",
+    "postado_em": "2026-12-24T19:37:54+00:00"
+  },
+  {
+    "itemId": "shp-58262115339",
+    "nome": "Extensor Elástico Exercícios Academia Ginástica Tensão Forte",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-24T19:37:55+00:00"
+  },
+  {
+    "itemId": "ali-1005007168655432",
+    "nome": "Máquina de cortar cabelo vintage sem fio portátil usb carreg",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-24T19:37:55+00:00"
+  },
+  {
+    "itemId": "ali-1005013265808893",
+    "nome": "Suporte vertical para lenços de papel, estrutura resistente ",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-24T19:37:55+00:00"
+  },
+  {
+    "itemId": "ali-1005012014142030",
+    "nome": "Controle GameSir X5 Lite para Jogos Móveis, Gamepads para iP",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-24T19:37:56+00:00"
   }
 ]
