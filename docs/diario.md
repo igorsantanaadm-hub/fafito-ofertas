@@ -43,3 +43,7 @@
 - Na rodada manual do Livros (#71) alguns quadrinhos não saíram: a loja mandou desconto de 100%, e a conta do preço "De" (`preço ÷ (1 − desconto)`) em `src/publisher.py` dividia por zero.
 - Agora desconto fora de 0–100% vale como "sem desconto": o post mostra só o preço. As outras telas (story, vídeo, top 5, narração) já tinham essa trava.
 - Correção do passo "Salvar cotas": comparava com o GitHub antes do `git add` e não via o `dados/cotas.json` novo. Teste novo: `tests/teste_preco.py` (roda no workflow Métricas).
+
+## 24/12/2026 — Fundos em rodízio nos vídeos, Top 5, carrossel e stories
+- Novo `src/estilos.py` (Pillow, grátis): retícula, pixel, risografia, quadrinho, colagem, camadas e planta, além do desfocado de sempre. Um por dia em cada tipo de peça.
+- Só o fundo muda: foto do produto, preço, nome e textos ficam intactos. Falhou, volta ao desfocado. Desligar: `FAFITO_ESTILOS=off`.

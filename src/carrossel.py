@@ -131,9 +131,9 @@ def quadro_do_video(p: dict, segundo: float = 1.2) -> Image.Image | None:
 
 # ------------------------------------------------------------ slides
 
-def slide_capa(n: int, gancho: str, destaque: str, fotos: list) -> Image.Image:
+def slide_capa(n: int, gancho: str, destaque: str, fotos: list, estilo: str = "natural") -> Image.Image:
     validas = [f for f in fotos if f is not None]
-    q = idv.fundo_desfocado(validas[0] if validas else None, W, H)
+    q = idv.fundo_desfocado(validas[0] if validas else None, W, H, estilo=estilo)
     colar(q, idv.pilula(f"ACHADOS DO FAFITO #{n}", 44, fundo=LARANJA, cor=BRANCO), CX, 105)
     texto = idv.capa_texto(gancho, destaque, 104, W - 2 * MARGEM, 4, reduzir_ate=70)
     colar(q, texto, CX, 175 + texto.height / 2)
@@ -148,8 +148,9 @@ def slide_capa(n: int, gancho: str, destaque: str, fotos: list) -> Image.Image:
     return q
 
 
-def slide_produto(canal: str, p: dict, foto: Image.Image | None, pos: int, total: int) -> Image.Image:
-    q = idv.fundo_desfocado(foto, W, H)
+def slide_produto(canal: str, p: dict, foto: Image.Image | None, pos: int, total: int,
+                  estilo: str = "natural") -> Image.Image:
+    q = idv.fundo_desfocado(foto, W, H, estilo=estilo)
     contador = idv.pilula(f"{pos}/{total}", 46, fundo=AMARELO, cor=idv.PRETO, pad_x=26, pad_y=12)
     colar(q, contador, MARGEM + contador.width / 2, 85)
     etq = idv.etiqueta(canal, 34)
@@ -165,8 +166,8 @@ def slide_produto(canal: str, p: dict, foto: Image.Image | None, pos: int, total
     return q
 
 
-def slide_final(fotos: list) -> Image.Image:
-    q = idv.fundo_desfocado(next((f for f in fotos if f is not None), None), W, H)
+def slide_final(fotos: list, estilo: str = "natural") -> Image.Image:
+    q = idv.fundo_desfocado(next((f for f in fotos if f is not None), None), W, H, estilo=estilo)
     texto = idv.capa_texto('Comenta "QUERO" que te mando todos os links', "quero", 104, W - 2 * MARGEM, 4,
                            reduzir_ate=72)
     colar(q, texto, CX, 150 + texto.height / 2)
@@ -181,10 +182,12 @@ def slide_final(fotos: list) -> Image.Image:
 
 def gerar_slides(n: int, gancho: str, destaque: str, itens: list, fotos: list) -> list[bytes]:
     """JPGs: capa, 1 por produto e o final."""
-    imagens = [slide_capa(n, gancho, destaque, fotos)]
+    import estilos
+    estilo = estilos.escolher("carrossel")   # o mesmo no carrossel todo
+    imagens = [slide_capa(n, gancho, destaque, fotos, estilo)]
     for i, ((canal, p), foto) in enumerate(zip(itens, fotos), start=1):
-        imagens.append(slide_produto(canal, p, foto, i, len(itens)))
-    imagens.append(slide_final(fotos))
+        imagens.append(slide_produto(canal, p, foto, i, len(itens), estilo))
+    imagens.append(slide_final(fotos, estilo))
     saida = []
     for img in imagens:
         b = io.BytesIO()

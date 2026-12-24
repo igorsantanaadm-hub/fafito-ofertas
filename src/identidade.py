@@ -85,9 +85,15 @@ def sem_emoji(texto: str) -> str:
 
 # ------------------------------------------------------------ desenho
 
-def fundo_desfocado(foto: Image.Image | None, w: int = L, h: int = A, escurecer: float = 0.62) -> Image.Image:
+def fundo_desfocado(foto: Image.Image | None, w: int = L, h: int = A, escurecer: float = 0.62,
+                    estilo: str = "natural") -> Image.Image:
     """A própria foto cobrindo a tela, desfocada e escurecida, com um véu azul da marca.
-    Sem foto: degradê azul → azul-noite."""
+    Sem foto: degradê azul → azul-noite. estilo: outra cara para o fundo (estilos.py); "natural" é o de sempre."""
+    if estilo != "natural":
+        import estilos
+        pronto = estilos.fundo(foto, w, h, estilo)
+        if pronto is not None:
+            return pronto
     if foto is None:
         g = Image.new("RGB", (1, h))
         for y in range(h):

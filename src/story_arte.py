@@ -42,8 +42,9 @@ def gerar(p: dict, canal: str = "", foto: bytes | None = None, frase: str | None
 
 def _desenhar(p: dict, canal: str, foto: bytes, frase: str | None = None, manual: bool = False) -> bytes:
     from PIL import ImageDraw
+    import estilos
     produto = Image.open(io.BytesIO(foto)).convert("RGBA")
-    img = idv.fundo_desfocado(produto, L, A)
+    img = idv.fundo_desfocado(produto, L, A, estilo=estilos.escolher("story", str(p.get("_nome") or p.get("productName") or "")))
     util = L - 2 * MARGEM
 
     # topo (abaixo do nome do perfil, que o Instagram põe no topo): selo + etiqueta do nicho

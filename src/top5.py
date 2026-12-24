@@ -191,8 +191,10 @@ class CenaTop5:
         self.itens, self.lim, self.fotos = itens, limites, fotos
         self.duracao = limites[-1]
         n = len(itens)
-        self.fundos = [idv.fundo_desfocado(f) for f in fotos]
-        self.fundo_capa = idv.fundo_desfocado(next((f for f in reversed(fotos) if f is not None), None))
+        import estilos
+        estilo = estilos.escolher("top5")   # o mesmo no vídeo todo
+        self.fundos = [idv.fundo_desfocado(f, estilo=estilo) for f in fotos]
+        self.fundo_capa = idv.fundo_desfocado(next((f for f in reversed(fotos) if f is not None), None), estilo=estilo)
         self.gancho = idv.texto(tema["gancho"], 112, LARG - 10, 3, cor=BRANCO, reduzir_ate=80)
         self.selo_top = idv.pilula("TOP 5 DO FAFITO", 44, fundo=LARANJA, cor=BRANCO)
         self.miniaturas = [idv.sombra(idv.foto_recortada(f, 330, 330, 1.0, (0.5, 0.5), raio=30), raio=14)

@@ -200,6 +200,25 @@ confere("nota: sem vídeo", videos.nota_video({"score": 84}, {}), 84)
 confere("com vídeo passa à frente de nota parecida", videos.nota_video({"score": 83}, {"video": VID}) > 87, True)
 confere("sem vídeo muito melhor continua na frente", videos.nota_video({"score": 83}, {"video": VID}) < 95, True)
 
+# --- estilos do fundo (24/12/2026): rodízio, produto intacto e volta ao normal se falhar ---
+import estilos  # noqa: E402
+import identidade as idv_e  # noqa: E402
+from PIL import Image as ImgE  # noqa: E402
+foto_e = ImgE.effect_noise((300, 300), 80).convert("RGB")
+for peca in ("video", "story", "top5", "carrossel"):
+    semana = [estilos.escolher(peca, dia=d) for d in range(len(estilos.ORDEM))]
+    confere(f"estilos: {peca} só repete depois de passar por todos", len(set(semana)), len(estilos.ORDEM))
+for nome_e in estilos.ESTILOS:
+    pronto = estilos.fundo(foto_e, 270, 480, nome_e)
+    confere(f"estilos: {nome_e} no tamanho certo", pronto and (pronto.size, pronto.mode), ((270, 480), "RGBA"))
+confere("estilos: desconhecido volta ao fundo normal",
+        idv_e.fundo_desfocado(foto_e, 270, 480, estilo="nao_existe").tobytes(), idv_e.fundo_desfocado(foto_e, 270, 480).tobytes())
+confere("estilos: sem foto não inventa fundo", estilos.fundo(None, 270, 480, "pixel"), None)
+os_e = __import__("os")
+os_e.environ["FAFITO_ESTILOS"] = "off"
+confere("estilos: desligado é sempre natural", {estilos.escolher("video", dia=d) for d in range(20)}, {"natural"})
+del os_e.environ["FAFITO_ESTILOS"]
+
 if falhas:
     print("FALHOU:\n" + "\n".join(falhas))
     sys.exit(1)
