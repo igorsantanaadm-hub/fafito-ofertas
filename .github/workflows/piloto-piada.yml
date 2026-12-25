@@ -1,19 +1,30 @@
 name: Piloto de piada com IA (não publica)
 
 # Vídeo "Amor, para de comprar besteira / Eu:" com um produto real do canal pet. Só roda à mão.
+# Custo zero: as cenas de IA são feitas por você num app grátis (Google Vids ou Flow); aqui só o roteiro e a montagem.
 # Não publica: não recebe as chaves das redes nem pode gravar no repositório. O vídeo vai para o
 # chat de alertas do Telegram e fica em "Artifacts" da execução.
 on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'ensaio = grátis, com a foto no lugar das cenas; gerar = PAGO, cerca de US$ 0,70'
+        description: 'roteiro = produto, piada e texto para o app de IA; montar = vídeo final com as suas cenas'
         required: true
-        default: ensaio
+        default: roteiro
         type: choice
-        options: [ensaio, gerar]
+        options: [roteiro, montar]
       item:
-        description: 'itemId do produto (vazio = o robô escolhe)'
+        description: 'itemId do produto (no roteiro, vazio = o robô escolhe)'
+        required: false
+        default: ''
+        type: string
+      link:
+        description: 'Só no montar: link do Google Drive com as cenas (Qualquer pessoa com o link)'
+        required: false
+        default: ''
+        type: string
+      frase:
+        description: 'Só no montar: a frase da piada (vazio = a frase padrão)'
         required: false
         default: ''
         type: string
@@ -28,7 +39,7 @@ permissions:
 jobs:
   piada:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,15 +47,16 @@ jobs:
           python-version: '3.11'
       - name: Instalar dependências
         run: pip install -r requirements.txt imageio-ffmpeg==0.6.0
-      - name: Testar (sem internet e sem gasto; se falhar, não gera)
+      - name: Testar (sem internet; se falhar, não segue)
         run: python tests/teste_piada.py
       - name: Fazer o vídeo
-        run: python src/piada.py "$MODO" "$ITEM"
+        run: python src/piada.py "$MODO" "$ITEM" "$LINK" "$FRASE"
         env:
           MODO: ${{ inputs.modo }}
           ITEM: ${{ inputs.item }}
+          LINK: ${{ inputs.link }}
+          FRASE: ${{ inputs.frase }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # texto da piada (grátis)
-          GEMINI_PAGO_KEY: ${{ secrets.GEMINI_PAGO_KEY }}    # cenas do Gemini Omni (pago; só no modo gerar)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           VIDEOS_DIR: piloto

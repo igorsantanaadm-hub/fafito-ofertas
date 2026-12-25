@@ -119,7 +119,7 @@ O roteiro do vídeo é escrito pelo Gemini (gancho + benefícios + descrição e
 
 Para renderizar exemplos sem publicar: `python src/exemplos.py <pasta>` (ou o workflow **Vídeos** com `publicar = nao`).
 
-**Piloto de piada com IA (não publica).** Workflow manual **Piloto de piada com IA** (`src/piada.py`): "Amor, para de comprar besteira" / "Eu:" e 4 cenas com um produto real do canal pet. O modo `ensaio` é grátis (a foto no lugar das cenas); o modo `gerar` pede 10 s ao Gemini Omni (cerca de US$ 0,70) e precisa do secret `GEMINI_PAGO_KEY`, de um projeto do Google **separado** do da `GEMINI_API_KEY` e com pagamento ativo. O vídeo vai só para o chat de alertas e para os Artifacts. Testes: `python tests/teste_piada.py`.
+**Piloto de piada com IA (custo zero, não publica).** Workflow manual **Piloto de piada com IA** (`src/piada.py`): "Amor, para de comprar besteira" / "Eu:" e 4 cenas com um produto real do canal pet. O modo `roteiro` manda no chat de alertas o ensaio, a foto e o texto pronto; você faz as cenas num app grátis (Google Vids ou Flow) e põe no Google Drive; o modo `montar` junta tudo pelo link. Nenhum gerador de vídeo da API do Gemini é grátis, por isso o robô não chama nenhum. Testes: `python tests/teste_piada.py`.
 
 Testes sem internet: `python tests/teste_roteiro.py`, `python tests/teste_audio.py` e `python tests/teste_formato.py`.
 

@@ -1,9 +1,8 @@
 """
-Testes do piloto de piada com IA (src/piada.py). Sem internet, sem chaves e sem gasto:
+Testes do piloto de piada com IA (src/piada.py). Sem internet e sem chaves:
   python tests/teste_piada.py
 """
 
-import base64
 import os
 import sys
 import tempfile
@@ -13,7 +12,7 @@ from unittest import mock
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
-for k in ("GEMINI_API_KEY", "GEMINI_PAGO_KEY", "ALERT_CHAT_ID"):
+for k in ("GEMINI_API_KEY", "ALERT_CHAT_ID"):
     os.environ.pop(k, None)
 
 from PIL import Image, ImageDraw  # noqa: E402
@@ -31,11 +30,17 @@ def verdade(nome, cond):
 
 
 class Resp:
-    def __init__(self, status=200, dados=None, conteudo=b""):
-        self.status_code, self._d, self.content, self.text = status, dados, conteudo, str(dados)
+    def __init__(self, status=200, conteudo=b"", tipo="video/mp4"):
+        self.status_code, self._c, self.headers = status, conteudo, {"Content-Type": tipo}
 
-    def json(self):
-        return self._d
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def iter_content(self, _):
+        yield self._c
 
 
 def item(i, nome, quando="2026-12-20T10:00:00+00:00", **k):
@@ -68,44 +73,33 @@ verdade("regras: gato e cachorro", piada.roteiro_regras(lista[1])["frase"].endsw
 foto = Image.new("RGBA", (800, 800), (255, 255, 255, 255))
 ImageDraw.Draw(foto).ellipse([150, 150, 650, 650], fill=(200, 60, 40, 255))
 rot = piada.roteiro_regras(lista[0])
-corpo = piada.corpo_pedido(piada.prompt_video(lista[0], rot), foto)
-verdade("pedido: vertical, 10 s, 720p", corpo["response_format"] == {
-    "type": "video", "aspect_ratio": "9:16", "resolution": "720p", "duration": "10s", "delivery": "uri"})
-verdade("pedido: foto + texto com as 4 cenas marcadas", corpo["input"][0]["type"] == "image"
-        and "[7.5-10s]" in corpo["input"][1]["text"])
+verdade("texto para o app: 4 cenas marcadas e cabe numa mensagem", "[7.5-10s]" in piada.prompt_video(lista[0], rot)
+        and len(piada.prompt_video(lista[0], rot)) < 4000)
+passos = piada.passo_a_passo(lista[0], rot)
+verdade("passo a passo: item e frase para copiar, cabe na legenda", "item: c\n" in passos and rot["frase"] in passos
+        and len(passos) <= 1024)
+ID = "1AbCdEfGhIjKlMnOp"
+for link, certo in [(f"https://drive.google.com/file/d/{ID}/view?usp=sharing", ID), (f"https://drive.google.com/open?id={ID}", ID),
+                    (f"https://exemplo.com/file/d/{ID}/view", None), (f"http://drive.google.com.x.com/file/d/{ID}", None)]:
+    verdade("link do Drive: " + link[:45], piada.id_drive(link) == certo)
+verdade("montar sem link ou sem item: mostra o uso", piada.main(["montar", "c"]) == 2 and piada.main(["montar"]) == 2)
+verdade("frase digitada com preço é recusada", piada.main(["montar", "c", "x", "Amor, custou R$ 50"]) == 1)
 
 with tempfile.TemporaryDirectory() as tmp:
     destino = os.path.join(tmp, "v.mp4")
-    video = {"type": "video", "data": base64.b64encode(b"mp4").decode()}
-    resposta = {"steps": [{"type": "thought", "content": [{"type": "thought"}]},
-                          {"type": "model_output", "content": [video]}], "status": "completed"}
-    with mock.patch.object(piada.requests, "post", return_value=Resp(200, resposta)) as post:
-        piada.gerar_cenas(lista[0], rot, foto, "chave", destino)
-    verdade("vídeo direto na resposta", Path(destino).read_bytes() == b"mp4" and post.call_count == 1)
-
-    uri = {"steps": [{"type": "model_output", "content": [
-        {"type": "video", "uri": "https://generativelanguage.googleapis.com/v1beta/files/abc-1:download?alt=media"}]}]}
-    gets = [Resp(200, {"state": "PROCESSING"}), Resp(200, {"state": "ACTIVE"}), Resp(200, None, b"mp4-uri")]
-    with mock.patch.object(piada.requests, "post", return_value=Resp(200, uri)), \
-            mock.patch.object(piada.time, "sleep"), mock.patch.object(piada.requests, "get", side_effect=gets) as get:
-        piada.gerar_cenas(lista[0], rot, foto, "chave", destino)
-    verdade("vídeo por endereço: espera ficar pronto e baixa", Path(destino).read_bytes() == b"mp4-uri"
-            and get.call_args.args[0].endswith("/files/abc-1:download"))
-
-    for nome, efeito in [("429", {"return_value": Resp(429, {"error": {"message": "quota"}})}),
-                         ("503", {"return_value": Resp(503, {"error": {"message": "busy"}})}),
-                         ("conexão caiu", {"side_effect": piada.requests.ConnectionError()}),
-                         ("sem vídeo (filtro)", {"return_value": Resp(200, {"steps": [], "status": "completed"})})]:
-        with mock.patch.object(piada.requests, "post", **efeito) as post:
+    link = f"https://drive.google.com/file/d/{ID}/view"
+    with mock.patch.object(piada.requests, "get", return_value=Resp(200, b"mp4")):
+        piada.baixar_cenas(link, destino)
+    verdade("baixa do Drive", Path(destino).read_bytes() == b"mp4")
+    for nome, resp in [("arquivo não compartilhado", Resp(200, b"<html>", "text/html; charset=utf-8")),
+                       ("404", Resp(404)), ("grande demais", Resp(200, b"0" * ((piada.MAX_MB << 20) + 1)))]:
+        with mock.patch.object(piada.requests, "get", return_value=resp):
             try:
-                piada.gerar_cenas(lista[0], rot, foto, "chave", destino)
+                piada.baixar_cenas(link, destino)
                 erro = False
             except piada.ErroVideo:
                 erro = True
-        verdade(f"{nome}: erro claro e nenhum 2º pedido pago", erro and post.call_count == 1)
-
-    with mock.patch.object(piada.requests, "post") as post:
-        verdade("gerar sem GEMINI_PAGO_KEY: para antes de gastar", piada.main(["gerar"]) == 1 and not post.called)
+        verdade("Drive, erro claro: " + nome, erro)
 
     # montagem de verdade: com e sem som nas cenas
     base = piada.cenas_de_ensaio(foto, os.path.join(tmp, "cenas.mp4"))
@@ -122,9 +116,11 @@ with tempfile.TemporaryDirectory() as tmp:
 # trava do piloto: nem o código nem o workflow têm como publicar
 codigo = (RAIZ / "src" / "piada.py").read_text(encoding="utf-8")
 verdade("código não importa quem publica", not any(x in codigo for x in ("buffer_redes", "meta_redes", "publicar_e_avisar")))
+verdade("custo zero: só o Gemini de texto, nenhum gerador de vídeo ou imagem", not any(
+    x in codigo.lower() for x in ("omni", "veo-", "/interactions", "predictlongrunning", "-image", "pago_key")))
 fluxo = (RAIZ / ".github" / "workflows" / "piloto-piada.yml").read_text(encoding="utf-8")
 verdade("workflow: sem chaves das redes, sem agenda e só leitura", not any(
-    x in fluxo for x in ("BUFFER", "META_TOKEN", "schedule:", "contents: write")))
+    x in fluxo for x in ("BUFFER", "META_TOKEN", "PAGO", "schedule:", "contents: write")))
 
 print(f"\n{len(falhas)} falha(s)")
 sys.exit(1 if falhas else 0)

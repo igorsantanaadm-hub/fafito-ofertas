@@ -1,34 +1,28 @@
 """
 piada.py — PILOTO: vídeo de piada com cenas feitas por IA ("Amor, para de comprar besteira" / "Eu:").
-Este arquivo NÃO PUBLICA em rede nenhuma: grava o MP4 e, se houver ALERT_CHAT_ID, manda no chat de alertas.
+CUSTO ZERO e NÃO PUBLICA: grava o MP4 e, se houver ALERT_CHAT_ID, manda no chat de alertas.
 
-    python src/piada.py                    # ensaio grátis: mesma montagem, com a foto no lugar das cenas
-    python src/piada.py ensaio <itemId>    # ensaio com um produto escolhido
-    python src/piada.py gerar [itemId]     # PAGO: pede as cenas ao Gemini Omni (cerca de US$ 0,70)
+    python src/piada.py roteiro [itemId]                  # produto, piada, ensaio e o texto para o app de IA
+    python src/piada.py montar <itemId> <link> [frase]    # vídeo final com as cenas que você fez
 
 Passos:
-  1. produto real do canal pet, dos últimos DIAS dias, que renda piada (roupa, cama, brinquedo...);
-  2. o Gemini de texto (chave grátis) escolhe o produto e escreve a piada e as 4 cenas; sem ele, regras;
-  3. o Gemini Omni faz as 4 cenas num pedido só de 10 s, com a foto do produto como referência;
-  4. montagem: piada fixa na tela, selo "Vídeo feito com IA" e, no fim, a FOTO REAL do produto.
+  1. roteiro: escolhe um produto real do canal pet que renda piada; o Gemini de texto (chave grátis; sem
+     ele, regras) escreve a piada e as 4 cenas; manda a foto e o texto prontos para colar;
+  2. você faz as cenas num app grátis (Google Vids ou Flow) e põe o vídeo no Google Drive;
+  3. montar: baixa pelo link do Drive e junta piada, selo "Vídeo feito com IA" e a FOTO REAL no fim.
 
-Dinheiro: 1 pedido por execução, sem nova tentativa automática (cada pedido pode ser cobrado).
-O Omni não tem versão grátis: usa só o secret GEMINI_PAGO_KEY, separado da GEMINI_API_KEY, para a
-cobrança não atingir o texto e a voz que o robô usa de graça.
-O Veo não serve: foi desligado na API do Gemini em 22/10/2026 (https://ai.google.dev/gemini-api/docs/video).
+Por que não é automático: nenhum gerador de vídeo ou imagem da API do Gemini tem versão grátis (tabela
+oficial lida em 25/12/2026). Por isso este arquivo não chama nenhum deles.
 """
 
 from __future__ import annotations
 
-import base64
-import io
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -43,13 +37,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 CANAL = "pet"
 DIAS = 14
 API = "https://generativelanguage.googleapis.com/v1beta"
-MODELO_VIDEO = os.getenv("GEMINI_VIDEO_MODELO", "gemini-omni-1.2-flash")
 N_CENAS = 4
-SEGUNDOS = 10          # as 4 cenas juntas (o Omni aceita de 3 a 15)
+SEGUNDOS = 10          # as 4 cenas juntas, no texto e no ensaio
+MIN_CENAS, MAX_CENAS = 3, 15   # duração aceita do vídeo que você fez
+MAX_MB = 100
 CARTAO = 2.5           # cartão final com a foto real
 FPS = 30
-RESOLUCAO = "720p"
-US_POR_SEGUNDO = 0.07  # 720p, tabela oficial lida em 25/12/2026
 FRASE_MAX = 60
 SELO = "Vídeo feito com IA"
 
@@ -130,7 +123,7 @@ def validar(dados, lista: list) -> tuple[dict, dict] | None:
     if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= len(lista):
         return None
     frase = " ".join(str(dados.get("frase") or "").split()).strip("\"“”' ")
-    if not 10 <= len(frase) <= FRASE_MAX or re.search(r"\d|r\$|reais|desconto", frase, re.I):
+    if not frase_ok(frase):
         return None
     if not isinstance(cenas, list) or len(cenas) != N_CENAS:
         return None
@@ -182,96 +175,36 @@ def prompt_video(p: dict, rot: dict) -> str:
         "logos or watermarks. No children.")
 
 
-# ------------------------------------------------------------ Gemini Omni (pago)
+# ------------------------------------------------------------ cenas
 
 class ErroVideo(RuntimeError):
     pass
 
 
-def custo() -> float:
-    return SEGUNDOS * US_POR_SEGUNDO
+def id_drive(link: str) -> str | None:
+    """O id do arquivo num link de compartilhar do Google Drive; None se não for do Drive."""
+    m = re.match(r"https://(?:drive|docs)\.google\.com/(?:file/d/|open\?(?:.*&)?id=|uc\?(?:.*&)?id=)([\w-]{10,})", link.strip())
+    return m.group(1) if m else None
 
 
-def corpo_pedido(prompt: str, foto: Image.Image) -> dict:
-    base = Image.new("RGB", foto.size, BRANCO)
-    base.paste(foto, mask=foto.getchannel("A") if foto.mode == "RGBA" else None)
-    base.thumbnail((1280, 1280))
-    buf = io.BytesIO()
-    base.save(buf, "JPEG", quality=92)
-    return {"model": MODELO_VIDEO,
-            "input": [{"type": "image", "mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()},
-                      {"type": "text", "text": prompt}],
-            # uri: o vídeo pode passar de 4 MB, limite da resposta direta
-            "response_format": {"type": "video", "aspect_ratio": "9:16", "resolution": RESOLUCAO,
-                                "duration": f"{SEGUNDOS}s", "delivery": "uri"}}
-
-
-def video_da_resposta(dados: dict) -> dict:
-    """O item de vídeo da resposta ({"data"} ou {"uri"})."""
-    partes = [c for s in dados.get("steps") or [] if s.get("type") == "model_output" for c in s.get("content") or []]
-    partes.append(dict(dados.get("output_video") or {}, type="video"))
-    for c in partes:
-        if c.get("type") == "video" and (c.get("data") or c.get("uri")):
-            return c
-    raise ErroVideo(f"o Gemini respondeu sem vídeo (status: {dados.get('status')}); pode ter sido o filtro de segurança")
-
-
-def _erro_http(resp) -> str:
+def baixar_cenas(link: str, destino: str) -> str:
+    ident = id_drive(link)
+    if not ident:
+        raise ErroVideo("o link precisa ser de um arquivo do Google Drive (Compartilhar > Copiar link)")
     try:
-        motivo = resp.json()["error"]["message"]
-    except Exception:  # noqa: BLE001
-        motivo = resp.text
-    dica = {403: " (confira se a chave GEMINI_PAGO_KEY é de um projeto com pagamento ativo)",
-            429: " (sem cota: o Omni não tem versão grátis; confira o pagamento e o limite de gasto)"}
-    return f"HTTP {resp.status_code}: {str(motivo)[:300]}{dica.get(resp.status_code, '')}"
-
-
-def baixar_gerado(uri: str, chave: str, espera: int = 5, prazo: int = 600) -> bytes:
-    m = re.search(r"files/([\w-]+)", uri)
-    if not m:
-        raise ErroVideo("endereço do vídeo em formato inesperado")
-    url, cab = f"{API}/files/{m.group(1)}", {"x-goog-api-key": chave}  # a chave só vai para a API do Google
-    fim = time.monotonic() + prazo
-    while True:
-        try:
-            resp = requests.get(url, headers=cab, timeout=30)
-            estado = resp.json().get("state") if resp.status_code < 400 else None
-            if 400 <= resp.status_code < 500 and resp.status_code != 429:
-                raise ErroVideo("não consegui ver o vídeo pronto: " + _erro_http(resp))
-        except (requests.RequestException, ValueError) as e:  # rede: a consulta é grátis, tenta de novo
-            print(f"[Piada] Consulta falhou ({type(e).__name__}), tentando de novo")
-            estado = None
-        if estado == "ACTIVE":
-            break
-        if estado == "FAILED":
-            raise ErroVideo("o Gemini não conseguiu processar o vídeo")
-        if time.monotonic() > fim:
-            raise ErroVideo("o vídeo não ficou pronto a tempo")
-        time.sleep(espera)
-    for tentativa in range(3):  # baixar de novo não custa nada
-        try:
-            resp = requests.get(url + ":download", params={"alt": "media"}, headers=cab, timeout=180)
-            if resp.status_code < 400:
-                return resp.content
-            erro = _erro_http(resp)
-        except requests.RequestException as e:
-            erro = type(e).__name__
-        time.sleep(espera * (tentativa + 1))
-    raise ErroVideo("não consegui baixar o vídeo: " + erro)
-
-
-def gerar_cenas(p: dict, rot: dict, foto: Image.Image, chave: str, destino: str) -> str:
-    """UM pedido pago. Sem nova tentativa: um pedido que caiu no meio pode ter sido cobrado."""
-    print(f"[Piada] Pedindo {SEGUNDOS} s de vídeo ao {MODELO_VIDEO} (cerca de US$ {custo():.2f})")
-    try:
-        resp = requests.post(f"{API}/interactions", json=corpo_pedido(prompt_video(p, rot), foto),
-                             headers={"x-goog-api-key": chave}, timeout=(20, 900))
+        with requests.get("https://drive.usercontent.google.com/download",
+                          params={"id": ident, "export": "download", "confirm": "t"}, stream=True, timeout=60) as resp:
+            if resp.status_code >= 400 or "text/html" in resp.headers.get("Content-Type", ""):
+                raise ErroVideo('o Drive não entregou o vídeo: em Compartilhar, escolha "Qualquer pessoa com o link"')
+            total = 0
+            with open(destino, "wb") as f:
+                for bloco in resp.iter_content(1 << 16):
+                    total += len(bloco)
+                    if total > MAX_MB << 20:
+                        raise ErroVideo(f"o vídeo passa de {MAX_MB} MB")
+                    f.write(bloco)
     except requests.RequestException as e:
-        raise ErroVideo(f"a conexão caiu ({type(e).__name__}); o pedido pode ter sido cobrado") from e
-    if resp.status_code >= 400:
-        raise ErroVideo(_erro_http(resp))
-    v = video_da_resposta(resp.json())
-    Path(destino).write_bytes(base64.b64decode(v["data"]) if v.get("data") else baixar_gerado(v["uri"], chave))
+        raise ErroVideo(f"não consegui baixar do Drive ({type(e).__name__})") from e
     return destino
 
 
@@ -329,7 +262,9 @@ def montar(cenas: str, p: dict, rot: dict, foto: Image.Image | None, saida: str)
     info = info_video(_ffmpeg(), cenas)
     if not info:
         raise ErroVideo("o arquivo das cenas não é um vídeo legível")
-    dur = min(info[0], SEGUNDOS)
+    if info[0] < MIN_CENAS:
+        raise ErroVideo(f"o vídeo das cenas tem só {info[0]:.1f} s (mínimo: {MIN_CENAS})")
+    dur = min(info[0], MAX_CENAS)
     total = dur + CARTAO
     with tempfile.TemporaryDirectory(prefix="piada-") as pasta:
         camada, cartao = os.path.join(pasta, "camada.png"), os.path.join(pasta, "cartao.png")
@@ -352,57 +287,72 @@ def montar(cenas: str, p: dict, rot: dict, foto: Image.Image | None, saida: str)
 
 # ------------------------------------------------------------ programa
 
-def aviso(p: dict, rot: dict, pago: bool) -> str:
-    from publisher import link_oferta
-    tipo = f"cenas de IA, cerca de US$ {custo():.2f}" if pago else "ensaio grátis, sem cenas de IA"
-    return (f"🧪 PILOTO de piada ({tipo}). NÃO foi publicado em rede nenhuma.\n\n"
-            f"\"{rot['frase']}\" / Eu:\n\nProduto: {_nome(p)[:120]}\n{link_oferta(p)}")[:1024]
+def frase_ok(frase: str) -> bool:
+    return 10 <= len(frase) <= FRASE_MAX and not re.search(r"\d|r\$|reais|desconto", frase, re.I)
+
+
+def passo_a_passo(p: dict, rot: dict) -> str:
+    return (f"🧪 PILOTO de piada, custo zero. Nada foi publicado.\n\n"
+            f"Produto: {_nome(p)[:120]}\n\n"
+            "1. Abra o Google Vids (vids.google.com) ou o Flow (labs.google/flow) e confirme que está no plano grátis.\n"
+            "2. Peça um vídeo vertical (9:16) com a foto acima e o texto da próxima mensagem.\n"
+            '3. Salve no Google Drive e compartilhe com "Qualquer pessoa com o link".\n'
+            "4. GitHub > Actions > Piloto de piada > modo montar, com:\n"
+            f"item: {p['itemId']}\nfrase: {rot['frase']}\nlink: o do Drive")
+
+
+def _mandar_video(chat: str, arq: Path, legenda: str) -> None:
+    from publisher import _enviar
+    _enviar("sendVideo", chat, {"chat_id": chat, "caption": legenda[:1024], "supports_streaming": "true",
+                                "width": str(L), "height": str(A)},
+            arquivos={"video": (arq.name, arq.read_bytes(), "video/mp4")})
 
 
 def main(args: list) -> int:
-    modo = args[0] if args else "ensaio"
-    item = (args[1].strip() if len(args) > 1 else "") or None
-    if modo not in ("ensaio", "gerar"):
-        print("Uso: python src/piada.py [ensaio|gerar] [itemId]")
+    modo, item, link, frase = ([a.strip() for a in args] + ["", "", "", ""])[:4]
+    modo = modo or "roteiro"
+    if modo not in ("roteiro", "montar") or (modo == "montar" and not (item and link)):
+        print("Uso: python src/piada.py roteiro [itemId]  |  montar <itemId> <link do Drive> [frase]")
         return 2
-    chave = os.getenv("GEMINI_PAGO_KEY", "").strip()
-    if modo == "gerar" and not chave:
-        print("[Piada] Falta o secret GEMINI_PAGO_KEY (chave de um projeto com pagamento ativo). Nada foi gasto.")
+    frase = " ".join(frase.split()).strip("\"“” ")
+    if frase and not frase_ok(frase):
+        print(f"[Piada] Frase fora das regras: de 10 a {FRASE_MAX} letras, sem número nem preço")
         return 1
-    lista = candidatos(item)
+    lista = candidatos(item or None)
     if not lista:
         print("[Piada] Nenhum produto serve para a piada" + (f" (itemId {item})" if item else ""))
         return 1
-    p, rot = roteiro(lista)
+    p, rot = roteiro(lista) if modo == "roteiro" else (lista[0], roteiro_regras(lista[0]))
+    if frase:
+        rot["frase"] = frase
     foto = baixar_foto(p)
     if foto is None:
-        print(f"[Piada] Sem a foto real de {_nome(p)[:60]} não dá para gerar. Nada foi gasto.")
+        print(f"[Piada] A foto real de {_nome(p)[:60]} não baixou")
         return 1
-    print(f"[Piada] Produto: {_nome(p)} ({p['itemId']})\n[Piada] Roteiro ({rot['fonte']}): {rot['frase']}\n  - "
-          + "\n  - ".join(rot["cenas"]))
     pasta = Path(os.getenv("VIDEOS_DIR") or "piloto").resolve()
     pasta.mkdir(parents=True, exist_ok=True)
     base = re.sub(r"[^\w-]", "_", p["itemId"])
-    # as cenas ficam guardadas: se a montagem falhar, o que foi pago não se perde
-    cenas = str(pasta / f"{base}-cenas.mp4")
-    saida = pasta / f"{base}-piada-{modo}.mp4"
+    saida = pasta / f"{base}-{'ensaio' if modo == 'roteiro' else 'piada'}.mp4"
     try:
-        if modo == "gerar":
-            gerar_cenas(p, rot, foto, chave, cenas)
-            montar(cenas, p, rot, foto, str(saida))
-        else:
-            with tempfile.TemporaryDirectory(prefix="ensaio-") as tmp:
-                montar(cenas_de_ensaio(foto, os.path.join(tmp, "cenas.mp4")), p, rot, foto, str(saida))
+        with tempfile.TemporaryDirectory(prefix="cenas-") as tmp:
+            arq = os.path.join(tmp, "cenas.mp4")
+            montar(baixar_cenas(link, arq) if modo == "montar" else cenas_de_ensaio(foto, arq), p, rot, foto, str(saida))
     except (ErroVideo, subprocess.CalledProcessError) as e:
         print(f"[Piada] Não saiu: {e}")
         return 1
     print(f"[Piada] Pronto: {saida}")
+    if modo == "roteiro":
+        print(f"\n{passo_a_passo(p, rot)}\n\n--- texto para colar ---\n{prompt_video(p, rot)}")
     chat = os.getenv("ALERT_CHAT_ID", "").strip()
-    if chat:
-        from publisher import _enviar
-        _enviar("sendVideo", chat, {"chat_id": chat, "caption": aviso(p, rot, modo == "gerar"),
-                                    "supports_streaming": "true", "width": str(L), "height": str(A)},
-                arquivos={"video": (saida.name, saida.read_bytes(), "video/mp4")})
+    if chat and modo == "roteiro":
+        from publisher import _enviar, imagem_oferta
+        _mandar_video(chat, saida, "🧪 Ensaio: a foto está no lugar das cenas. Nada foi publicado.")
+        _enviar("sendPhoto", chat, {"chat_id": chat, "photo": imagem_oferta(p), "caption": passo_a_passo(p, rot)[:1024]})
+        _enviar("sendMessage", chat, {"chat_id": chat, "text": prompt_video(p, rot)[:4000]})
+    elif chat:
+        from publisher import link_oferta
+        _mandar_video(chat, saida, f"🧪 PILOTO de piada pronto. NÃO foi publicado em rede nenhuma.\n\n"
+                                   f"Produto: {_nome(p)[:120]}\n{link_oferta(p)}")
     return 0
 
 

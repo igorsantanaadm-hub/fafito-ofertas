@@ -44,8 +44,8 @@
 - Agora desconto fora de 0–100% vale como "sem desconto": o post mostra só o preço. As outras telas (story, vídeo, top 5, narração) já tinham essa trava.
 - Correção do passo "Salvar cotas": comparava com o GitHub antes do `git add` e não via o `dados/cotas.json` novo. Teste novo: `tests/teste_preco.py` (roda no workflow Métricas).
 
-## 25/12/2026 — Piloto: vídeo de piada com cenas de IA (não publica)
+## 25/12/2026 — Piloto: vídeo de piada com cenas de IA (custo zero, não publica)
 - Pedido do Igor, a partir de dois Reels de cachorro com braços musculosos. Novo `src/piada.py` + workflow manual "Piloto de piada com IA (não publica)": "Amor, para de comprar besteira" / "Eu:", 4 cenas com um produto real do canal pet, selo "Vídeo feito com IA" e a foto real no fim.
-- O Veo foi desligado na API do Gemini em 22/10/2026; usa o Gemini Omni 1.2 Flash, num pedido só de 10 s em 720p (cerca de US$ 0,70). Sem versão grátis e sem nova tentativa automática, para não cobrar duas vezes.
-- Chave separada, `GEMINI_PAGO_KEY` (outro projeto do Google): ligar a cobrança no projeto da `GEMINI_API_KEY` faria o texto e a voz, hoje grátis, serem cobrados também.
-- O modo `ensaio` (padrão) é grátis e usa a foto no lugar das cenas. Testado aqui com a "Roupa de Halloween com Faca para Cães". As cenas de IA ainda não foram geradas de verdade: falta a chave paga.
+- A 1ª versão chamava o Gemini Omni (cerca de US$ 0,70 por vídeo; o Veo foi desligado em 22/10/2026). O Igor pediu custo 0 e a chamada paga saiu do código: nenhum gerador de vídeo ou imagem da API do Gemini é grátis.
+- Agora são 2 passos: `roteiro` manda a piada, a foto e o texto para colar num app grátis (Google Vids ou Flow); `montar` baixa as cenas pelo link do Google Drive e fecha o vídeo.
+- Ensaio testado com a "Roupa de Halloween com Faca para Cães". Falta testar com cenas de verdade e conferir o limite grátis dos apps na conta do Igor.
