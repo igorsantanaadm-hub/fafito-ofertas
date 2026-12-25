@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-25T21:14:15.387Z",
+  "atualizado_em": "2026-12-25T21:29:42.017Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
@@ -21,7 +21,7 @@
     }
   ],
   "producao": {
-    "ultima_ok": "2026-12-25T21:14:15.387Z",
+    "ultima_ok": "2026-12-25T21:29:42.017Z",
     "falhas_seguidas": 0,
     "ultimo_erro": ""
   }
