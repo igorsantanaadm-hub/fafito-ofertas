@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-693b2e987c5e746f626ca0de",
-    "nome": "Glargilin 100UI/ml Solução Injetável 3ml 1 Caneta - Biomm",
-    "score": 40,
-    "produto_data": {
-      "itemId": "lmd-693b2e987c5e746f626ca0de",
-      "productName": "Glargilin 100UI/ml Solução Injetável 3ml 1 Caneta - Biomm",
-      "priceMin": 6590000,
-      "priceDiscountRate": 0.2499,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/byzgn6PmbjzE",
-      "productLink": "https://www.drogariarosario.com.br/glargilin-100ui-carp-3ml/p",
-      "imagem": "https://dmvfarma.vteximg.com.br/arquivos/ids/272028/Imagem_Caneta.png?v=639104319834530000",
-      "fonte": "lomadee",
-      "_lomadee_org": "1fcee90e-562e-455c-97a5-6bdd6d60b589",
-      "_score": 40,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "ali-1005006861147128",
     "nome": "A5 a6 b5 espiral livro bobina caderno para fazer forrado pon",
     "score": 92,
@@ -5209,6 +5188,40 @@
         "bio-livros": "https://lmdee.link/38mRNW69FUgn?mdasc=bio-livros"
       },
       "_link_bio": "https://lmdee.link/38mRNW69FUgn?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "shp-22098567355",
+    "nome": "Livro Ferido pelo Processo Curado Pelo Propósito | Livro Bes",
+    "score": 77,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 10/20 · frete grátis 0/10 · comissão 2/10 · envio nacional 15/15",
+    "postado_em": "2026-12-25T22:11:53+00:00",
+    "produto_data": {
+      "itemId": "shp-22098567355",
+      "productName": "Livro Ferido pelo Processo Curado Pelo Propósito | Livro Best Seller",
+      "priceMin": 4890000,
+      "priceMax": "48.9",
+      "priceDiscountRate": 0.51,
+      "ratingStar": 5.0,
+      "sales": 309,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ll-mltf20s9nric6e",
+      "productLink": "https://shopee.com.br/product/533493257/22098567355",
+      "offerLink": "https://s.shopee.com.br/6L74TKa6Di",
+      "commissionRate": "0.03",
+      "shopName": "Editora Rivers ",
+      "comissao": 3.0,
+      "fonte": "shopee",
+      "_termo": "livro autoajuda",
+      "_score": 77,
+      "_links": {
+        "tg-livros": "https://s.shopee.com.br/6L74TKa6Di",
+        "bio-livros": "https://s.shopee.com.br/60UE4ixMnc"
+      },
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "PARA LIDAR COM FASES DIFÍCEIS 📖",
+      "_sinopse": "Uma leitura reflexiva que aborda como ressignificar dores e superações, transformando momentos difíceis de transição em um propósito de crescimento pessoal e espiritual.",
+      "_link_bio": "https://s.shopee.com.br/60UE4ixMnc"
     }
   }
 ]
