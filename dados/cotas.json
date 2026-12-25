@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-25T19:03:37.820Z",
+  "atualizado_em": "2026-12-25T19:14:50.955Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 27,
+      "usado": 32,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-26T08:00:00.000Z",
@@ -21,8 +21,8 @@
     }
   ],
   "producao": {
-    "ultima_ok": "2026-12-25T18:56:54.955Z",
-    "falhas_seguidas": 1,
-    "ultimo_erro": "casa: Dobrável mini clipe livro lâmpada usb recarregável: ('Connection aborted.', ConnectionResetError(104, 'Connection "
+    "ultima_ok": "2026-12-25T19:14:50.955Z",
+    "falhas_seguidas": 0,
+    "ultimo_erro": ""
   }
 }
