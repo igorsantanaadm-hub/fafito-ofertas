@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "shp-58212573737",
-    "nome": "Tapete Higiênico Cães Carvão Bambu Ativado Aroma Lavanda 30 ",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-11T06:44:34+00:00"
-  },
-  {
-    "itemId": "shp-23398679794",
-    "nome": "Suporte Organizador Para Bonés Suporte Pendurar Bonés Organi",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-11T06:44:34+00:00"
-  },
-  {
-    "itemId": "shp-23197638654",
-    "nome": "Box Curso Básico de Desenho - Box com 3 Livros",
-    "score": 88,
-    "canal": "livros",
-    "postado_em": "2026-12-11T06:44:35+00:00"
-  },
-  {
-    "itemId": "shp-58264684239",
-    "nome": "Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete,",
-    "score": 92,
-    "canal": "beleza",
-    "postado_em": "2026-12-11T06:44:35+00:00"
-  },
-  {
-    "itemId": "shp-22393669273",
-    "nome": "Corda De Pular Profissional Ajustavel Crossfit Malhar Academ",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-11T06:44:36+00:00"
-  },
-  {
     "itemId": "shp-22694204664",
     "nome": "Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 100,
     "canal": "tech",
     "postado_em": "2026-12-24T21:25:30+00:00"
+  },
+  {
+    "itemId": "shp-48307227485",
+    "nome": "Suprimentos Para Animais De Estimação Roupas Cães E Gatos Co",
+    "score": 85,
+    "canal": "pet",
+    "postado_em": "2026-12-25T03:15:22+00:00"
+  },
+  {
+    "itemId": "shp-22598932320",
+    "nome": "Relógio De Pulso Digital à Pprova De água Para Homem Cronógr",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-25T03:15:23+00:00"
+  },
+  {
+    "itemId": "ali-1005010439252861",
+    "nome": "LINMANDA Recarregável Elétrico Moedor de Unhas Máquina de Po",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-25T03:15:23+00:00"
+  },
+  {
+    "itemId": "shp-58217601055",
+    "nome": "Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Prof",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-25T03:15:24+00:00"
+  },
+  {
+    "itemId": "ali-1005006667923301",
+    "nome": "GameSir Nova Lite Controle Sem Fio, Controlador de Jogos Blu",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-25T03:15:25+00:00"
   }
 ]
