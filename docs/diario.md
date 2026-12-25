@@ -43,3 +43,9 @@
 - Na rodada manual do Livros (#71) alguns quadrinhos não saíram: a loja mandou desconto de 100%, e a conta do preço "De" (`preço ÷ (1 − desconto)`) em `src/publisher.py` dividia por zero.
 - Agora desconto fora de 0–100% vale como "sem desconto": o post mostra só o preço. As outras telas (story, vídeo, top 5, narração) já tinham essa trava.
 - Correção do passo "Salvar cotas": comparava com o GitHub antes do `git add` e não via o `dados/cotas.json` novo. Teste novo: `tests/teste_preco.py` (roda no workflow Métricas).
+
+## 25/12/2026 — Piloto: vídeo de piada com cenas de IA (não publica)
+- Pedido do Igor, a partir de dois Reels de cachorro com braços musculosos. Novo `src/piada.py` + workflow manual "Piloto de piada com IA (não publica)": "Amor, para de comprar besteira" / "Eu:", 4 cenas com um produto real do canal pet, selo "Vídeo feito com IA" e a foto real no fim.
+- O Veo foi desligado na API do Gemini em 22/10/2026; usa o Gemini Omni 1.2 Flash, num pedido só de 10 s em 720p (cerca de US$ 0,70). Sem versão grátis e sem nova tentativa automática, para não cobrar duas vezes.
+- Chave separada, `GEMINI_PAGO_KEY` (outro projeto do Google): ligar a cobrança no projeto da `GEMINI_API_KEY` faria o texto e a voz, hoje grátis, serem cobrados também.
+- O modo `ensaio` (padrão) é grátis e usa a foto no lugar das cenas. Testado aqui com a "Roupa de Halloween com Faca para Cães". As cenas de IA ainda não foram geradas de verdade: falta a chave paga.
