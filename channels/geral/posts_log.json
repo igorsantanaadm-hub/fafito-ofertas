@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "shp-19999598253",
-    "nome": "Tapete Higiênico para Caixa de Areia de Gatos Anti Sujeira C",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-11T12:10:10+00:00"
-  },
-  {
-    "itemId": "shp-22393226536",
-    "nome": "Bermuda Esportiva Masculina Short Para Corridas e Academia",
-    "score": 85,
-    "canal": "moda",
-    "postado_em": "2026-12-11T12:10:10+00:00"
-  },
-  {
-    "itemId": "amz-B08ZBK7Q8N",
-    "nome": "Carregador Duo Ultra Rápido 20W Geonav",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-11T12:10:11+00:00"
-  },
-  {
     "itemId": "amz-B09XJL4B9H",
     "nome": "Kit 12 Potes Herméticos Electrolux c/ Tampa",
     "score": 100,
@@ -1398,5 +1377,26 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-25T19:24:45+00:00"
+  },
+  {
+    "itemId": "ali-1005009648984745",
+    "nome": "Kit de cortador de unhas anti-respingos, conjunto portátil d",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-25T21:29:39+00:00"
+  },
+  {
+    "itemId": "amz-B08YHR9C4S",
+    "nome": "Mixer 3 em 1 Britânia 500W",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-25T21:29:40+00:00"
+  },
+  {
+    "itemId": "ali-1005012978001229",
+    "nome": "Carregador USB C 240W GaN 5 em 1, Adaptador de Energia Tipo ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-25T21:29:40+00:00"
   }
 ]
