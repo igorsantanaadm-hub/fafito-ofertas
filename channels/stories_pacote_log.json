@@ -243,5 +243,40 @@
     "tipo": "vídeo do anúncio",
     "frase": "PRA LIMPAR O MOEDOR DE CAFÉ",
     "gerado_em": "2026-12-24T18:42:57+00:00"
+  },
+  {
+    "itemId": "ali-1005006667923301",
+    "canal": "tech",
+    "tipo": "vídeo do anúncio",
+    "frase": "NÃO DA DRIFT NO JOGO",
+    "gerado_em": "2026-12-25T18:41:12+00:00"
+  },
+  {
+    "itemId": "ali-1005005614225601",
+    "canal": "baby",
+    "tipo": "vídeo do anúncio",
+    "frase": "PRO MBRINCAR NO CARRINHO",
+    "gerado_em": "2026-12-25T18:41:32+00:00"
+  },
+  {
+    "itemId": "ali-1005006678215186",
+    "canal": "pet",
+    "tipo": "vídeo do anúncio",
+    "frase": "PRA SABER A ÁGUA DO PEIXE",
+    "gerado_em": "2026-12-25T18:42:48+00:00"
+  },
+  {
+    "itemId": "shp-18697682647",
+    "canal": "fitness",
+    "tipo": "arte",
+    "frase": "PARA DAR GRAÇAS NO TREINO",
+    "gerado_em": "2026-12-25T18:42:51+00:00"
+  },
+  {
+    "itemId": "shp-22598932320",
+    "canal": "moda",
+    "tipo": "arte",
+    "frase": "PRA IR PRA ACADEMIA E PRO TRABALHO",
+    "gerado_em": "2026-12-25T18:42:56+00:00"
   }
 ]
