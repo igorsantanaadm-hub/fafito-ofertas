@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "shp-23193742245",
-    "nome": "Brinquedo De Abacate Com Catnip Para Gatos - Nosso Lar",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-12T08:23:09+00:00"
-  },
-  {
-    "itemId": "ali-1005012993963343",
-    "nome": "360 °   Organizador de Maquiagem Rotativo - 1 unidade de Arm",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-12T08:23:09+00:00"
-  },
-  {
-    "itemId": "shp-58268233715",
-    "nome": "Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas O",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-12T08:23:10+00:00"
-  },
-  {
-    "itemId": "shp-22295187977",
-    "nome": "Kit 3 Camisetas Masculina Dryfit PLUS SIZE Básica Confortáve",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-12T08:23:10+00:00"
-  },
-  {
     "itemId": "shp-28620926406",
     "nome": "Conjunto de mini pe?as e personagens para montar, brinquedo ",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 88,
     "canal": "beleza",
     "postado_em": "2026-12-26T18:16:10+00:00"
+  },
+  {
+    "itemId": "shp-23197685907",
+    "nome": "Chinelo Adulto Masculino Confortável Leve e Antiderrapante",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-26T20:18:38+00:00"
+  },
+  {
+    "itemId": "shp-22893738408",
+    "nome": "Jogo de Lençol 400 Fios Extra Macio c/ Fronhas Ponto Palito ",
+    "score": 92,
+    "canal": "casa",
+    "postado_em": "2026-12-26T20:18:39+00:00"
+  },
+  {
+    "itemId": "ali-1005002738622351",
+    "nome": "Caixa de Som Bluetooth Mifa A90 com Potência de Saída de 60W",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-26T20:18:39+00:00"
+  },
+  {
+    "itemId": "ali-1005006904740326",
+    "nome": "Kit profissional de cuidados com unhas com estojo de viagem ",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-26T20:18:40+00:00"
   }
 ]
