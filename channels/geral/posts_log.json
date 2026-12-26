@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "amz-B09XJL4B9H",
-    "nome": "Kit 12 Potes Herméticos Electrolux c/ Tampa",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-11T12:10:13+00:00"
-  },
-  {
-    "itemId": "shp-22725353315",
-    "nome": "Mochila Bolsa De Viagem Academia Sport Com Bolso Impermeável",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-11T12:10:13+00:00"
-  },
-  {
-    "itemId": "shp-27621732758",
-    "nome": "Brinquedo Blocos de Montar Infantil Educativo Animais De Bri",
-    "score": 88,
-    "canal": "baby",
-    "postado_em": "2026-12-12T06:41:33+00:00"
-  },
-  {
-    "itemId": "amz-B0G4XGHWQ3",
-    "nome": "007 First Light: Edição Colecionador PS5",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-12T06:41:33+00:00"
-  },
-  {
     "itemId": "shp-58214668571",
     "nome": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
     "score": 92,
@@ -1398,5 +1370,33 @@
     "score": 88,
     "canal": "tech",
     "postado_em": "2026-12-25T21:29:40+00:00"
+  },
+  {
+    "itemId": "shp-21999323729",
+    "nome": "Calça Jeans Feminina Cintura Alta Capri Tecido Leve",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-26T03:11:54+00:00"
+  },
+  {
+    "itemId": "shp-58254975674",
+    "nome": "Lápis De Sobrancelha Líquido À Prova D'água, De Longa Duraçã",
+    "score": 85,
+    "canal": "beleza",
+    "postado_em": "2026-12-26T03:11:55+00:00"
+  },
+  {
+    "itemId": "lmd-6851c18acd2fe4fb974f9df8",
+    "nome": "Aspirador de Pó para Sólidos e Líquidos Tramontina 50 Litros",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-26T03:11:57+00:00"
+  },
+  {
+    "itemId": "shp-22393975400",
+    "nome": "MousePad Grande Rosa Desk Pad Couro Gamer Office",
+    "score": 85,
+    "canal": "tech",
+    "postado_em": "2026-12-26T03:11:57+00:00"
   }
 ]
