@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "shp-58214668571",
-    "nome": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
-    "score": 92,
-    "canal": "beleza",
-    "postado_em": "2026-12-12T06:41:34+00:00"
-  },
-  {
-    "itemId": "shp-22092998564",
-    "nome": "Creatina Monohidratada Pura 1kg, 500g, 600, 300g, 300g Refil",
-    "score": 92,
-    "canal": "fitness",
-    "postado_em": "2026-12-12T06:41:35+00:00"
-  },
-  {
-    "itemId": "shp-19499594439",
-    "nome": "Arranhador Para Gatos Com Casinha Playground",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-12T06:41:35+00:00"
-  },
-  {
-    "itemId": "shp-20298030014",
-    "nome": "Óculos com Grau para Leitura / Trabalho / Descanso Unissex -",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-12T08:23:08+00:00"
-  },
-  {
     "itemId": "shp-23193742245",
     "nome": "Brinquedo De Abacate Com Catnip Para Gatos - Nosso Lar",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 85,
     "canal": "tech",
     "postado_em": "2026-12-26T03:11:57+00:00"
+  },
+  {
+    "itemId": "shp-23497594302",
+    "nome": "ROMANTIC CROWN Mochila de Viagem Expansível, Bolsa Executiva",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-26T18:16:07+00:00"
+  },
+  {
+    "itemId": "lmd-6851c14dcd2fe4fb974f985f",
+    "nome": "Aspirador de Pó Philco com Filtro HEPA Branco e Laranja PAS1",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-26T18:16:09+00:00"
+  },
+  {
+    "itemId": "ali-1005007115987093",
+    "nome": "GameSir Nova Lite Controle Sem Fio, Controle de Jogo para Sw",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-26T18:16:09+00:00"
+  },
+  {
+    "itemId": "ali-1005008077655079",
+    "nome": "Conjunto Profissional de Manicure e Pedicure em Aço Inoxidáv",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-26T18:16:10+00:00"
   }
 ]
