@@ -5,6 +5,8 @@ name: Vídeo de trends (piloto, não publica)
 on:
   schedule:
     - cron: '12 13 * * *'    # 10h12 horário de Brasília
+  push:   # TEMPORÁRIO: teste do piloto, sai no próximo commit
+    branches: [claude/vigilant-hopper-n8hsgy]
   workflow_dispatch:
     inputs:
       tema:
