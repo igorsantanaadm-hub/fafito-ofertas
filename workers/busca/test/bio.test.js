@@ -41,7 +41,8 @@ test("guarda com o segredo e mostra a página", async () => {
   assert.match(html, /-50%/);
   assert.match(html, /href="https:\/\/lmd\.ee\/a1\?mdasc=bio-pet"/);
   assert.match(html, /rel="nofollow sponsored noopener"/);
-  assert.match(html, /https:\/\/t\.me\/fafitopet/);
+  assert.doesNotMatch(html, /t\.me\/fafitopet/); // só o canal principal é divulgado
+  assert.equal((html.match(/class="entrar" href="\/canal"/g) || []).length, 2);
 });
 
 test("escapa HTML e recusa link que não é https", () => {

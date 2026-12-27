@@ -41,7 +41,9 @@ mostrar os resultados, limitar o número de buscas e mandar os avisos.</li>
 </ul>
 
 <h2>Na página de ofertas (link na bio)</h2>
-<ul><li>Não usamos cookies nem rastreadores. Ao tocar numa oferta você vai para o site da loja, que tem a própria
+<ul><li>Não usamos cookies. Contamos quantas pessoas abrem a página, tocam no botão do Telegram e entram ou saem do
+canal, e de qual rede vieram. São só totais: não guardamos nome, identificador nem endereço IP.</li>
+<li>Ao tocar numa oferta você vai para o site da loja, que tem a própria
 política de privacidade.</li></ul>
 
 <h2>O que não fazemos</h2>
@@ -53,7 +55,7 @@ política de privacidade.</li></ul>
 <h2>Seus direitos (LGPD)</h2>
 <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento: veja
 <a href="/exclusao-de-dados">como pedir a exclusão</a>.</p>
-<p><small>Última atualização: 18/12/2026.</small></p>`);
+<p><small>Última atualização: 26/12/2026.</small></p>`);
 }
 
 export function exclusaoDeDados() {

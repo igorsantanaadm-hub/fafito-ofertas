@@ -5,6 +5,11 @@ main = "src/index.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
 
+# Canal que a /bio divulga (o mesmo id de channels/geral/config.yml) e o endereço reserva do botão
+[vars]
+CANAL_PRINCIPAL_ID = "-1004316191192"
+CANAL_PRINCIPAL_LINK = "https://t.me/fafitoofertas"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "fafito-busca"

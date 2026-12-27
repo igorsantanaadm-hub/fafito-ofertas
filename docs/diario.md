@@ -49,3 +49,9 @@
 - A 1ª versão chamava o Gemini Omni (cerca de US$ 0,70 por vídeo; o Veo foi desligado em 22/10/2026). O Igor pediu custo 0 e a chamada paga saiu do código: nenhum gerador de vídeo ou imagem da API do Gemini é grátis.
 - Agora são 2 passos: `roteiro` manda a piada, a foto e o texto para colar num app grátis (Google Vids ou Flow); `montar` baixa as cenas pelo link do Google Drive e fecha o vídeo.
 - Ensaio testado com a "Roupa de Halloween com Faca para Cães". Falta testar com cenas de verdade e conferir o limite grátis dos apps na conta do Igor.
+
+## 26/12/2026 — /bio leva ao canal principal e conta as entradas
+- A `/bio` só tinha links dos canais de nicho, no rodapé. Agora o topo e o rodapé têm o botão do canal principal, o único que o Igor divulga.
+- `/bio?o=<rede>` separa a origem; `/canal` conta o toque e usa um link de convite por origem; o Telegram avisa (`chat_member`) quem entrou por qual link. `/entradas` no bot mostra os números, só para o dono. Nada identifica a pessoa. Código: `workers/busca/src/entradas.js`.
+- O Worker no ar desde 18/12 era do branch do PR #15 (diário do webhook da Meta), que não estava na main. `quero.js` e o teste dele vieram junto, para o deploy não tirar isso do ar.
+- O canal Relógios não entrou nos repostos do Geral: está sem posts desde 28/11 e não tem workflow.
