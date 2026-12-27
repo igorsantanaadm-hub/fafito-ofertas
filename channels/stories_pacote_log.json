@@ -313,5 +313,40 @@
     "tipo": "arte",
     "frase": "Recarregável",
     "gerado_em": "2026-12-26T17:38:44+00:00"
+  },
+  {
+    "itemId": "ali-1005006356702381",
+    "canal": "tech",
+    "tipo": "arte",
+    "frase": "PRA QUEM GRAVA PODCAST TODO DIA",
+    "gerado_em": "2026-12-27T18:00:17+00:00"
+  },
+  {
+    "itemId": "ali-1005006189453268",
+    "canal": "baby",
+    "tipo": "vídeo do anúncio",
+    "frase": "PRO HORA DO BANHO",
+    "gerado_em": "2026-12-27T18:01:00+00:00"
+  },
+  {
+    "itemId": "ali-1005007345707112",
+    "canal": "moda",
+    "tipo": "vídeo do anúncio",
+    "frase": "Inox",
+    "gerado_em": "2026-12-27T18:01:35+00:00"
+  },
+  {
+    "itemId": "ali-1005013255279958",
+    "canal": "casa",
+    "tipo": "arte",
+    "frase": "PRA CONSERTAR TUDO EM CASA",
+    "gerado_em": "2026-12-27T18:01:37+00:00"
+  },
+  {
+    "itemId": "ali-1005013266244110",
+    "canal": "pet",
+    "tipo": "arte",
+    "frase": "BOLA COM SOM PARA O CACHORRO",
+    "gerado_em": "2026-12-27T18:01:42+00:00"
   }
 ]
