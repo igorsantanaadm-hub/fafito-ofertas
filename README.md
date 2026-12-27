@@ -97,6 +97,8 @@ O log de cada canal também guarda `score_partes`: de onde veio cada ponto da no
 
 `<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.
 
+O botão "Receber as ofertas no Telegram" leva ao canal principal. Para saber de onde vem cada pessoa, use um endereço por rede: `/bio?o=instagram`, `/bio?o=tiktok`, `/bio?o=youtube`, `/bio?o=x`, `/bio?o=facebook`. Cada origem tem o seu link de convite do Telegram, criado sozinho no primeiro toque (`workers/busca/src/entradas.js`). No privado do @fafitobuscabot, `/entradas` (só o dono) mostra visitas, toques, entradas e saídas de 7 e 30 dias. O banco guarda só evento, origem e data. O bot precisa ser administrador do canal, com permissão de convidar usuários.
+
 ## Vídeos, carrossel e stories (formato de 12/2026)
 
 Identidade única do Fafito em tudo (`src/identidade.py`): paleta fixa tirada do mascote (azul da jaqueta, laranja, amarelo da estrela); o nicho aparece só numa etiqueta pequena. Preço sempre no padrão brasileiro (`R$ 1.197,14`). Acima de 60% de desconto o preço de referência ("Na loja"/"De") não aparece nos vídeos e artes.

@@ -74,3 +74,19 @@ CREATE TABLE IF NOT EXISTS respostas (
   numero INTEGER,
   criado INTEGER NOT NULL
 );
+
+-- Entradas no canal principal: evento = visita | toque | entrou | saiu. Sem nada que identifique a pessoa.
+CREATE TABLE IF NOT EXISTS entradas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  evento TEXT NOT NULL,
+  origem TEXT NOT NULL,
+  criado INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_entradas_criado ON entradas (criado);
+
+-- Link de convite do Telegram de cada origem (Instagram, TikTok...), criado no primeiro toque
+CREATE TABLE IF NOT EXISTS convites (
+  origem TEXT PRIMARY KEY,
+  link TEXT NOT NULL,
+  criado INTEGER NOT NULL
+);

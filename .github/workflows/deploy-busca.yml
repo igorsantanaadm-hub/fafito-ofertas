@@ -174,7 +174,7 @@ jobs:
           resp=$(curl -s -X POST "$api/setWebhook" \
             --data-urlencode "url=${URL}/webhook" \
             --data-urlencode "secret_token=${segredo}" \
-            --data-urlencode 'allowed_updates=["message","callback_query"]')
+            --data-urlencode 'allowed_updates=["message","callback_query","chat_member"]')
           echo "setWebhook: $resp"
           echo "$resp" | grep -q '"ok":true' || { echo "::error::O Telegram recusou o webhook (o BUSCA_BOT_TOKEN está certo?)"; exit 1; }
           curl -s -X POST "$api/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[
@@ -183,3 +183,21 @@ jobs:
             {"command":"pedidos","description":"Ver e cancelar meus avisos"},
             {"command":"ajuda","description":"Como usar"}]}' > /dev/null
           echo "Bot no ar: ${URL}"
+
+      - name: Conferir o bot no canal principal
+        run: |
+          # sem ser administrador com permissão de convidar, a /bio usa o link público e não conta entradas
+          api="https://api.telegram.org/bot${BUSCA_BOT_TOKEN}"
+          canal=$(sed -n 's/^CANAL_PRINCIPAL_ID = "\(.*\)"/\1/p' wrangler.toml)
+          eu=$(curl -s "$api/getMe" | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['id'])")
+          curl -s "$api/getChatMember?chat_id=${canal}&user_id=${eu}" | python3 -c "
+          import json, sys
+          r = json.load(sys.stdin)
+          m = r.get('result') or {}
+          print('bot no canal principal:', m.get('status') or r.get('description'), '· convidar:', m.get('can_invite_users'))
+          if m.get('status') != 'administrator' or not m.get('can_invite_users'):
+              print('::warning::O @fafitobuscabot precisa ser administrador do canal principal, com permissão de convidar usuários.')"
+          curl -s "$api/getWebhookInfo" | python3 -c "
+          import json, sys
+          r = json.load(sys.stdin)['result']
+          print('avisos ligados:', r.get('allowed_updates'), '· último erro:', r.get('last_error_message'))"

@@ -2,7 +2,7 @@
 // YouTube ou X ("link na bio"). Ideia do pega-oferta (github.com/matheusmongarde/pega-oferta, MIT).
 //
 //   POST /bio {canal, nome_canal, link_canal, ofertas: [...]}  (X-Fafito-Secret) → guarda no KV
-//   GET  /bio[?canal=pet]                                        → página HTML
+//   GET  /bio[?canal=pet][&o=tiktok]                             → página HTML (o = de onde a pessoa veio)
 //
 // Cada canal grava UMA chave (bio:<canal>) a cada execução: sem disputa entre canais que rodam
 // juntos e poucas gravações no KV grátis (1.000/dia). Os links já vêm prontos do Python, com o
@@ -10,6 +10,7 @@
 
 export const HORAS_BIO = 48; // oferta mais velha que isso sai da página (o preço pode ter mudado)
 import { MASCOTE_WEBP } from "./mascote.js";
+import { lerOrigem, ORIGENS } from "./entradas.js";
 
 const DIAS_CHAVE = 3;
 const MAX_POR_CANAL = 12;
@@ -71,15 +72,21 @@ export function juntar(canais, agora = Date.now()) {
   return lista.sort((a, b) => Date.parse(b.postado_em) - Date.parse(a.postado_em));
 }
 
+const consulta = (campos) => {
+  const q = Object.entries(campos).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&amp;");
+  return q ? "?" + q : "";
+};
+
 const DESCONTO_MAX_CREDIVEL = 60; // acima disso o "de" é inflado: não mostra (mesma regra dos vídeos)
 const HORAS_NOVO = 6;
 
-export function paginaBio(canais, filtro = "", agora = Date.now()) {
+export function paginaBio(canais, filtro = "", agora = Date.now(), origem = "") {
+  const o = ORIGENS.includes(origem) ? origem : ""; // segue nos filtros e no botão do canal
   const todas = juntar(canais, agora);
   const ofertas = filtro ? todas.filter((o) => o.canal === filtro) : todas;
   const comOferta = canais.filter((c) => todas.some((o) => o.canal === c.canal));
   const chip = (rotulo, valor) =>
-    `<a class="chip${filtro === valor ? " ativo" : ""}" href="/bio${valor ? "?canal=" + esc(valor) : ""}">${esc(rotulo)}</a>`;
+    `<a class="chip${filtro === valor ? " ativo" : ""}" href="/bio${consulta({ canal: valor, o })}">${esc(rotulo)}</a>`;
   const cards = ofertas
     .map((o) => {
       const pct = o.original > o.preco ? Math.round((1 - o.preco / o.original) * 100) : 0;
@@ -98,10 +105,7 @@ export function paginaBio(canais, filtro = "", agora = Date.now()) {
 </a>`;
     })
     .join("\n");
-  const telegram = comOferta
-    .filter((c) => c.link_canal)
-    .map((c) => `<a class="tg" href="${esc(c.link_canal)}" rel="noopener" target="_blank">${esc(c.nome_canal)}</a>`)
-    .join("");
+  const entrar = `<a class="entrar" href="/canal${consulta({ o })}">Receber as ofertas no Telegram</a>`;
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,20 +145,26 @@ main{max-width:760px;margin:0 auto;padding:0 12px 40px}
 .botao{margin-top:8px;background:var(--laranja);color:#fff;text-align:center;font-weight:800;border-radius:12px;padding:9px 6px;font-size:.9rem}
 .vazio{text-align:center;color:var(--apagado);padding:40px 0}
 footer{margin-top:28px;text-align:center;color:var(--apagado);font-size:.8rem}
-.tgs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 16px}
-.tg{background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:99px;font-size:.82rem}
+.convite{max-width:760px;margin:18px auto 0;text-align:center}
+.convite p{margin:0 0 10px;font-size:1.05rem;font-weight:800;line-height:1.25}
+.convite small{display:block;margin-top:8px;font-size:.85rem;opacity:.9}
+.entrar{display:block;background:var(--amarelo);color:var(--noite);text-decoration:none;font-weight:900;font-size:1.1rem;padding:15px 12px;border-radius:14px}
+.entrar:active{transform:scale(.98)}
+footer .convite{margin:0 auto 18px;color:var(--noite)}
 </style></head><body>
 <header><div class="topo">
 <img src="/bio/fafito.webp" alt="Fafito" width="92" height="106">
 <div><h1>Achados do <em>Fafito</em></h1>
 <p class="arroba">@fafitoofertas</p>
 <span class="conta">🔥 ${todas.length} achado${todas.length === 1 ? "" : "s"} nas últimas ${HORAS_BIO} h</span></div>
-</div></header>
+</div>
+<div class="convite"><p>As melhores ofertas de tudo num canal só</p>${entrar}<small>Grátis, saia quando quiser</small></div>
+</header>
 <main>
 <nav class="chips">${chip("Todas", "")}${comOferta.map((c) => chip(c.nome_canal, c.canal)).join("")}</nav>
 ${cards ? `<section class="grade">${cards}</section>` : `<p class="vazio">Nenhum achado nas últimas horas. Volte daqui a pouco!</p>`}
 <footer>
-${telegram ? `<p>Ofertas o dia todo no Telegram:</p><div class="tgs">${telegram}</div>` : ""}
+<div class="convite"><p>Ofertas o dia todo no Telegram</p>${entrar}</div>
 <p>Preços e estoque podem mudar a qualquer momento: confira na loja antes de comprar.</p>
 <p>#publi · links de afiliado: você paga o mesmo e o Fafito ganha uma comissão 🧡</p>
 </footer></main></body></html>`;
@@ -171,7 +181,7 @@ export async function mostrarBio(env, url) {
   const chaves = (await env.MIDIA.list({ prefix: "bio:" })).keys || [];
   const canais = (await Promise.all(chaves.map((k) => env.MIDIA.get(k.name, { type: "json" })))).filter(Boolean);
   const filtro = CANAL_VALIDO.test(url.searchParams.get("canal") || "") ? url.searchParams.get("canal") : "";
-  return new Response(paginaBio(canais, filtro), {
+  return new Response(paginaBio(canais, filtro, Date.now(), lerOrigem(url.searchParams.get("o"))), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, max-age=300",

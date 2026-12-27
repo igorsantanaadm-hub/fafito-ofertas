@@ -13,6 +13,7 @@ import { guardarBio, mostrarBio, mascote } from "./bio.js";
 import { politicaPrivacidade, exclusaoDeDados } from "./privacidade.js";
 import { postar } from "./postar.js";
 import { registrarPost, ligarMidia, verificarWebhook, receberWebhook } from "./quero.js";
+import { contarVisita, irParaCanal, mudancaDeMembro, mostrarEntradas } from "./entradas.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
@@ -46,7 +47,11 @@ export default {
     if (request.method === "POST" && url.pathname === "/vip") return vip(request, env);
     if (request.method === "POST" && url.pathname === "/curto") return criarCurto(request, env);
     if (request.method === "POST" && url.pathname === "/bio") return guardarBio(request, env);
-    if (request.method === "GET" && (url.pathname === "/bio" || url.pathname === "/")) return mostrarBio(env, url);
+    if (request.method === "GET" && (url.pathname === "/bio" || url.pathname === "/")) {
+      contarVisita(request, env, ctx, url);
+      return mostrarBio(env, url);
+    }
+    if (request.method === "GET" && url.pathname === "/canal") return irParaCanal(request, env, ctx, url);
     if (request.method === "GET" && url.pathname === "/bio/fafito.webp") return mascote();
     if (request.method === "GET" && url.pathname === "/privacidade") return politicaPrivacidade();
     if (request.method === "GET" && url.pathname === "/exclusao-de-dados") return exclusaoDeDados();
@@ -91,6 +96,8 @@ export async function tratar(update, env) {
   const orcamento = { restante: LIMITE_EXTERNO };
   if (update.callback_query) return verMais(update.callback_query, env, orcamento);
 
+  if (update.chat_member) return mudancaDeMembro(update.chat_member, env);
+
   const msg = update.message;
   if (!msg?.text || msg.chat?.type !== "private") return; // só conversa privada
   const texto = msg.text.trim();
@@ -105,6 +112,8 @@ export async function tratar(update, env) {
   }
   if (/^\/pedidos\b/i.test(texto)) return listarPedidos(env, orcamento, chatId, userId);
   if (/^\/postar\b/i.test(texto)) return postar(env, orcamento, chatId, userId, texto); // só o dono (postar.js)
+
+  if (/^\/entradas\b/i.test(texto)) return mostrarEntradas(env, orcamento, chatId, userId); // só o dono
 
   const termo = /^\/buscar\b/i.test(texto) ? texto.replace(/^\/buscar(@\w+)?/i, "").trim() : texto;
   if (texto.startsWith("/") && !/^\/buscar\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
