@@ -105,6 +105,16 @@ def segundos(iso: str) -> int:
     return d * 86400 + h * 3600 + mi * 60 + s
 
 
+def em_portugues(snippet: dict) -> bool:
+    """Vídeo para brasileiro: pelo idioma do áudio ou, se o canal não informou, por palavras do português.
+    (No 1º teste o robô escolheu um vídeo gringo sobre o PS5.)"""
+    idioma = snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage") or ""
+    if idioma:
+        return idioma.lower().startswith("pt")
+    texto = f"{snippet.get('title') or ''} {snippet.get('description') or ''}".lower()
+    return len(set(re.findall(r"\b(não|você|que|uma?|para|pra|com|meu|minha|seu|sua|isso|é|do|da|os|mais)\b", texto))) >= 3
+
+
 def ler_youtube(itens: list) -> list:
     saida = []
     for v in itens:
@@ -112,7 +122,7 @@ def ler_youtube(itens: list) -> list:
         texto = re.sub(r"https?://\S+|#\S+", "", s.get("description") or "")
         texto = " ".join(texto.split())[:300]
         saida.append({"id": v["id"], "titulo": (s.get("title") or "").strip(), "fonte": "YouTube",
-                      "canal": s.get("channelTitle") or "", "categoria": s.get("categoryId") or "",
+                      "canal": s.get("channelTitle") or "", "categoria": s.get("categoryId") or "", "portugues": em_portugues(s),
                       "volume": int((v.get("statistics") or {}).get("viewCount") or 0),
                       "segundos": segundos((v.get("contentDetails") or {}).get("duration") or ""),
                       "descricao": texto, "link": f"https://www.youtube.com/watch?v={v['id']}"})
@@ -178,7 +188,7 @@ def juntar(do_google: list, do_youtube: list, reforcos: dict, feitos: set = froz
             assuntos.append({"titulo": g["titulo"], "fatos": g["fatos"][:4], "links": g["links"][:3],
                              "redes": ["Google Trends"], "nota": math.log10(max(g["volume"], 10))})
     for v in do_youtube:
-        if v["categoria"] == CATEGORIA_MUSICA:
+        if v["categoria"] == CATEGORIA_MUSICA or not v["portugues"]:
             continue
         fato = f"Vídeo em alta no YouTube, canal {v['canal']}: {v['titulo']}. {v['descricao']}".strip()
         igual = next((a for a in assuntos if mesmo_assunto(a["titulo"], v["titulo"])), None)

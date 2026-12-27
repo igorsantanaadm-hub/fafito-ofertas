@@ -175,7 +175,9 @@ def mensagem(rot: dict, estilo: dict) -> str:
     a = rot["assunto"]
     tags = " ".join("#" + t for t in rot["hashtags"])
     fontes = "\n".join(a["links"][:3])
-    motivo = "estilo em alta no YouTube" if estilo["base"] == "análise" else "rodízio, sem análise de estilo"
+    motivo = "estilo em alta no YouTube" if estilo["base"] == "análise" else "rodízio: nenhum estilo em alta que o robô saiba fazer"
+    if estilo["base"] == "pedido":
+        motivo = "escolhido por você"
     if rot["formato"] != estilo["formato"]:
         motivo = "reserva"
     fim = (f"\n\n— piloto, não publicado\nAssunto: {a['titulo'][:90]} ({', '.join(a['redes'])})\n"

@@ -46,7 +46,7 @@ confere("manchetes", len(g[0]["fatos"]), 2)
 confere("duração", [fon.segundos(x) for x in ("PT1M5S", "PT58S", "PT2H", "P0D", "")], [65, 58, 7200, 0, 0])
 
 
-def yt(i, titulo, descricao="d " * 60, cat="24", dur="PT30S", views="1000000"):
+def yt(i, titulo, descricao="veja o que você não sabia sobre uma coisa do dia a dia " * 2, cat="24", dur="PT30S", views="1000000"):
     return {"id": i, "snippet": {"title": titulo, "description": descricao, "categoryId": cat, "channelTitle": "Canal"},
             "statistics": {"viewCount": views}, "contentDetails": {"duration": dur}}
 
@@ -57,6 +57,10 @@ juntos = fon.juntar(g, y, {"Reddit": ["alguém assina o xbox game pass?"]})
 confere("assuntos", [a["titulo"] for a in juntos], ["xbox game pass", "Receita viral de bolo"])
 confere("mesmo assunto em 3 redes", juntos[0]["redes"], ["Google Trends", "YouTube", "Reddit"])
 confere("não repete", [a["titulo"] for a in fon.juntar(g, y, {}, {"xbox game pass"})][0], "Receita viral de bolo")
+confere("português", [fon.em_portugues(x) for x in (
+    {"title": "What's the tiny hole", "description": "It's a reset button, do it"}, {"title": "Você não vai crer que é bolo"},
+    {"title": "Você não vai crer que é bolo", "defaultAudioLanguage": "es"}, {"title": "GOL", "defaultAudioLanguage": "pt-BR"})],
+    [False, True, False, True])
 confere("palavra solta não casa", fon.mesmo_assunto("bebê", "o bebê riu"), False)
 confere("sensível", [fon.sensivel(x) for x in ("Morre cantor", "Lula fala hoje", "Resultado da Mega-Sena",
                                                "Receita de bolo", "Real Madrid vence", "Portugal")],
