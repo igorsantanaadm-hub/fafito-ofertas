@@ -88,9 +88,9 @@ confere("ritmo inválido", est.validar({"videos": [{"formato": "quiz", "ritmo": 
 
 # ------------------------------------------------ roteiro
 BASE = {"indice": 0, "gancho": "O Game Pass vai mudar em janeiro", "destaque": "janeiro",
-        "cenas": [{"fala": "São 12 jogos novos chegando no catálogo.", "tela": "12 jogos novos", "imagem": "game controller"},
-                  {"fala": "Mas alguns títulos vão sair da lista.", "tela": "Tem jogo saindo", "imagem": "living room"},
-                  {"fala": "Então corre para terminar o que você começou.", "tela": "Corre!", "imagem": "friends playing"}],
+        "cenas": [{"fala": "São 12 jogos novos chegando no catálogo, e tem coisa boa para todo mundo.", "tela": "12 jogos novos", "imagem": "game controller"},
+                  {"fala": "Mas alguns títulos vão sair da lista, e pouca gente reparou nisso.", "tela": "Tem jogo saindo", "imagem": "living room"},
+                  {"fala": "Então corre para terminar o que você começou antes que ele suma.", "tela": "Corre!", "imagem": "friends playing"}],
         "fechamento": "Qual você vai jogar primeiro?", "legenda": "Novidades no Game Pass.", "hashtags": ["#Xbox", "games"]}
 
 
@@ -117,7 +117,11 @@ confere("sem resposta", motivo(None), "sem resposta da IA")
 confere("cena torta", motivo(muda(cenas=["a", "b", "c"])), "cena vazia ou comprida demais")
 DILEMA = muda(gancho="O sobrinho quebrou seu videogame: você cobra?", destaque="cobra", opcoes=["Cobro", "Deixo"],
               fechamento="E você, cobra ou deixa? Comenta!", legenda="Família e videogame não combinam.")
-DILEMA["cenas"][0] = {"fala": "Você emprestou o videogame novo para o sobrinho.", "tela": "Você emprestou", "imagem": "x"}
+DILEMA["cenas"][0] = {"fala": "Você emprestou o videogame novo para o sobrinho, e ele voltou quebrado da festa.", "tela": "Você emprestou", "imagem": "x"}
+curto = muda()
+for c in curto["cenas"]:
+    c["fala"] = "O ônibus passou."
+confere("falas curtas demais", "curtas demais" in motivo(curto))
 confere("dilema bom", motivo(DILEMA, "dilema"), "")
 confere("dilema com número", "sem número" in motivo(BASE | {"opcoes": ["Sim", "Não"]}, "dilema"))
 confere("dilema sem opções", motivo(DILEMA | {"opcoes": ["Sim"]}, "dilema"), "dilema sem as 2 opções")
