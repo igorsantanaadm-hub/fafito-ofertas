@@ -436,11 +436,11 @@ def _anotar_voz(resp, chave: str) -> None:
         print(f"[Cotas] não anotei a voz ({e})")
 
 
-def _gemini(texto: str, destino: str) -> float | None:
+def _gemini(texto: str, destino: str, estilo: str | None = None) -> float | None:
     chave = os.getenv("GEMINI_API_KEY", "").strip()
     if not chave:
         return None
-    corpo = {"contents": [{"parts": [{"text": f"{ESTILO} Leia exatamente o texto abaixo, sem acrescentar "
+    corpo = {"contents": [{"parts": [{"text": f"{estilo or ESTILO} Leia exatamente o texto abaixo, sem acrescentar "
                                               f"nem tirar palavras:\n\n{texto}"}]}],
              "generationConfig": {"responseModalities": ["AUDIO"],
                                   "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOZ_GEMINI}}}}}
@@ -490,9 +490,10 @@ def narrar(p: dict, pasta: str, ffmpeg: str, rot: dict | None = None) -> tuple[s
     return falar("\n\n".join(rot["falas"]), base, ffmpeg)
 
 
-def falar(texto: str, base: str, ffmpeg: str) -> tuple[str, float] | None:
-    """Narra qualquer texto (Gemini, reserva edge-tts). base: caminho sem extensão."""
-    seg = _gemini(texto, base + ".wav")
+def falar(texto: str, base: str, ffmpeg: str, estilo: str | None = None) -> tuple[str, float] | None:
+    """Narra qualquer texto (Gemini, reserva edge-tts). base: caminho sem extensão.
+    estilo: como a voz do Gemini deve soar (padrão: o das ofertas)."""
+    seg = _gemini(texto, base + ".wav", estilo)
     if seg:
         print(f"[Voz] Gemini ({VOZ_GEMINI}) {seg:.1f}s: {texto}")
         return base + ".wav", seg

@@ -145,6 +145,23 @@ Testes sem internet: `python tests/teste_novidades.py` e, no Worker, `npm test`.
 
 Rastreio por sub-ID, página da bio, texto no limite do X e arte de story foram inspirados no [pega-oferta](https://github.com/matheusmongarde/pega-oferta) (MIT).
 
+## Vídeos de trends (piloto, não publica)
+
+Workflow **Vídeo de trends (piloto, não publica)** (`src/trends.py`), todo dia às 10h12: um vídeo sobre o que está em alta, em qualquer tema, no estilo que está em alta. Vai só para o chat de alertas, com as fontes para você conferir. Visual neutro, sem a marca do Fafito: é para uma página separada.
+
+| Rede | O que o robô usa |
+|---|---|
+| Google Trends | assuntos em alta no Brasil e as manchetes |
+| YouTube (`YOUTUBE_API_KEY`) | assuntos e **estilo**: o Gemini assiste aos 3 vídeos curtos mais vistos e anota formato, ritmo de corte e tipo de texto |
+| Bluesky, Mastodon, Reddit | só reforço: assunto que também está lá ganha nota |
+| TikTok, Instagram | sem API aberta de tendências para este uso: rode o workflow à mão com `tema` e `fatos` |
+
+- **Formatos** (`src/trends_estilo.py`): resumo, curiosidade, lista, quiz e comparação. Sai o mais forte dos últimos 7 dias, sem repetir o do vídeo anterior; sem análise, rodízio. Dança e humor com atores são anotados, mas o robô não sabe produzir.
+- **Travas**: morte, crime, acidente, política, saúde, aposta e sexo ficam de fora; número que não está nas fontes derruba o roteiro; nada de foto de notícia nem de trecho de vídeo dos outros. As travas não garantem que o texto esteja certo: confira antes de postar.
+- **Secrets novos**: `PEXELS_API_KEY` ou `PIXABAY_API_KEY` (grátis; sem elas, fundo colorido). Variável opcional `TRENDS_PAGINA` (o @ no fim do vídeo).
+
+Testes sem internet: `python tests/teste_trends.py` (com uma pasta no fim, grava um exemplo de cada formato).
+
 ## Postar pelo celular: `/postar` no @fafitobuscabot
 
 No privado do bot, só você (o dono) pode usar:
