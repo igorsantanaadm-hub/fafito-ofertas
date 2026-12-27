@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "shp-41076800519",
-    "nome": "Biblioteca Desenvolvimento Pessoal: O Poder da Mente - Box c",
-    "score": 88,
-    "canal": "livros",
-    "postado_em": "2026-12-13T05:19:51+00:00"
-  },
-  {
-    "itemId": "amz-B0BJ7KMJKR",
-    "nome": "JBL Quantum 910 Wireless Headset com 56% de desconto",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-13T05:19:52+00:00"
-  },
-  {
-    "itemId": "shp-9511754133",
-    "nome": "Creatina Max Titanium 300g Pura",
-    "score": 92,
-    "canal": "fitness",
-    "postado_em": "2026-12-13T05:19:52+00:00"
-  },
-  {
     "itemId": "shp-22893873080",
     "nome": "Jogo de Lençol 400 fios Toque Suave e Acetinado Berço Soltei",
     "score": 92,
@@ -1398,5 +1377,26 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-27T02:41:19+00:00"
+  },
+  {
+    "itemId": "shp-23393729993",
+    "nome": "Jogo De Lençol Todos os Tamanhos Berço Solteiro Casal Queen ",
+    "score": 85,
+    "canal": "baby",
+    "postado_em": "2026-12-27T18:32:51+00:00"
+  },
+  {
+    "itemId": "amz-B0DCLKNY2Q",
+    "nome": "Fogão Elétrico Portátil Elgin 1 Boca 110V",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-27T18:32:52+00:00"
+  },
+  {
+    "itemId": "ali-1005006356702381",
+    "nome": "Fifine microfone dinâmico usb/xlr com controle rgb/jack de f",
+    "score": 97,
+    "canal": "tech",
+    "postado_em": "2026-12-27T18:32:52+00:00"
   }
 ]
