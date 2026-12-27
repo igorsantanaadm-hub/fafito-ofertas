@@ -41,7 +41,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 MUSICAS = RAIZ / "assets" / "musica-trends"
 FPS_CENA = 12      # as cenas desenhadas são filmadas a 12 quadros por segundo
 LOOP = 0.3
-Y_LEGENDA = 1180
+Y_LEGENDA = 1215
 FOCO = {"x0": 60, "x1": 930, "y0": 540, "y1": 1090}  # faixa sem texto, onde a ação acontece
 # (fundo de cima, fundo de baixo, destaque)
 PALETAS = [((91, 33, 182), (24, 10, 56), (250, 204, 21)), ((13, 110, 110), (6, 30, 38), (251, 146, 60)),
@@ -88,6 +88,9 @@ def imagem(busca: str) -> Image.Image | None:
     return None
 
 
+FOCO_CARTOES = {**FOCO, "y0": 740, "y1": 1140}  # com os dois cartões no alto, a ação (e o balão de pensamento) desce
+
+
 def escolher_visual(formato: str, usados: list) -> str:
     """Dilema pede gente; os outros formatos alternam."""
     if formato == "dilema":
@@ -106,7 +109,9 @@ def desenhar(rot: dict, visual: str, pasta: str) -> list | None:
     os.makedirs(destino, exist_ok=True)
     pedido = os.path.join(pasta, "pedido.json")
     with open(pedido, "w", encoding="utf-8") as f:
-        json.dump({"estilo": visual, "itens": itens, "pasta": destino, "id": rot["assunto"]["titulo"], "foco": FOCO}, f)
+        json.dump({"estilo": visual, "itens": itens, "pasta": destino, "id": rot["assunto"]["titulo"],
+                   "foco": FOCO_CARTOES if rot["formato"] in ("dilema", "comparacao") else FOCO,
+                   "historia": rot["formato"] == "dilema"}, f)
     try:
         # NODE_PATH: a fábrica procura o "three" que está instalado em src/cenas
         subprocess.run(["node", str(RAIZ / "src/cenas/filmar.js"), pedido], check=True, timeout=900,
@@ -187,7 +192,7 @@ class Cena:
     def __init__(self, rot: dict, estilo: dict, limites: list, fotos: list, pagina: str = "", desenhos: list | None = None):
         self.rot, self.lim, self.duracao = rot, limites, limites[-1]
         self.formato, self.ritmo = rot["formato"], max(1.0, estilo["ritmo"])
-        self.legenda = estilo["texto"] == "legenda"
+        self.legenda = estilo["texto"] == "legenda" or self.formato == "dilema"  # história sem legenda perde quem vê sem som
         self.cima, self.baixo, self.cor = PALETAS[zlib.crc32(rot["assunto"]["titulo"].encode()) % len(PALETAS)]
         n = len(rot["cenas"])
         self.degrade = self._degrade()
@@ -322,8 +327,8 @@ class Cena:
             colar(q, self.fim, CENTRO_X, 335 if self.lados else 390, escala=0.6 + 0.4 * e, alfa=min(1, e * 2))
             self._lados(q, 508, tl)
             e2 = _entrada(tl, 0.35, 0.3)
-            colar(q, self.comenta, CENTRO_X, 1130, escala=e2 * (1 + 0.04 * math.sin(tl * 7)), alfa=min(1, e2 * 2))
-            colar(q, self.pagina, CENTRO_X, 1225, alfa=min(1, e2 * 2))
+            colar(q, self.comenta, CENTRO_X, 1200, escala=e2 * (1 + 0.04 * math.sin(tl * 7)), alfa=min(1, e2 * 2))
+            colar(q, self.pagina, CENTRO_X, 1290, alfa=min(1, e2 * 2))
         else:
             self._conteudo(q, k - 1, tl, dur)
         if self.formato == "dilema":
