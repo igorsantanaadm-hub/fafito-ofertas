@@ -54,6 +54,7 @@ jobs:
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
           [ -f channels/tech/posts_log.json ] && git add channels/tech/posts_log.json || true
+          [ -f channels/tech/precos.json ] && git add channels/tech/precos.json || true
           git diff --cached --quiet || git commit -m "log: posts tech $(date +%Y-%m-%d-%H%M)"
           # commita antes do pull: o rebase recusa rodar com mudança não commitada
           # vários canais podem salvar ao mesmo tempo: se o push for recusado, puxa e tenta de novo

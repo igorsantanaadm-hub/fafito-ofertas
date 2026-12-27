@@ -101,12 +101,44 @@ def baixar_canal(canal: str) -> list:
 
 # ---------------------------------------------------------------- preço, cupom e nome
 
-_FRETE = (r"frete(?:[ \t]*[:=-])?(?:[ \t]+(?!(?:gr[aá]tis|gratuito|free|incluso|inclu[ií]do)(?![A-Za-zÀ-ÿ0-9]))"
-          r"[A-Za-zÀ-ÿ0-9/]+){0,4}[ \t]*[:=-]?[ \t]*")
-_NAO_E_PRECO = re.compile(
-    r"(?:\d{1,2}\s*x\s*(?:de\s*)?|parcelas?\s+de\s*|" + _FRETE +
-    r"|acima\s+de\s*|compras?\s+(?:a\s+partir\s+)?de\s*|m[ií]nimo\s+(?:de\s*)?|cashback\s+(?:de\s*)?"
-    r"|economi[az]e?\s+(?:de\s*)?|limite\s+(?:de\s*)?)R\$\s*[\d.,]+", re.I)
+# Frete: o valor na MESMA linha, com até 12 palavras no meio ("frete para todo o Brasil R$ 15"). Vírgula,
+# ponto, "!" e "|" fecham a frase ("Frete rápido, por R$ 99" é o preço).
+_FRETE = re.compile(r"frete((?:(?:[ \t]*[:=–-][ \t]*|[ \t]+)[A-Za-zÀ-ÿ0-9/]+){0,12})[ \t]*[:=–-]?[ \t]*R\$\s*[\d.,]+",
+                    re.I)
+_FRETE_GRATIS = re.compile(r"^(?:gr[aá]tis|gratuito|free|incluso|inclu[ií]do)$", re.I)
+_ANUNCIA_PRECO = re.compile(r"^(?:por|apenas|s[oó]|agora|hoje)$", re.I)
+_VERBO_DO_FRETE = re.compile(r"^(?:sai|saindo|fica|ficando|custa|custando|[eé]|est[aá]|vai|vem)$", re.I)
+
+
+def _fala_do_frete(meio: str) -> bool:
+    """"frete por R$ 12" e "frete sai por R$ 12" são o frete; "frete Full por R$ 99" é o preço do produto."""
+    palavras = re.findall(r"[A-Za-zÀ-ÿ0-9/]+", meio)
+    if any(_FRETE_GRATIS.match(p) for p in palavras):
+        return False
+    return all(not _ANUNCIA_PRECO.match(p) or i == 0 or _VERBO_DO_FRETE.match(palavras[i - 1])
+               or _ANUNCIA_PRECO.match(palavras[i - 1]) for i, p in enumerate(palavras))
+
+
+def _tirar_frete(texto: str) -> str:
+    def troca(m):
+        # "frete Full de R$ 149,90 por R$ 99,90" é o "de... por" do produto
+        de_por = (re.search(r"\bde$", m.group(1), re.I)
+                  and re.match(r"[ \t]*~?[ \t]*\*?[ \t]*por\b", texto[m.end():], re.I))
+        return " " if _fala_do_frete(m.group(1)) and not de_por else m.group(0)
+    return _FRETE.sub(troca, texto)
+
+
+# Valores que não são o preço do produto. Abatimento ("cupom de R$ 10", "R$ 50 OFF") fica de fora, mas
+# "R$ 89,90 com cupom" e "desconto de R$ 199,90 por R$ 99,90" são preço.
+_NAO_E_PRECO = (
+    re.compile(r"R\$\s*\d[\d.,]*[ \t]*(?:(?:de|em|no)[ \t]+)?cashback\b", re.I),
+    re.compile(r"R\$\s*\d[\d.,]*[ \t]*(?:(?:de|em)[ \t]+(?:desconto|cupom|cupons|frete)|off)\b", re.I),
+    re.compile(r"\b(?:cupom|cupons|desconto|vale(?:-compras?)?|voucher)(?:[ \t]+[\w-]{3,20})?[ \t]*"
+               r"(?:no[ \t]+valor[ \t]+)?(?:de|:)[ \t]*R\$\s*\d[\d.,]*(?![\d.,]|[ \t]*~?[ \t]*\*?[ \t]*por\b)", re.I),
+    re.compile(r"(?:\d{1,2}\s*x\s*(?:de\s*)?|parcelas?\s+de\s*"
+               r"|acima\s+de\s*|compras?\s+(?:a\s+partir\s+)?de\s*|m[ií]nimo\s+(?:de\s*)?|cashback\s+(?:de\s*)?"
+               r"|economi[az]e?\s+(?:de\s*)?|limite\s+(?:de\s*)?)R\$\s*[\d.,]+", re.I),
+)
 _NUM = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)"
 _VALOR = r"R\$\s*" + _NUM
 # "de 115,00 por 47,94" e "por 104,04 à vista": canais que escrevem o preço sem "R$"
@@ -121,8 +153,11 @@ def _numero(texto: str) -> float:
 
 
 def extrair_precos(texto: str) -> tuple[float, float | None]:
-    """(preço, preço antigo ou None). Parcela, frete, mínimo, limite e cashback não contam como preço."""
-    limpo = _NAO_E_PRECO.sub(" ", texto)
+    """(preço, preço antigo ou None). Parcela, frete, mínimo, limite, cashback e valor de
+    cupom ou desconto não contam como preço."""
+    limpo = _tirar_frete(texto)
+    for padrao in _NAO_E_PRECO:
+        limpo = padrao.sub(" ", limpo)
     de_por = re.search(r"\bde\s*:?\s*~?" + _VALOR_SOLTO + r"~?[\s\S]{0,40}?\bpor\s*:?\s*\*?" + _VALOR_SOLTO,
                        limpo, re.I)
     if de_por:

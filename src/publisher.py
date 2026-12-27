@@ -108,6 +108,9 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     # Sem desconto (oferta manual sem preço antigo): mostra só o preço
     precos = (f"De: ~{original_str}~\nPor: *{preco_str}* \\({desconto}% OFF\\)"
               if desconto > 0 else f"Por: *{preco_str}*")
+    # Visto pelo próprio robô, não pelo desconto que a loja anuncia (historico.py)
+    if p.get("_menor_preco_dias"):
+        precos += f"\n📉 *Menor preço que vimos em {p['_menor_preco_dias']} dias*"
     # Cupom que o preço exige (ofertas tiradas de canais do Telegram, telegram_fontes.py)
     if p.get("_cupom"):
         precos += f"\n🏷️ Cupom: `{_esc(p['_cupom'])}`"
