@@ -61,3 +61,8 @@
 - Novo `src/historico.py`: 96% dos posts do AliExpress e 86% dos da Shopee anunciavam 50% ou mais, então o desconto não separava oferta boa de ruim. Agora cada canal guarda o que os produtos custam em `precos.json`, barra o desconto de enfeite e avisa o menor preço.
 - Só opina depois de 7 dias e 3 leituras. Grava uma vez por dia, para o repositório não crescer à toa.
 - A conferir depois de uma semana: quantos produtos cada canal barra (linha `[Histórico]` no log). Se um canal ficar sem posts, afrouxar a regra.
+
+## 27/12/2026 — Geral confere o preço antes de repostar
+- Dos últimos 200 reposts, 37 tinham saído mais de 12 h depois do post original, com o preço salvo. Novo `src/conferir.py`: AliExpress e Shopee pela API oficial; Amazon e Lomadee, só post de até 6 h (`horas_sem_conferir`).
+- O workflow do Geral passou a receber as chaves do AliExpress.
+- A conferir na 1ª rodada: linhas `[Conferência]` no log. Se todas disserem "a API não respondeu", a consulta por produto não está liberada na conta.

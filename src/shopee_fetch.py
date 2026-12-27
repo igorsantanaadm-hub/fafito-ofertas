@@ -111,6 +111,20 @@ def buscar_produtos_shopee(termos: list, cfg: dict | None = None, limite: int = 
     return saida
 
 
+def detalhar(loja_id: str, item_id: str) -> dict | None:
+    """O produto como a API devolve agora; None se não está mais à venda. Erro vira exceção."""
+    consulta = ("query { productOfferV2(shopId: %d, itemId: %d, limit: 1) { nodes { itemId priceMin priceMax "
+                "priceDiscountRate offerLink } } }" % (int(loja_id), int(item_id)))
+    body = json.dumps({"query": consulta})
+    resp = requests.post(API_URL, headers=sign_request(APP_ID, SECRET, "/graphql", body), data=body, timeout=20)
+    resp.raise_for_status()
+    data = resp.json()
+    oferta = (data.get("data") or {}).get("productOfferV2")
+    if data.get("errors") or not oferta:
+        raise RuntimeError(str(data.get("errors") or "resposta sem dados")[:200])
+    return next((n for n in oferta.get("nodes") or [] if str(n.get("itemId")) == str(int(item_id))), None)
+
+
 def link_com_subids(url_produto: str, subids: list) -> str:
     """Link de afiliado com sub-IDs (generateShortLink), para separar a comissão por canal e origem.
     '' sem credenciais ou em erro (aí fica o offerLink da busca, que também comissiona)."""

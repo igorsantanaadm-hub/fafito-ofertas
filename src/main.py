@@ -34,6 +34,7 @@ from publisher import (formatar_mensagem, formatar_campanha, postar, postar_ofer
                        formatar_lembrete, _validade)
 import cupom_arte
 import historico
+from conferir import conferir, HORAS_SEM_CONFERIR
 import vip
 import bio
 from rastreio import sub_id, link_com_origem
@@ -617,6 +618,14 @@ def run_geral(cfg: dict, log_path: Path):
         palavras = palavras_produto(nome)
         if chave in nomes_geral or parecido(palavras, palavras_geral):
             continue
+        # Preço de agora na loja; se não serve mais, tenta o próximo do mesmo canal
+        if entry.get("produto_data"):
+            produto, motivo = conferir(entry["produto_data"], entry.get("postado_em") or "",
+                                       float(cfg.get("horas_sem_conferir", HORAS_SEM_CONFERIR)))
+            print(f"[Conferência] {'ok' if produto else 'NÃO SAI'} ({filial}) {nome[:45]}: {motivo}")
+            if not produto:
+                continue
+            entry = dict(entry, produto_data=produto)
         nomes_geral.add(chave)
         palavras_geral.append(palavras)
         por_filial[filial] = por_filial.get(filial, 0) + 1

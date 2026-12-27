@@ -407,9 +407,7 @@ def _aliexpress_por_ids(ofertas: list, cfg: dict) -> list:
     tracking = str(cfg.get("aliexpress_tracking_id") or "").strip() or ali.TRACKING_ID
     por_id = {o["chave"]: o for o in ofertas}
     try:
-        corpo = ali._chamar("aliexpress.affiliate.productdetail.get", product_ids=",".join(list(por_id)[:20]),
-                            target_currency="BRL", target_language="PT", country="BR", tracking_id=tracking)
-        itens = ali._lista_produtos(ali._resultado(corpo, "aliexpress_affiliate_productdetail_get_response"))
+        itens = ali.detalhar(list(por_id), tracking)
     except Exception as e:  # noqa: BLE001
         print(f"[Telegram] AliExpress não respondeu o detalhe dos produtos: {e}")
         return []
