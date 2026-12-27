@@ -1,66 +1,5 @@
 [
   {
-    "itemId": "cmp-6b107f2bfe8d9cd25def9ed2",
-    "nome": "Ganhe uma garrafa térmica em compras acima de R$ 559 Validad",
-    "loja": "Malwee",
-    "link": "https://lmdee.link/oGNJ6ATKYLZh",
-    "score": 0,
-    "postado_em": "2026-12-05T12:26:00+00:00",
-    "tipo": "Offer",
-    "codigo": "",
-    "fim": "2026-12-07T02:30:00.000Z"
-  },
-  {
-    "itemId": "ali-1005007010551154",
-    "nome": "A Nova Corda de Pular com Fio de Aço para Exercícios Ajustáv",
-    "score": 84,
-    "postado_em": "2026-12-05T18:08:11+00:00",
-    "produto_data": {
-      "itemId": "ali-1005007010551154",
-      "productName": "A Nova Corda de Pular com Fio de Aço para Exercícios Ajustáveis, Treino de Fitness, Equipamento Espo",
-      "priceMin": 1689000,
-      "priceDiscountRate": 0.52,
-      "ratingStar": 4.9,
-      "sales": 3076,
-      "freeShipping": null,
-      "comissao": 7.0,
-      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4oKKZJK9kUSOKSDD9PwFJzxGe5ZV4HpUq7bTIYKziIzz7jnCoiHjyv5AH9wv5KpjcKxWkqK9bZ7XkaDjx4VEVR4QUfVEcLPuOwlEyxTQEh6RGwoPf8OfEBVU0v78R4erdTjPFxt5CgNOeUNFkE2rYjJf9tcWVDKzSyB52qxek8gVIzDDYG3P33dunyHgnKbQmZX26sAClEiKu7gpw7vTlCd0562JXPgmlMJvX7RiJQFmjZ4Pd6Eu8cclUFZXR28f0pAREX9Fveta6P17vxIdLi0VhQaXbUkCdFoTU13BIBAcLwli2qTiYXVNXCaaoXVCmxvW6ktRogDUej4V2a6FwojT75aox8dTKgthdoTngiFyBcqWnUcSv2BDpfpSO0t2e5UuvFH79wfmFsPHJs3KkXlZzgW7PHGbH58cU6kFTqhQ1tlvqcDsdiaYDm8ccmuUfMHUBkXLMlfGBQxtn6TmVOShZq0s85CeHjT9ufnuN5PWtma3yg9chDC3wO1sdLzb3TK8XFvm0jtLhfWwZuHG3boCR0TysRXdcVSrPNEExLYRU5dG2mjybTZdkO0MAhr3qJjhqIVMNjnVncNpblFFY7bMeHcJf6qogBt4U7FxgloUwohcjXWnB8W9vzCZQheaDOZuhib5Zdl7MpZtGxoC7fYksiPUV3iR8Hi6Dy2ChahHSzZSGUmHmOQ88cKJ378ApBs0qWdfAUsl8Z",
-      "productLink": "https://pt.aliexpress.com/item/1005007010551154.html?pdp_npi=6%40dis%21BRL%2135.19%2116.89%21%21%2138.10%2118.29%21%40212a7b8d17964940804308716e0dfd%2112000039050784496%21affd%21%21%21%211%210%21",
-      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sc3c6be7839a34f9dba089e0d127a6e37H.jpg",
-      "fonte": "aliexpress",
-      "_termo": "jump rope",
-      "_score": 84,
-      "_canal": "fitness",
-      "_chamada": "PRA QUEM VAI TREINAR EM CASA 🏃",
-      "_nome": "Corda de Pular com Fio de Aço Ajustável"
-    }
-  },
-  {
-    "itemId": "ali-1005006782959357",
-    "nome": "Luvas de ciclismo inverno touchscreen quente feminino bicicl",
-    "score": 84,
-    "postado_em": "2026-12-05T18:08:21+00:00",
-    "produto_data": {
-      "itemId": "ali-1005006782959357",
-      "productName": "Luvas de ciclismo inverno touchscreen quente feminino bicicleta ginásio ao ar livre condução motocic",
-      "priceMin": 2132000,
-      "priceDiscountRate": 0.5199,
-      "ratingStar": 4.9,
-      "sales": 1310,
-      "freeShipping": null,
-      "comissao": 7.0,
-      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4EhUUsyG82rO3yDBUTRYt8HAil1iTKwekoeyRzofhI3AAHzkbg9jKokdxBKVi06szfvsgoKLkoyr5W0GuCAZj3fick83MuwEx5QtK2GhZAeOxCDzIYZYOLlvBcGUaecpn0XtSJNLEvKaIbJc2LHANhRybKeDYFTCOvygyPLMMIaEN8gXvPYVAc26Vbj6XDaMR2N2XGmaSltXHoOae0jXZGVkAkCHERV54DaiUKB02SD1seZnWrcwZBA5DzfxKIbbP0scu0xMWDgnzUoftqWBN9abBC1QhgT7C18fDkZt8eLNqFFHb4A0yTPc0o8znmApzqMuNjlSJREPgOBbXUEJivq3dh9aNEw29Yi9kOH5Sg62qhSx1TRxFR6wwb5XWteBVhaxIaV4K2CGnjJlmgJfVbm2WYeMBDGhnWyHUeWIwcRMNykvtxELgwyHdP6K3QNd56VRYrt6mXEONsPUKf2qCC5GcOKRC7gRZaNXHXmsGJrnKxloYD2kh4MfDPMCzuo4jozB0P9YcUq3p7GlayaL4eR21SNBCnJrjZ26EY9zCArLIWvJgDQfxXfYmSPkdsmIGLX3lHnfgxtvGqwBX7atzxazyvB3rebQkKXfbsRxHfPo2ViaTsJnvOgRLldToajHsxjA6faeFFYWvU3KVvaVamDohEhouHwMdpL2wWkR5OYhuwytDxSPjAYpkExmygblrejppvBR4TA4cz",
-      "productLink": "https://pt.aliexpress.com/item/1005006782959357.html?pdp_npi=6%40dis%21BRL%2144.41%2121.32%21%21%2148.08%2123.08%21%40214114e317964940823633150e1055%2112000038281774690%21affd%21%21%21%211%210%21",
-      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S58ffda4f79dc41009abba201c68f2a1cx.jpg",
-      "fonte": "aliexpress",
-      "_termo": "gym gloves",
-      "_score": 84,
-      "_canal": "fitness",
-      "_chamada": "PRA PEDALAR NO FRIO 🚴",
-      "_nome": "Luvas de Ciclismo Térmicas Touchscreen"
-    }
-  },
-  {
     "itemId": "ali-1005013753006995",
     "nome": "Garrafa shaker elétrica com batedor, recarregável por USB, p",
     "score": 58,
@@ -5913,6 +5852,101 @@
       "_chamada": "PARA QUEM QUER TRINCAR O ABDÔMEN 🏋️",
       "_nome": "Roda Abdominal para Treino de Core",
       "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4kHgxSO1vpfjIccATZmE2cREJbeSqc5prKjcPzoX9xVXusX9SjmgzcAwKUbERtbiCHkOoDlcKdBmjXI2nZWhAkoh51UbhOkChYFyVQAzPAZclxuBHZS89OIKakFvgTAZQQWjguEqffoXOOhkM1ZeSRThvbau42ns73NuDPIPNnWxLIBMITR6c1sNMaFHsMVS5DLESY1NuAR5xKClLzMiXqN9FS0DnVp2srFmWRSBGwb9CBuvQPQaSjQN53T5hQ45wwYRK7Lk2vGDrF9DnCbdum3r7s4doucRbu4L0x78A6fINbsBGTN3adGYXuA45pu03Sxx7lgqYtPSgkU75TPzS7mTr1IHocJckhOkykau7uVIxdiOEmuzz0NPalcgowRO4AhYmwoEf5Vha8MN9u6q5XYpuqTu9voy0m7z3nxMa2oOp0LqhuSAN0M6dwDFiPql4l1DUJWub9S0sndGggiZWFDGmJVpZsqZXz97MTZpZO9sHZW7hZ7m0BylJEhOuP7IFkdqgaCvwzxNSEFN8yBNNuAqNHJwQFLGu0rsmDmCxbdUfUWsQEklqc4hHi49qSAmLxgd1I06da0pFrD7LCxsHKLFkAvaed9MnMUz3iWlOCxsuJrYrmg0PPXy5ToyELEaV1z4ICo2qg1fkk0cK65U03GSW0p4bceWxWxRUdre2XtnZ906CsOJ5FAAPU4MTWZ595wHGEjehkMzKe"
+    }
+  },
+  {
+    "itemId": "shp-58259516785",
+    "nome": "Mini Bicicleta Ergometrica Para Mãos Pés Mini Bike Ginastica",
+    "score": 85,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 7/10 · envio nacional 15/15",
+    "postado_em": "2026-12-27T21:30:33+00:00",
+    "produto_data": {
+      "itemId": "shp-58259516785",
+      "productName": "Mini Bicicleta Ergometrica Para Mãos Pés Mini Bike Ginastica",
+      "priceMin": 12599000,
+      "priceMax": "125.99",
+      "priceDiscountRate": 0.68,
+      "ratingStar": 4.9,
+      "sales": 1025,
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820me-mrbu9x4289hi80",
+      "productLink": "https://shopee.com.br/product/1768728309/58259516785",
+      "offerLink": "https://s.shopee.com.br/7VJ50PkMib",
+      "commissionRate": "0.09",
+      "shopName": "MOVIT sports",
+      "comissao": 9.0,
+      "fonte": "shopee",
+      "_termo": "bicicleta ergométrica",
+      "_score": 85,
+      "_links": {
+        "tg-fitness": "https://s.shopee.com.br/7VJ50PkMib",
+        "bio-fitness": "https://s.shopee.com.br/8poSasIxLg"
+      },
+      "_sub_id": "tg-fitness",
+      "_canal": "fitness",
+      "_chamada": "EXERCÍCIO SEM SAIR DA CADEIRA 🚴",
+      "_link_bio": "https://s.shopee.com.br/8poSasIxLg"
+    }
+  },
+  {
+    "itemId": "shp-18599879164",
+    "nome": "3/2/1 PCS Pochete Doleira Antifurto Nylon Impermeável Porta ",
+    "score": 82,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · frete grátis 0/10 · comissão 4/10 · envio nacional 15/15",
+    "postado_em": "2026-12-27T21:30:34+00:00",
+    "produto_data": {
+      "itemId": "shp-18599879164",
+      "productName": "3/2/1 PCS Pochete Doleira Antifurto Nylon Impermeável Porta Celular Dinheiro Segurança Viagem Corrida Academia",
+      "priceMin": 1098000,
+      "priceMax": "25.98",
+      "priceDiscountRate": 0.63,
+      "ratingStar": 4.9,
+      "sales": 2707,
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7repa-mdv3544s8w65bd",
+      "productLink": "https://shopee.com.br/product/1439190466/18599879164",
+      "offerLink": "https://s.shopee.com.br/6fjy0t9XLp",
+      "commissionRate": "0.05",
+      "shopName": "WISH BOLSAS",
+      "comissao": 5.0,
+      "fonte": "shopee",
+      "_termo": "bolsa academia",
+      "_score": 82,
+      "_links": {
+        "tg-fitness": "https://s.shopee.com.br/6fjy0t9XLp",
+        "bio-fitness": "https://s.shopee.com.br/50bk1pXTr1"
+      },
+      "_sub_id": "tg-fitness",
+      "_canal": "fitness",
+      "_chamada": "PARA CORRER SEM O CELULAR CAIR 🏃",
+      "_link_bio": "https://s.shopee.com.br/50bk1pXTr1"
+    }
+  },
+  {
+    "itemId": "ali-1005013158408904",
+    "nome": "1/2 pçs Joelheiras de compressão em cobre, joelheira de malh",
+    "score": 84,
+    "score_partes": "desconto 40/40 · avaliação 25/25 · vendas 15/20 · comissão 7/10 · envio nacional 5/15",
+    "postado_em": "2026-12-27T21:30:35+00:00",
+    "produto_data": {
+      "itemId": "ali-1005013158408904",
+      "productName": "1/2 pçs Joelheiras de compressão em cobre, joelheira de malha respirável, suporte elástico para toda",
+      "priceMin": 2236000,
+      "priceDiscountRate": 0.5001,
+      "ratingStar": 4.9,
+      "sales": 3057,
+      "freeShipping": null,
+      "comissao": 7.0,
+      "offerLink": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4kWElCKoAnLyJkJIB5JqczgxBO3W0cpqxJRChy6OlFQpinWAIpnhh5B47MZeKs4LyFmeJiO8bOJDb8XcAPJbg9VT8Q1Dkqc3RyQVlLzVUIcYkeIXPbXInCSv5bEtQDlJTyHvydfE3ZlS68jIPMv8vqHINszM5qEr8PZEX5vY14diTaJX9zm4XPmZ9VNTZLqV00KmkN6goHdOIfAW0ubJ12wcy5pZ5zjKVwXzTiomV0DKki0M1a3H7g6Djav5YI1GHCLXebddzMppwHxE7gosKy9dJLAkkAnjXOgsJy2S66sgaRnIR8ybOdaAWWOffueK8NQ1KW9YoxfuGDNihc9l6qpTj9OCvylaBvPmpzRWziEz3xJWwIyzMJwhnr6JjiNRHZzNKZ2JVGqvTZjhJBQFiAovp9MRYW078zwCtwEEVR3KTKIOnc1DNTAYDgvnAxkltpsz3FbiMbDM0Y8B3t2jNhBGqwuIoItRgxOwATLpnZFsHNtBrWaTNIEGkP0QhGldnQ5TdJmNowJKAsg7mb3kamJJKUdfT1bRN5gzdlgZAJgo0wcJiVj1wI77e0z9QvVjVw2pgNJDyG6xzFbjI6Q5GDD4EA2tsRJddbtKBEXprZrJnVlQLxJhszugt6964r6U2MpcITrUrirPsMh3yGbwkh9kUUXlFwdrJvjze1YY7eZOd4oF1yuMMgG1paLdVvo2V1BeWZjFa1QOaG",
+      "productLink": "https://pt.aliexpress.com/item/1005013158408904.html?pdp_npi=6%40dis%21BRL%2144.73%2122.36%21%21%2148.96%2124.48%21%40212a7b8d17984070141706337e0f72%2112000060366975102%21affd%21BR%21%21%211%210%21",
+      "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sde685248acdd4e429cb46b2309e9221c9.jpg",
+      "video": "",
+      "fonte": "aliexpress",
+      "_termo": "knee support",
+      "_sub_id": "fafito",
+      "_score": 84,
+      "_canal": "fitness",
+      "_chamada": "SUPORTE FIRME PRA TREINAR 🦵",
+      "_nome": "Joelheira de Compressão em Cobre",
+      "_link_bio": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4kWElCKoAnLyJkJIB5JqczgxBO3W0cpqxJRChy6OlFQpinWAIpnhh5B47MZeKs4LyFmeJiO8bOJDb8XcAPJbg9VT8Q1Dkqc3RyQVlLzVUIcYkeIXPbXInCSv5bEtQDlJTyHvydfE3ZlS68jIPMv8vqHINszM5qEr8PZEX5vY14diTaJX9zm4XPmZ9VNTZLqV00KmkN6goHdOIfAW0ubJ12wcy5pZ5zjKVwXzTiomV0DKki0M1a3H7g6Djav5YI1GHCLXebddzMppwHxE7gosKy9dJLAkkAnjXOgsJy2S66sgaRnIR8ybOdaAWWOffueK8NQ1KW9YoxfuGDNihc9l6qpTj9OCvylaBvPmpzRWziEz3xJWwIyzMJwhnr6JjiNRHZzNKZ2JVGqvTZjhJBQFiAovp9MRYW078zwCtwEEVR3KTKIOnc1DNTAYDgvnAxkltpsz3FbiMbDM0Y8B3t2jNhBGqwuIoItRgxOwATLpnZFsHNtBrWaTNIEGkP0QhGldnQ5TdJmNowJKAsg7mb3kamJJKUdfT1bRN5gzdlgZAJgo0wcJiVj1wI77e0z9QvVjVw2pgNJDyG6xzFbjI6Q5GDD4EA2tsRJddbtKBEXprZrJnVlQLxJhszugt6964r6U2MpcITrUrirPsMh3yGbwkh9kUUXlFwdrJvjze1YY7eZOd4oF1yuMMgG1paLdVvo2V1BeWZjFa1QOaG"
     }
   }
 ]
