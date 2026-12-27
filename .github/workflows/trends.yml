@@ -69,7 +69,8 @@ jobs:
           retention-days: 7
 
       - name: Salvar o histórico de trends
-        if: always()   # a análise de estilo vale mesmo quando o vídeo não sai
+        # a análise de estilo vale mesmo quando o vídeo não sai; teste em outro branch não grava nada
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
@@ -86,7 +87,7 @@ jobs:
       # (a Central só lê esse arquivo). Passo separado, depois do salvamento normal, e sem ❌: se não conseguir
       # salvar, nada mais é afetado e a próxima rodada soma de novo.
       - name: Salvar cotas (vigia da Central)
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           git config user.name "Fafito Ofertas Bot"
