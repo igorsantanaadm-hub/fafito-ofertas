@@ -55,3 +55,9 @@
 - `/bio?o=<rede>` separa a origem; `/canal` conta o toque e usa um link de convite por origem; o Telegram avisa (`chat_member`) quem entrou por qual link. `/entradas` no bot mostra os números, só para o dono. Nada identifica a pessoa. Código: `workers/busca/src/entradas.js`.
 - O Worker no ar desde 18/12 era do branch do PR #15 (diário do webhook da Meta), que não estava na main. `quero.js` e o teste dele vieram junto, para o deploy não tirar isso do ar.
 - O canal Relógios não entrou nos repostos do Geral: está sem posts desde 28/11 e não tem workflow.
+
+## 27/12/2026 — Leitura de preço corrigida e histórico contra desconto de enfeite
+- Ideias da versão 2.0 do pega-oferta (MIT). Nos posts dos canais do Telegram, valor de cupom, desconto, cashback e frete com muitas palavras era lido como o preço ("R$ 299,90 com cupom de R$ 50" virava R$ 50). Corrigido em `src/telegram_fontes.py`.
+- Novo `src/historico.py`: 96% dos posts do AliExpress e 86% dos da Shopee anunciavam 50% ou mais, então o desconto não separava oferta boa de ruim. Agora cada canal guarda o que os produtos custam em `precos.json`, barra o desconto de enfeite e avisa o menor preço.
+- Só opina depois de 7 dias e 3 leituras. Grava uma vez por dia, para o repositório não crescer à toa.
+- A conferir depois de uma semana: quantos produtos cada canal barra (linha `[Histórico]` no log). Se um canal ficar sem posts, afrouxar a regra.

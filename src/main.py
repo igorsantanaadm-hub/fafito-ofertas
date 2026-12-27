@@ -33,6 +33,7 @@ from publisher import (formatar_mensagem, formatar_campanha, postar, postar_ofer
                        imagem_oferta, ErroDoCanal, convite_nicho, postar_com_arte,
                        formatar_lembrete, _validade)
 import cupom_arte
+import historico
 import vip
 import bio
 from rastreio import sub_id, link_com_origem
@@ -341,6 +342,11 @@ def run(canal: str, mock: bool = False):
                   f"{'; '.join(n[:40] for n in fora[:4])}")
 
     print(f"[{cfg['channel_name']}] {len(produtos)} produtos novos para avaliar")
+
+    # Histórico de preço: tira o desconto de enfeite e marca o menor preço (historico.py)
+    if not mock:
+        produtos = historico.aplicar(produtos, PROJECT_ROOT / f"channels/{canal}/precos.json",
+                                     cfg.get("min_discount_pct", 0))
 
     # Regras do canal: desconto mínimo, avaliação mínima e score (ver curator.passa_regras).
     # Pega todos os candidatos que passam: produto da Lomadee pode ficar sem

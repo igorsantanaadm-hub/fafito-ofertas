@@ -108,6 +108,18 @@ for texto, esperado in [
     ("De R$ 1.299,90 por R$ 899,00 no pix", (899.0, 1299.9)),
     ("~R$ 300~ R$ 150", (150.0, 300.0)),
     ("Cashback de R$ 20 — por R$ 80", (80.0, None)),
+    # 27/12: abatimento, cashback depois do valor e frete com muitas palavras viravam o preço
+    ("Fone\nR$ 199,90\nR$ 10 de cashback", (199.9, None)),
+    ("Air Fryer R$ 299,90 com cupom de R$ 50", (299.9, None)),
+    ("Cafeteira\nR$ 349,00\nR$ 40 OFF no cupom CASA40", (349.0, None)),
+    ("TV por R$ 1.999\ndesconto de R$ 300 no pix", (1999.0, None)),
+    ("frete para todo o estado de São Paulo e Rio R$ 15\nR$ 199,90", (199.9, None)),
+    ("R$ 89,90 com cupom", (89.9, None)),
+    ("Desconto de R$ 199,90 por R$ 99,90", (99.9, 199.9)),
+    ("Frete Full por R$ 99,90", (99.9, None)),
+    ("Frete Full de R$ 149,90 por R$ 99,90", (99.9, 149.9)),
+    ("Frete rápido, por R$ 99", (99.0, None)),
+    ("R$ 99,90\nfrete sai por R$ 12", (99.9, None)),
 ]:
     confere(f"preço: {texto}", tf.extrair_precos(texto), esperado)
 

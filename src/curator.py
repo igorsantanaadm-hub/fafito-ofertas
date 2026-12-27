@@ -101,6 +101,7 @@ def partes_score(p: dict) -> list:
     - Frete gratis (10 pts)
     - Comissão (10 pts, só AliExpress)
     - Loja nacional (15 pts; AliExpress importado ganha 5)
+    - Menor preço (15 pts, só quando o histórico do canal confirma: historico.py)
 
     Quando a fonte nao informa um criterio (valor None, ex.: Lomadee nao
     informa avaliacao, vendas nem frete), ele fica de fora da lista e a nota
@@ -137,6 +138,9 @@ def partes_score(p: dict) -> list:
     # importado barato: AliExpress ganha só parte dos pontos (ajuste de 27/11)
     # AliExpress enviado do Brasil (promoção ShipFromBR) conta como nacional
     partes.append(("envio nacional", 5 if envio_nacional(p) is False else 15, 15))
+
+    if p.get("_menor_preco_dias"):
+        partes.append(("menor preço", 15, 15))
     return partes
 
 

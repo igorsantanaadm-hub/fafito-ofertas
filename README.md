@@ -93,6 +93,15 @@ Cada link sai marcado com a origem do clique (`src/rastreio.py`), e a métrica d
 
 O log de cada canal também guarda `score_partes`: de onde veio cada ponto da nota (ex.: `desconto 32/40 · avaliação 20/25 · envio nacional 5/15`).
 
+## Histórico de preço (desconto de enfeite)
+
+A loja anuncia "60% OFF" sobre o preço que ela escolhe. Por isso o robô anota, uma vez por dia, o preço dos produtos que as buscas de cada canal trazem (`channels/<canal>/precos.json`, até 1.500 por canal) e compara (`src/historico.py`). Com 3 leituras e 7 dias de observação:
+
+- **Desconto de enfeite** (anuncia 15% ou mais, mas custa o mesmo de sempre): não sai no canal. O log da execução mostra quais foram. Vale também para promoção que já dura semanas: o preço promocional virou o normal.
+- **Menor preço**: ganha 15 pontos na nota e a linha "📉 Menor preço que vimos em N dias" no post.
+
+Amazon e Shopee tiradas de canais do Telegram só aparecem em promoção, então nunca são barradas como enfeite. Teste: `python tests/teste_historico.py`.
+
 ## Página "link na bio"
 
 `<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.
@@ -143,7 +152,7 @@ Cada post do Instagram/Facebook ganha um número (`📌 POST 123` na legenda). A
 
 Testes sem internet: `python tests/teste_novidades.py` e, no Worker, `npm test`.
 
-Rastreio por sub-ID, página da bio, texto no limite do X e arte de story foram inspirados no [pega-oferta](https://github.com/matheusmongarde/pega-oferta) (MIT).
+Rastreio por sub-ID, histórico de preço, página da bio, texto no limite do X e arte de story foram inspirados no [pega-oferta](https://github.com/matheusmongarde/pega-oferta) (MIT).
 
 ## Postar pelo celular: `/postar` no @fafitobuscabot
 
