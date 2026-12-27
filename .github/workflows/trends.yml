@@ -3,8 +3,6 @@ name: Vídeo de trends (piloto, não publica)
 # Um vídeo por dia sobre o que está em alta (Google Trends, YouTube e outras redes), no estilo dos vídeos curtos
 # mais vistos. NÃO publica em rede nenhuma: vai só para o chat de alertas e para "Artifacts" da execução.
 on:
-  push:
-    branches: [claude/vigilant-hopper-n8hsgy]
   schedule:
     - cron: '12 13 * * *'    # 10h12 horário de Brasília
   workflow_dispatch:
@@ -75,7 +73,7 @@ jobs:
           TRENDS_PAGINA: ${{ vars.TRENDS_PAGINA }}           # o @ da página, no fim do vídeo (opcional)
           TRENDS_TEMA: ${{ inputs.tema }}
           TRENDS_FATOS: ${{ inputs.fatos }}
-          TRENDS_FORMATO: dilema
+          TRENDS_FORMATO: ${{ inputs.formato }}
           VIDEOS_DIR: videos
 
       - name: Guardar o vídeo para baixar
