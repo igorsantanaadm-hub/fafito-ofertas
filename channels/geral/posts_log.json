@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "shp-28620926406",
-    "nome": "Conjunto de mini pe?as e personagens para montar, brinquedo ",
-    "score": 88,
-    "canal": "baby",
-    "postado_em": "2026-12-12T12:23:08+00:00"
-  },
-  {
-    "itemId": "amz-B07CZY15SB",
-    "nome": "Carregador Geonav 2 USB 10W Bivolt",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-12T12:23:09+00:00"
-  },
-  {
-    "itemId": "amz-B08RHWX6G1",
-    "nome": "Perfume Lattafa Fakhar Preto EDP 100ml",
-    "score": 100,
-    "canal": "beleza",
-    "postado_em": "2026-12-12T12:23:09+00:00"
-  },
-  {
-    "itemId": "ali-1005012058595666",
-    "nome": "HTMCK Ventilador de teto rotativo 3 em 1 com controle remoto",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-12T12:23:10+00:00"
-  },
-  {
-    "itemId": "shp-57563387424",
-    "nome": "Tenis Feminino Academia Esportivo Caminhada Leve e Confortáv",
-    "score": 85,
-    "canal": "moda",
-    "postado_em": "2026-12-12T12:23:11+00:00"
-  },
-  {
     "itemId": "shp-41076800519",
     "nome": "Biblioteca Desenvolvimento Pessoal: O Poder da Mente - Box c",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "beleza",
     "postado_em": "2026-12-26T20:18:40+00:00"
+  },
+  {
+    "itemId": "ali-1005013266244110",
+    "nome": "Bola de brinquedo para cães com som, para limpeza e mordida,",
+    "score": 88,
+    "canal": "pet",
+    "postado_em": "2026-12-27T02:41:17+00:00"
+  },
+  {
+    "itemId": "shp-23698734800",
+    "nome": "Creatina Suplemento Monohidratada em Pó - Soldiers Nutrition",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-27T02:41:18+00:00"
+  },
+  {
+    "itemId": "ali-1005011973925173",
+    "nome": "Grande Cercadinho para Bebês e Crianças Pequenas, Área de Br",
+    "score": 86,
+    "canal": "baby",
+    "postado_em": "2026-12-27T02:41:18+00:00"
+  },
+  {
+    "itemId": "ali-1005006059432890",
+    "nome": "PGYTECH CreateMate Leitor de Cartão de Memória de Alta Veloc",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-27T02:41:19+00:00"
+  },
+  {
+    "itemId": "ali-1005013255279958",
+    "nome": "Professional Precision Chave De Fenda Set, Laptop Tool Kit, ",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-27T02:41:19+00:00"
   }
 ]
