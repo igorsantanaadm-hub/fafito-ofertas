@@ -20,7 +20,7 @@ on:
         required: false
         default: 'automatico'
         type: choice
-        options: [automatico, resumo, curiosidade, lista, quiz, comparacao]
+        options: [automatico, dilema, resumo, curiosidade, lista, quiz, comparacao]
 
 concurrency:
   group: ${{ github.workflow }}
@@ -41,6 +41,23 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt imageio-ffmpeg==0.6.0 edge-tts==7.4.2
 
+      # as cenas desenhadas vêm da fábrica (repositório público do mesmo dono), num commit fixo: mudança lá só chega
+      # aqui quando este número for trocado. Falhou? O vídeo sai com foto ou fundo colorido.
+      - name: Baixar a fábrica de cenas
+        id: fabrica
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: igorsantanaadm-hub/fabrica
+          ref: 17a109510503b7680358ddf067a9319cd2cd9c7a
+          path: fabrica
+          persist-credentials: false
+      - name: Instalar o navegador das cenas
+        if: steps.fabrica.outcome == 'success'
+        continue-on-error: true
+        run: npm ci --prefix src/cenas --no-audit --no-fund
+        timeout-minutes: 5
+
       - name: Testar (sem internet; se falhar, não gera)
         run: python tests/teste_trends.py
 
@@ -51,7 +68,7 @@ jobs:
           ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # roteiro, análise de estilo e voz (reserva da voz: edge-tts)
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}    # vídeos em alta e estilo; sem ela, só Google Trends
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}      # imagens; sem nenhuma das duas, fundo colorido
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}      # opcionais: fotos de reserva, se o desenho falhar
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TRENDS_PAGINA: ${{ vars.TRENDS_PAGINA }}           # o @ da página, no fim do vídeo (opcional)
           TRENDS_TEMA: ${{ inputs.tema }}

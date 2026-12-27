@@ -156,9 +156,11 @@ Workflow **Vídeo de trends (piloto, não publica)** (`src/trends.py`), todo dia
 | Bluesky, Mastodon, Reddit | só reforço: assunto que também está lá ganha nota |
 | TikTok, Instagram | sem API aberta de tendências para este uso: rode o workflow à mão com `tema` e `fatos` |
 
-- **Formatos** (`src/trends_estilo.py`): resumo, curiosidade, lista, quiz e comparação. Sai o mais forte dos últimos 7 dias, sem repetir o do vídeo anterior; sem análise, rodízio. Dança e humor com atores são anotados, mas o robô não sabe produzir.
+- **Formatos** (`src/trends_estilo.py`): dilema, curiosidade, lista, quiz, comparação e resumo. A escolha soma o que está em alta na semana com o que já rendeu nos seus canais (`APRENDIDO`: dilema do E Você? e curiosidade do Sabia Não? na frente, notícia no fim), sem repetir o do vídeo anterior. Dança é anotada, mas o robô não sabe produzir.
+- **Dilema**: o assunto em alta vira uma historinha inventada do dia a dia ("e se fosse você?"), com as duas escolhas na tela o vídeo todo e o selo "História inventada". Não pode ter número, lei nem pesquisa.
+- **Cenas desenhadas** (`src/cenas/`): bonecos ou desenho animado criados da fala pela peça `encena` do repositório **fabrica**, num commit fixo no `trends.yml`. Se falhar, entra foto (com chave) ou fundo colorido. Música em `assets/musica-trends/`, do Sabia Não?.
 - **Travas**: morte, crime, acidente, política, saúde, aposta e sexo ficam de fora; número que não está nas fontes derruba o roteiro; nada de foto de notícia nem de trecho de vídeo dos outros. As travas não garantem que o texto esteja certo: confira antes de postar.
-- **Secrets novos**: `PEXELS_API_KEY` ou `PIXABAY_API_KEY` (grátis; sem elas, fundo colorido). Variável opcional `TRENDS_PAGINA` (o @ no fim do vídeo).
+- **Secrets novos**: `PEXELS_API_KEY` ou `PIXABAY_API_KEY` (grátis e opcionais: só fotos de reserva). Variável opcional `TRENDS_PAGINA` (o @ no fim do vídeo).
 
 Testes sem internet: `python tests/teste_trends.py` (com uma pasta no fim, grava um exemplo de cada formato).
 

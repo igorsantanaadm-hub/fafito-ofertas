@@ -1,20 +1,27 @@
 """
 trends_video.py — Desenha o vídeo de trends (1080x1920, narrado). Visual neutro, sem a marca do Fafito.
 
-O que muda com o estilo do dia: o formato (contagem, quiz, tela dividida...), o ritmo (a cada `ritmo` segundos
-a imagem troca de enquadramento) e o texto ("legenda" = a fala em pedaços; "titulo" = só o destaque).
-Imagens: Pexels ou Pixabay (licença livre), nunca as fotos das notícias.
+O que muda com o estilo do dia: o formato (dilema, contagem, quiz...), o ritmo (a cada `ritmo` segundos a imagem
+troca de enquadramento) e o texto ("legenda" = a fala em pedaços, com a palavra falada marcada; "titulo" = só o destaque).
+Imagens, nesta ordem: cenas desenhadas a partir da fala (src/cenas/filmar.js: "bonecos" ou "palco"), fotos do Pexels ou
+Pixabay, fundo colorido. Nunca as fotos das notícias.
+
+Regras que vieram dos outros robôs do dono (checklist da fábrica e diário do E Você?): nada parado por mais de 4 s, texto
+só entre 15% e 65% da altura, 1º quadro já com o gancho, fim que emenda no começo, som em -14 LUFS, a pergunta e as duas
+escolhas na tela o vídeo todo.
 """
 
 from __future__ import annotations
 
 import io
+import json
 import math
 import os
 import shutil
 import subprocess
 import tempfile
 import zlib
+from pathlib import Path
 
 import requests
 from PIL import Image, ImageDraw
@@ -29,6 +36,13 @@ LARG = SEGURA_X1 - SEGURA_X0
 ATRASO = 0.15
 DUR_MAX = 58.0
 VERDE = (34, 197, 94)
+AZUL, LARANJA = (58, 134, 255), (247, 127, 0)  # os dois lados, como no E Você?
+RAIZ = Path(__file__).resolve().parent.parent
+MUSICAS = RAIZ / "assets" / "musica-trends"
+FPS_CENA = 12      # as cenas desenhadas são filmadas a 12 quadros por segundo
+LOOP = 0.3
+Y_LEGENDA = 1180
+FOCO = {"x0": 60, "x1": 930, "y0": 540, "y1": 1090}  # faixa sem texto, onde a ação acontece
 # (fundo de cima, fundo de baixo, destaque)
 PALETAS = [((91, 33, 182), (24, 10, 56), (250, 204, 21)), ((13, 110, 110), (6, 30, 38), (251, 146, 60)),
            ((190, 24, 93), (50, 8, 34), (253, 224, 71)), ((30, 64, 175), (10, 16, 48), (163, 230, 53))]
@@ -74,6 +88,38 @@ def imagem(busca: str) -> Image.Image | None:
     return None
 
 
+def escolher_visual(formato: str, usados: list) -> str:
+    """Dilema pede gente; os outros formatos alternam."""
+    if formato == "dilema":
+        return "bonecos"
+    return "palco" if usados and usados[-1] == "bonecos" else "bonecos"
+
+
+def desenhar(rot: dict, visual: str, pasta: str) -> list | None:
+    """Uma cena desenhada para o gancho e uma por cena do roteiro: [{quadros, laco}]. None se não der."""
+    fabrica = Path(os.getenv("FABRICA_DIR") or RAIZ / "fabrica")
+    if not fabrica.is_dir() or not shutil.which("node"):
+        print("[Cenas] sem a fábrica ou sem o Node: vou de foto ou fundo colorido")
+        return None
+    itens = [{"fala": rot["gancho"], "tela": rot["gancho"]}] + [{"fala": c["fala"], "tela": c["tela"]} for c in rot["cenas"]]
+    destino = os.path.join(pasta, "cenas")
+    os.makedirs(destino, exist_ok=True)
+    pedido = os.path.join(pasta, "pedido.json")
+    with open(pedido, "w", encoding="utf-8") as f:
+        json.dump({"estilo": visual, "itens": itens, "pasta": destino, "id": rot["assunto"]["titulo"], "foco": FOCO}, f)
+    try:
+        # NODE_PATH: a fábrica procura o "three" que está instalado em src/cenas
+        subprocess.run(["node", str(RAIZ / "src/cenas/filmar.js"), pedido], check=True, timeout=900,
+                       env={**os.environ, "FABRICA_DIR": str(fabrica.resolve()),
+                            "NODE_PATH": str(RAIZ / "src/cenas/node_modules")})
+        with open(os.path.join(destino, "cenas.json"), encoding="utf-8") as f:
+            cenas = json.load(f)
+        return cenas if len(cenas) == len(itens) else None
+    except Exception as e:  # noqa: BLE001 — o vídeo sai mesmo sem o desenho
+        print(f"[Cenas] não desenhei ({type(e).__name__})")
+        return None
+
+
 # ------------------------------------------------------------ tempo
 
 def planejar(falas: list, cortes: list | None = None, fim_voz: float | None = None) -> list:
@@ -89,27 +135,56 @@ def planejar(falas: list, cortes: list | None = None, fim_voz: float | None = No
     return [round(x, 3) for x in lim]
 
 
-def pedacos(fala: str, n: int = 4) -> list:
-    """[(início 0-1, texto)]: a fala em grupos de até n palavras, com o tempo pelo tamanho do texto."""
+def _peso(palavra: str) -> int:
+    """Tempo da palavra na fala: as letras, mais a pausa da pontuação."""
+    return len(palavra) + (8 if palavra[-1] in ".!?" else 4 if palavra[-1] in ",;:" else 1)
+
+
+def pedacos(fala: str, n: int = 3) -> list:
+    """[(início 0-1, [palavras], índice da falada)]: um item por palavra, em grupos de até n."""
     grupos, atual = [], []
     for w in fala.split():
         atual.append(w)
         if len(atual) == n or w[-1] in ".!?":
-            grupos.append(" ".join(atual))
+            grupos.append(atual)
             atual = []
     if atual:
-        grupos.append(" ".join(atual))
-    total, pos, saida = sum(map(len, grupos)) or 1, 0, []
+        grupos.append(atual)
+    total, pos, saida = sum(_peso(w) for g in grupos for w in g) or 1, 0, []
     for g in grupos:
-        saida.append((pos / total, g))
-        pos += len(g)
+        for i, w in enumerate(g):
+            saida.append((pos / total, g, i))
+            pos += _peso(w)
     return saida
+
+
+def legenda(palavras: list, falada: int, cor: tuple, tam: int = 84) -> Image.Image:
+    """Grupo de palavras numa linha, com a palavra falada numa caixa. As outras não saem do lugar."""
+    palavras = [idv.sem_emoji(w).upper() for w in palavras]
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    while True:
+        fonte, vao = idv._fonte_capa(tam), int(tam * 0.36)
+        larguras = [d.textlength(w, font=fonte) for w in palavras]
+        total = int(sum(larguras) + vao * (len(palavras) - 1))
+        if total <= LARG - 40 or tam <= 40:
+            break
+        tam -= 4
+    img = Image.new("RGBA", (total + 40, int(tam * 1.6)), (0, 0, 0, 0))
+    d, x, meio = ImageDraw.Draw(img), 20, img.height / 2
+    for i, (w, larg) in enumerate(zip(palavras, larguras)):
+        if i == falada:
+            d.rounded_rectangle([x - 12, meio - tam * 0.66, x + larg + 12, meio + tam * 0.66], radius=16, fill=cor + (255,))
+            d.text((x, meio), w, font=fonte, fill=PRETO + (255,), anchor="lm")
+        else:
+            d.text((x, meio), w, font=fonte, fill=BRANCO + (255,), anchor="lm", stroke_width=7, stroke_fill=PRETO + (255,))
+        x += larg + vao
+    return img
 
 
 # ------------------------------------------------------------ desenho
 
 class Cena:
-    def __init__(self, rot: dict, estilo: dict, limites: list, fotos: list, pagina: str = ""):
+    def __init__(self, rot: dict, estilo: dict, limites: list, fotos: list, pagina: str = "", desenhos: list | None = None):
         self.rot, self.lim, self.duracao = rot, limites, limites[-1]
         self.formato, self.ritmo = rot["formato"], max(1.0, estilo["ritmo"])
         self.legenda = estilo["texto"] == "legenda"
@@ -117,19 +192,17 @@ class Cena:
         n = len(rot["cenas"])
         self.degrade = self._degrade()
         self.sombra = self._sombra()
-        metade = self.formato == "comparacao"
+        self.desenhos, self._quadro_cena = desenhos, (None, None)
         proprias = [f for f in fotos if f is not None]
         # sem foto na cena: usa a de outra cena; sem nenhuma, o degradê
         self.fotos = [self._cobrir(f if f is not None else proprias[i % len(proprias)] if proprias else None)
                       for i, f in enumerate(fotos)]
-        self.divididas = [self._dividir(fotos)] if metade and len(proprias) >= 2 else None
-        self.capa = idv.capa_texto(rot["gancho"], rot["destaque"], 128, LARG - 10, 5, fundo_destaque=self.cor)
+        linhas = 2 if self.formato in ("dilema", "comparacao") else 3  # com os dois cartões embaixo, cabe menos
+        self.capa = idv.capa_texto(rot["gancho"], rot["destaque"], 116 if linhas == 3 else 88, LARG - 10, linhas, fundo_destaque=self.cor, reduzir_ate=48)
         self.telas = [idv.capa_texto(c["tela"], None, 96, LARG - 10, 2, reduzir_ate=60) for c in rot["cenas"]]
-        falas = [c["fala"] for c in rot["cenas"]]
-        self.legendas = [[(p, idv.texto(t, 68, LARG - 20, 2, reduzir_ate=48, espessura=7)) for p, t in pedacos(f)]
-                         for f in falas]
+        self.legendas = [[(p, legenda(g, i, self.cor)) for p, g, i in pedacos(c["fala"])] for c in rot["cenas"]]
         self.numeros = [self._numero(n - i) for i in range(n)] if self.formato == "lista" else None
-        self.fim = idv.capa_texto(rot["fechamento"], None, 104, LARG - 10, 5, reduzir_ate=64)
+        self.fim = idv.capa_texto(rot["fechamento"], None, 104 if linhas == 3 else 88, LARG - 10, linhas, reduzir_ate=48)
         self.comenta = idv.pilula("COMENTA AÍ", 62, fundo=self.cor, cor=PRETO, pad_x=44, pad_y=24)
         self.pagina = idv.texto(pagina, 48, LARG, 1, espessura=4) if pagina else None
         if self.formato == "quiz":
@@ -137,10 +210,12 @@ class Cena:
                            for i, o in enumerate(rot["opcoes"])]
             self.certa = idv.pilula(f"{'ABC'[rot['certa']]}  {rot['opcoes'][rot['certa']]}", 72, fundo=VERDE,
                                     cor=BRANCO, pad_x=48, pad_y=28)
-        if metade:
-            self.lados = [idv.pilula(x.upper(), 60, fundo=c, cor=PRETO, pad_x=40, pad_y=20)
-                          for x, c in zip(rot["lados"], (self.cor, BRANCO))]
-            self.vs = idv.pilula("VS", 80, fundo=PRETO, cor=self.cor, pad_x=34, pad_y=26)
+        lados = rot.get("lados") or (rot["opcoes"] if self.formato == "dilema" else None)
+        self.lados = [self._cartao(x.upper(), c) for x, c in zip(lados, (AZUL, LARANJA))] if lados else None
+        if self.formato == "dilema":  # a pergunta fica no alto o vídeo todo, no lugar do título de cada cena
+            self.telas = [idv.capa_texto(rot["gancho"], rot["destaque"], 72, LARG - 10, 2, fundo_destaque=self.cor,
+                                         reduzir_ate=48)] * n
+            self.selo = idv.pilula("HISTÓRIA INVENTADA", 28, fundo=PRETO, cor=BRANCO, pad_x=20, pad_y=10)
 
     def _degrade(self) -> Image.Image:
         g = Image.new("RGB", (1, A))
@@ -167,14 +242,34 @@ class Cena:
         x, y = (f.width - w) // 2, (f.height - h) // 2
         return f.crop((x, y, x + w, y + h))
 
-    def _dividir(self, fotos: list) -> Image.Image:
-        """Tela dividida, uma foto em cada metade."""
-        duas = [f for f in fotos if f is not None][:2]
-        q = Image.new("RGB", (L, A))
-        q.paste(self._cobrir(duas[0], L, A // 2), (0, 0))
-        q.paste(self._cobrir(duas[1], L, A // 2), (0, A // 2))
-        ImageDraw.Draw(q).rectangle([0, A // 2 - 6, L, A // 2 + 6], fill=self.cor)
-        return q
+    @staticmethod
+    def _cartao(texto: str, cor: tuple) -> Image.Image:
+        """Um dos dois lados: cartão do mesmo tamanho para os dois."""
+        larg, alt = LARG // 2 - 14, 116
+        img = Image.new("RGBA", (larg, alt), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([0, 0, larg - 1, alt - 1], radius=26, fill=cor + (255,), outline=BRANCO + (255,), width=5)
+        tam = 68
+        while tam > 30 and d.textlength(texto, font=idv._fonte_capa(tam)) > larg - 40:
+            tam -= 2
+        d.text((larg / 2, alt / 2), texto, font=idv._fonte_capa(tam), fill=BRANCO + (255,), anchor="mm",
+               stroke_width=3, stroke_fill=PRETO + (255,))
+        return img
+
+    def _desenho(self, i: int, tl: float) -> Image.Image:
+        """Quadro da cena desenhada i no segundo tl; acabou, o trecho final vai e volta (laco)."""
+        c = self.desenhos[i]
+        f, n = int(tl * FPS_CENA), len(c["quadros"])
+        if f >= n:
+            f = c["laco"] + (f - n) % max(1, n - c["laco"])
+        if self._quadro_cena[0] != (i, f):
+            with Image.open(c["quadros"][f]) as img:
+                self._quadro_cena = ((i, f), img.convert("RGB"))
+        img = self._quadro_cena[1]
+        zoom = 1.0 if int(tl // self.ritmo) % 2 == 0 else 1.1  # corte de enquadramento, sem tirar ninguém da tela
+        w, h = img.width / zoom, img.height / zoom
+        x, y = (img.width - w) * 0.45, (img.height - h) * 0.42
+        return img.resize((L, A), Image.BILINEAR, box=(x, y, x + w, y + h)).convert("RGBA")
 
     def _numero(self, n: int) -> Image.Image:
         lado = 230
@@ -206,56 +301,72 @@ class Cena:
         return q
 
     def quadro(self, t: float) -> Image.Image:
+        if t > self.duracao - LOOP:  # o fim emenda no começo
+            a = _suave((t - (self.duracao - LOOP)) / LOOP)
+            return Image.blend(self._quadro(t).convert("RGB"), self._quadro(0.0).convert("RGB"), a)
+        return self._quadro(t)
+
+    def _quadro(self, t: float) -> Image.Image:
         k = next((i for i in range(len(self.lim) - 1) if t < self.lim[i + 1]), len(self.lim) - 2)
         tl, dur = t - self.lim[k], self.lim[k + 1] - self.lim[k]
         n = len(self.rot["cenas"])
-        foto = self.divididas[0] if self.divididas else self.fotos[min(max(k - 1, 0), n - 1)]
-        if self.divididas:
-            q = foto.convert("RGBA")
-            q.alpha_composite(self.sombra)
+        if self.desenhos:
+            q = self._desenho(0 if k == n + 1 else k, tl)
         else:
-            q = self._fundo(foto, tl, dur)
+            q = self._fundo(self.fotos[min(max(k - 1, 0), n - 1)], tl, dur)
         if k == 0:  # gancho já completo no 1º quadro (miniatura)
-            colar(q, self.capa, CENTRO_X, 800, escala=1 + 0.02 * math.sin(tl * 7))
+            colar(q, self.capa, CENTRO_X, 335 if self.lados else 390, escala=1 + 0.02 * math.sin(tl * 7))
+            self._lados(q, 508, tl)
         elif k == n + 1:
             e = _entrada(tl, 0.0, 0.3)
-            colar(q, self.fim, CENTRO_X, 700, escala=0.6 + 0.4 * e, alfa=min(1, e * 2))
+            colar(q, self.fim, CENTRO_X, 335 if self.lados else 390, escala=0.6 + 0.4 * e, alfa=min(1, e * 2))
+            self._lados(q, 508, tl)
             e2 = _entrada(tl, 0.35, 0.3)
-            colar(q, self.comenta, CENTRO_X, 1080, escala=e2 * (1 + 0.04 * math.sin(tl * 7)), alfa=min(1, e2 * 2))
-            colar(q, self.pagina, CENTRO_X, 1220, alfa=min(1, e2 * 2))
+            colar(q, self.comenta, CENTRO_X, 1130, escala=e2 * (1 + 0.04 * math.sin(tl * 7)), alfa=min(1, e2 * 2))
+            colar(q, self.pagina, CENTRO_X, 1225, alfa=min(1, e2 * 2))
         else:
             self._conteudo(q, k - 1, tl, dur)
+        if self.formato == "dilema":
+            colar(q, self.selo, CENTRO_X, 190)
         d = ImageDraw.Draw(q)  # barra de progresso
         d.rectangle([0, 0, L * t / self.duracao, 12], fill=self.cor + (255,))
         return q
 
+    def _lados(self, q: Image.Image, y: float, tl: float) -> None:
+        """Os dois cartões; um de cada vez dá um pulinho (nada parado, nenhum lado favorecido)."""
+        if not self.lados:
+            return
+        for j, cartao in enumerate(self.lados):
+            pulo = max(0.0, math.sin(tl * 2.2 + j * math.pi)) * 0.05
+            colar(q, cartao, CENTRO_X + (j * 2 - 1) * (LARG / 4 + 7), y, escala=1 + pulo)
+
     def _conteudo(self, q: Image.Image, i: int, tl: float, dur: float) -> None:
         e = _entrada(tl, 0.0, 0.3)
-        y = 360
+        y = 340
         if self.numeros:
-            colar(q, self.numeros[i], CENTRO_X, 330, escala=e, angulo=14 * (1 - e))
-            y = 590
-        if self.formato == "comparacao":
-            colar(q, self.lados[0], CENTRO_X, 220)
-            colar(q, self.lados[1], CENTRO_X, 1500)
-            colar(q, self.vs, CENTRO_X, 960, escala=1 + 0.03 * math.sin(tl * 6))
-            y = 480
-        colar(q, self.telas[i], CENTRO_X, y, escala=0.6 + 0.4 * e, alfa=min(1, e * 2))
+            colar(q, self.numeros[i], CENTRO_X, 270, escala=0.75 * e, angulo=14 * (1 - e))
+            y = 460
+        if self.lados:
+            y = 335
+            self._lados(q, 508, tl)
+        if self.formato == "dilema":
+            colar(q, self.telas[i], CENTRO_X, y)
+        else:
+            colar(q, self.telas[i], CENTRO_X, y, escala=0.6 + 0.4 * e, alfa=min(1, e * 2))
         if self.formato == "quiz" and i == 0:
             for j, op in enumerate(self.opcoes):
                 eo = _entrada(tl, 0.3 + 0.2 * j, 0.3)
-                colar(q, op, CENTRO_X, 700 + 170 * j, escala=eo, alfa=min(1, eo * 2))
+                colar(q, op, CENTRO_X, 560 + 150 * j, escala=eo, alfa=min(1, eo * 2))
             d, resta = ImageDraw.Draw(q), max(0.0, 1 - tl / dur)
-            d.rounded_rectangle([SEGURA_X0, 1190, SEGURA_X1, 1216], radius=13, fill=(255, 255, 255, 255))
+            d.rounded_rectangle([SEGURA_X0, 1000, SEGURA_X1, 1026], radius=13, fill=(255, 255, 255, 255))
             if resta > 0.03:
-                d.rounded_rectangle([SEGURA_X0, 1190, SEGURA_X0 + LARG * resta, 1216], radius=13,
+                d.rounded_rectangle([SEGURA_X0, 1000, SEGURA_X0 + LARG * resta, 1026], radius=13,
                                     fill=self.cor + (255,))
         elif self.formato == "quiz" and i == 1:
-            colar(q, self.certa, CENTRO_X, 860, escala=e * (1 + 0.03 * math.sin(tl * 6)), alfa=min(1, e * 2))
+            colar(q, self.certa, CENTRO_X, 520, escala=e * (1 + 0.03 * math.sin(tl * 6)), alfa=min(1, e * 2))
         if self.legenda:
-            atual = [img for p, img in self.legendas[i] if p * max(0.1, dur - 0.3) <= tl][-1:]
-            for img in atual:
-                colar(q, img, CENTRO_X, 1340)
+            for img in [img for p, img in self.legendas[i] if p * max(0.1, dur - 0.25) <= tl][-1:]:
+                colar(q, img, CENTRO_X, Y_LEGENDA)
 
     def eventos(self) -> list:
         ev = [(max(0.0, t - 0.12), "whoosh") for t in self.lim[1:-1]]
@@ -267,7 +378,7 @@ class Cena:
 # ------------------------------------------------------------ vídeo
 
 def gerar(rot: dict, estilo: dict, saida: str, pagina: str = "", narrar: bool = True, fotos: list | None = None,
-          musica=True) -> bool:
+          musica=True, visual: str = "", desenhos: list | None = None) -> bool:
     ffmpeg, pasta = _ffmpeg(), tempfile.mkdtemp(prefix="trends-")
     try:
         falas = [rot["gancho"], *(c["fala"] for c in rot["cenas"]), rot["fechamento"]]
@@ -283,16 +394,22 @@ def gerar(rot: dict, estilo: dict, saida: str, pagina: str = "", narrar: bool = 
             fim = seg / tempo
             cortes = [audio.mapear(c, tirados) / tempo for c in cortes]
         limites = planejar(falas, cortes, fim)
-        fotos = fotos if fotos is not None else [imagem(c["imagem"]) for c in rot["cenas"]]
-        cena = Cena(rot, estilo, limites, fotos, pagina)
-        print(f"[Trends] {rot['formato']}: {cena.duracao:.1f}s, {sum(f is not None for f in fotos)} fotos")
+        if desenhos is None and visual:
+            desenhos = desenhar(rot, visual, pasta)
+        if fotos is None:
+            fotos = [None if desenhos else imagem(c["imagem"]) for c in rot["cenas"]]
+        cena = Cena(rot, estilo, limites, fotos, pagina, desenhos)
+        print(f"[Trends] {rot['formato']}: {cena.duracao:.1f}s, "
+              + (f"cenas desenhadas ({visual})" if desenhos else f"{sum(f is not None for f in fotos)} fotos"))
+        if musica is True:
+            musica = audio.sortear_musica(ffmpeg, cena.duracao, MUSICAS)
         trilha = audio.mixar(ffmpeg, os.path.join(pasta, "trilha.wav"), cena.duracao, voz[0] if voz else None,
                              ATRASO, cena.eventos(), musica, tempo)
         som = (["-i", trilha] if trilha else ["-i", voz[0]] if voz else
                ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
         proc = subprocess.Popen(
             [ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{A}",
-             "-r", str(FPS), "-i", "-", *som, "-af", "apad", "-t", f"{cena.duracao:.3f}", "-c:v", "libx264",
+             "-r", str(FPS), "-i", "-", *som, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,apad", "-t", f"{cena.duracao:.3f}", "-c:v", "libx264",
              "-preset", "veryfast", "-crf", "22", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", saida],
             stdin=subprocess.PIPE)

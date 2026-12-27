@@ -1,0 +1,6 @@
+{
+  "name": "cenas-trends",
+  "private": true,
+  "description": "Navegador e 3D para filmar as cenas dos vídeos de trends",
+  "dependencies": { "playwright-core": "1.65.1", "three": "0.187.0" }
+}

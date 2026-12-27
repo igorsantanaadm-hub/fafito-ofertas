@@ -4,3 +4,7 @@ falhas.txt
 
 # uso das cotas grátis de uma rodada (vive só até o passo "Salvar cotas" do workflow)
 .cotas-rodada.json
+
+# vídeos de trends: peças baixadas na hora
+node_modules/
+/fabrica/
