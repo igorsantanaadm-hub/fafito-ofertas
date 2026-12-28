@@ -1,33 +1,5 @@
 [
   {
-    "itemId": "amz-B0FP8KDP36",
-    "nome": "Samsung Galaxy Buds Core - Fone sem fio com ANC",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-13T06:34:57+00:00"
-  },
-  {
-    "itemId": "shp-21798597083",
-    "nome": "Patinete infantil 3 rodas com led ajustável scooter dobrável",
-    "score": 88,
-    "canal": "baby",
-    "postado_em": "2026-12-13T06:34:58+00:00"
-  },
-  {
-    "itemId": "shp-58212070152",
-    "nome": "Esmalte em Gel Coleção Infinito Glow DAFU 12ml Lançamento UV",
-    "score": 88,
-    "canal": "beleza",
-    "postado_em": "2026-12-13T06:34:59+00:00"
-  },
-  {
-    "itemId": "shp-58218125525",
-    "nome": "Caixa de Areia Higiênica para Gatos Com Bandeja e Peneira Pr",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-13T06:34:59+00:00"
-  },
-  {
     "itemId": "ali-1005006904480915",
     "nome": "10 ganchos magnéticos prateados, modelo D12 e D16, ganchos d",
     "score": 88,
@@ -1398,5 +1370,33 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-27T20:55:33+00:00"
+  },
+  {
+    "itemId": "shp-23093900302",
+    "nome": "Blusa Megan Manga Princesa Tecido Duna TULIPA",
+    "score": 88,
+    "canal": "moda",
+    "postado_em": "2026-12-28T03:00:16+00:00"
+  },
+  {
+    "itemId": "shp-58259516785",
+    "nome": "Mini Bicicleta Ergometrica Para Mãos Pés Mini Bike Ginastica",
+    "score": 85,
+    "canal": "fitness",
+    "postado_em": "2026-12-28T03:00:17+00:00"
+  },
+  {
+    "itemId": "ali-1005006994667374",
+    "nome": "Suporte ajustável e dobrável para portátil – base ergonómica",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-28T03:00:17+00:00"
+  },
+  {
+    "itemId": "shp-22694204664",
+    "nome": "Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-28T03:00:18+00:00"
   }
 ]
