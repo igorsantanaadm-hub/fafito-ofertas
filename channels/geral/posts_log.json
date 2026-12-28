@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005006904480915",
-    "nome": "10 ganchos magnéticos prateados, modelo D12 e D16, ganchos d",
-    "score": 88,
-    "canal": "casa",
-    "postado_em": "2026-12-13T06:35:00+00:00"
-  },
-  {
-    "itemId": "shp-42734191560",
-    "nome": "Calça Cargo Baggy Larga De Moletom Masculina Despojada Casua",
-    "score": 85,
-    "canal": "moda",
-    "postado_em": "2026-12-13T10:06:14+00:00"
-  },
-  {
-    "itemId": "shp-58256996145",
-    "nome": "Kit 4 Coleiras Antiparasitária Dugs Antipulgas e Carrapatos ",
-    "score": 85,
-    "canal": "pet",
-    "postado_em": "2026-12-13T10:06:15+00:00"
-  },
-  {
-    "itemId": "shp-20097731166",
-    "nome": "Lanterna Led UV Digital Secagem Rápida Unha Gel Tips Portáti",
-    "score": 85,
-    "canal": "beleza",
-    "postado_em": "2026-12-13T10:06:15+00:00"
-  },
-  {
-    "itemId": "ali-1005007519615764",
-    "nome": "Ulanzi UA20 20W Luz de tubo de ar portátil Dobrável Luz de p",
-    "score": 93,
-    "canal": "tech",
-    "postado_em": "2026-12-13T10:06:16+00:00"
-  },
-  {
     "itemId": "shp-23797752726",
     "nome": "Tapete de Atividades para Bebê ColorBaby | Musical com Piano",
     "score": 88,
@@ -1398,5 +1363,40 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-28T03:00:18+00:00"
+  },
+  {
+    "itemId": "ali-1005007805726069",
+    "nome": "Poros suaves reparação essência firme cosméticos poros encol",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-28T23:28:21+00:00"
+  },
+  {
+    "itemId": "shp-23594203666",
+    "nome": "Brinquedo Inteligente para Gatos | Bola Automática com Cauda",
+    "score": 85,
+    "canal": "pet",
+    "postado_em": "2026-12-28T23:28:22+00:00"
+  },
+  {
+    "itemId": "shp-22393226536",
+    "nome": "Bermuda Esportiva Masculina Short Para Corridas e Academia",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-28T23:28:22+00:00"
+  },
+  {
+    "itemId": "shp-58265755015",
+    "nome": "Top Halter plus GG ao G2 Femenino forro duplo zero transpare",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-28T23:28:23+00:00"
+  },
+  {
+    "itemId": "amz-B0FDX5W5T9",
+    "nome": "Samsung Galaxy Watch8 44mm LTE com Galaxy AI",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-28T23:28:23+00:00"
   }
 ]
