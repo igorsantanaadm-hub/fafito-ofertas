@@ -115,6 +115,16 @@ O log da execução mostra cada decisão em `[Conferência]`. Teste: `python tes
 
 `<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.
 
+O que a página faz (`workers/busca/src/bio.js`, sem JavaScript):
+
+- **Melhores de hoje**: até 4 ofertas das últimas 24 h, uma por canal, por desconto crível e menor preço já visto.
+- **Filtros** por canal, preço (até R$ 50, até R$ 100) e loja.
+- **Busca**: procura no que postamos em 7 dias (com a data do preço). Nas lojas (Lomadee, AliExpress e Shopee) só quando a pessoa toca em "Procurar nas lojas" ou quando não há nada postado.
+- **Colar link** (`colar.js`): devolve o mesmo anúncio com o link do Fafito, para Amazon, AliExpress, Shopee, Mercado Livre e lojas da Lomadee, com histórico de preço (quando há) e parecidos mais baratos. A página da Amazon nunca é aberta. Vendas daqui levam os sub-IDs `bio-link` e `bio-busca`.
+- **Nº do POST**: mostra os links do post do Instagram (os mesmos do "Comenta QUERO").
+- **🔔 Avise se baixar** (`monitor.js`): abre o @fafitobuscabot e segue o preço daquele produto no AliExpress ou na Shopee por 30 dias (até 5 por pessoa, conferidos a cada 6 horas; avisa a partir de 3% de queda). `/pedidos` mostra e cancela.
+- **Limite**: 20 buscas em loja ou links por hora por visitante e 150 no total (`limite.js`), sem guardar o IP.
+
 O botão "Receber as ofertas no Telegram" leva ao canal principal. Para saber de onde vem cada pessoa, use um endereço por rede: `/bio?o=instagram`, `/bio?o=tiktok`, `/bio?o=youtube`, `/bio?o=x`, `/bio?o=facebook`. Cada origem tem o seu link de convite do Telegram, criado sozinho no primeiro toque (`workers/busca/src/entradas.js`). No privado do @fafitobuscabot, `/entradas` (só o dono) mostra visitas, toques, entradas e saídas de 7 e 30 dias. O banco guarda só evento, origem e data. O bot precisa ser administrador do canal, com permissão de convidar usuários.
 
 ## Vídeos, carrossel e stories (formato de 12/2026)
@@ -190,8 +200,13 @@ A lista que vale para **todos** os nichos fica em `channels/fontes_telegram.yml`
 ```yaml
 canais: [fansdepromo, urubupromo, sdmlinks, achadosdotb, pobres]
 horas: 3               # só posts das últimas 3 horas
+max_vitrines_ml: 10    # links meli.la abertos por execução para achar o produto
 max_links_curtos: 30   # encurtadores desconhecidos (tecno.click...) desdobrados por execução
 ```
+
+Lojas aceitas: Amazon, AliExpress, Shopee e Mercado Livre. Post sem o preço "De" também entra, no máximo 1 por execução (`max_sem_desconto` no `config.yml` do canal), e mostra só o preço.
+
+O que **não cabe em nenhum nicho** (café, chocolate, limpeza...) sai direto no Geral: até `max_sem_nicho` por rodada, com `min_desconto_sem_nicho` (%) ou sem preço "De", nas últimas `telegram_horas` (`channels/geral/config.yml`). Quem decide é a IA; se ela não responder, nada sai. `max_sem_nicho: 0` desliga. Para ver o que está entrando e o que fica de fora: workflow "Testar classificador", lote `nichos`.
 
 No `config.yml` de um canal dá para somar canais do nicho ou recusar a lista comum:
 

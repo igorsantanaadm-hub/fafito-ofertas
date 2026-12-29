@@ -15,9 +15,10 @@ binding = "DB"
 database_name = "fafito-busca"
 database_id = "__D1_ID__"
 
-# "Comenta QUERO": busca os comentários novos do Instagram (src/quero.js, buscarComentarios)
+# "Comenta QUERO": busca os comentários novos do Instagram (src/quero.js, buscarComentarios).
+# De hora em hora: preços que as pessoas pediram para seguir (src/monitor.js)
 [triggers]
-crons = ["*/5 * * * *"]
+crons = ["*/5 * * * *", "7 * * * *"]
 
 [observability]
 enabled = true

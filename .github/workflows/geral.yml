@@ -40,6 +40,9 @@ jobs:
           ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}  # confere o preço antes do repost
           ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
           ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ofertas que não cabem em nenhum nicho
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BUSCA_BOT_TOKEN: ${{ secrets.BUSCA_BOT_TOKEN }}  # página da bio e avisos do @fafitobuscabot
 
       - name: Salvar log de posts no repositório
         # salva mesmo se algum post falhou: o que já saiu não pode ser postado de novo

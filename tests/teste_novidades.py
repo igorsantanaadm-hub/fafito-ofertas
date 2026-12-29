@@ -55,7 +55,7 @@ agora = datetime.now(timezone.utc)
 h = lambda horas: (agora - timedelta(hours=horas)).isoformat(timespec="seconds")  # noqa: E731
 prod = lambda i, **x: dict({"itemId": i, "productName": f"P{i}", "priceMin": 5_000_000,  # noqa: E731
                             "priceDiscountRate": 0.5, "offerLink": f"https://o/{i}", "imagem": "https://f/i.jpg"}, **x)
-log = [{"itemId": "velho", "postado_em": h(60), "produto_data": prod("velho")},
+log = [{"itemId": "velho", "postado_em": h(24 * 8), "produto_data": prod("velho")},
        {"itemId": "cmp-1", "postado_em": h(1)},
        {"itemId": "a", "postado_em": h(5), "produto_data": prod("a", _link_bio="https://o/a?mdasc=bio-pet")},
        {"itemId": "b", "postado_em": h(1), "produto_data": prod("b")}]
@@ -226,12 +226,74 @@ tf.requests.get = lambda url, **kw: pedidos_rede.append(url) or Resp(rotas.get(u
 confere("link.amazon", tf.identificar("https://link.amazon/abc"), ("amazon", "B09J1TB35S"))
 confere("Refresh + amzn.to", tf.identificar("https://tecno.click/q"), ("amazon", "B07V7H5VHK"))
 confere("s.click", tf.identificar("https://s.click.aliexpress.com/e/_k"), ("aliexpress", "1005001234567890"))
-confere("ML ignorado", tf.identificar("https://meli.la/abc"), ("", ""))
-confere("nunca abre a loja", [u for u in pedidos_rede if tf._host(u).endswith(("amazon.com.br", "pt.aliexpress.com"))], [])
+rotas["https://meli.la/abc"] = {"Location": "https://www.mercadolivre.com.br/social/fulano?ref=XYZ"}
+rotas["https://s.shopee.com.br/a1"] = {"Location": "https://shopee.com.br/opaanlp/1509845472/47909725592?x=1"}
+rotas["https://s.shopee.com.br/cupons"] = {"Location": "https://shopee.com.br/m/cupom-de-desconto"}
+rotas["https://tecno.click/ml"] = {"Refresh": "0; url=https://www.mercadolivre.com.br/p/MLB80743912?matt_tool=1"}
+confere("ML: vitrine", tf.identificar("https://meli.la/abc"),
+        ("mercadolivre", "https://www.mercadolivre.com.br/social/fulano?ref=XYZ"))
+confere("ML: catálogo sem a etiqueta dos outros", tf.identificar("https://tecno.click/ml"),
+        ("mercadolivre", "https://www.mercadolivre.com.br/p/MLB80743912"))
+confere("ML: anúncio", tf._ml("https://produto.mercadolivre.com.br/MLB-123-fone-_JM?a=1"),
+        "https://produto.mercadolivre.com.br/MLB-123-fone-_JM")
+confere("Shopee: link do app", tf.identificar("https://s.shopee.com.br/a1"),
+        ("shopee", "https://shopee.com.br/product/1509845472/47909725592"))
+o = tf.oferta_do_post(post("Placa de Video RTX 5060\nR$ 3878\nResgate todos os cupons desta página:\n"
+                           "https://s.shopee.com.br/cupons\nLink: https://s.shopee.com.br/a1"), "x")
+confere("Shopee: pula a página de cupons e avisa", (o["chave"][-11:], o["preco"], o["condicoes"]),
+        ("47909725592", 3878.0, [tf.CUPONS_DA_LOJA]))
+VITRINE = ('<meta property="og:title" content="Loção Cereja 200ml - R$ 54,90">'
+           '<meta property="og:image" content="https://http2.mlstatic.com/D_1.webp">'
+           '{"id":"card-featured","x":{"polycards":[{"metadata":{"id":"MLB6","url":"www.mercadolivre.com.br\\u002Flocao\\u002Fp\\u002FMLB65736033"},'
+           '"components":[{"price":{"previous_price":{"value":69.9},"current_price":{"value":54.9}}}]},'
+           '{"metadata":{"id":"MLB9","url":"www.mercadolivre.com.br/p/MLB999"}}]}}')
+confere("ML: destaque da vitrine", tf.produto_da_vitrine(VITRINE),
+        {"url": "https://www.mercadolivre.com.br/p/MLB65736033", "nome": "Loção Cereja 200ml", "preco": 54.9,
+         "antigo": 69.9, "imagem": "https://http2.mlstatic.com/D_1.webp"})
+confere("ML: vitrine sem destaque", tf.produto_da_vitrine('{"id":"card-featured","polycards":[]}'), None)
+confere("nunca abre a loja", [u for u in pedidos_rede if tf._host(u).endswith(("amazon.com.br", "pt.aliexpress.com", "mercadolivre.com.br"))
+         or tf._host(u) == "shopee.com.br"], [])
 orc = {"resolver": 1}
 tf.oferta_do_post(post("A R$ 10 https://desconhecido.io/1 https://outro.io/2"), "x", orc)
 confere("orçamento de encurtadores", sum(u.startswith(("https://desconhecido", "https://outro")) for u in pedidos_rede), 1)
+
+# Mercado Livre do começo ao fim: vitrine → produto, com a SUA etiqueta, foto e preço "De"
+class Pagina(Resp):
+    status_code, text = 200, VITRINE
+baixar_real, tf.baixar_canal = tf.baixar_canal, lambda c: [post("Loção Corporal Cereja 200ml\npor 34,90 à vista\nhttps://meli.la/abc")]
+tf.requests.get = lambda url, **kw: Pagina({}) if "/social/" in url else Resp(rotas.get(url, {}))
+ml = tf.buscar_produtos_telegram("beleza", {"fontes_telegram": ["promos_br"]})
+confere("ML: produto pronto", [(p["itemId"], p["offerLink"], p["priceMin"], p["priceDiscountRate"], p["imagem"][-8:]) for p in ml],
+        [("ml-MLB65736033", "https://www.mercadolivre.com.br/p/MLB65736033?matt_word=fafito&matt_tool=65165545",
+          3_490_000, 0.5007, "D_1.webp")])
+class Verificacao(Resp):
+    status_code, text = 302, ""
+tf.requests.get = lambda url, **kw: Verificacao({}) if "/social/" in url else Resp(rotas.get(url, {}))
+confere("ML: pediu verificação, fica de fora", tf.buscar_produtos_telegram("beleza", {"fontes_telegram": ["promos_br"]}), [])
+tf.baixar_canal = baixar_real
 tf.requests.get = get_real
+
+from curator import passa_regras  # noqa: E402
+tg = {"_origem_tg": "x/1", "fonte": "mercadolivre", "priceDiscountRate": 0.0}
+confere("sem preço De: entra", passa_regras(tg, 0, 70, 25), True)
+confere("desconto baixo conhecido: não entra", passa_regras(dict(tg, priceDiscountRate=0.1), 0, 70, 25), False)
+confere("busca normal sem desconto: não entra", passa_regras({"fonte": "lomadee", "priceDiscountRate": 0}, 0, 70, 25), False)
+
+import main as robo  # noqa: E402
+robo.buscar_produtos_telegram = lambda canal, cfg: [
+    {"itemId": "ml-1", "productName": "Creme Crocante Ovomaltine 260g", "priceMin": 1_500_000, "priceDiscountRate": 0.3,
+     "ratingStar": None, "sales": None, "fonte": "mercadolivre", "_origem_tg": "x/1", "productLink": "https://ml/1"},
+    {"itemId": "ml-2", "productName": "Mouse Gamer Redragon", "priceMin": 9_000_000, "priceDiscountRate": 0.5,
+     "ratingStar": None, "sales": None, "fonte": "mercadolivre", "_origem_tg": "x/2", "productLink": "https://ml/2"},
+    {"itemId": "ml-3", "productName": "Vinho Tinto Seco 750ml", "priceMin": 3_000_000, "priceDiscountRate": 0.5,
+     "ratingStar": None, "sales": None, "fonte": "mercadolivre", "_origem_tg": "x/3", "productLink": "https://ml/3"}]
+robo.classificar = lambda canal, nomes: ([("Ovomaltine" in n) for n in nomes], "teste")
+robo.redator.aplicar = lambda p, canal: None
+cfg_geral = {"max_sem_nicho": 2, "recusados": ["vinho"]}
+confere("Geral: só a oferta sem nicho", [p["itemId"] for p in robo.ofertas_sem_nicho(cfg_geral, [])], ["ml-1"])
+confere("Geral: não repete", robo.ofertas_sem_nicho(cfg_geral, [{"itemId": "ml-1", "nome": "x"}]), [])
+robo.classificar = lambda canal, nomes: (None, "")
+confere("Geral: sem IA não posta", robo.ofertas_sem_nicho(cfg_geral, []), [])
 
 # --- Shopee: assinatura, busca por termo, números da API e link com sub-ID
 import hashlib  # noqa: E402

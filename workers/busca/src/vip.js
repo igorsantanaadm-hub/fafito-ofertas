@@ -29,6 +29,8 @@ export function lerPedido(texto) {
   return { termo: m[1].trim().slice(0, 60), precoMax: valor > 0 ? valor : null };
 }
 
+import { ativos as monitorAtivo, desde as monitorDesde } from "./monitor.js";
+
 const ativos = "ativo = 1 AND criado > ?";
 
 export async function criarPedido(env, orcamento, chatId, userId, termo, precoMax) {
@@ -59,11 +61,26 @@ export async function listarPedidos(env, orcamento, chatId, userId) {
   const { results } = await env.DB.prepare(
     `SELECT id, termo, preco_max FROM pedidos WHERE user_id = ? AND ${ativos} ORDER BY criado`,
   ).bind(userId, Date.now() - DIAS_VALIDADE * DIA).all();
-  if (!results?.length) return enviar(env, orcamento, chatId, "Você não tem pedidos ativos.\n\n" + COMO_PEDIR);
+  const { results: seguidos } = await env.DB.prepare(
+    `SELECT id, nome, preco FROM monitores WHERE user_id = ? AND ${monitorAtivo} ORDER BY criado`,
+  ).bind(userId, monitorDesde()).all();
+  if (!results?.length && !seguidos?.length) return enviar(env, orcamento, chatId, "Você não tem pedidos ativos.\n\n" + COMO_PEDIR);
   const linhas = results.map((p, k) =>
     `<b>${k + 1}.</b> ${html(p.termo)}${p.preco_max ? ` (até ${reais(p.preco_max)})` : ""}`);
   const botoes = results.map((p, k) => [{ text: `❌ Cancelar ${k + 1}. ${p.termo.slice(0, 30)}`, callback_data: `x:${p.id}` }]);
-  return enviar(env, orcamento, chatId, `🔔 <b>Seus pedidos</b>\n\n${linhas.join("\n")}`, botoes);
+  const partes = linhas.length ? [`🔔 <b>Seus pedidos</b>\n\n${linhas.join("\n")}`] : [];
+  if (seguidos.length) {
+    partes.push("📉 <b>Preços que estou seguindo</b>\n\n" + seguidos.map((p, k) =>
+      `<b>${results.length + k + 1}.</b> ${html(p.nome.slice(0, 70))} (${reais(p.preco)})`).join("\n"));
+    botoes.push(...seguidos.map((p, k) => [{
+      text: `❌ Cancelar ${results.length + k + 1}. ${p.nome.slice(0, 30)}`, callback_data: `y:${p.id}` }]));
+  }
+  return enviar(env, orcamento, chatId, partes.join("\n\n"), botoes);
+}
+
+export async function cancelarMonitor(env, orcamento, chatId, userId, id) {
+  await env.DB.prepare("UPDATE monitores SET ativo = 0 WHERE id = ? AND user_id = ?").bind(id, userId).run();
+  return listarPedidos(env, orcamento, chatId, userId);
 }
 
 export async function cancelarPedido(env, orcamento, chatId, userId, pedidoId) {

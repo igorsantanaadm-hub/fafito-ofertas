@@ -1,7 +1,8 @@
 // Busca do usuário: ofertas do termo (com cache) e links de afiliado por página.
 
-import { buscarProdutos, linkAfiliado, SemOrcamento } from "./lomadee.js";
+import { buscarProdutos, linkAfiliado, SemOrcamento, MDASC } from "./lomadee.js";
 import { buscarAliExpress } from "./aliexpress.js";
+import { buscarShopee } from "./shopee.js";
 import { combina, chaveProduto, palavrasDaBusca, normalizar } from "./texto.js";
 
 const VALIDADE_CACHE = 2 * 3600 * 1000; // o mesmo termo buscado de novo em 2h não gasta Lomadee
@@ -14,20 +15,19 @@ export function termoNormalizado(termo) {
   return normalizar(termo).replace(/\s+/g, " ").trim().slice(0, 60);
 }
 
-/** Intercala duas listas (a1, b1, a2, b2...), para uma fonte não tomar a página toda. */
-function intercalar(a, b) {
+/** Intercala as listas (a1, b1, c1, a2...), para uma fonte não tomar a página toda. */
+function intercalar(...listas) {
   const saida = [];
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    if (i < a.length) saida.push(a[i]);
-    if (i < b.length) saida.push(b[i]);
+  for (let i = 0; i < Math.max(...listas.map((l) => l.length)); i++) {
+    for (const l of listas) if (i < l.length) saida.push(l[i]);
   }
   return saida;
 }
 
 /**
- * Ofertas do termo na Lomadee e no AliExpress, sem o mesmo produto repetido
+ * Ofertas do termo na Lomadee, no AliExpress e na Shopee, sem o mesmo produto repetido
  * e só com as que têm todas as palavras buscadas no nome. Cada fonte vem da
- * melhor para a pior (maior desconto primeiro) e as duas são intercaladas:
+ * melhor para a pior (maior desconto primeiro) e elas são intercaladas:
  * o desconto do AliExpress costuma ser inflado e tomaria a lista inteira.
  * Se uma fonte falhar, segue com a outra.
  */
@@ -37,12 +37,13 @@ export async function obterOfertas(env, orcamento, termo) {
   if (salvo && Date.now() - salvo.criado < VALIDADE_CACHE) return JSON.parse(salvo.produtos);
 
   const buscadas = palavrasDaBusca(termo);
-  const [lmd, ali] = await Promise.allSettled([
+  const [lmd, ali, shp] = await Promise.allSettled([
     buscarProdutos(env, orcamento, termo),
     buscarAliExpress(env, orcamento, termo),
+    buscarShopee(env, orcamento, termo),
   ]);
   if (lmd.status === "rejected" && ali.status === "rejected") throw lmd.reason;
-  for (const [nome, r] of [["Lomadee", lmd], ["AliExpress", ali]]) {
+  for (const [nome, r] of [["Lomadee", lmd], ["AliExpress", ali], ["Shopee", shp]]) {
     if (r.status === "rejected") console.log(`[Busca] ${nome} falhou:`, r.reason?.message || r.reason);
   }
   const ordenar = (lista) => lista
@@ -51,6 +52,7 @@ export async function obterOfertas(env, orcamento, termo) {
   const produtos = intercalar(
     ordenar(lmd.status === "fulfilled" ? lmd.value : []),
     ordenar(ali.status === "fulfilled" ? ali.value : []),
+    ordenar(shp.status === "fulfilled" ? shp.value : []),
   );
 
   const vistos = new Set();
@@ -71,7 +73,7 @@ export async function obterOfertas(env, orcamento, termo) {
  * testa em lotes paralelos até completar a página ou acabar o orçamento.
  * Devolve { itens, proximo } — proximo é a posição para o "Ver mais" (null se acabou).
  */
-export async function paginaComLinks(env, orcamento, ofertas, inicio = 0) {
+export async function paginaComLinks(env, orcamento, ofertas, inicio = 0, mdasc = MDASC) {
   const itens = [];
   const lojasRuins = new Map();
   let i = inicio;
@@ -89,7 +91,7 @@ export async function paginaComLinks(env, orcamento, ofertas, inicio = 0) {
       if (tamanho <= 0) break;
       const lote = ofertas.slice(i, i + tamanho);
       i += lote.length;
-      const links = await Promise.all(lote.map((p) => p.link || linkAfiliado(env, orcamento, p, lojasRuins)));
+      const links = await Promise.all(lote.map((p) => p.link || linkAfiliado(env, orcamento, p, lojasRuins, mdasc)));
       lote.forEach((p, k) => { if (links[k]) itens.push({ ...p, link: links[k] }); });
     }
   } catch (e) {

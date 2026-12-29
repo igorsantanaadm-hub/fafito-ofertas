@@ -61,3 +61,14 @@ export function reais(valor) {
 export function html(texto) {
   return String(texto ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+
+/** Termo → parâmetro do t.me/...?start= (só letras sem acento e números; no máximo 64 caracteres com o prefixo). */
+export function termoParaStart(termo) {
+  let t = palavras(termo).join(" ");
+  while (t.length > 45) t = t.includes(" ") ? t.slice(0, t.lastIndexOf(" ")) : t.slice(0, 45);
+  return "t_" + btoa(t).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+export function lerTermo(codigo) {
+  try { return palavras(atob(codigo.replace(/-/g, "+").replace(/_/g, "/"))).join(" "); } catch { return ""; }
+}

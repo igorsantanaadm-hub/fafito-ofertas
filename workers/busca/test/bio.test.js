@@ -42,7 +42,7 @@ test("guarda com o segredo e mostra a página", async () => {
   assert.match(html, /href="https:\/\/lmd\.ee\/a1\?mdasc=bio-pet"/);
   assert.match(html, /rel="nofollow sponsored noopener"/);
   assert.doesNotMatch(html, /t\.me\/fafitopet/); // só o canal principal é divulgado
-  assert.equal((html.match(/class="entrar" href="\/canal"/g) || []).length, 2);
+  assert.equal((html.match(/class="entrar" href="\/canal"/g) || []).length, 1);
 });
 
 test("escapa HTML e recusa link que não é https", () => {
@@ -99,7 +99,7 @@ test("página nova: mascote, contador, NOVO e desconto inflado escondido", async
   ] }];
   const html = paginaBio(canais, "", agora);
   assert.match(html, /src="\/bio\/fafito\.webp"/);
-  assert.match(html, /2 achados nas últimas 48 h/);
+  assert.match(html, /2 achados em 48 h/);
   assert.equal((html.match(/class="novo"/g) || []).length, 1);
   assert.doesNotMatch(html, /-90%/);
   assert.match(html, /-50%/);

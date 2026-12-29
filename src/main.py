@@ -25,9 +25,9 @@ from lomadee_fetch import (buscar_produtos_lomadee, gerar_link_afiliado,
 from aliexpress_fetch import buscar_produtos_aliexpress
 from amazon_fetch import buscar_produtos_amazon
 from telegram_fontes import buscar_produtos_telegram
-from curator import (selecionar_top, termo_recusado, chave_produto, palavras_produto, parecido,
+from curator import (selecionar_top, sem_preco_antigo, termo_recusado, chave_produto, palavras_produto, parecido,
                      explicar_score)
-from classificador import classificar
+from classificador import classificar, SEM_NICHO
 import redator
 from publisher import (formatar_mensagem, formatar_campanha, postar, postar_oferta,
                        imagem_oferta, ErroDoCanal, convite_nicho, postar_com_arte,
@@ -396,6 +396,8 @@ def run(canal: str, mock: bool = False):
     max_por_termo = cfg.get("max_por_termo", 1)
     por_termo = {}
     mesma_busca = 0
+    # Oferta de canal público sem preço "De": no máximo max_sem_desconto por execução
+    sem_desconto = 0
     for p in candidatos:
         if len(selecionados) >= cfg["max_posts_per_run"]:
             break
@@ -404,6 +406,9 @@ def run(canal: str, mock: bool = False):
         if chave in nomes_postados or parecido(palavras, palavras_postadas):
             repetidos += 1
             continue
+        if sem_preco_antigo(p):
+            if sem_desconto >= cfg.get("max_sem_desconto", 1):
+                continue
         termo = p.get("_termo")
         if termo and por_termo.get(termo, 0) >= max_por_termo:
             mesma_busca += 1
@@ -453,6 +458,7 @@ def run(canal: str, mock: bool = False):
             continue
 
         selecionados.append(p)
+        sem_desconto += sem_preco_antigo(p)
         nomes_postados.add(chave)
         palavras_postadas.append(palavras)
         if termo:
@@ -520,6 +526,40 @@ def _encerrar_com_falhas(falhas: list):
         motivo = "\n".join(f"- {f}" for f in falhas)[:1500]
         (PROJECT_ROOT / "falhas.txt").write_text(motivo, encoding="utf-8")
         sys.exit(1)
+
+
+def ofertas_sem_nicho(cfg: dict, log_geral: list) -> list:
+    """Ofertas dos canais públicos que não cabem em nenhum canal de nicho (café, chocolate, limpeza...):
+    antes se perdiam, agora saem direto no Geral. Até max_sem_nicho por execução (0 desliga). Sem a
+    resposta da IA não sai nada: não dá para saber se a oferta é de um nicho."""
+    maximo = int(cfg.get("max_sem_nicho", 1))
+    if maximo <= 0:
+        return []
+    try:
+        produtos = buscar_produtos_telegram("geral", cfg)
+    except Exception as e:  # noqa: BLE001 — extra: um erro aqui não para o repost
+        print(f"[Geral] Ofertas sem nicho: erro na leitura dos canais públicos: {e}")
+        return []
+    ids = {str(e.get("itemId")) for e in log_geral}
+    nomes = [palavras_produto(e.get("nome", "")) for e in log_geral]
+    produtos = [p for p in produtos if str(p["itemId"]) not in ids
+                and not termo_recusado(p["productName"], cfg.get("recusados") or [])
+                and not loja_bloqueada(p.get("productLink", ""))
+                and not parecido(palavras_produto(p["productName"]), nomes)][:MAX_CLASSIFICAR]
+    if not produtos:
+        return []
+    votos, provedor = classificar(SEM_NICHO, [p["productName"] for p in produtos])
+    if votos is None:
+        print("[Geral] Ofertas sem nicho: a IA não respondeu, nada sai nesta rodada")
+        return []
+    livres = selecionar_top([p for p, ok in zip(produtos, votos) if ok], min_score=0, top_n=maximo,
+                            min_desconto=cfg.get("min_desconto_sem_nicho", 15))
+    print(f"[Geral] Ofertas sem nicho ({provedor}): {len(produtos)} avaliadas, {sum(votos)} sem nicho, "
+          f"{len(livres)} para postar")
+    for p in livres:
+        p["_canal"] = "geral"
+        redator.aplicar(p, "geral")
+    return livres
 
 
 def run_geral(cfg: dict, log_path: Path):
@@ -594,7 +634,6 @@ def run_geral(cfg: dict, log_path: Path):
 
     if not candidatos:
         print("[Geral] Nenhum produto dos filiais atingiu o score minimo para repost")
-        return
 
     # Ordem: primeiro os canais que apareceram menos nos últimos posts do Geral
     # (rodízio), depois score, depois o mais recente. Sem repetir o mesmo produto
@@ -633,6 +672,9 @@ def run_geral(cfg: dict, log_path: Path):
         selecionados.append(entry)
 
     print(f"[Geral] {len(selecionados)} produto(s) selecionados para repost")
+    novos = ofertas_sem_nicho(cfg, log_geral)
+    selecionados += [{"itemId": p["itemId"], "nome": p["productName"][:60], "score": p.get("_score", 0),
+                      "produto_data": p, "_filial": "", "_novo": True} for p in novos]
 
     falhas = []
     repostados = 0
@@ -664,7 +706,15 @@ def run_geral(cfg: dict, log_path: Path):
             "score": entry.get("score", 0),
             "canal": entry.get("_filial", ""),
             "postado_em": _agora(),
+            # só as que nasceram no Geral: a página da bio e os avisos leem daqui
+            **({"produto_data": p} if entry.get("_novo") else {}),
         })
+
+    saiu = {e["itemId"] for e in log_geral if e.get("produto_data")}
+    novos = [p for p in novos if str(p["itemId"]) in saiu]
+    if novos:
+        vip.avisar(novos, cfg)
+    bio.atualizar("geral", dict(cfg, channel_name="Outros achados"), log_geral, novos=novos)
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_path.write_text(json.dumps(log_geral[-200:], ensure_ascii=False, indent=2), encoding="utf-8")

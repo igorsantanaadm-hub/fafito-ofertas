@@ -90,3 +90,53 @@ CREATE TABLE IF NOT EXISTS convites (
   link TEXT NOT NULL,
   criado INTEGER NOT NULL
 );
+
+-- Ofertas postadas nos últimos 7 dias (busca da /bio). busca = nome sem acento, em minúsculas
+CREATE TABLE IF NOT EXISTS ofertas (
+  id TEXT PRIMARY KEY,
+  canal TEXT NOT NULL,
+  busca TEXT NOT NULL,
+  dados TEXT NOT NULL,
+  postado INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ofertas_postado ON ofertas (postado);
+
+-- Menor preço visto por dia de cada produto (120 dias): "menor preço que vimos"
+CREATE TABLE IF NOT EXISTS precos (
+  item TEXT NOT NULL,
+  dia TEXT NOT NULL,
+  centavos INTEGER NOT NULL,
+  PRIMARY KEY (item, dia)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_precos_dia ON precos (dia);
+
+-- "Me avise se baixar": preço de um produto exato (AliExpress e Shopee), 30 dias
+CREATE TABLE IF NOT EXISTS monitores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  chat_id INTEGER NOT NULL,
+  item TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  preco REAL NOT NULL,
+  criado INTEGER NOT NULL,
+  conferido INTEGER NOT NULL,
+  ativo INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX IF NOT EXISTS idx_monitores_user ON monitores (user_id, ativo);
+CREATE INDEX IF NOT EXISTS idx_monitores_conferido ON monitores (ativo, conferido);
+
+-- Sites das lojas da Lomadee (colar link na /bio); renovada uma vez por dia
+CREATE TABLE IF NOT EXISTS dominios (
+  dominio TEXT PRIMARY KEY,
+  org TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  criado INTEGER NOT NULL
+);
+
+-- Limite de uso da busca da /bio. quem = código embaralhado que muda todo dia (não dá para voltar ao IP)
+CREATE TABLE IF NOT EXISTS usos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  quem TEXT NOT NULL,
+  criado INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_usos_criado ON usos (criado);

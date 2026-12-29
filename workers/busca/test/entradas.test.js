@@ -59,9 +59,10 @@ const membro = (antes, agora, extra = {}) => ({ chat_member: {
 
 test("a /bio conta a visita e leva a origem no botão e nos filtros", async () => {
   const html = await (await abrir("/bio?o=tiktok")).text();
-  assert.equal((html.match(/href="\/canal\?o=tiktok"/g) || []).length, 2);
+  assert.equal((html.match(/href="\/canal\?o=tiktok"/g) || []).length, 1);
   assert.match(html, /href="\/bio\?canal=pet&amp;o=tiktok"/);
   await abrir("/bio?canal=pet&o=tiktok");                   // filtro: não conta de novo
+  await abrir("/bio?q=fone&o=tiktok");                      // busca também não
   await abrir("/bio?o=tiktok", "facebookexternalhit/1.1");  // robô de prévia
   await abrir('/bio?o="><script>');
   assert.deepEqual(eventos(), ["visita:tiktok", "visita:direto"]);

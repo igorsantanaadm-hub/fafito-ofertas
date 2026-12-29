@@ -9,6 +9,7 @@ guardados no log (produto_data["_link_bio"]). Nunca levanta erro: a bio é extra
 """
 
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import requests
 
@@ -16,8 +17,8 @@ import vip
 from publisher import imagem_oferta, link_oferta
 from rastreio import link_com_origem
 
-HORAS = 48
-MAX_OFERTAS = 12
+HORAS = 7 * 24     # a página mostra as das últimas 48 h; as outras aparecem na busca dela
+MAX_OFERTAS = 60
 
 
 def _data(texto: str):
@@ -38,9 +39,11 @@ def oferta_bio(p: dict, postado_em: str) -> dict:
         "original": round(preco / (1 - desconto), 2) if 0 < desconto < 1 else round(preco, 2),
         "link": p.get("_link_bio") or link_oferta(p),
         "imagem": imagem_oferta(p),
-        "loja": p.get("_loja") or {"aliexpress": "AliExpress", "amazon": "Amazon", "shopee": "Shopee"}.get(
+        "loja": p.get("_loja") or {"aliexpress": "AliExpress", "amazon": "Amazon", "shopee": "Shopee",
+                                  "mercadolivre": "Mercado Livre"}.get(
             p.get("fonte"), ""),
         "postado_em": postado_em,
+        "menor_dias": p.get("_menor_preco_dias") or 0,
     }
 
 
@@ -59,6 +62,16 @@ def recentes(log: list, agora: datetime | None = None) -> list:
     return saida
 
 
+def _com_precos(canal: str, ofertas: list) -> list:
+    """Junta as leituras de preço do canal (historico.py), para a página dizer "já vimos por R$ X"."""
+    import historico
+    caminho = Path(__file__).parent.parent / "channels" / canal / "precos.json"
+    produtos = historico.carregar(caminho)["produtos"] if caminho.exists() else {}
+    for o in ofertas:
+        o["precos"] = produtos.get(o["id"], [])[-30:]
+    return ofertas
+
+
 def atualizar(canal: str, cfg: dict, log: list, novos: list | None = None) -> None:
     try:
         w = vip.worker()
@@ -68,7 +81,7 @@ def atualizar(canal: str, cfg: dict, log: list, novos: list | None = None) -> No
             if not p.get("_link_bio"):
                 p["_link_bio"] = link_com_origem(p, "bio", canal)
         corpo = {"canal": canal, "nome_canal": cfg.get("channel_name", canal),
-                 "link_canal": vip._link_canal(cfg), "ofertas": recentes(log)}
+                 "link_canal": vip._link_canal(cfg), "ofertas": _com_precos(canal, recentes(log))}
         resp = requests.post(f"{w[0]}/bio", json=corpo, timeout=30, headers={"X-Fafito-Secret": w[1]})
         if resp.status_code >= 400:
             print(f"[Bio] Worker respondeu {resp.status_code}: {resp.text[:200]}")

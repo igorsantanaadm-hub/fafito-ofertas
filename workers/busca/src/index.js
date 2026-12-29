@@ -7,14 +7,16 @@
 
 import { obterOfertas, paginaComLinks, termoNormalizado, POR_PAGINA } from "./busca.js";
 import { enviar, editar, tg } from "./telegram.js";
-import { html, reais, normalizar } from "./texto.js";
+import { html, reais, normalizar, lerTermo } from "./texto.js";
 import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js";
 import { guardarBio, mostrarBio, mascote } from "./bio.js";
 import { politicaPrivacidade, exclusaoDeDados } from "./privacidade.js";
 import { postar } from "./postar.js";
 import { registrarPost, ligarMidia, verificarWebhook, receberWebhook, buscarComentarios } from "./quero.js";
 import { contarVisita, irParaCanal, mudancaDeMembro, mostrarEntradas } from "./entradas.js";
-import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
+import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, cancelarMonitor, receberOfertas } from "./vip.js";
+
+import { criarMonitor, conferirMonitores } from "./monitor.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
 const BUSCAS_POR_HORA = 10;     // por usuário, contra abuso
@@ -42,8 +44,12 @@ const RODAPE = "\n<i>Preços e estoque podem mudar a qualquer momento. Os links 
   "você paga o mesmo e ajuda o Fafito a continuar 💛</i>";
 
 export default {
-  /** Cron do wrangler.toml: busca os comentários QUERO do Instagram. */
+  /** Crons do wrangler.toml: preços seguidos (de hora em hora) e comentários QUERO (a cada 5 minutos). */
   async scheduled(evento, env, ctx) {
+    if (evento.cron === "7 * * * *") {
+      ctx.waitUntil(conferirMonitores(env, { restante: LIMITE_EXTERNO }).catch((e) => console.log("[Monitor]", e?.stack || e)));
+      return;
+    }
     ctx.waitUntil(buscarComentarios(env).catch((e) => console.log("[Meta] busca:", e?.stack || e)));
   },
   async fetch(request, env, ctx) {
@@ -53,7 +59,7 @@ export default {
     if (request.method === "POST" && url.pathname === "/bio") return guardarBio(request, env);
     if (request.method === "GET" && (url.pathname === "/bio" || url.pathname === "/")) {
       contarVisita(request, env, ctx, url);
-      return mostrarBio(env, url);
+      return mostrarBio(env, url, request);
     }
     if (request.method === "GET" && url.pathname === "/canal") return irParaCanal(request, env, ctx, url);
     if (request.method === "GET" && url.pathname === "/bio/fafito.webp") return mascote();
@@ -107,6 +113,13 @@ export async function tratar(update, env) {
   const texto = msg.text.trim();
   const chatId = msg.chat.id;
 
+  // botões "Me avise" da /bio: t.me/fafitobuscabot?start=p_<produto> ou t_<termo em base64url>
+  const inicio = /^\/start\s+([pt])_([A-Za-z0-9_-]{1,62})$/i.exec(texto);
+  if (inicio?.[1] === "p") return criarMonitor(env, orcamento, chatId, msg.from?.id ?? chatId, inicio[2]);
+  if (inicio?.[1] === "t") {
+    const { termo, precoMax } = lerPedido(lerTermo(inicio[2]));
+    return criarPedido(env, orcamento, chatId, msg.from?.id ?? chatId, termo, precoMax);
+  }
   if (/^\/start\b/i.test(texto) || SAUDACAO.test(normalizar(texto))) return enviar(env, orcamento, chatId, BOAS_VINDAS);
   if (/^\/ajuda\b|^\/help\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
   const userId = msg.from?.id ?? chatId;
@@ -173,6 +186,7 @@ async function verMais(cq, env, orcamento) {
   await tg(env, orcamento, "answerCallbackQuery", { callback_query_id: cq.id });
   const chatId = cq.message?.chat?.id;
   if (!chatId) return;
+  if (tipo === "y") return cancelarMonitor(env, orcamento, chatId, cq.from.id, Number(buscaId));
   if (tipo === "x") return cancelarPedido(env, orcamento, chatId, cq.from.id, Number(buscaId));
   if (tipo === "v") {
     // "🔔 Me avise": o termo da busca vira pedido
