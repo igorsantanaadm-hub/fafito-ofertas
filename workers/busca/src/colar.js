@@ -1,4 +1,4 @@
-// "Cole o link do anúncio" (/bio?q=https://...): devolve o mesmo produto com o link do Fafito.
+// "Cole o link do anúncio" (/bio?q=https://... e conversa do @fafitobuscabot): devolve o mesmo produto com o link do Fafito.
 //
 //   Amazon         etiqueta fafito-20 (a página da Amazon nunca é aberta: sem preço nem foto)
 //   AliExpress     API oficial: preço, foto e link pelo código do produto
@@ -10,14 +10,18 @@
 
 import { chamar, listarLojas, pedirLink, lojaBloqueada } from "./lomadee.js";
 import { detalharAliExpress } from "./aliexpress.js";
+import { palavrasDaBusca } from "./texto.js";
 import { detalharShopee, linkShopee } from "./shopee.js";
-import { anotarPrecos, diaBrt } from "./precos.js";
+import { anotarPrecos, diaBrt, historicoDe } from "./precos.js";
 
 const TAG_AMAZON = "fafito-20";
 const ML = "?matt_word=fafito&matt_tool=65165545"; // o mesmo de src/ml_fetch.py
 const CURTOS = new Set(["amzn.to", "a.co", "amzn.eu", "link.amazon", "s.shopee.com.br", "shope.ee", "br.shp.ee",
   "s.click.aliexpress.com", "a.aliexpress.com", "meli.la"]);
 const DIA = 24 * 3600 * 1000;
+const EU = { "User-Agent": "Mozilla/5.0 (FafitoOfertas; link colado)", "Accept-Language": "pt-BR" };
+const curto = (u) => CURTOS.has(dominio(u.hostname)) || // link de "Compartilhar" do Mercado Livre: mercadolivre.com/sec/abc
+  (dominio(u.hostname) === "mercadolivre.com" && u.pathname.startsWith("/sec/"));
 
 /** Primeiro endereço de site no texto (o app da loja cola frase + link), como URL; null se não tem. */
 export function acharLink(texto) {
@@ -83,9 +87,11 @@ export function produtoDaVitrine(pagina) {
 /** Segue encurtadores conhecidos até a loja. Devolve o endereço final (ou o último em que parou). */
 async function resolver(orcamento, u) {
   for (let i = 0; i < 5; i++) {
-    const h = dominio(u.hostname);
-    if (!CURTOS.has(h)) return u;
-    const r = await chamar(orcamento, u.href, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0" } });
+    // o app do AliExpress manda uma página de compartilhamento com o produto em redirectUrl
+    const dentro = e(dominio(u.hostname), "aliexpress.com") && !produtoDoLink(u) && acharLink(u.searchParams.get("redirectUrl") || "");
+    if (dentro && produtoDoLink(dentro)) return dentro;
+    if (!curto(u)) return u;
+    const r = await chamar(orcamento, u.href, { redirect: "manual", headers: EU });
     const destino = r.headers.get("Location");
     if (!destino) return u;
     u = new URL(destino, u);
@@ -118,14 +124,15 @@ async function lojaDoSite(env, orcamento, host) {
 }
 
 /**
+ * origem: de onde a pessoa colou ("bio" ou "busca", o bot), para o sub-ID da venda.
  * { item: {id, nome, loja, link, preco?, original?, imagem?} } ou { erro: texto para a pessoa }.
  */
-export async function converterLink(env, orcamento, colado) {
+export async function converterLink(env, orcamento, colado, origem = "bio") {
   const u = await resolver(orcamento, colado).catch(() => null);
   if (!u) return { erro: "Não consegui abrir esse link. Confira se ele está completo." };
   let p = produtoDoLink(u);
   if (!p && e(dominio(u.hostname), "mercadolivre.com.br") && u.pathname.startsWith("/social/")) {
-    const r = await chamar(orcamento, u.href, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "pt-BR" } }).catch(() => null);
+    const r = await chamar(orcamento, u.href, { redirect: "manual", headers: EU }).catch(() => null);
     if (r?.status === 200) p = produtoDaVitrine(await r.text());
     if (!p) return { erro: "Esse link do Mercado Livre abre uma vitrine. Abra o produto e cole o link dele." };
   }
@@ -137,10 +144,10 @@ export async function converterLink(env, orcamento, colado) {
     const achado = await buscar(env, orcamento, codigo).catch((x) => { console.log(`[Colar] ${p.loja}:`, x?.message || x); return undefined; });
     if (achado) {
       await anotarPrecos(env, [[achado.id, diaBrt(), Math.round(achado.preco * 100)]]);
-      if (p.loja === "Shopee") achado.link = (await linkShopee(env, orcamento, p.url, ["bio", "link"]).catch(() => "")) || achado.link;
+      if (p.loja === "Shopee") achado.link = (await linkShopee(env, orcamento, p.url, [origem, "link"]).catch(() => "")) || achado.link;
       return { item: achado };
     }
-    const link = p.loja === "Shopee" ? await linkShopee(env, orcamento, p.url, ["bio", "link"]).catch(() => "") : "";
+    const link = p.loja === "Shopee" ? await linkShopee(env, orcamento, p.url, [origem, "link"]).catch(() => "") : "";
     if (link) return { item: { ...p, link } };
     return { erro: achado === null
       ? `Esse produto não está no programa de parceiros da ${p.loja}, então não tenho um link meu para ele.`
@@ -155,8 +162,18 @@ export async function converterLink(env, orcamento, colado) {
   for (const k of [...u.searchParams.keys()]) if (RASTREIO.test(k)) u.searchParams.delete(k);
   u.protocol = "https:";
   u.hash = "";
-  const link = await pedirLink(env, orcamento, { org: loja.org, url: u.href }, "bio-link");
+  const link = await pedirLink(env, orcamento, { org: loja.org, url: u.href }, `${origem}-link`);
   if (!link) return { erro: `A ${loja.nome} não liberou link de parceiro para esse endereço.` };
   const nome = u.pathname.split("/").map(nomeDoCaminho).sort((a, b) => b.length - a.length)[0] || "";
   return { item: { id: "", nome, loja: loja.nome, link } };
+}
+
+/** Começo do nome, para procurar parecidos ("Fone JBL Tune 510BT Preto Bluetooth 40h" → "fone jbl tune"). */
+export const nomeCurto = (nome) => palavrasDaBusca(nome).filter((p) => p.length > 1 || /\d/.test(p)).slice(0, 3).join(" ");
+
+/** O que já sabemos do produto: { nosso: oferta postada nos últimos 7 dias, historico, nome }. */
+export async function saberDoItem(env, item, agora = Date.now()) {
+  const linha = item.id && await env.DB.prepare("SELECT dados FROM ofertas WHERE id = ?").bind(item.id).first();
+  const nosso = linha ? JSON.parse(linha.dados) : null;
+  return { nosso, nome: item.nome || nosso?.nome || "", historico: item.id ? await historicoDe(env, item.id, agora) : null };
 }

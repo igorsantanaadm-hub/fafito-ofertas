@@ -16,7 +16,8 @@ import { registrarPost, ligarMidia, verificarWebhook, receberWebhook, buscarCome
 import { contarVisita, irParaCanal, mudancaDeMembro, mostrarEntradas } from "./entradas.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, cancelarMonitor, receberOfertas } from "./vip.js";
 
-import { criarMonitor, conferirMonitores } from "./monitor.js";
+import { acharLink, converterLink, nomeCurto, saberDoItem } from "./colar.js";
+import { criarMonitor, conferirMonitores, seguivel } from "./monitor.js";
 
 const LIMITE_EXTERNO = 48;      // plano grátis: 50 chamadas externas por execução
 const BUSCAS_POR_HORA = 10;     // por usuário, contra abuso
@@ -25,6 +26,7 @@ const BOAS_VINDAS =
   "👋 Oi! Eu sou o <b>Fafito Busca</b>.\n\n" +
   "Me diga o que você procura e eu trago as melhores ofertas com desconto agora.\n\n" +
   "Exemplos:\n• <code>fone bluetooth</code>\n• <code>air fryer</code>\n• <code>ração golden</code>\n\n" +
+  "🔗 Achou um produto? Cole o link do anúncio aqui: eu devolvo o link do Fafito e procuro mais barato.\n\n" +
   "🔔 Quer ser avisado quando aparecer? <code>/avisar air fryer até 300</code>\n\n" +
   "/ajuda mostra os comandos.";
 
@@ -34,6 +36,7 @@ const AJUDA =
   "Eu mostro até 5 ofertas por vez, da maior para a menor porcentagem de desconto. " +
   "Toque em <b>Ver mais</b> para as próximas.\n\n" +
   "Dica: termos mais específicos trazem resultados melhores (<code>fone jbl</code> em vez de <code>fone</code>).\n\n" +
+  "🔗 Cole o link de um anúncio (Amazon, Shopee, AliExpress, Mercado Livre e lojas parceiras) e eu devolvo o link do Fafito.\n\n" +
   "🔔 <code>/avisar fone jbl até 200</code>: eu aviso quando um canal do Fafito postar.\n" +
   "/pedidos mostra e cancela os seus avisos.";
 
@@ -136,17 +139,54 @@ export async function tratar(update, env) {
 
   const termo = /^\/buscar\b/i.test(texto) ? texto.replace(/^\/buscar(@\w+)?/i, "").trim() : texto;
   if (texto.startsWith("/") && !/^\/buscar\b/i.test(texto)) return enviar(env, orcamento, chatId, AJUDA);
+  const link = acharLink(termo);
+  if (link) return trocarLink(env, orcamento, chatId, userId, link);
   if (termoNormalizado(termo).length < 2) {
     return enviar(env, orcamento, chatId, "Me diga o que você procura, por exemplo: <code>/buscar air fryer</code>");
   }
   return buscar(env, orcamento, chatId, userId, termo);
 }
 
-async function buscar(env, orcamento, chatId, userId, termo) {
-  const umaHora = Date.now() - 3600 * 1000;
+async function passouDoLimite(env, userId) {
   const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM buscas WHERE user_id = ? AND criado > ?")
-    .bind(userId, umaHora).first();
-  if (n >= BUSCAS_POR_HORA) {
+    .bind(userId, Date.now() - 3600 * 1000).first();
+  return n >= BUSCAS_POR_HORA;
+}
+
+/** Link de anúncio colado na conversa → o mesmo produto com o link do Fafito (colar.js). O link não é guardado. */
+async function trocarLink(env, orcamento, chatId, userId, link) {
+  if (await passouDoLimite(env, userId)) {
+    return enviar(env, orcamento, chatId, "⏳ Você fez muitas buscas na última hora. Tente de novo daqui a pouco.");
+  }
+  const aviso = await enviar(env, orcamento, chatId, "🔗 Abrindo o link...");
+  const { item, erro } = await converterLink(env, orcamento, link, "busca").catch((e) => {
+    console.log("[Bot] link:", e?.message || e);
+    return { erro: "Não consegui abrir esse link agora. Tente de novo em alguns minutos." };
+  });
+  const { nosso, historico: h, nome } = item ? await saberDoItem(env, item) : {};
+  // conta no limite de buscas; guarda só o começo do nome do produto, para o botão "Procurar parecidos"
+  const termo = nomeCurto(nome);
+  const registro = await env.DB.prepare("INSERT INTO buscas (user_id, termo, resultados, criado) VALUES (?, ?, 0, ?)")
+    .bind(userId, termo || "(link)", Date.now()).run();
+  if (!item) return responder(env, orcamento, chatId, aviso?.result?.message_id, `😕 ${html(erro)}`);
+
+  const linhas = [`🔗 <b>${html(nome || "Produto encontrado")}</b> <i>· ${html(item.loja)}</i>`];
+  if (item.preco) linhas.push(`Agora: <b>${reais(item.preco)}</b> (sem cupom)`);
+  if (item.preco && h) {
+    linhas.push(item.preco <= h.menor ? `📉 É o menor preço que vimos em ${h.dias} dias`
+      : `📈 Já vimos por <b>${reais(h.menor)}</b> (acompanho há ${h.dias} dias)`);
+  } else if (nosso) linhas.push(`🔥 Postamos por <b>${reais(nosso.preco)}</b> nos últimos 7 dias`);
+  const botoes = [[{ text: "🛒 Abrir na loja", url: item.link }]];
+  if (seguivel(item.id)) botoes.push([{ text: "🔔 Avise se baixar", callback_data: `p:${item.id}` }]);
+  if (termo) botoes.push([{ text: "🔎 Procurar parecidos", callback_data: `s:${registro?.meta?.last_row_id}` }]);
+  // os links do AliExpress passam de 1.000 caracteres: vão só no botão
+  const copiar = item.link.length <= 200 ? `\n\nPara copiar:\n<code>${html(item.link)}</code>` : "";
+  return responder(env, orcamento, chatId, aviso?.result?.message_id,
+    `${linhas.join("\n")}${copiar}\n${RODAPE}`, botoes);
+}
+
+async function buscar(env, orcamento, chatId, userId, termo) {
+  if (await passouDoLimite(env, userId)) {
     return enviar(env, orcamento, chatId, "⏳ Você fez muitas buscas na última hora. Tente de novo daqui a pouco.");
   }
 
@@ -190,6 +230,12 @@ async function verMais(cq, env, orcamento) {
   if (!chatId) return;
   if (tipo === "y") return cancelarMonitor(env, orcamento, chatId, cq.from.id, Number(buscaId));
   if (tipo === "x") return cancelarPedido(env, orcamento, chatId, cq.from.id, Number(buscaId));
+  if (tipo === "p") return criarMonitor(env, orcamento, chatId, cq.from.id, buscaId);
+  if (tipo === "s") {
+    const b = await env.DB.prepare("SELECT termo FROM buscas WHERE id = ? AND user_id = ?")
+      .bind(Number(buscaId), cq.from.id).first();
+    return b ? buscar(env, orcamento, chatId, cq.from.id, b.termo) : undefined;
+  }
   if (tipo === "v") {
     // "🔔 Me avise": o termo da busca vira pedido
     const b = await env.DB.prepare("SELECT termo FROM buscas WHERE id = ? AND user_id = ?")

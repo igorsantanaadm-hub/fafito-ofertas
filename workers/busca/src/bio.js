@@ -18,8 +18,8 @@ import { MASCOTE_WEBP } from "./mascote.js";
 import { lerOrigem, ORIGENS, humano } from "./entradas.js";
 import { obterOfertas, paginaComLinks } from "./busca.js";
 import { combina, normalizar, palavras, palavrasDaBusca, termoParaStart } from "./texto.js";
-import { acharLink, converterLink } from "./colar.js";
-import { anotarPrecos, historicoDe } from "./precos.js";
+import { acharLink, converterLink, nomeCurto, saberDoItem } from "./colar.js";
+import { anotarPrecos } from "./precos.js";
 import { seguivel } from "./monitor.js";
 import { podeUsar } from "./limite.js";
 
@@ -331,9 +331,6 @@ async function resultadoBusca(env, request, termo, nasLojas, o, agora) {
   return corpo + `<div class="aviso"><p>Quer que eu avise no Telegram quando sair oferta de <b>${esc(termo)}</b>?</p>${botaoAvise(termo)}</div>`;
 }
 
-/** Começo do nome, para procurar parecidos ("Fone JBL Tune 510BT Preto Bluetooth 40h" → "fone jbl tune"). */
-const nomeCurto = (nome) => palavrasDaBusca(nome).filter((p) => p.length > 1 || /\d/.test(p)).slice(0, 3).join(" ");
-
 async function resultadoLink(env, request, colado, o, agora) {
   if (!humano(request) || !(await podeUsar(request, env, agora))) return MUITOS;
   const orcamento = { restante: 45 };
@@ -344,11 +341,8 @@ async function resultadoLink(env, request, colado, o, agora) {
   if (!item || !https(item.link)) return `<div class="aviso"><p>😕 ${esc(erro || "Não reconheci esse link.")}</p></div>`;
 
   // o que já sabemos do produto pelos nossos posts (a Amazon e o Mercado Livre não informam preço)
-  const linha = item.id && await env.DB.prepare("SELECT dados FROM ofertas WHERE id = ?").bind(item.id).first();
-  const nosso = linha ? JSON.parse(linha.dados) : null;
-  const nome = item.nome || nosso?.nome || "";
+  const { nosso, nome, historico: h } = await saberDoItem(env, item, agora);
   const imagem = https(item.imagem || nosso?.imagem);
-  const h = item.id ? await historicoDe(env, item.id, agora) : null;
   const linhas = [];
   if (item.preco) linhas.push(`<p><span class="preco">${reais(item.preco)}</span> <span class="data">agora, sem cupom</span></p>`);
   if (h && item.preco) {

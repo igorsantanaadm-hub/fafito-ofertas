@@ -85,6 +85,7 @@ Cada link sai marcado com a origem do clique (`src/rastreio.py`), e a métrica d
 | `bio-<canal>` | página "link na bio" |
 | `video-<canal>` | vídeo no X/TikTok/YouTube/Instagram/Facebook |
 | `busca-bot` | @fafitobuscabot |
+| `busca-link` | link de anúncio colado no @fafitobuscabot |
 | `sem-origem` | link antigo, de antes do rastreio |
 
 - **Lomadee**: automático (campo `mdasc` do encurtador).
@@ -120,7 +121,7 @@ O que a página faz (`workers/busca/src/bio.js`, sem JavaScript):
 - **Melhores de hoje**: até 4 ofertas das últimas 24 h, uma por canal, por desconto crível e menor preço já visto.
 - **Filtros** por canal, preço (até R$ 50, até R$ 100) e loja.
 - **Busca**: procura no que postamos em 7 dias (com a data do preço). Nas lojas (Lomadee, AliExpress e Shopee) só quando a pessoa toca em "Procurar nas lojas" ou quando não há nada postado.
-- **Colar link** (`colar.js`): devolve o mesmo anúncio com o link do Fafito, para Amazon, AliExpress, Shopee, Mercado Livre e lojas da Lomadee, com histórico de preço (quando há) e parecidos mais baratos. A página da Amazon nunca é aberta. Vendas daqui levam os sub-IDs `bio-link` e `bio-busca`.
+- **Colar link** (`colar.js`): devolve o mesmo anúncio com o link do Fafito, para Amazon, AliExpress, Shopee, Mercado Livre e lojas da Lomadee, com histórico de preço (quando há) e parecidos mais baratos. Também funciona colando o link na conversa do @fafitobuscabot. A página da Amazon nunca é aberta. Vendas daqui levam os sub-IDs `bio-link` e `bio-busca`.
 - **Nº do POST**: mostra os links do post do Instagram (os mesmos do "Comenta QUERO").
 - **🔔 Avise se baixar** (`monitor.js`): abre o @fafitobuscabot e segue o preço daquele produto no AliExpress ou na Shopee por 30 dias (até 5 por pessoa, conferidos a cada 6 horas; avisa a partir de 3% de queda). `/pedidos` mostra e cancela.
 - **Limite**: 20 buscas em loja ou links por hora por visitante e 150 no total (`limite.js`), sem guardar o IP.
