@@ -102,6 +102,15 @@ A loja anuncia "60% OFF" sobre o preço que ela escolhe. Por isso o robô anota,
 
 Amazon e Shopee tiradas de canais do Telegram só aparecem em promoção, então nunca são barradas como enfeite. Teste: `python tests/teste_historico.py`.
 
+## Conferência de preço antes do repost no Geral
+
+O Geral reposta o que saiu nos canais de nicho, às vezes horas depois. Antes de cada repost (`src/conferir.py`):
+
+- **AliExpress e Shopee**: o robô pergunta o preço de agora na API oficial. Se acabou, subiu mais de 2% ou perdeu o desconto, não sai e entra o próximo do mesmo canal. Se baixou, sai com o preço novo.
+- **Amazon, Lomadee ou API fora do ar**: não dá para conferir, então só sai post de até 6 horas (`horas_sem_conferir` em `channels/geral/config.yml`).
+
+O log da execução mostra cada decisão em `[Conferência]`. Teste: `python tests/teste_conferir.py`.
+
 ## Página "link na bio"
 
 `<endereço do Worker>/bio` (ou só o endereço do Worker) mostra as ofertas das últimas 48 horas de todos os canais, com filtro por canal. Cada execução de canal atualiza a sua parte (`src/bio.py`). **Coloque esse endereço na bio do Instagram, TikTok, YouTube e X**: é para onde o "link na bio" dos vídeos e stories leva.

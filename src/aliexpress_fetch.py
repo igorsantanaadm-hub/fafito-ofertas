@@ -172,6 +172,20 @@ def buscar_promocao(nome_promo: str, categoria: str, tracking: str = "") -> list
     return _lista_produtos(_resultado(corpo, "aliexpress_affiliate_featuredpromo_products_get_response"))
 
 
+def detalhar(ids: list, tracking: str = "") -> list:
+    """Produtos pelo código (até 20), como a API devolve. [] quando nenhum está mais à venda."""
+    corpo = _chamar("aliexpress.affiliate.productdetail.get", product_ids=",".join(ids[:20]),
+                    target_currency="BRL", target_language="PT", country="BR",
+                    tracking_id=tracking or TRACKING_ID)
+    chave = "aliexpress_affiliate_productdetail_get_response"
+    resp = (corpo.get(chave) or {}).get("resp_result") or {}
+    if str(resp.get("resp_code")) == "405":  # "The result is empty"
+        return []
+    if not resp:
+        raise RuntimeError("resposta sem resultado")
+    return _lista_produtos(_resultado(corpo, chave))
+
+
 def _opcoes(cfg: dict | None) -> dict:
     cfg = cfg or {}
     categorias = cfg.get("aliexpress_categorias") or []

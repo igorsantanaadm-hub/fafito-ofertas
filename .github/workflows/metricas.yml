@@ -34,6 +34,7 @@ jobs:
           python tests/teste_cotas.py
           python tests/teste_preco.py
           python tests/teste_historico.py
+          python tests/teste_conferir.py
 
       - name: Coletar os números
         id: coletar
