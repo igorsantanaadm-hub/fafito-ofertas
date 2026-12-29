@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import aliexpress_fetch as ali  # noqa: E402
 import main  # noqa: E402
+main.ofertas_sem_nicho = lambda cfg, log: []  # testado em teste_novidades.py (aqui iria à internet)
 import shopee_fetch as shp  # noqa: E402
 from conferir import conferir  # noqa: E402
 

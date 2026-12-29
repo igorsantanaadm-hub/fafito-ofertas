@@ -38,7 +38,8 @@ def oferta_bio(p: dict, postado_em: str) -> dict:
         "original": round(preco / (1 - desconto), 2) if 0 < desconto < 1 else round(preco, 2),
         "link": p.get("_link_bio") or link_oferta(p),
         "imagem": imagem_oferta(p),
-        "loja": p.get("_loja") or {"aliexpress": "AliExpress", "amazon": "Amazon", "shopee": "Shopee"}.get(
+        "loja": p.get("_loja") or {"aliexpress": "AliExpress", "amazon": "Amazon", "shopee": "Shopee",
+                                  "mercadolivre": "Mercado Livre"}.get(
             p.get("fonte"), ""),
         "postado_em": postado_em,
     }

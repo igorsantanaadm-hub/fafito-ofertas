@@ -1,5 +1,5 @@
 # Canais PÚBLICOS de ofertas lidos por todos os nichos (src/telegram_fontes.py).
-# A cada execução, cada canal do Fafito lê estes canais, fica só com Amazon, AliExpress e Shopee,
+# A cada execução, cada canal do Fafito lê estes canais, fica só com Amazon, AliExpress, Shopee e Mercado Livre,
 # troca o link pelo SEU e deixa a IA de nicho decidir se a oferta é dele. A mesma oferta não sai
 # em dois canais do Fafito. Para um canal NÃO usar esta lista: fontes_telegram_comuns: false no
 # config.yml dele. Reaproveitar oferta de canal de outra pessoa é responsabilidade sua.
@@ -10,4 +10,5 @@ canais:
   - achadosdotb
   - pobres
 horas: 3              # só posts das últimas 3 horas (preço velho não sai)
+max_vitrines_ml: 10   # links meli.la abertos por execução para achar o produto do Mercado Livre
 max_links_curtos: 30  # encurtadores próprios dos canais (tecno.click...) desdobrados por execução

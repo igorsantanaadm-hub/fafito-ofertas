@@ -18,3 +18,18 @@ canais_filiais:
   - livros
   - baby
 
+# Ofertas dos canais públicos (channels/fontes_telegram.yml) que não cabem em nenhum nicho, como
+# café e chocolate: saem direto aqui. 0 desliga.
+max_sem_nicho: 1
+min_desconto_sem_nicho: 15
+telegram_horas: 6          # o Geral roda 3 vezes por dia: olha as últimas 6 horas
+recusados:
+  - cerveja
+  - whisky
+  - uísque
+  - vinho
+  - vodka
+  - gin
+  - cachaça
+  - licor
+  - espumante

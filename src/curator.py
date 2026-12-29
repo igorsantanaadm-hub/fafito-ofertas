@@ -155,6 +155,10 @@ def explicar_score(p: dict) -> str:
     return " · ".join(f"{nome} {pts}/{maximo}" for nome, pts, maximo in partes_score(p))
 
 
+def sem_preco_antigo(p: dict) -> bool:
+    return bool(p.get("_origem_tg")) and p.get("fonte") != "aliexpress" and not p.get("priceDiscountRate")
+
+
 def passa_regras(p: dict, score: int, min_score: int, min_desconto: float = 0,
                  min_rating: float | None = None) -> bool:
     """
@@ -167,6 +171,10 @@ def passa_regras(p: dict, score: int, min_score: int, min_desconto: float = 0,
       exigir 40% de desconto.
     """
     desc = (p.get("priceDiscountRate") or 0) * 100
+    # Oferta de canal público sem o preço "De": não dá para saber o desconto. Entra (o main.py limita a
+    # max_sem_desconto por execução) e o post mostra só o preço, sem prometer porcentagem.
+    if sem_preco_antigo(p):
+        return True
     if desc < min_desconto:
         return False
     rating = p.get("ratingStar")

@@ -74,8 +74,23 @@ GEMINI_RESERVA = os.getenv("GEMINI_RESERVA", "gemini-flash-latest")
 GROQ_MODELO = os.getenv("GROQ_MODELO", "llama-3.3-70b-versatile")
 
 
+SEM_NICHO = "geral"  # "canal" especial: 1 = não cabe em nenhum nicho (sai direto no Geral)
+NICHOS_ATIVOS = ("tech", "pet", "beleza", "casa", "moda", "fitness", "livros", "baby")
+
+
 def _prompt(canal: str, nomes: list) -> str:
     lista = "\n".join(f"{i + 1}. {n}" for i, n in enumerate(nomes))
+    if canal == SEM_NICHO:
+        nichos = "\n".join(f"- {DESCRICAO[c]}" for c in NICHOS_ATIVOS)
+        return (
+            f"Um site de ofertas tem canais destes assuntos:\n{nichos}\n\n"
+            "Para cada produto abaixo, responda 1 só se ele NÃO cabe em nenhum desses canais e é uma compra "
+            "comum de família (mercado, chocolate, café, limpeza, carro, papelaria, viagem...). Responda 0 se "
+            "cabe em algum canal, se é cupom ou lista sem produto definido, ou se é bebida alcoólica, cigarro, "
+            "vape, remédio, arma, aposta ou produto adulto.\n\n"
+            f"{lista}\n\n"
+            f"Responda só com JSON: {{\"respostas\": [{len(nomes)} números 0 ou 1, na mesma ordem]}}"
+        )
     return (
         f"Você filtra ofertas para um canal de Telegram de {_canais()[canal]}.\n\n"
         "Para cada produto abaixo, responda 1 se um seguidor desse canal esperaria ver "
@@ -225,7 +240,7 @@ def classificar(canal: str, nomes: list) -> tuple[list | None, str]:
     Vota 1/0 em cada nome tentando os provedores na ordem. Devolve (votos, provedor)
     ou (None, "") se nenhum respondeu — aí o bot segue só com os filtros de palavras.
     """
-    if canal not in DESCRICAO or not nomes:
+    if (canal not in DESCRICAO and canal != SEM_NICHO) or not nomes:
         return None, ""
     for nome, var, fn in PROVEDORES:
         if not os.getenv(var, ""):

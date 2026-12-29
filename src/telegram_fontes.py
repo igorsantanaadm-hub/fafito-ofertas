@@ -1,5 +1,5 @@
 """
-telegram_fontes.py — Ofertas da Amazon, AliExpress e Shopee tiradas de canais PÚBLICOS do Telegram.
+telegram_fontes.py — Ofertas da Amazon, AliExpress, Shopee e Mercado Livre tiradas de canais PÚBLICOS do Telegram.
 
 Lê a prévia pública do canal (https://t.me/s/<canal>), a mesma que abre no navegador: sem login,
 sem API ID e sem número de telefone. Leitura de prévia, preço e cupom portada do pega-oferta
@@ -12,7 +12,10 @@ canal é copiado, e o link dele nunca é usado:
     com "Preço de <hora do post original>", como pede o Associados.
   - AliExpress: o número do produto vai para a API oficial (productdetail.get) com o SEU tracking ID:
     nome, preço, foto e link vêm da API, como na busca normal.
-  - Shopee: só com a Open API liberada (SHOPEE_APP_ID/SECRET): o link vira o seu, com sub-ID.
+  - Shopee: só com a Open API liberada (SHOPEE_APP_ID/SECRET): o link vira o seu, com sub-ID, e a API
+    completa a foto e o preço cheio.
+  - Mercado Livre: o link do produto ganha a SUA etiqueta (ml_fetch.link_afiliado_ml). O link curto
+    meli.la abre a vitrine pública de quem divulgou: dela só saem o produto em destaque, a foto e os preços.
   - Outras lojas: ficam de fora.
 
 config.yml do canal:
@@ -198,6 +201,7 @@ def fala_de_cupom(texto: str) -> bool:
 
 
 CUPOM_NA_PAGINA = "Ative o cupom na página do produto"
+CUPONS_DA_LOJA = "Resgate antes os cupons na página de cupons da loja"
 
 
 def condicoes(texto: str) -> list:
@@ -207,6 +211,8 @@ def condicoes(texto: str) -> list:
     if re.search(r"(resgat|ativ|aplic|cliqu|marqu)\w*\s+(?:o\s+)?cupo"
                  r"|cupo[mn]\w*\s+(?:de\s+\d+%?\s+)?(?:no|na)\s+(?:an[uú]ncio|p[aá]gina)", t, re.I):
         saida.append(CUPOM_NA_PAGINA)
+    if re.search(r"resgat\w*\s+(?:todos\s+)?os\s+cupons\s+(?:dessa|desta|da|na)\s+p[aá]gina", t, re.I):
+        saida.append(CUPONS_DA_LOJA)
     if re.search(r"programe\s+e\s+poupe", t, re.I):
         saida.append("Preço com Programe e Poupe")
     if re.search(r"\b(?:no|pelo)\s+app\b|exclusiv\w*\s+(?:no\s+)?app", t, re.I):
@@ -226,7 +232,7 @@ def extrair_nome(texto: str) -> str:
             continue
         linha = re.sub(r"https?://\S+", "", bruta)
         linha = re.sub(r"\s+(?:por|de|a partir de)\s+R\$.*$|\s+com\s+\d+\s*%\s*off.*$|\s+-\s+oferta\s+\w+$"
-                       r"|\s+na\s+(?:amazon|shopee|aliexpress)\s*$", "", linha, flags=re.I)
+                       r"|\s+na\s+(?:amazon|shopee|aliexpress)\s*$|\s+no\s+mercado\s+livre\s*$", "", linha, flags=re.I)
         linha = re.sub(r"[^\w\s.,;:!?%$/()+\-–'\"ºª°&]", " ", linha)
         linha = " ".join(linha.split()).strip(" -–:*")
         letras = re.findall(r"[A-Za-zÀ-ÿ]", linha)
@@ -244,13 +250,13 @@ def extrair_nome(texto: str) -> str:
 
 # ---------------------------------------------------------------- links das lojas
 
-_LOJAS_CURTAS = {"amzn.to", "a.co", "amzn.eu", "link.amazon"}
-_IGNORAR = ("t.me", "telegram.me", "meli.la", "mercadolivre.com.br", "instagram.com", "youtube.com",
+_LOJAS_CURTAS = {"amzn.to", "a.co", "amzn.eu", "link.amazon", "meli.la"}
+_IGNORAR = ("t.me", "telegram.me", "instagram.com", "youtube.com",
             "chat.whatsapp.com", "wa.me")
 
 
 # Domínios das lojas: o desdobrador nunca pede uma página deles (lê só o endereço do redirecionamento)
-_LOJA = ("amazon.com.br", "aliexpress.com", "aliexpress.us", "shopee.com.br")
+_LOJA = ("amazon.com.br", "aliexpress.com", "aliexpress.us", "shopee.com.br", "mercadolivre.com.br")
 
 
 def _proximo(url: str) -> str:
@@ -298,14 +304,62 @@ def _ali(u: str) -> str:
 
 
 def _shopee(u: str) -> str:
-    m = re.search(r"shopee\.com\.br/(?:product/(\d+)/(\d+)|[^?\s]*-i\.(\d+)\.(\d+))", unquote(u))
+    # /product/<loja>/<item>, /opaanlp/<loja>/<item> (para onde o link do app manda) e /nome-i.<loja>.<item>
+    m = re.search(r"shopee\.com\.br/(?:[a-z_-]+/(\d+)/(\d+)|[^?\s]*-i\.(\d+)\.(\d+))", unquote(u))
     if not m:
         return ""
     loja, item = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
     return f"https://shopee.com.br/product/{loja}/{item}"
 
 
-_ACHAR = ((_asin, "amazon"), (_ali, "aliexpress"), (_shopee, "shopee"))
+def _ml(u: str) -> str:
+    """Endereço limpo do produto (catálogo /p/MLB1, família /up/MLBU1, anúncio MLB-1-nome) ou da vitrine
+    de afiliado (/social/<perfil>?...), que buscar_produtos_telegram abre para achar o produto."""
+    host = _host(u)
+    if not host.endswith("mercadolivre.com.br"):
+        return ""
+    if re.search(r"/social/[^/?#]+", u):
+        return u.split("#")[0]
+    m = re.search(r"/(p/MLB\d+|up/MLBU\d+)", u)
+    if m:
+        return f"https://www.mercadolivre.com.br/{m.group(1)}"
+    m = re.search(r"/(MLB-\d+[^/?#]*)", u)
+    return f"https://produto.mercadolivre.com.br/{m.group(1)}" if m else ""
+
+
+def _reais_ml(trecho: str, campo: str) -> float:
+    m = re.search(r'"%s":\{[^{}]*?"value":([\d.]+)' % campo, trecho)
+    return float(m.group(1)) if m else 0.0
+
+
+def produto_da_vitrine(html: str) -> dict | None:
+    """Produto em destaque da vitrine do Mercado Livre: {url, nome, preco, antigo, imagem}. Só o PRIMEIRO
+    card conta (os outros são recomendados e mudam a cada acesso). None se não der para saber.
+    Ideia do pega-oferta (MIT, src/lib/vitrine-ml.ts)."""
+    t = html.replace("\\u002F", "/").replace("\\/", "/")
+    inicio = t.find('"id":"card-featured"')
+    cards = t.find('"polycards":[', inicio) if inicio >= 0 else -1
+    if cards < 0 or t.startswith('"polycards":[]', cards):
+        return None
+    meta = '"metadata":{'
+    segundo = t.find(meta, t.find(meta, cards) + 1)
+    card = t[cards:segundo if segundo > 0 else cards + 10000]
+    m = re.search(r'"url":"([^"]*)"', card)
+    endereco = m.group(1) if m else ""
+    url = _ml(endereco if endereco.startswith("http") else "https://" + endereco) if endereco else ""
+    if not url or "/social/" in url:
+        return None
+    og = {k: html_mod.unescape(v) for k, v in
+          re.findall(r'<meta[^>]*property="og:(title|image)"[^>]*content="([^"]*)"', t)}
+    titulo = re.match(r"(.+?)\s+-\s+R\$\s*([\d.,]+)\s*$", og.get("title", ""))
+    imagem = og.get("image", "")
+    return {"url": url, "nome": titulo.group(1)[:100] if titulo else "",
+            "preco": _reais_ml(card, "current_price") or (_numero(titulo.group(2)) if titulo else 0.0),
+            "antigo": _reais_ml(card, "previous_price") or None,
+            "imagem": imagem if re.match(r"https://[\w.-]*mlstatic\.com/", imagem) else ""}
+
+
+_ACHAR = ((_asin, "amazon"), (_ali, "aliexpress"), (_shopee, "shopee"), (_ml, "mercadolivre"))
 
 
 def identificar(url: str, resolver: bool = True) -> tuple:
@@ -327,7 +381,7 @@ def identificar(url: str, resolver: bool = True) -> tuple:
 
 def _conhecida(url: str) -> bool:
     host = _host(url)
-    return host in _LOJAS_CURTAS or any(x in host for x in ("amazon.com.br", "aliexpress", "shopee", "shope.ee"))
+    return host in _LOJAS_CURTAS or any(x in host for x in ("amazon.com.br", "aliexpress", "shopee", "shope.ee", "mercadolivre"))
 
 
 def asin_amazon(url: str) -> str:
@@ -378,7 +432,7 @@ def oferta_do_post(post: dict, canal_origem: str, orcamento: dict | None = None)
                 "condicoes": [], "quando": post.get("data", ""), "origem": f"{canal_origem}/{post['id']}"}
     cupom = extrair_cupom(texto)
     conds = condicoes(texto)
-    if fala_de_cupom(texto) and not cupom and CUPOM_NA_PAGINA not in conds:
+    if fala_de_cupom(texto) and not cupom and not {CUPOM_NA_PAGINA, CUPONS_DA_LOJA} & set(conds):
         return None  # o preço depende de um cupom que não dá para mostrar
     preco, antigo = extrair_precos(texto)
     return {"loja": loja, "chave": chave, "nome": extrair_nome(texto), "preco": preco, "antigo": antigo,
@@ -387,7 +441,7 @@ def oferta_do_post(post: dict, canal_origem: str, orcamento: dict | None = None)
 
 
 def _produto_texto(o: dict, fonte: str, item_id: str, link: str) -> dict | None:
-    """Produto montado com o nome e o preço do post (Amazon e Shopee, que não têm API ligada)."""
+    """Produto montado com o nome e o preço do post (Amazon, Shopee e Mercado Livre)."""
     if not o["nome"] or o["preco"] <= 0:
         return None
     desconto = (o["antigo"] - o["preco"]) / o["antigo"] if o["antigo"] else 0.0
@@ -419,6 +473,50 @@ def _aliexpress_por_ids(ofertas: list, cfg: dict) -> list:
             p.update({"_sub_id": tracking, "_origem_tg": o["origem"]})
             produtos.append(p)
     return produtos
+
+
+def _completar_shopee(o: dict) -> str:
+    """Foto do produto pela API oficial; sem preço "De" no post, usa o preço de agora na loja (é o que a
+    pessoa pagaria sem o cupom). Falhou: fica como o post. Devolve o endereço da foto."""
+    import shopee_fetch as shp
+    if not (shp.APP_ID and shp.SECRET):
+        return ""
+    try:
+        item = shp.detalhar(*o["chave"].rstrip("/").split("/")[-2:])
+    except Exception as e:  # noqa: BLE001 — a foto é extra
+        print(f"[Telegram] Shopee não respondeu o detalhe do produto: {e}")
+        return ""
+    if not item:
+        return ""
+    atual = shp._normalizar(dict(item, offerLink="-"))
+    preco = atual["priceMin"] / 100_000
+    cheio = preco / (1 - atual["priceDiscountRate"]) if 0 < atual["priceDiscountRate"] < 1 else preco
+    # Longe demais do preço do post é outra variação do anúncio: não serve de comparação
+    if not o["antigo"] and o["preco"] > 0 and o["preco"] * 0.98 <= preco <= o["preco"] * 2 and cheio > o["preco"]:
+        o["antigo"] = round(cheio, 2)
+    return item.get("imageUrl") or ""
+
+
+def _completar_ml(o: dict) -> str:
+    """Vitrine (meli.la) → produto em destaque. Preenche chave, nome e preço "De"; devolve a foto.
+    A chave fica vazia quando não dá para saber qual é o produto."""
+    if "/social/" not in o["chave"]:
+        return ""
+    vitrine, o["chave"] = o["chave"], ""
+    try:
+        # sem seguir redirecionamento: se o Mercado Livre pedir verificação, a oferta fica de fora
+        r = requests.get(vitrine, headers=CABECALHO, timeout=20, allow_redirects=False)
+        achado = produto_da_vitrine(r.text) if r.status_code == 200 else None
+    except requests.RequestException as e:
+        print(f"[Telegram] Vitrine do Mercado Livre não abriu: {type(e).__name__}")
+        return ""
+    if not achado:
+        return ""
+    o["chave"], o["nome"] = achado["url"], o["nome"] or achado["nome"]
+    cheio = achado["antigo"] or achado["preco"]
+    if not o["antigo"] and 0 < o["preco"] < cheio <= o["preco"] * 3:
+        o["antigo"] = cheio
+    return achado["imagem"]
 
 
 def _link_shopee(url_produto: str, canal: str) -> str:
@@ -479,7 +577,7 @@ def buscar_produtos_telegram(canal: str, cfg: dict, agora: datetime | None = Non
         return []
     agora = agora or datetime.now(timezone.utc)
     limite = agora - timedelta(hours=float(cfg.get("telegram_horas") or comum.get("horas") or 3))
-    ofertas, vistos = [], set()
+    ofertas, vistos, vitrines = [], set(), int(comum.get("max_vitrines_ml") or 10)
     orcamento = {"resolver": int(comum.get("max_links_curtos") or 30)}  # encurtadores desconhecidos por execução
     for fonte in fontes:
         try:
@@ -504,9 +602,24 @@ def buscar_produtos_telegram(canal: str, cfg: dict, agora: datetime | None = Non
         elif o["loja"] == "shopee":
             link = _link_shopee(o["chave"], canal)
             item = o["chave"].rstrip("/").split("/")[-1]
+            foto = _completar_shopee(o) if link else ""
             p = _produto_texto(o, "shopee", f"shp-{item}", link) if link else None
             if p:
-                p["_sub_id"] = f"tg-{canal}"
+                # productLink limpo: é por ele que o repost confere o preço (conferir.py)
+                p.update({"_sub_id": f"tg-{canal}", "imageUrl": foto, "productLink": o["chave"]})
+        elif o["loja"] == "mercadolivre":
+            if "/social/" in o["chave"]:
+                if vitrines <= 0:
+                    continue
+                vitrines -= 1
+            foto = _completar_ml(o)
+            if not o["chave"]:
+                continue
+            from ml_fetch import link_afiliado_ml
+            codigo = re.search(r"MLBU?-?\d+", o["chave"]).group(0).replace("-", "")
+            p = _produto_texto(o, "mercadolivre", f"ml-{codigo}", link_afiliado_ml(o["chave"]))
+            if p:
+                p["imagem"] = foto
         else:
             continue
         if p:
@@ -520,6 +633,7 @@ def buscar_produtos_telegram(canal: str, cfg: dict, agora: datetime | None = Non
     if repetidos:
         print(f"[Telegram] {len(repetidos)} oferta(s) já postada(s) em outro canal do Fafito nas últimas 48 h")
     produtos = [p for p in produtos if p["itemId"] not in outros]
+    produtos = list({p["itemId"]: p for p in reversed(produtos)}.values())[::-1]  # dois links do mesmo produto
     for p in produtos:
         p["_termo"] = f"telegram:{p['_origem_tg'].split('/')[0]}"  # variedade: max_por_termo vale por canal de origem
     print(f"[Telegram] {len(produtos)} produto(s) prontos com o seu link")
