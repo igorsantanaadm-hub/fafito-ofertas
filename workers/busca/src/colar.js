@@ -84,6 +84,22 @@ export function produtoDaVitrine(pagina) {
   return link ? produtoDoLink(link) : null;
 }
 
+const TENTATIVAS_VITRINE = 3;
+export const espera = { ms: 700 }; // entre as tentativas (os testes zeram)
+
+/** A vitrine às vezes vem sem o produto em destaque e na tentativa seguinte vem certa (1 em cada 4, em 29/12). */
+async function abrirVitrine(orcamento, url) {
+  for (let i = 1; i <= TENTATIVAS_VITRINE; i++) {
+    if (i > 1) await new Promise((ok) => setTimeout(ok, espera.ms));
+    const r = await chamar(orcamento, url, { redirect: "manual", headers: EU }).catch(() => null);
+    const p = r?.status === 200 ? produtoDaVitrine(await r.text().catch(() => "")) : null;
+    if (p) return p;
+    console.log(`[Colar] vitrine do Mercado Livre sem produto (tentativa ${i}, HTTP ${r?.status || "sem resposta"})`);
+    if (r?.status === 403 || r?.status === 429) return null; // recusou de propósito: não insiste
+  }
+  return null;
+}
+
 /** Segue encurtadores conhecidos até a loja. Devolve o endereço final (ou o último em que parou). */
 async function resolver(orcamento, u) {
   for (let i = 0; i < 5; i++) {
@@ -132,9 +148,8 @@ export async function converterLink(env, orcamento, colado, origem = "bio") {
   if (!u) return { erro: "Não consegui abrir esse link. Confira se ele está completo." };
   let p = produtoDoLink(u);
   if (!p && e(dominio(u.hostname), "mercadolivre.com.br") && u.pathname.startsWith("/social/")) {
-    const r = await chamar(orcamento, u.href, { redirect: "manual", headers: EU }).catch(() => null);
-    if (r?.status === 200) p = produtoDaVitrine(await r.text());
-    if (!p) return { erro: "Esse link do Mercado Livre abre uma vitrine. Abra o produto e cole o link dele." };
+    p = await abrirVitrine(orcamento, u.href);
+    if (!p) return { erro: "O Mercado Livre não me mostrou o produto desse link. Tente de novo ou abra o produto e cole o link dele." };
   }
   if (p) {
     if (p.loja === "Amazon") return { item: { ...p, link: `${p.url}?tag=${TAG_AMAZON}` } };
