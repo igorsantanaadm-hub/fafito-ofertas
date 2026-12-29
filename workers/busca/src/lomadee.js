@@ -74,6 +74,7 @@ export function normalizarProduto(item) {
     desconto: Math.round(desconto * 10000) / 10000,
     url: item.url,
     org: item.organizationId || "",
+    imagem: item.images?.[0]?.url || "",
   };
 }
 
@@ -163,13 +164,29 @@ export async function checarPagina(orcamento, url) {
 
 export const MDASC = "busca-bot"; // vendas que vieram do @fafitobuscabot
 
+/** Lojas liberadas para a conta: [{ dominio, org, nome }]. A API entrega 20 por página. */
+export async function listarLojas(env, orcamento) {
+  const pagina = async (n) => {
+    const r = await chamar(orcamento, `${API}/affiliate/brands?limit=100&page=${n}`, { headers: cabecalhos(env) });
+    if (!r.ok) throw new Error(`Lomadee respondeu ${r.status}`);
+    return r.json();
+  };
+  const primeira = await pagina(1);
+  const total = Math.min(Number(primeira.pagination?.totalPages) || 1, 12);
+  const outras = await Promise.all(Array.from({ length: total - 1 }, (_, i) => pagina(i + 2)));
+  return [primeira, ...outras].flatMap((p) => p.data || [])
+    .filter((b) => b.site && b.id && b.network?.active !== false)
+    .map((b) => ({ dominio: String(b.site).toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0], org: b.id, nome: String(b.name || "") }))
+    .filter((l) => l.dominio.includes("."));
+}
+
 /** Chama o encurtador e devolve o primeiro link curto ("" se a loja não libera). */
-async function pedirLink(env, orcamento, produto) {
+export async function pedirLink(env, orcamento, produto, mdasc = MDASC) {
   const resp = await chamar(orcamento, `${API}/affiliate/shortener/url`, {
     method: "POST",
     headers: cabecalhos(env),
     // mdasc: sub-ID do clique; os pedidos da Lomadee voltam com ele (métrica "por_origem")
-    body: JSON.stringify({ organizationId: produto.org, type: "Custom", url: produto.url, mdasc: MDASC }),
+    body: JSON.stringify({ organizationId: produto.org, type: "Custom", url: produto.url, mdasc }),
   });
   if (!resp.ok) return "";
   let canais = await resp.json();
@@ -188,8 +205,10 @@ async function pedirLink(env, orcamento, produto) {
  * fora do ar, para não gastar chamadas com os outros produtos delas.
  * Devolve "" se o produto não deve ser mostrado.
  */
-export async function linkAfiliado(env, orcamento, produto, lojasRuins) {
-  const salvo = await env.DB.prepare("SELECT link, criado FROM links WHERE produto_id = ?").bind(produto.id).first();
+export async function linkAfiliado(env, orcamento, produto, lojasRuins, mdasc = MDASC) {
+  // cada origem tem o seu link guardado (o sub-ID vai dentro dele)
+  const chave = mdasc === MDASC ? produto.id : `${produto.id}@${mdasc}`;
+  const salvo = await env.DB.prepare("SELECT link, criado FROM links WHERE produto_id = ?").bind(chave).first();
   if (salvo) {
     const idade = Date.now() - salvo.criado;
     if (salvo.link && idade < VALIDADE_LINK) return salvo.link;
@@ -198,7 +217,7 @@ export async function linkAfiliado(env, orcamento, produto, lojasRuins) {
   if ((lojasRuins.get(produto.org) || 0) >= 2) return "";
 
   const guardar = (link) => env.DB.prepare("INSERT OR REPLACE INTO links (produto_id, link, criado) VALUES (?, ?, ?)")
-    .bind(produto.id, link, Date.now()).run();
+    .bind(chave, link, Date.now()).run();
 
   if ((await lojaAtiva(env, orcamento, produto.org)) === false) {
     lojasRuins.set(produto.org, 99);
@@ -213,7 +232,7 @@ export async function linkAfiliado(env, orcamento, produto, lojasRuins) {
     await guardar("");
     return "";
   }
-  const link = await pedirLink(env, orcamento, produto);
+  const link = await pedirLink(env, orcamento, produto, mdasc);
   if (!link) lojasRuins.set(produto.org, 99); // loja não liberou link para a conta
   await guardar(link);
   return link;

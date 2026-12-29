@@ -55,7 +55,7 @@ agora = datetime.now(timezone.utc)
 h = lambda horas: (agora - timedelta(hours=horas)).isoformat(timespec="seconds")  # noqa: E731
 prod = lambda i, **x: dict({"itemId": i, "productName": f"P{i}", "priceMin": 5_000_000,  # noqa: E731
                             "priceDiscountRate": 0.5, "offerLink": f"https://o/{i}", "imagem": "https://f/i.jpg"}, **x)
-log = [{"itemId": "velho", "postado_em": h(60), "produto_data": prod("velho")},
+log = [{"itemId": "velho", "postado_em": h(24 * 8), "produto_data": prod("velho")},
        {"itemId": "cmp-1", "postado_em": h(1)},
        {"itemId": "a", "postado_em": h(5), "produto_data": prod("a", _link_bio="https://o/a?mdasc=bio-pet")},
        {"itemId": "b", "postado_em": h(1), "produto_data": prod("b")}]

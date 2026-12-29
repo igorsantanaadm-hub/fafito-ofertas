@@ -36,13 +36,16 @@ Não guardamos o texto, o seu nome de usuário nem a sua foto.</li>
 
 <h2>No bot de busca do Telegram (@fafitobuscabot)</h2>
 <ul>
-<li>Guardamos o seu identificador do Telegram, os termos que você buscou e os avisos de oferta que você pediu, para
+<li>Guardamos o seu identificador do Telegram, os termos que você buscou e os avisos que você pediu (de um assunto ou do preço de um produto), para
 mostrar os resultados, limitar o número de buscas e mandar os avisos.</li>
 </ul>
 
 <h2>Na página de ofertas (link na bio)</h2>
 <ul><li>Não usamos cookies. Contamos quantas pessoas abrem a página, tocam no botão do Telegram e entram ou saem do
 canal, e de qual rede vieram. São só totais: não guardamos nome, identificador nem endereço IP.</li>
+<li>O que você busca ou cola na página vai para as lojas parceiras só para achar o produto, e não guardamos ligado a você.
+Para evitar abuso, contamos as buscas da última hora com um código embaralhado que muda todo dia e não permite descobrir
+o seu endereço IP; ele é apagado depois.</li>
 <li>Ao tocar numa oferta você vai para o site da loja, que tem a própria
 política de privacidade.</li></ul>
 
@@ -55,7 +58,7 @@ política de privacidade.</li></ul>
 <h2>Seus direitos (LGPD)</h2>
 <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento: veja
 <a href="/exclusao-de-dados">como pedir a exclusão</a>.</p>
-<p><small>Última atualização: 26/12/2026.</small></p>`);
+<p><small>Última atualização: 29/12/2026.</small></p>`);
 }
 
 export function exclusaoDeDados() {

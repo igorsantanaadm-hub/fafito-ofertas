@@ -66,16 +66,16 @@ function num(valor) {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Item da API → produto no formato do bot (já com link), ou null se não serve. */
-export function normalizarItem(item) {
+/** Item da API → produto no formato do bot (já com link), ou null se não serve. exigir = só com desconto e boa nota. */
+export function normalizarItem(item, exigir = true) {
   const link = item.promotion_link;
   const preco = num(item.target_sale_price || item.sale_price);
   const original = num(item.target_original_price || item.original_price) || preco;
   if (!link || preco <= 0) return null;
   const desconto = original > preco ? (original - preco) / original : 0;
-  if (desconto < DESCONTO_MINIMO || desconto > DESCONTO_MAXIMO_CONFIAVEL) return null;
+  if (exigir && (desconto < DESCONTO_MINIMO || desconto > DESCONTO_MAXIMO_CONFIAVEL)) return null;
   const aprovacao = num(item.evaluate_rate);
-  if (aprovacao && aprovacao < APROVACAO_MINIMA) return null; // produto mal avaliado
+  if (exigir && aprovacao && aprovacao < APROVACAO_MINIMA) return null; // produto mal avaliado
   return {
     id: `ali-${item.product_id}`,
     nome: String(item.product_title || "").slice(0, 100),
@@ -84,41 +84,62 @@ export function normalizarItem(item) {
     desconto: Math.round(desconto * 10000) / 10000,
     url: item.product_detail_url || link,
     link,
+    imagem: item.product_main_image_url || "",
     loja: "AliExpress",
   };
 }
 
+/** Chama um método da API assinado. Passou do limite por segundo (a chave é a mesma dos canais): tenta mais uma vez. */
+async function pedir(env, orcamento, metodo, params) {
+  for (let tentativa = 1; ; tentativa++) {
+    const sistema = {
+      app_key: env.ALIEXPRESS_APP_KEY, method: metodo, v: "2.0", format: "json", sign_method: "md5",
+      timestamp: String(Date.now()),
+    };
+    sistema.sign = assinar(env.ALIEXPRESS_APP_SECRET, { ...sistema, ...params });
+    const resp = await chamar(orcamento, `${API}?${new URLSearchParams(sistema)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(params).toString(),
+    });
+    if (!resp.ok) throw new Error(`AliExpress respondeu ${resp.status}`);
+    const corpo = await resp.json();
+    const e = corpo.error_response;
+    if (e?.code === "ApiCallLimit" && tentativa === 1) {
+      await new Promise((ok) => setTimeout(ok, 1200));
+      continue;
+    }
+    if (e) throw new Error(`AliExpress: ${e.code} ${e.msg || ""} ${e.sub_msg || ""}`.trim());
+    const resultado = corpo[metodo.replaceAll(".", "_") + "_response"]?.resp_result || {};
+    const codigo = String(resultado.resp_code ?? "200");
+    if (codigo === "405") return []; // "The result is empty"
+    if (codigo !== "200") throw new Error(`AliExpress: ${resultado.resp_code} ${resultado.resp_msg}`);
+    const itens = resultado.result?.products?.product || [];
+    return Array.isArray(itens) ? itens : [itens];
+  }
+}
+
+const BRASIL = { target_currency: "BRL", target_language: "PT" };
+
 /** Busca o termo no AliExpress (50 mais vendidos, envio para o Brasil, em reais). */
 export async function buscarAliExpress(env, orcamento, termo) {
   if (!configurado(env)) return [];
-  const sistema = {
-    app_key: env.ALIEXPRESS_APP_KEY,
-    method: "aliexpress.affiliate.product.query",
-    v: "2.0",
-    format: "json",
-    sign_method: "md5",
-    timestamp: String(Date.now()),
-  };
-  const params = {
+  const itens = await pedir(env, orcamento, "aliexpress.affiliate.product.query", {
     keywords: termo, page_no: "1", page_size: "50", sort: "LAST_VOLUME_DESC",
-    ship_to_country: "BR", target_currency: "BRL", target_language: "PT",
-    tracking_id: env.ALIEXPRESS_TRACKING_ID,
-  };
-  sistema.sign = assinar(env.ALIEXPRESS_APP_SECRET, { ...sistema, ...params });
-  const resp = await chamar(orcamento, `${API}?${new URLSearchParams(sistema)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(params).toString(),
+    ship_to_country: "BR", ...BRASIL, tracking_id: env.ALIEXPRESS_TRACKING_ID,
   });
-  if (!resp.ok) throw new Error(`AliExpress respondeu ${resp.status}`);
-  const corpo = await resp.json();
-  if (corpo.error_response) {
-    const e = corpo.error_response;
-    throw new Error(`AliExpress: ${e.code} ${e.msg || ""} ${e.sub_msg || ""}`.trim());
-  }
-  const resultado = corpo.aliexpress_affiliate_product_query_response?.resp_result || {};
-  if (String(resultado.resp_code ?? "200") !== "200") throw new Error(`AliExpress: ${resultado.resp_code} ${resultado.resp_msg}`);
-  let itens = resultado.result?.products?.product || [];
-  if (!Array.isArray(itens)) itens = [itens];
-  return itens.map(normalizarItem).filter(Boolean);
+  return itens.map((i) => normalizarItem(i)).filter(Boolean);
+}
+
+/** Produtos pelo código (até 20), com ou sem desconto. Some da lista quem não está à venda. */
+export async function detalharVarios(env, orcamento, ids) {
+  if (!configurado(env)) throw new Error("sem as chaves do AliExpress");
+  const itens = await pedir(env, orcamento, "aliexpress.affiliate.productdetail.get", {
+    product_ids: ids.join(","), country: "BR", ...BRASIL, tracking_id: env.ALIEXPRESS_TRACKING_ID,
+  });
+  return itens.map((i) => normalizarItem(i, false)).filter(Boolean);
+}
+
+export async function detalharAliExpress(env, orcamento, id) {
+  return (await detalharVarios(env, orcamento, [id])).find((p) => p.id === `ali-${id}`) || null;
 }

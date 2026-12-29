@@ -10,6 +10,7 @@ name: Deploy do bot de busca (Cloudflare)
 #   LOMADEE_SOURCE_ID      chave da Lomadee (a mesma dos canais)
 # Opcionais (sem eles o bot busca só na Lomadee):
 #   ALIEXPRESS_APP_KEY, ALIEXPRESS_APP_SECRET, ALIEXPRESS_TRACKING_ID (os mesmos dos canais)
+#   SHOPEE_APP_ID, SHOPEE_APP_SECRET (os mesmos dos canais): link e preço da Shopee na /bio
 #   GH_DISPATCH_TOKEN, DONO_TELEGRAM_ID: comando /postar (só o dono posta pelo bot; ver README)
 #   META_TOKEN, META_APP_SECRET, META_VERIFY_TOKEN: "Comenta QUERO" → link no direct (webhook /meta;
 #   ver README, seção "Comenta QUERO")
@@ -43,6 +44,8 @@ jobs:
       ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
       ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
       ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
       GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
       DONO_TELEGRAM_ID: ${{ secrets.DONO_TELEGRAM_ID }}
       META_TOKEN: ${{ secrets.META_TOKEN }}
@@ -155,6 +158,7 @@ jobs:
           }
           # AliExpress é opcional: só grava as chaves que existem
           for nome in ("ALIEXPRESS_APP_KEY", "ALIEXPRESS_APP_SECRET", "ALIEXPRESS_TRACKING_ID",
+                       "SHOPEE_APP_ID", "SHOPEE_APP_SECRET",
                        "GH_DISPATCH_TOKEN", "DONO_TELEGRAM_ID", "GITHUB_REPO",
                        "META_TOKEN", "META_APP_SECRET", "META_VERIFY_TOKEN"):
               if os.environ.get(nome):

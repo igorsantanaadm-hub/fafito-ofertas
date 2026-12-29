@@ -31,11 +31,11 @@ export async function contar(env, evento, origem) {
   }
 }
 
-const humano = (request) => !ROBO.test(request.headers.get("User-Agent") || "");
+export const humano = (request) => !ROBO.test(request.headers.get("User-Agent") || "");
 
-/** Visita à /bio. Trocar o filtro de nicho não conta de novo. */
+/** Visita à /bio. Filtrar ou buscar não conta de novo. */
 export function contarVisita(request, env, ctx, url) {
-  if (url.searchParams.has("canal") || !humano(request)) return;
+  if (["canal", "ate", "loja", "q", "post"].some((k) => url.searchParams.has(k)) || !humano(request)) return;
   ctx.waitUntil(contar(env, "visita", lerOrigem(url.searchParams.get("o"))));
 }
 
