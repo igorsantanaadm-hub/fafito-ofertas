@@ -255,3 +255,40 @@ test("assinatura da Shopee igual à do Python", async () => {
   const { createHash } = await import("node:crypto");
   assert.equal(await assinarShopee("APP", "SEG", '{"q":1}', "1700000000"), createHash("sha256").update('APP1700000000{"q":1}SEG').digest("hex"));
 });
+
+test("bot: link colado vira link do Fafito, com aviso de preço e parecidos", async () => {
+  await tratar(msg("Olha que legal https://shopee.com.br/product/12/34567?utm_source=x"), env);
+  const m = avisos.at(-1);
+  assert.match(m.text, /Earbud Aiwa[\s\S]*R\$ 86,00[\s\S]*<code>https:\/\/s\.shopee\.com\.br\/meu<\/code>/);
+  const b = m.reply_markup.inline_keyboard.flat();
+  assert.equal(b[0].url, "https://s.shopee.com.br/meu");
+  const tocar = (data, id = 7) => tratar({ callback_query: { id: "1", data, from: { id }, message: { message_id: 1, chat: { id } } } }, env);
+  await tocar(b[1].callback_data);
+  assert.match(avisos.at(-1).text, /Estou de olho/);
+  const n = avisos.length;
+  await tocar(b[2].callback_data, 99); // outra pessoa: só confirma o toque
+  assert.equal(avisos.length, n + 1);
+  await tocar(b[2].callback_data);
+  assert.ok(avisos.some((a) => /Buscando ofertas de <b>earbud aiwa<\/b>/.test(a.text || "")));
+  assert.ok(!JSON.stringify(env.DB.raw.prepare("SELECT * FROM buscas").all()).includes("shopee.com.br"));
+});
+
+test("bot: Amazon, sub-ID da Lomadee, loja desconhecida e limite", async () => {
+  await tratar(msg("https://amzn.to/abc"), env);
+  assert.match(avisos.at(-1).text, /dp\/B0ABCDEF12\?tag=fafito-20/);
+  await tratar(msg("https://www.lojaum.com.br/panela-grande/p"), env);
+  assert.equal(env.pedido.mdasc, "busca-link");
+  await tratar(msg("https://lojadesconhecida.com.br/x"), env);
+  assert.match(avisos.at(-1).text, /não tenho parceria/);
+  for (let i = 0; i < 8; i++) await tratar(msg("https://amzn.to/abc"), env);
+  assert.match(avisos.at(-1).text, /muitas buscas/);
+});
+
+test("links de compartilhar: app do AliExpress e mercadolivre.com/sec", async () => {
+  const falso = globalThis.fetch;
+  globalThis.fetch = async (u, o) => String(u) === "https://mercadolivre.com/sec/1abc"
+    ? new Response(null, { status: 302, headers: { Location: "https://www.mercadolivre.com.br/fone-legal/p/MLB77?x=1" } }) : falso(u, o);
+  assert.match(await abrir({ q: "https://mercadolivre.com/sec/1abc" }), /\/p\/MLB77\?matt_word=fafito&amp;matt_tool=65165545/);
+  const alvo = encodeURIComponent("https://pt.aliexpress.com/item/1005009000.html");
+  assert.match(await abrir({ q: "https://star.aliexpress.com/share/share.htm?redirectUrl=" + alvo }), /start=p_ali-1005009000/);
+});
