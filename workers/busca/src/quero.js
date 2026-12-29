@@ -147,17 +147,34 @@ async function postDaMidia(env, rede, midiaId) {
   return achado ? postPorNumero(env, achado[1]) : null;
 }
 
-export function textoLinks(post) {
-  const links = JSON.parse(post.links || "[]");
+const LINK_LONGO = 200; // os links do AliExpress passam de 1.000 caracteres e não cabem no direct
+
+/** Link que cabe no direct: os longos viram <worker>/p/<post>/<posição>. A Amazon nunca passa por redirecionador. */
+function linkCurto(base, numero, i, link) {
+  if (!base || link.length <= LINK_LONGO || /^https:\/\/([\w-]+\.)*(amazon\.com\.br|amzn\.to)\//i.test(link)) return link;
+  return `${base}/p/${numero}/${i + 1}`;
+}
+
+/** GET /p/31/1: leva ao 1º link do POST 31. */
+export async function seguirLinkDoPost(env, numero, posicao) {
+  const post = await postPorNumero(env, numero);
+  const link = JSON.parse(post?.links || "[]")[Number(posicao) - 1]?.link;
+  if (!link || !/^https:\/\//.test(link)) return new Response("não encontrado", { status: 404 });
+  return new Response(null, { status: 302, headers: { Location: link, "Cache-Control": "no-store" } });
+}
+
+export function textoLinks(post, base = "") {
+  const links = JSON.parse(post.links || "[]").map((x, i) => ({ ...x, link: linkCurto(base, post.numero, i, x.link) }));
   const cabeca = `Oi! Aqui está o que você pediu (POST ${post.numero}) 🧡\n`;
   const pe = "\n#publi · link de afiliado";
-  let corpo = "";
+  const resto = base ? `\n\nTodos os links: ${base}/bio?post=${post.numero}` : "";
+  let corpo = "", cortou = false;
   for (const [i, x] of links.entries()) {
     const linha = links.length > 1 ? `\n${i + 1}. ${x.nome ? x.nome + ": " : ""}${x.link}` : `\n${x.nome ? x.nome + "\n" : ""}👉 ${x.link}`;
-    if ((cabeca + corpo + linha + pe).length > DM_MAX) break;
+    if ((cabeca + corpo + linha + resto + pe).length > DM_MAX) { cortou = true; break; }
     corpo += linha;
   }
-  return cabeca + corpo + "\n" + pe;
+  return cabeca + corpo + (cortou ? resto : "") + "\n" + pe;
 }
 
 /** Marca o evento como respondido; false se já tinha sido (a Meta reenvia eventos). */
@@ -176,7 +193,7 @@ async function responderComentario(env, rede, contaId, comentarioId, autorId, te
   if (!(await primeiraVez(env, `c:${comentarioId}`, post.numero))) return;
   await anotar(env, { resultado: "respondendo QUERO", rede, post: post.numero });
   // resposta privada: 1 mensagem por comentário, até 7 dias depois dele
-  const dm = { recipient: { comment_id: comentarioId }, message: { text: textoLinks(post) } };
+  const dm = { recipient: { comment_id: comentarioId }, message: { text: textoLinks(post, env.ENDERECO) } };
   const foi = (await graph(env, `${contaId}/messages`, "POST", dm)) ||
     // a documentação da Meta cita os dois endereços: o do Instagram e o da Página (dona do token)
     (rede === "instagram" ? await graph(env, "me/messages", "POST", dm) : null);
@@ -238,7 +255,7 @@ async function responderMensagem(env, contaId, ev) {
   if (!post) return;
   if (!(await primeiraVez(env, `m:${ev.message.mid || `${ev.sender.id}:${ev.timestamp}`}`, post.numero))) return;
   await graph(env, `${contaId}/messages`, "POST", {
-    recipient: { id: ev.sender.id }, messaging_type: "RESPONSE", message: { text: textoLinks(post) },
+    recipient: { id: ev.sender.id }, messaging_type: "RESPONSE", message: { text: textoLinks(post, env.ENDERECO) },
   });
 }
 

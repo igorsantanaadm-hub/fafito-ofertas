@@ -255,3 +255,25 @@ test("direct recusado: tenta pela Página e, sem direct, não promete em públic
   assert.ok(chamadas.some((c) => c.caminho === "me/messages"));
   assert.ok(!chamadas.some((c) => c.caminho === "R1/replies"));
 });
+
+test("link enorme (AliExpress) vai curto no direct e /p/ leva ao certo; Amazon vai direto", async () => {
+  const longo = "https://s.click.aliexpress.com/s/" + "a".repeat(1030);
+  const amz = "https://www.amazon.com.br/dp/B0ABCDEF12?tag=fafito-20&x=" + "b".repeat(200);
+  const base = "https://w.dev";
+  const post = { numero: 31, links: JSON.stringify([{ nome: "Fone", link: longo }]) };
+  assert.match(textoLinks(post, base), /https:\/\/w\.dev\/p\/31\/1/);
+  assert.ok(textoLinks({ ...post, links: JSON.stringify([{ nome: "Fone", link: amz }]) }, base).includes(amz));
+  // 20 links longos: cabem os que der e o resto vai na página
+  const muitos = textoLinks({ numero: 9, links: JSON.stringify(Array(20).fill({ nome: "Produto de nome comprido para encher", link: longo })) }, base);
+  assert.ok(muitos.length <= 950);
+  assert.match(muitos, /\/p\/9\/1\n[\s\S]*bio\?post=9/);
+  // nunca sai mensagem sem link, nem sem o endereço configurado… que o wrangler.toml sempre tem
+  const { readFileSync } = await import("node:fs");
+  assert.match(readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8"), /^ENDERECO = "https:\/\/[^"]+[^/"]"$/m);
+  const worker = (await import("../src/index.js")).default;
+  const e = { DB: { prepare: () => ({ bind: (n) => ({ first: async () => (n === 31 ? post : null) }) }) } };
+  const ir = (c) => worker.fetch(new Request(base + c), e, { waitUntil() {} });
+  assert.equal((await ir("/p/31/1")).headers.get("Location"), longo);
+  assert.equal((await ir("/p/31/2")).status, 404);
+  assert.equal((await ir("/p/99/1")).status, 404);
+});
