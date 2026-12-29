@@ -49,7 +49,7 @@ def passo(nome: str, fazer) -> None:
         fazer()
     except Exception as e:  # noqa: BLE001 — um perfil com erro não impede os outros
         texto = meta_redes._limpar(e)
-        for chave in ("META_APP_SECRET", "YOUTUBE_API_KEY", "BUSCA_BOT_TOKEN", "TELEGRAM_BOT_TOKEN"):
+        for chave in ("META_APP_SECRET", "YOUTUBE_API_KEY", "BUFFER_API_KEY", "BUSCA_BOT_TOKEN", "TELEGRAM_BOT_TOKEN"):
             if os.getenv(chave):
                 texto = texto.replace(os.environ[chave], "***")
         print(f"❌ não deu para ler: {texto[:300]}")
@@ -78,8 +78,11 @@ def facebook(c: dict, base: str) -> None:
 
 
 def youtube(base: str) -> None:
-    from metricas import params_canal_youtube
-    alvo = params_canal_youtube(os.getenv("YOUTUBE_CANAL", ""))
+    from metricas import canais_buffer, params_canal_youtube
+    canais = canais_buffer() if os.getenv("BUFFER_API_KEY") else []
+    print("ligados no Buffer:", ", ".join(f"{c['service']} ({c.get('name')})" for c in canais) or "nenhum")
+    ids = [c["serviceId"] for c in canais if c.get("service") == "youtube" and c.get("serviceId")]
+    alvo = {"id": ids[0]} if ids else params_canal_youtube(os.getenv("YOUTUBE_CANAL", ""))
     if not (alvo and os.getenv("YOUTUBE_API_KEY")):
         print("⚠️ sem YOUTUBE_API_KEY ou YOUTUBE_CANAL")
         return
@@ -108,7 +111,7 @@ def telegram() -> None:
 
 def pagina_bio(base: str) -> None:
     r = requests.get(f"{base}/bio?o=instagram", timeout=30)
-    ofertas = len(re.findall(r"<article|class=\"(?:card|oferta)\b", r.text))
+    ofertas = r.text.count('class="card"')
     print(f"{'✅' if r.ok else '❌'} {base}/bio respondeu {r.status_code} · {ofertas} oferta(s) na página")
     r = requests.get(f"{base}/canal?o=instagram", timeout=30, allow_redirects=False)
     print(f"botão do canal: {r.status_code} → {r.headers.get('Location')}")

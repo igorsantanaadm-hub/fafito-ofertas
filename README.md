@@ -150,7 +150,7 @@ Cada post do Instagram/Facebook ganha um número (`📌 POST 123` na legenda). A
 - quem manda `POST 123` no direct recebe os links do post 123.
 
 **O que a Meta exige** (app em developers.facebook.com, o mesmo do `META_TOKEN`):
-1. Permissões: `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`, `pages_show_list`, `pages_read_engagement` e, para o Facebook, `pages_messaging` e `pages_manage_engagement` (resposta pública). Gere o token da Página de novo depois de adicionar as permissões e atualize o secret `META_TOKEN`.
+1. Permissões: `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`, `pages_show_list`, `pages_read_engagement`, `pages_manage_metadata` e, para o Facebook, `pages_messaging` e `pages_manage_engagement` (resposta pública). Gere o token da Página de novo depois de adicionar as permissões e atualize o secret `META_TOKEN`.
 2. No Instagram do Fafito: Configurações → Mensagens e respostas → Ferramentas conectadas → ligar **Permitir acesso às mensagens**.
 3. Webhooks do app: produto **Instagram**, campos `comments` e `messages`; produto **Página**, campos `feed` e `messages`. URL de callback: `https://<seu worker>/meta`; token de verificação: o mesmo texto do secret `META_VERIFY_TOKEN`. Assine a Página no app (Webhooks → Página → Assinar).
 4. Secrets no GitHub: `META_APP_SECRET` (Configurações do app → Básico → Chave secreta do app) e `META_VERIFY_TOKEN` (um texto que você inventa). Rode o workflow **Deploy do bot de busca (Cloudflare)**.
@@ -159,7 +159,9 @@ Cada post do Instagram/Facebook ganha um número (`📌 POST 123` na legenda). A
 
 **Enquanto a análise não sai: ManyChat.** O ManyChat já é parceiro aprovado da Meta e faz o mesmo fluxo sem App Review: conecte o Instagram, crie uma automação "Comentário no post → palavra-chave QUERO → enviar DM" com o link da oferta (o link de cada post fica no log do vídeo/carrossel e na página da bio). O plano grátis cobre o básico; o Pro (pago) libera a automação em todos os posts. Nesse caso, deixe `META_APP_SECRET` sem preencher: o `/meta` do Worker fica desligado e nada responde em dobro.
 
-Testes sem internet: `python tests/teste_novidades.py` e, no Worker, `npm test`.
+**Conferir se está tudo ligado:** o workflow **Diagnóstico: perfis e QUERO (só leitura)** mostra a bio e o link do Instagram, do Facebook e do YouTube, as permissões do token, quantos "quero" chegaram e o que a Meta entregou ao webhook nos últimos 7 dias. O log é público, por isso não mostra quem comentou.
+
+Testes sem internet: `python tests/teste_novidades.py`, `python tests/teste_perfis.py` e, no Worker, `npm test`.
 
 Rastreio por sub-ID, histórico de preço, página da bio, texto no limite do X e arte de story foram inspirados no [pega-oferta](https://github.com/matheusmongarde/pega-oferta) (MIT).
 
