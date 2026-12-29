@@ -7,6 +7,7 @@
 //    - comentário com "quero" (qualquer caixa) num post nosso → resposta privada (direct) com o
 //      link daquele post, uma vez por comentário (tabela respostas);
 //    - mensagem no direct com "POST 123" → responde com os links do post 123.
+//    Além do webhook, buscarComentarios() roda a cada 5 min (cron) e responde os QUERO que a Meta não avisou.
 //    O post do comentário sai do id da mídia; se o id ainda não foi ligado, lê a legenda da mídia
 //    e procura o "POST 123" nela.
 //
@@ -14,7 +15,7 @@
 //   META_TOKEN        token da Página (o mesmo dos vídeos) — manda as mensagens
 //   META_APP_SECRET   chave secreta do app — confere a assinatura X-Hub-Signature-256
 //   META_VERIFY_TOKEN texto combinado na configuração do webhook (verificação GET)
-// Opcional: META_RESPOSTA_PUBLICA = "nao" desliga a resposta pública "Te mandei no direct!".
+// Opcional: META_RESPOSTA_PUBLICA = "nao" desliga a resposta pública "Te mandei no direct!". META_BUSCA = "nao" desliga a busca.
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 const DM_MAX = 950;         // o direct do Instagram corta em 1000 caracteres
@@ -175,13 +176,57 @@ async function responderComentario(env, rede, contaId, comentarioId, autorId, te
   if (!(await primeiraVez(env, `c:${comentarioId}`, post.numero))) return;
   await anotar(env, { resultado: "respondendo QUERO", rede, post: post.numero });
   // resposta privada: 1 mensagem por comentário, até 7 dias depois dele
-  await graph(env, `${contaId}/messages`, "POST", {
-    recipient: { comment_id: comentarioId }, message: { text: textoLinks(post) },
-  });
+  const dm = { recipient: { comment_id: comentarioId }, message: { text: textoLinks(post) } };
+  const foi = (await graph(env, `${contaId}/messages`, "POST", dm)) ||
+    // a documentação da Meta cita os dois endereços: o do Instagram e o da Página (dona do token)
+    (rede === "instagram" ? await graph(env, "me/messages", "POST", dm) : null);
+  if (!foi) return; // sem direct, não promete "te mandei no direct"
   if (env.META_RESPOSTA_PUBLICA !== "nao") {
     const caminho = rede === "instagram" ? `${comentarioId}/replies` : `${comentarioId}/comments`;
     await graph(env, caminho, "POST", { message: RESPOSTA_PUBLICA });
   }
+}
+
+const CHAVE_BUSCA = "meta:busca";
+const DIAS_RESPOSTA = 7;   // a Meta aceita a resposta privada até 7 dias depois do comentário
+const POSTS_POR_BUSCA = 25;
+const RESPOSTAS_POR_BUSCA = 6; // cada resposta usa até 4 chamadas externas (plano grátis: 50 por execução)
+
+/**
+ * A cada 5 minutos (cron do wrangler.toml): lê os comentários dos últimos posts do Instagram e responde
+ * os QUERO novos. Existe porque a Meta só AVISA dos comentários (webhook) apps com Acesso Avançado; aqui
+ * o robô pergunta. Uma chamada por busca. Se o webhook também avisar, a tabela respostas evita repetir.
+ * Guarda no KV só números ("meta:busca"), para o workflow de diagnóstico.
+ */
+export async function buscarComentarios(env, agora = Date.now()) {
+  if (!env.META_TOKEN || !env.DB || env.META_BUSCA === "nao") return null;
+  const salvo = JSON.parse((await env.MIDIA?.get(CHAVE_BUSCA)) || "{}");
+  let ig = salvo.ig;
+  if (!ig) ig = (await graph(env, "me?fields=instagram_business_account"))?.instagram_business_account?.id;
+  const dados = ig && await graph(env,
+    `${ig}/media?fields=id,comments_count,comments.limit(50){id,text,timestamp,from}&limit=${POSTS_POR_BUSCA}`);
+  const r = { ig, ok: Boolean(dados), posts: 0, contados: 0, visiveis: 0, quero: 0 };
+  let respondidos = 0;
+  for (const m of dados?.data || []) {
+    r.posts++;
+    r.contados += m.comments_count || 0;
+    for (const c of m.comments?.data || []) {
+      r.visiveis++;
+      if (!QUERO.test(c.text || "") || agora - Date.parse(c.timestamp) > DIAS_RESPOSTA * 24 * 3600 * 1000) continue;
+      r.quero++;
+      if (respondidos >= RESPOSTAS_POR_BUSCA) continue; // o resto sai na próxima busca
+      const ja = await env.DB.prepare("SELECT 1 AS x FROM respostas WHERE id = ?").bind(`c:${c.id}`).first();
+      if (ja) continue;
+      respondidos++;
+      await responderComentario(env, "instagram", ig, c.id, c.from?.id, c.text, m.id);
+    }
+  }
+  // grava quando algum número muda ou de hora em hora (o KV grátis tem 1.000 gravações por dia)
+  const mudou = Object.keys(r).some((k) => r[k] !== salvo[k]);
+  if (env.MIDIA && (mudou || agora - (salvo.quando || 0) > 3600 * 1000)) {
+    await env.MIDIA.put(CHAVE_BUSCA, JSON.stringify({ ...r, quando: agora }));
+  }
+  return { ...r, respondidos };
 }
 
 async function responderMensagem(env, contaId, ev) {

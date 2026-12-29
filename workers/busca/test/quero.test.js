@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { createHmac } from "node:crypto";
 
 import worker from "../src/index.js";
-import { tratarMeta, textoLinks, receberWebhook } from "../src/quero.js";
+import { tratarMeta, textoLinks, receberWebhook, buscarComentarios } from "../src/quero.js";
 
 function d1Falso() {
   const db = new DatabaseSync(":memory:");
@@ -201,3 +201,57 @@ test("diário do webhook: anota a chegada e a assinatura inválida, sem texto do
 function assinar(segredo, corpo) {
   return createHmac("sha256", segredo).update(corpo).digest("hex");
 }
+
+const PASSADO = (horas) => new Date(Date.now() - horas * 3600 * 1000).toISOString();
+
+async function cenarioBusca(comentarios, contados = comentarios.length) {
+  const { corpo } = await registrar([{ nome: "Air fryer", link: "https://a.co/1" }]);
+  await env.DB.prepare("UPDATE posts SET ig = 'M1' WHERE numero = ?").bind(corpo.numero).run();
+  const kv = new Map();
+  env.MIDIA = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } };
+  legendas.me = { instagram_business_account: { id: IG } };
+  legendas[`${IG}/media`] = { data: [{ id: "M1", comments_count: contados, comments: { data: comentarios } }] };
+  return kv;
+}
+
+test("busca: responde o QUERO novo uma vez, ignora o antigo, o próprio perfil e o resto", async () => {
+  const kv = await cenarioBusca([
+    { id: "N1", text: "quero!", timestamp: PASSADO(1), from: { id: "u1" } },
+    { id: "N2", text: "quero", timestamp: PASSADO(8 * 24), from: { id: "u2" } },
+    { id: "N3", text: "lindo", timestamp: PASSADO(1), from: { id: "u3" } },
+    { id: "N4", text: "quero", timestamp: PASSADO(1), from: { id: IG } },
+  ]);
+  await buscarComentarios(env);
+  assert.deepEqual(chamadas.filter((c) => c.caminho === `${IG}/messages`).map((c) => c.corpo.recipient.comment_id), ["N1"]);
+  assert.ok(chamadas.some((c) => c.caminho === "N1/replies"));
+  chamadas = [];
+  await buscarComentarios(env);
+  assert.ok(!chamadas.some((c) => c.metodo === "POST"));
+  assert.ok(!chamadas.some((c) => c.caminho === "me")); // o id do Instagram fica guardado
+  assert.ok(!kv.get("meta:busca").includes("u1"));
+});
+
+test("busca: mostra quando a Meta conta comentários que não deixa ler", async () => {
+  const kv = await cenarioBusca([], 1);
+  await buscarComentarios(env);
+  const r = JSON.parse(kv.get("meta:busca"));
+  assert.deepEqual([r.ok, r.contados, r.visiveis], [true, 1, 0]);
+});
+
+test("busca: no máximo 6 respostas por vez, o resto na próxima", async () => {
+  await cenarioBusca(Array.from({ length: 8 }, (_, i) => ({ id: "L" + i, text: "quero", timestamp: PASSADO(1), from: { id: "u" + i } })));
+  assert.equal((await buscarComentarios(env)).respondidos, 6);
+  assert.equal((await buscarComentarios(env)).respondidos, 2);
+});
+
+test("direct recusado: tenta pela Página e, sem direct, não promete em público", async () => {
+  await cenarioBusca([{ id: "R1", text: "quero", timestamp: PASSADO(1), from: { id: "u1" } }]);
+  const normal = globalThis.fetch;
+  globalThis.fetch = async (url, op = {}) => {
+    const r = await normal(url, op);
+    return String(url).includes("/messages") ? Response.json({ error: { message: "sem permissão" } }, { status: 400 }) : r;
+  };
+  await buscarComentarios(env);
+  assert.ok(chamadas.some((c) => c.caminho === "me/messages"));
+  assert.ok(!chamadas.some((c) => c.caminho === "R1/replies"));
+});

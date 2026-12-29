@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       lote:
-        description: "casos (bateria + controle), controle (só produtos bons) ou lomadee (diagnóstico da API)"
+        description: "casos (bateria + controle), controle (só produtos bons) lomadee (diagnóstico da API) ou nichos (ofertas que não cabem em nenhum canal)"
         default: casos
       metodo:
         description: "gemini (Flash-Lite), reserva (Gemini Flash) ou groq"
@@ -28,10 +28,16 @@ jobs:
           LOMADEE_SOURCE_ID: ${{ secrets.LOMADEE_SOURCE_ID }}
         run: python src/diagnostico_lomadee.py
       - name: Medir classificadores na bateria de casos
-        if: inputs.lote != 'lomadee'
+        if: inputs.lote != 'lomadee' && inputs.lote != 'nichos'
         env:
           # chave grátis do Google AI Studio (Settings → Secrets → Actions)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # opcional: chave grátis do Groq (console.groq.com)
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python src/testar_classificador.py ${{ inputs.lote }} ${{ inputs.metodo }}
+      - name: Ofertas dos canais públicos que não cabem em nenhum nicho (só lê)
+        if: inputs.lote == 'nichos'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python src/fora_do_nicho.py 24
