@@ -292,3 +292,23 @@ test("links de compartilhar: app do AliExpress e mercadolivre.com/sec", async ()
   const alvo = encodeURIComponent("https://pt.aliexpress.com/item/1005009000.html");
   assert.match(await abrir({ q: "https://star.aliexpress.com/share/share.htm?redirectUrl=" + alvo }), /start=p_ali-1005009000/);
 });
+
+test("meli.la: vitrine sem o produto tenta de novo, no máximo 3 vezes, e não insiste se for recusado", async () => {
+  const { espera: pausa } = await import("../src/colar.js");
+  pausa.ms = 0;
+  const falso = globalThis.fetch;
+  const boa = '{"id":"card-featured","polycards":[{"metadata":{"url":"www.mercadolivre.com.br/x/p/MLB6"}}]}';
+  let vezes, respostas;
+  globalThis.fetch = async (u, o) => {
+    if (String(u) === "https://meli.la/v") return new Response(null, { status: 302, headers: { Location: "https://www.mercadolivre.com.br/social/fulano?ref=1" } });
+    if (String(u).includes("/social/")) return new Response(...respostas[Math.min(vezes++, respostas.length - 1)]);
+    return falso(u, o);
+  };
+  const colar = async (r) => { vezes = 0; respostas = r; return abrir({ q: "https://meli.la/v" }); };
+  assert.match(await colar([["vazia"], [boa]]), /\/p\/MLB6\?matt_word=fafito/);
+  assert.equal(vezes, 2);
+  assert.match(await colar([["vazia"]]), /não me mostrou o produto/);
+  assert.equal(vezes, 3);
+  await colar([["", { status: 403 }]]);
+  assert.equal(vezes, 1);
+});
