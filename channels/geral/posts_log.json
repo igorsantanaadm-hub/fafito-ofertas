@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "shp-23797752726",
-    "nome": "Tapete de Atividades para Bebê ColorBaby | Musical com Piano",
-    "score": 88,
-    "canal": "baby",
-    "postado_em": "2026-12-13T10:06:17+00:00"
-  },
-  {
-    "itemId": "lmd-6851c153cd2fe4fb974f98d7",
-    "nome": "Ventilador de Mesa Britânia 40CM Preto BVT400 - 220 Volts",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-14T04:31:55+00:00"
-  },
-  {
-    "itemId": "ali-1005010332327677",
-    "nome": "Caixa de Armazenamento de Relógios Avançada com 15 Compartim",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-14T04:31:55+00:00"
-  },
-  {
     "itemId": "shp-22293575369",
     "nome": "Mascara De Cilios Melu Ruby Rose Rimel Peel Off Alta Fixação",
     "score": 88,
@@ -1398,5 +1377,26 @@
     "score": 100,
     "canal": "tech",
     "postado_em": "2026-12-28T23:28:23+00:00"
+  },
+  {
+    "itemId": "ali-1005010037279539",
+    "nome": "Batom brilho labial fácil de colorir, à prova d'água, fácil ",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-29T00:45:40+00:00"
+  },
+  {
+    "itemId": "shp-58266730727",
+    "nome": "Repelente Ultrassônico Bivolt - Espanta Pragas Domésticas",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-29T00:45:41+00:00"
+  },
+  {
+    "itemId": "ali-1005012172791507",
+    "nome": "Carregador de parede GaN 240W 8 em 1 com USB-C plugue EU/US ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-29T00:45:41+00:00"
   }
 ]
