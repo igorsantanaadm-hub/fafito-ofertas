@@ -1,47 +1,5 @@
 [
   {
-    "itemId": "shp-3958758961",
-    "nome": "óculos de sol hexagonal masculino feminino com lente preta e",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-14T06:41:21+00:00"
-  },
-  {
-    "itemId": "amz-B0H7CQ6PHY",
-    "nome": "Dune: Awakening - Sobrevivência em Arrakis (PS5)",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-14T06:41:21+00:00"
-  },
-  {
-    "itemId": "shp-21298316310",
-    "nome": "Máscara para cílios SACE LADY resistente à água Cabelos long",
-    "score": 85,
-    "canal": "beleza",
-    "postado_em": "2026-12-14T06:41:22+00:00"
-  },
-  {
-    "itemId": "shp-20398091700",
-    "nome": "Livro Tik Tok Comfy and Biblical com 24 desenhos - Livro de ",
-    "score": 88,
-    "canal": "livros",
-    "postado_em": "2026-12-14T10:53:17+00:00"
-  },
-  {
-    "itemId": "shp-22197373105",
-    "nome": "Lencol Micropercal 400 Fios Jogo De Cama Casal, Queen, King ",
-    "score": 88,
-    "canal": "baby",
-    "postado_em": "2026-12-14T10:53:18+00:00"
-  },
-  {
-    "itemId": "amz-B0F7SLNGK3",
-    "nome": "Tênis Olympikus Corre Max - Leve e Confortável",
-    "score": 100,
-    "canal": "moda",
-    "postado_em": "2026-12-14T10:53:19+00:00"
-  },
-  {
     "itemId": "ali-1005007259542837",
     "nome": "Qcy melobuds pro anc fones de ouvido sem fio bluetooth 46db ",
     "score": 88,
@@ -1398,5 +1356,69 @@
     "score": 93,
     "canal": "tech",
     "postado_em": "2026-12-29T04:46:24+00:00"
+  },
+  {
+    "itemId": "shp-46955616790",
+    "nome": "Jogo de Lençol 400 Fios Berço Casal Queen King 03 Peças Solt",
+    "score": 85,
+    "canal": "baby",
+    "postado_em": "2026-12-29T20:55:18+00:00"
+  },
+  {
+    "itemId": "shp-58251249633",
+    "nome": "Relógio Retrô Digital Prata LED Unissex Fashion Masculino Fe",
+    "score": 85,
+    "canal": "moda",
+    "postado_em": "2026-12-29T20:55:19+00:00"
+  },
+  {
+    "itemId": "shp-22698377160",
+    "nome": "Kit 10 Petisqueira Barquinha Canoa Petiscos Churrasco Festa ",
+    "score": 92,
+    "canal": "casa",
+    "postado_em": "2026-12-29T20:55:20+00:00"
+  },
+  {
+    "itemId": "ali-1005010044181535",
+    "nome": "Ouriner 6-18 pçs conjuntos de manicure portátil kits de pedi",
+    "score": 88,
+    "canal": "beleza",
+    "postado_em": "2026-12-29T20:55:20+00:00"
+  },
+  {
+    "itemId": "ali-1005007306768169",
+    "nome": "Caneta stylus universal para ios, android, windows, tablet, ",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-29T20:55:21+00:00"
+  },
+  {
+    "itemId": "amz-B0DLX423SX",
+    "nome": "Rum Bacardi Big Apple 700ml",
+    "score": 42,
+    "canal": "",
+    "postado_em": "2026-12-29T20:55:24+00:00",
+    "produto_data": {
+      "itemId": "amz-B0DLX423SX",
+      "productName": "Rum Bacardi Big Apple 700ml",
+      "priceMin": 4169000,
+      "priceDiscountRate": 0.0,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B0DLX423SX?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B0DLX423SX?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "29/12 às 11:58",
+      "_origem_tg": "urubupromo/46150",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:urubupromo",
+      "_score": 42,
+      "_canal": "geral",
+      "_chamada": "PRO AQUECER O FDS 🍏",
+      "_link_bio": "https://www.amazon.com.br/dp/B0DLX423SX?tag=fafito-20"
+    }
   }
 ]
