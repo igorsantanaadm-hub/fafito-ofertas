@@ -12,7 +12,7 @@ import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js
 import { guardarBio, mostrarBio, mascote } from "./bio.js";
 import { politicaPrivacidade, exclusaoDeDados } from "./privacidade.js";
 import { postar } from "./postar.js";
-import { registrarPost, ligarMidia, verificarWebhook, receberWebhook, buscarComentarios } from "./quero.js";
+import { registrarPost, ligarMidia, verificarWebhook, receberWebhook, buscarComentarios, seguirLinkDoPost } from "./quero.js";
 import { contarVisita, irParaCanal, mudancaDeMembro, mostrarEntradas } from "./entradas.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, cancelarMonitor, receberOfertas } from "./vip.js";
 
@@ -73,6 +73,8 @@ export default {
       if (request.method === "GET") return verificarWebhook(url, env);
       if (request.method === "POST") return receberWebhook(request, env, ctx);
     }
+    const doPost = /^\/p\/(\d{1,7})\/(\d{1,2})$/.exec(url.pathname);
+    if (request.method === "GET" && doPost) return seguirLinkDoPost(env, doPost[1], doPost[2]);
     if (url.pathname.startsWith("/ir/")) return seguirCurto(env, url.pathname.slice(4));
     if (url.pathname.startsWith("/midia/")) {
       const nome = url.pathname.slice("/midia/".length);

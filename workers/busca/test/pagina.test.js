@@ -187,6 +187,12 @@ test("filtros de preço e loja, e as melhores de hoje", async () => {
   assert.match(loja, /Caro/);
   assert.doesNotMatch(loja, /Barato/);
   assert.match(loja, /ate=50&amp;loja=Amazon&amp;o=tiktok/);
+  assert.match(ate, /apagado">Amazon \(0\)/); // sem oferta até R$ 50: apagada, não some
+  assert.match(ate, />Petz \(1\)</);
+  await publicar([of("l", "Livro", { loja: "Shopee" })], "livros");
+  const livros = await abrir({ canal: "livros" });
+  assert.match(livros, />Shopee \(1\)</);
+  assert.match(livros, /apagado">Petz \(0\)[\s\S]*apagado">Amazon \(0\)/);
   const inicio = await abrir({});
   assert.match(inicio, /Melhores de hoje/);
   assert.match(inicio, /Menor preço em 20 dias/);

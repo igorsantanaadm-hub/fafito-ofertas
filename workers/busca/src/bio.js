@@ -192,6 +192,9 @@ h2{font-size:1.1rem;font-weight:900;margin:20px 2px 10px}
 .canais{position:sticky;top:0;z-index:2;background:var(--creme);padding-top:12px}
 .chip{flex:none;padding:8px 14px;border-radius:99px;background:#fff;color:var(--noite);text-decoration:none;font-weight:700;font-size:.88rem;box-shadow:0 1px 3px rgba(11,22,64,.12)}
 .chip.ativo{background:var(--laranja);color:#fff}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:2px 2px 10px}
+.filtros b{flex:none;width:44px;font-size:.85rem}
+.filtros .apagado{color:var(--apagado);opacity:.6}
 .filtros .chip{padding:6px 12px;font-size:.8rem;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(11,22,64,.25)}
 .filtros .chip.ativo{background:var(--azul);box-shadow:none}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -275,20 +278,25 @@ export function paginaBio(canais, filtro = "", agora = Date.now(), origem = "", 
   const chip = (rotulo, ativo, muda) => `<a class="chip${ativo ? " ativo" : ""}" href="${link(muda)}">${esc(rotulo)}</a>`;
 
   const porLoja = new Map();
-  for (const x of doCanal) if (x.loja) porLoja.set(x.loja, (porLoja.get(x.loja) || 0) + 1);
+  for (const x of todas) if (x.loja) porLoja.set(x.loja, (porLoja.get(x.loja) || 0) + 1);
   const lojas = [...porLoja].sort((a, b) => b[1] - a[1]).slice(0, LOJAS_NO_FILTRO).map(([n]) => n);
   if (loja && !lojas.includes(loja) && porLoja.has(loja)) lojas.push(loja);
 
-  // tocar de novo num filtro ligado desliga
-  const filtros = FAIXAS.map((v) => chip(`Até R$ ${v}`, ate === v, { ate: ate === v ? 0 : v })).join("") +
-    lojas.map((n) => chip(n, loja === n, { loja: loja === n ? "" : n })).join("");
+  // Todas as lojas ficam na lista, com quantas ofertas têm na categoria e no preço escolhidos: a que
+  // não tem nenhuma aparece apagada, em vez de sumir. Tocar de novo num filtro ligado desliga.
+  const quantas = (n) => doCanal.filter((x) => x.loja === n && (!ate || x.preco <= ate)).length;
+  const precos = FAIXAS.map((v) => chip(`Até R$ ${v}`, ate === v, { ate: ate === v ? 0 : v })).join("");
+  const chipsLoja = lojas.map((n) => (quantas(n) || loja === n
+    ? chip(`${n} (${quantas(n)})`, loja === n, { loja: loja === n ? "" : n })
+    : `<span class="chip apagado">${esc(n)} (0)</span>`)).join("");
   const topo = filtro || ate || loja ? [] : melhores(todas, agora);
   const resto = ofertas.filter((x) => !topo.includes(x));
   return moldura({
     origem: o, indexar: true, conta: `${todas.length} achado${todas.length === 1 ? "" : "s"} em ${HORAS_BIO} h`,
     corpo: `${topo.length ? `<h2>🏆 Melhores de hoje</h2><section class="melhores">${topo.map((x) => card(x, agora)).join("\n")}</section>` : ""}
 <nav class="chips canais" aria-label="Categorias">${chip("Todas", !filtro, { canal: "" })}${comOferta.map((c) => chip(c.nome_canal, filtro === c.canal, { canal: c.canal })).join("")}</nav>
-<nav class="chips filtros" aria-label="Filtros de preço e loja">${filtros}</nav>
+<nav class="filtros" aria-label="Filtrar por preço"><b>Preço</b>${precos}</nav>
+${lojas.length ? `<nav class="filtros" aria-label="Filtrar por loja"><b>Loja</b>${chipsLoja}</nav>` : ""}
 ${resto.length ? grade(resto, agora) : topo.length ? "" : `<p class="vazio">Nenhum achado ${ate || loja ? "com esse filtro" : "nas últimas horas"}. ${ate || loja ? `<a href="/bio${consulta({ canal: filtro, o })}">Tirar filtros</a>` : "Volte daqui a pouco!"}</p>`}`,
   });
 }
