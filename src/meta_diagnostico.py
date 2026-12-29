@@ -143,13 +143,18 @@ def comentarios(c: dict) -> None:
                             "GET", c["token"]).get("data") or []
     com = [m for m in midias if m.get("comments_count")]
     print(f"{len(midias)} post(s) lidos · {len(com)} com comentário")
+    escondidos = 0
     for m in com[:10]:
         post = re.search(r"POST (\d+)", m.get("caption") or "")
         lista = meta_redes.api(f"/{m['id']}/comments", {"fields": "text,timestamp", "limit": 50},
                                "GET", c["token"]).get("data") or []
+        escondidos += max(0, m["comments_count"] - len(lista))
         querem = [x["timestamp"] for x in lista if QUERO.search(x.get("text") or "")]
-        print(f"  {m.get('timestamp')} · POST {post.group(1) if post else '?'} · {len(lista)} visível(is) · "
+        print(f"  {m.get('timestamp')} · POST {post.group(1) if post else '?'} · {m['comments_count']} contado(s), {len(lista)} visível(is) · "
               f"{len(querem)} com QUERO {querem}")
+    if escondidos:
+        print(f"⚠️ {escondidos} comentário(s) que a Meta conta mas não deixa ler: confira se o app está Publicado "
+              "(modo ao vivo). Também acontece com comentário apagado, oculto ou resposta a outro comentário.")
 
 
 def main():

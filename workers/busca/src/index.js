@@ -12,7 +12,7 @@ import { guardarMidia, entregarMidia, criarCurto, seguirCurto } from "./midia.js
 import { guardarBio, mostrarBio, mascote } from "./bio.js";
 import { politicaPrivacidade, exclusaoDeDados } from "./privacidade.js";
 import { postar } from "./postar.js";
-import { registrarPost, ligarMidia, verificarWebhook, receberWebhook } from "./quero.js";
+import { registrarPost, ligarMidia, verificarWebhook, receberWebhook, buscarComentarios } from "./quero.js";
 import { contarVisita, irParaCanal, mudancaDeMembro, mostrarEntradas } from "./entradas.js";
 import { COMO_PEDIR, lerPedido, criarPedido, listarPedidos, cancelarPedido, receberOfertas } from "./vip.js";
 
@@ -42,6 +42,10 @@ const RODAPE = "\n<i>Preços e estoque podem mudar a qualquer momento. Os links 
   "você paga o mesmo e ajuda o Fafito a continuar 💛</i>";
 
 export default {
+  /** Cron do wrangler.toml: busca os comentários QUERO do Instagram. */
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(buscarComentarios(env).catch((e) => console.log("[Meta] busca:", e?.stack || e)));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/vip") return vip(request, env);

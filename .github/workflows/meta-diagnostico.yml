@@ -62,3 +62,12 @@ jobs:
           print(f'{len(lista)} registro(s)' if lista else 'Nenhum aviso da Meta nos últimos 7 dias.')
           for r in lista:
               print(' ', r.pop('quando'), '·', ' · '.join(f'{k}={v}' for k, v in r.items()))"
+          $WRANGLER kv key get "meta:busca" --namespace-id "$kv" --remote 2>/dev/null | python3 -c "
+          import json, sys, datetime
+          t = sys.stdin.read().strip()
+          b = json.loads(t) if t.startswith('{') else None
+          if not b:
+              print('Busca de comentários: ainda não rodou.')
+          else:
+              quando = datetime.datetime.fromtimestamp(b['quando'] / 1000, datetime.timezone.utc)
+              print(f'Busca de comentários ({quando:%d/%m %H:%M} UTC): ok={b[\"ok\"]} · {b[\"posts\"]} posts · {b[\"contados\"]} comentários contados · {b[\"visiveis\"]} visíveis · {b[\"quero\"]} QUERO')"

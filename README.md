@@ -147,6 +147,7 @@ Testes sem internet: `python tests/teste_roteiro.py`, `python tests/teste_audio.
 
 Cada post do Instagram/Facebook ganha um número (`📌 POST 123` na legenda). Antes de publicar, o robô registra no Worker (`POST /posts`, tabela `posts` do D1) o número e os links de afiliado; depois, liga o número aos ids publicados. O Worker recebe o webhook da Meta em `/meta` (`workers/busca/src/quero.js`):
 - comentário com "quero" (maiúscula ou minúscula) num post do Fafito → **resposta privada** no direct com o link daquele post (uma vez por comentário) e uma resposta pública "Te mandei no direct! 🧡" (desliga com `META_RESPOSTA_PUBLICA=nao`);
+- além do webhook, o Worker **busca os comentários a cada 5 minutos** (cron, `buscarComentarios`): o aviso automático da Meta só vai para apps com Acesso Avançado, e assim o QUERO não depende dele (desliga com `META_BUSCA=nao`);
 - quem manda `POST 123` no direct recebe os links do post 123.
 
 **O que a Meta exige** (app em developers.facebook.com, o mesmo do `META_TOKEN`):
@@ -154,8 +155,9 @@ Cada post do Instagram/Facebook ganha um número (`📌 POST 123` na legenda). A
 2. No Instagram do Fafito: Configurações → Mensagens e respostas → Ferramentas conectadas → ligar **Permitir acesso às mensagens**.
 3. Webhooks do app: produto **Instagram**, campos `comments` e `messages`; produto **Página**, campos `feed` e `messages`. URL de callback: `https://<seu worker>/meta`; token de verificação: o mesmo texto do secret `META_VERIFY_TOKEN`. Assine a Página no app (Webhooks → Página → Assinar).
 4. Secrets no GitHub: `META_APP_SECRET` (Configurações do app → Básico → Chave secreta do app) e `META_VERIFY_TOKEN` (um texto que você inventa). Rode o workflow **Deploy do bot de busca (Cloudflare)**.
-5. **Análise do app (App Review)**: com o app em modo de desenvolvimento, só quem tem função no app (você) recebe a resposta. Para responder a qualquer seguidor, o app precisa de **Acesso Avançado** a `instagram_manage_messages`, `instagram_manage_comments` e `pages_messaging`, o que pede a análise da Meta (vídeo mostrando o fluxo, política de privacidade publicada) e, em geral, a **verificação da empresa** no Business Manager. Leva de alguns dias a algumas semanas.
-6. Limites da Meta: 1 resposta privada por comentário, até 7 dias depois dele; mensagens seguintes só se a pessoa responder, dentro de 24 h.
+5. **Publicar o app** (modo ao vivo / Live). Em desenvolvimento a Meta conta o comentário dos seguidores, mas devolve a lista vazia ao robô. O painel pede a política de privacidade (`https://<seu worker>/privacidade`) e a exclusão de dados (`https://<seu worker>/exclusao-de-dados`).
+6. **Análise do app (App Review)**: com o app em modo de desenvolvimento, só quem tem função no app (você) recebe a resposta. Para responder a qualquer seguidor, o app precisa de **Acesso Avançado** a `instagram_manage_messages`, `instagram_manage_comments` e `pages_messaging`, o que pede a análise da Meta (vídeo mostrando o fluxo, política de privacidade publicada) e, em geral, a **verificação da empresa** no Business Manager. Leva de alguns dias a algumas semanas.
+7. Limites da Meta: 1 resposta privada por comentário, até 7 dias depois dele; mensagens seguintes só se a pessoa responder, dentro de 24 h.
 
 **Enquanto a análise não sai: ManyChat.** O ManyChat já é parceiro aprovado da Meta e faz o mesmo fluxo sem App Review: conecte o Instagram, crie uma automação "Comentário no post → palavra-chave QUERO → enviar DM" com o link da oferta (o link de cada post fica no log do vídeo/carrossel e na página da bio). O plano grátis cobre o básico; o Pro (pago) libera a automação em todos os posts. Nesse caso, deixe `META_APP_SECRET` sem preencher: o `/meta` do Worker fica desligado e nada responde em dobro.
 
