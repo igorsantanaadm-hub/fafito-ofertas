@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "lmd-687f9bf799cf150e8ce7338f",
-    "nome": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Pr",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-15T16:53:44+00:00"
-  },
-  {
-    "itemId": "amz-B09C4T66X3",
-    "nome": "Gran Turismo 7 PS5 Standard",
-    "score": 100,
-    "canal": "casa",
-    "postado_em": "2026-12-15T16:53:45+00:00"
-  },
-  {
-    "itemId": "shp-57113764077",
-    "nome": "Tênis de corrida, sola de borracha, parte superior em tecido",
-    "score": 88,
-    "canal": "fitness",
-    "postado_em": "2026-12-15T16:53:46+00:00"
-  },
-  {
     "itemId": "ali-1005011792432203",
     "nome": "Tênis de Corrida Masculino Marathon com Placa de Carbono, Es",
     "score": 88,
@@ -1441,6 +1420,49 @@
       "_canal": "geral",
       "_chamada": "PRA DIVIDIR OU COMER TUDO 🍪",
       "_link_bio": "https://www.mercadolivre.com.br/p/MLB65754686?matt_word=fafito&matt_tool=65165545"
+    }
+  },
+  {
+    "itemId": "lmd-6851c153cd2fe4fb974f98d7",
+    "nome": "Ventilador de Mesa Britânia 40CM Preto BVT400 - 220 Volts",
+    "score": 100,
+    "canal": "casa",
+    "postado_em": "2026-12-30T22:21:59+00:00"
+  },
+  {
+    "itemId": "ali-1005005925652493",
+    "nome": "Ulanzi MA09 Smartphone Tripé Bluetooth Selfie Stick Tripé de",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-30T22:21:59+00:00"
+  },
+  {
+    "itemId": "amz-B07XSHSCGN",
+    "nome": "Creme de Avela com Cacau FLORMEL Zero Açúcar - 150 Gramas",
+    "score": 42,
+    "canal": "",
+    "postado_em": "2026-12-30T22:22:00+00:00",
+    "produto_data": {
+      "itemId": "amz-B07XSHSCGN",
+      "productName": "Creme de Avela com Cacau FLORMEL Zero Açúcar - 150 Gramas",
+      "priceMin": 1741000,
+      "priceDiscountRate": 0.0,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B07XSHSCGN?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B07XSHSCGN?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "30/12 às 18:59",
+      "_origem_tg": "urubupromo/46176",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:urubupromo",
+      "_score": 42,
+      "_canal": "geral",
+      "_chamada": "ZERO AÇÚCAR PRA COMER SEM CULPA 🍫",
+      "_link_bio": "https://www.amazon.com.br/dp/B07XSHSCGN?tag=fafito-20"
     }
   }
 ]
