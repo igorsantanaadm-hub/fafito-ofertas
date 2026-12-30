@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-30T02:51:44.578Z",
+  "atualizado_em": "2026-12-30T03:03:29.517Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 76,
+      "usado": 81,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-30T08:00:00.000Z",
@@ -21,7 +21,7 @@
     }
   ],
   "producao": {
-    "ultima_ok": "2026-12-30T02:51:44.578Z",
+    "ultima_ok": "2026-12-30T03:03:29.517Z",
     "falhas_seguidas": 0,
     "ultimo_erro": ""
   }
