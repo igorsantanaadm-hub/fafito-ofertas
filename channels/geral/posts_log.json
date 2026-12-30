@@ -1,26 +1,5 @@
 [
   {
-    "itemId": "shp-22398125067",
-    "nome": "Jogo de Lençol Berço, Solteiro, Casal, Queen e King 2 e 3 Pe",
-    "score": 88,
-    "canal": "baby",
-    "postado_em": "2026-12-15T12:58:04+00:00"
-  },
-  {
-    "itemId": "shp-58216182510",
-    "nome": "Jaqueta Blusa Jogger Masculina com Capuz Para Frio Com Refle",
-    "score": 85,
-    "canal": "moda",
-    "postado_em": "2026-12-15T12:58:05+00:00"
-  },
-  {
-    "itemId": "shp-22694295490",
-    "nome": "Creme Natyflora Cosméticos original 50g TM 1 unidade",
-    "score": 85,
-    "canal": "beleza",
-    "postado_em": "2026-12-15T16:53:43+00:00"
-  },
-  {
     "itemId": "lmd-687f9bf799cf150e8ce7338f",
     "nome": "Teclado Mecânico Gamer Redragon Pollux, RGB, Switch Blue, Pr",
     "score": 100,
@@ -1420,5 +1399,48 @@
     "score": 88,
     "canal": "casa",
     "postado_em": "2026-12-30T03:35:36+00:00"
+  },
+  {
+    "itemId": "ali-1005012865967050",
+    "nome": "Carregador Rápido USB C GaN 65W PD 3.0 QC3.0 Adaptador de En",
+    "score": 88,
+    "canal": "tech",
+    "postado_em": "2026-12-30T20:22:51+00:00"
+  },
+  {
+    "itemId": "shp-29535501772",
+    "nome": "40 Peças / 46 Peças Jogo De Chave Catraca Caixa De Ferrament",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-30T20:22:51+00:00"
+  },
+  {
+    "itemId": "ml-MLB65754686",
+    "nome": "Alfajor Dr. Peanut Cookies & Cream - 12 Unidades de 35g",
+    "score": 85,
+    "canal": "",
+    "postado_em": "2026-12-30T20:22:52+00:00",
+    "produto_data": {
+      "itemId": "ml-MLB65754686",
+      "productName": "Alfajor Dr. Peanut Cookies & Cream - 12 Unidades de 35g",
+      "priceMin": 7890000,
+      "priceDiscountRate": 0.44,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.mercadolivre.com.br/p/MLB65754686?matt_word=fafito&matt_tool=65165545",
+      "productLink": "https://www.mercadolivre.com.br/p/MLB65754686?matt_word=fafito&matt_tool=65165545",
+      "fonte": "mercadolivre",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "30/12 às 16:05",
+      "_origem_tg": "achadosdotb/17049",
+      "imagem": "",
+      "_termo": "telegram:achadosdotb",
+      "_score": 85,
+      "_canal": "geral",
+      "_chamada": "PRA DIVIDIR OU COMER TUDO 🍪",
+      "_link_bio": "https://www.mercadolivre.com.br/p/MLB65754686?matt_word=fafito&matt_tool=65165545"
+    }
   }
 ]
