@@ -1,12 +1,5 @@
 [
   {
-    "itemId": "shp-22498650565",
-    "nome": "Kit 100 unid - Tapete Higiênico PetCharm Slim -Tamanho 50cm ",
-    "score": 88,
-    "canal": "pet",
-    "postado_em": "2026-12-16T07:45:16+00:00"
-  },
-  {
     "itemId": "amz-B0CZPSD2SC",
     "nome": "Garrafa Térmica Aerolight Transit Stanley 591ml",
     "score": 100,
@@ -1510,5 +1503,12 @@
       "_chamada": "O CHEIRINHO QUE FICA NA ROUPA 🌸",
       "_link_bio": "https://www.amazon.com.br/dp/B07HZMF512?tag=fafito-20"
     }
+  },
+  {
+    "itemId": "lmd-6b04891e2fc811261f847e2c",
+    "nome": "Livro Perdido",
+    "score": 100,
+    "canal": "livros",
+    "postado_em": "2026-12-31T23:56:20+00:00"
   }
 ]
