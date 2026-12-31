@@ -13,8 +13,8 @@ horas_sem_conferir: 3      # Amazon, Mercado Livre e Lomadee não deixam conferi
 # e estas regras decidem se sai um post, então o atraso do cron do GitHub não muda nada.
 hora_inicio: 8             # a partir das 8h00
 hora_fim: 22               # até 21h59
-minutos_entre_posts: 45    # tempo mínimo desde a última oferta do Geral
-max_posts_por_dia: 12
+minutos_entre_posts: 15    # tempo mínimo desde a última oferta do Geral
+max_posts_por_dia: 24
 canais_filiais:
   - tech
   - pet

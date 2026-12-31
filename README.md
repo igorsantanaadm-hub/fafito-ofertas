@@ -115,7 +115,7 @@ O log da execução mostra cada decisão em `[Conferência]`. Testes: `python te
 
 ## Ritmo do canal Geral
 
-O cron do GitHub atrasa horas, então o workflow tenta a cada 30 minutos e quem decide é a hora real (`src/ritmo.py`): 1 oferta por rodada, das 8h às 22h de Brasília, com 45 minutos ou mais desde a última e no máximo 12 por dia. Fora disso a rodada termina sem erro e sem postar. Tudo se ajusta em `channels/geral/config.yml`. As ofertas sem nicho, que chamam a IA, têm até 3 rodadas por dia (contadas em `channels/geral/estado.json`).
+O cron do GitHub atrasa horas, então o workflow tenta a cada 30 minutos e quem decide é a hora real (`src/ritmo.py`): 1 oferta por rodada, das 8h às 22h de Brasília, com 15 minutos ou mais desde a última e no máximo 24 por dia. Fora disso a rodada termina sem erro e sem postar. Tudo se ajusta em `channels/geral/config.yml`. As ofertas sem nicho, que chamam a IA, têm até 3 rodadas por dia (contadas em `channels/geral/estado.json`).
 
 Para ver o que sairia sem tocar no canal: workflow **Simular canal Geral** (Actions → Run workflow), ou `python src/main.py geral --simular` com `TESTE_CHAT_ID`. Posta só no chat de teste e não salva histórico, bio nem avisos VIP.
 

@@ -148,16 +148,16 @@ def post(quando, canal="tech", **extra):
             "postado_em": quando.astimezone(timezone.utc).isoformat(timespec="seconds"), **extra}
 
 
-confere("44 min depois: espera", ritmo.motivo_para_esperar(CFG, [post(brt(29, 12))], brt(29, 12, 44)) != "", True)
-confere("45 min depois: posta", ritmo.motivo_para_esperar(CFG, [post(brt(29, 12))], brt(29, 12, 45)), "")
+confere("14 min depois: espera", ritmo.motivo_para_esperar(CFG, [post(brt(29, 12))], brt(29, 12, 14)) != "", True)
+confere("15 min depois: posta", ritmo.motivo_para_esperar(CFG, [post(brt(29, 12))], brt(29, 12, 15)), "")
 manual = {"itemId": "man-1", "nome": "x", "produto_data": {"_preco_em": "29/12 às 12:00"}}  # postar_manual.py
-confere("post manual conta no intervalo", ritmo.motivo_para_esperar(CFG, [manual], brt(29, 12, 20)) != "", True)
-doze = [post(brt(29, 8) + timedelta(minutes=50 * i)) for i in range(12)]
-confere("12 no dia: para", "limite de 12" in ritmo.motivo_para_esperar(CFG, doze, brt(29, 21, 30)), True)
-confere("11 no dia: posta", ritmo.motivo_para_esperar(CFG, doze[:11], brt(29, 21, 30)), "")
-confere("dia seguinte: posta", ritmo.motivo_para_esperar(CFG, doze, brt(30, 8, 7)), "")
+confere("post manual conta no intervalo", ritmo.motivo_para_esperar(CFG, [manual], brt(29, 12, 10)) != "", True)
+cheio_24 = [post(brt(29, 8) + timedelta(minutes=30 * i)) for i in range(24)]
+confere("24 no dia: para", "limite de 24" in ritmo.motivo_para_esperar(CFG, cheio_24, brt(29, 21, 30)), True)
+confere("23 no dia: posta", ritmo.motivo_para_esperar(CFG, cheio_24[:23], brt(29, 21, 30)), "")
+confere("dia seguinte: posta", ritmo.motivo_para_esperar(CFG, cheio_24, brt(30, 8, 7)), "")
 confere("o dia vira na meia-noite de Brasília, não na do UTC",
-        "limite" in ritmo.motivo_para_esperar(CFG, doze[1:] + [post(brt(29, 8, 1))], brt(29, 21, 50)), True)
+        "limite" in ritmo.motivo_para_esperar(CFG, cheio_24[1:] + [post(brt(29, 8, 1))], brt(29, 21, 50)), True)
 
 with tempfile.TemporaryDirectory() as tmp:
     estado = Path(tmp) / "geral" / "estado.json"
@@ -290,12 +290,12 @@ with tempfile.TemporaryDirectory() as tmp:
     confere("de madrugada: não posta, não falha, não salva", (enviados, encerrou, r.geral.exists()), ([], [], False))
     r.rodar(brt(29, 12))
     confere("uma oferta por rodada", len(enviados), 1)
-    r.rodar(brt(29, 12, 30))
-    confere("30 min depois não posta", len(enviados), 1)
-    for h, m in ((12, 45), (13, 30)):
+    r.rodar(brt(29, 12, 10))
+    confere("10 min depois não posta", len(enviados), 1)
+    for h, m in ((12, 15), (12, 30)):
         r.rodar(brt(29, h, m))
     confere("rodízio com 1 por rodada", sorted(e["canal"] for e in r.log()), ["moda", "pet", "tech"])
-    r.rodar(brt(29, 14, 0))  # não dá 45 min
+    r.rodar(brt(29, 12, 40))  # não dá 15 min
     confere("continua em 3", len(enviados), 3)
 
     # 21h59 na entrada, 22h na hora do envio
@@ -319,10 +319,10 @@ with tempfile.TemporaryDirectory() as tmp:
         Relogio.agora = brt(29, 0, 7) + timedelta(minutes=15 * i)
         main.run_geral(CFG_DIA, r.geral)
     horas = [datetime.fromisoformat(e["postado_em"]).astimezone(BRT) for e in r.log()]
-    confere("limite de 12 no dia", len(horas), 12)
+    confere("limite de 24 no dia", len(horas), 24)
     confere("todas na janela", all(8 <= x.hour < 22 for x in horas), True)
-    confere("45 min entre elas", min(b - a for a, b in zip(horas, horas[1:])) >= timedelta(minutes=45), True)
-    confere("rodízio igual no dia", {f: sum(e["canal"] == f for e in r.log()) for f in FILIAIS}, dict.fromkeys(FILIAIS, 4))
+    confere("15 min entre elas", min(b - a for a, b in zip(horas, horas[1:])) >= timedelta(minutes=15), True)
+    confere("rodízio igual no dia", {f: sum(e["canal"] == f for e in r.log()) for f in FILIAIS}, dict.fromkeys(FILIAIS, 8))
     canais = [e["canal"] for e in r.log()]
     confere("nunca o mesmo canal duas vezes seguidas", any(a == b for a, b in zip(canais, canais[1:])), False)
 
@@ -385,7 +385,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # ------------------------------------------------------------------ config e workflows
 confere("valores no config.yml", [CFG[k] for k in ("hora_inicio", "hora_fim", "minutos_entre_posts", "max_posts_por_dia",
-        "max_posts_per_run", "horas_sem_conferir", "max_rodadas_sem_nicho_dia")], [8, 22, 45, 12, 1, 3, 3])
+        "max_posts_per_run", "horas_sem_conferir", "max_rodadas_sem_nicho_dia")], [8, 22, 15, 24, 1, 3, 3])
 
 
 def workflow(nome):

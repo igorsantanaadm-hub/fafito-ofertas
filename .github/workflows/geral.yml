@@ -24,7 +24,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # a main de agora, não a da hora em que a rodada entrou na fila: com o histórico velho,
-          # a rodada seguinte não veria o último post e sairia antes dos 45 minutos (ou em dobro)
+          # a rodada seguinte não veria o último post e sairia antes do intervalo mínimo (ou em dobro)
           ref: main
 
       - name: Configurar Python

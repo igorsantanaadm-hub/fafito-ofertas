@@ -13,7 +13,7 @@ from pathlib import Path
 from conferir import visto_em
 
 BRT = timezone(timedelta(hours=-3))
-PADRAO = {"hora_inicio": 8, "hora_fim": 22, "minutos_entre_posts": 45, "max_posts_por_dia": 12,
+PADRAO = {"hora_inicio": 8, "hora_fim": 22, "minutos_entre_posts": 15, "max_posts_por_dia": 24,
           "max_rodadas_sem_nicho_dia": 3, "horas_entre_rodadas_sem_nicho": 4}
 
 
