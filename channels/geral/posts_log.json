@@ -1,12 +1,5 @@
 [
   {
-    "itemId": "shp-58255134868",
-    "nome": "Kit de 10/20/30/40 Carrinhos de Brinquedo de Metal com Caixa",
-    "score": 85,
-    "canal": "baby",
-    "postado_em": "2026-12-16T06:44:05+00:00"
-  },
-  {
     "itemId": "shp-22498650565",
     "nome": "Kit 100 unid - Tapete Higiênico PetCharm Slim -Tamanho 50cm ",
     "score": 88,
@@ -1485,6 +1478,37 @@
       "_canal": "geral",
       "_chamada": "PARA O CAFÉ DA TARDE ☕",
       "_link_bio": "https://www.amazon.com.br/dp/B004Z99POE?tag=fafito-20"
+    }
+  },
+  {
+    "itemId": "amz-B07HZMF512",
+    "nome": "Ypê Amaciante Tradicional Aconchego 2L",
+    "score": 42,
+    "canal": "",
+    "postado_em": "2026-12-31T18:40:00+00:00",
+    "produto_data": {
+      "itemId": "amz-B07HZMF512",
+      "productName": "Ypê Amaciante Tradicional Aconchego 2L",
+      "priceMin": 1101000,
+      "priceDiscountRate": 0.0,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B07HZMF512?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B07HZMF512?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [
+        "Preço com Programe e Poupe"
+      ],
+      "_preco_em": "31/12 às 14:15",
+      "_origem_tg": "urubupromo/46185",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:urubupromo",
+      "_score": 42,
+      "_canal": "geral",
+      "_chamada": "O CHEIRINHO QUE FICA NA ROUPA 🌸",
+      "_link_bio": "https://www.amazon.com.br/dp/B07HZMF512?tag=fafito-20"
     }
   }
 ]
