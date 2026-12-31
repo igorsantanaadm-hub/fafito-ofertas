@@ -67,11 +67,11 @@ def _canais() -> dict:
 # torta), tenta a próxima; se todas falharem, classificar() devolve None.
 #   1. Gemini Flash-Lite  — GEMINI_API_KEY (testado: 97% sozinho na bateria)
 #   2. Gemini Flash       — mesma chave, cota separada por modelo
-#   3. Groq (Llama 3.3)   — só se existir o secret GROQ_API_KEY (console.groq.com,
+#   3. Groq (GPT-OSS 120B) — só se existir o secret GROQ_API_KEY (console.groq.com,
 #                           grátis, sem cartão). Opcional.
 GEMINI_MODELO = os.getenv("GEMINI_MODELO", "gemini-flash-lite-latest")
 GEMINI_RESERVA = os.getenv("GEMINI_RESERVA", "gemini-flash-latest")
-GROQ_MODELO = os.getenv("GROQ_MODELO", "llama-3.3-70b-versatile")
+GROQ_MODELO = os.getenv("GROQ_MODELO", "openai/gpt-oss-120b")  # o Llama 3.3 saiu do plano grátis em 16/08/2026
 
 
 SEM_NICHO = "geral"  # "canal" especial: 1 = não cabe em nenhum nicho (sai direto no Geral)
@@ -214,6 +214,8 @@ def classificar_groq(canal: str, nomes: list) -> list | None:
         "https://api.groq.com/openai/v1/chat/completions",
         {"Authorization": f"Bearer {chave}", "Content-Type": "application/json"},
         {"model": GROQ_MODELO, "temperature": 0,
+         # o gpt-oss "pensa" antes de responder: pouco basta para um 0 ou 1, e gasta menos cota
+         **({"reasoning_effort": "low"} if "gpt-oss" in GROQ_MODELO else {}),
          "response_format": {"type": "json_object"},
          "messages": [{"role": "user", "content": _prompt(canal, nomes)}]},
         espera_429=False,
