@@ -2,9 +2,11 @@ name: Canal Geral (Hub)
 
 on:
   schedule:
-    - cron: '30 13 * * *'    # 10h30 horário de Brasília (UTC-3)
-    - cron: '30 16 * * *'    # 13h30 horário de Brasília (UTC-3)
-    - cron: '30 23 * * *'    # 20h30 horário de Brasília (UTC-3)
+    # Tentativas a cada 30 minutos, das 8h07 às 21h37 de Brasília (UTC-3). Quem decide se sai um post é o
+    # src/ritmo.py, pela hora real (janela, intervalo e limite em channels/geral/config.yml): rodada
+    # atrasada pelo GitHub termina sem postar. Fora do minuto 0, que é o mais congestionado.
+    - cron: '7,37 11-23 * * *'   # 8h07 às 20h37
+    - cron: '7,37 0 * * *'       # 21h07 e 21h37
   workflow_dispatch:
 
 # Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro
@@ -21,6 +23,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # a main de agora, não a da hora em que a rodada entrou na fila: com o histórico velho,
+          # a rodada seguinte não veria o último post e sairia antes dos 45 minutos (ou em dobro)
+          ref: main
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -50,7 +55,9 @@ jobs:
         run: |
           git config user.email "bot@fafito-ofertas"
           git config user.name "Fafito Ofertas Bot"
-          [ -f channels/geral/posts_log.json ] && git add channels/geral/posts_log.json || true
+          for arquivo in channels/geral/posts_log.json channels/geral/estado.json; do
+            if [ -f "$arquivo" ]; then git add "$arquivo"; fi
+          done
           git diff --cached --quiet || git commit -m "log: posts geral $(date +%Y-%m-%d-%H%M)"
           # commita antes do pull: o rebase recusa rodar com mudança não commitada
           # vários canais podem salvar ao mesmo tempo: se o push for recusado, puxa e tenta de novo

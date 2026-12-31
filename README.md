@@ -105,12 +105,19 @@ Amazon e Shopee tiradas de canais do Telegram só aparecem em promoção, então
 
 ## Conferência de preço antes do repost no Geral
 
-O Geral reposta o que saiu nos canais de nicho, às vezes horas depois. Antes de cada repost (`src/conferir.py`):
+O Geral reposta o que saiu nos canais de nicho, às vezes horas depois. Imediatamente antes de cada envio (`src/conferir.py`), também nas ofertas sem nicho:
 
 - **AliExpress e Shopee**: o robô pergunta o preço de agora na API oficial. Se acabou, subiu mais de 2% ou perdeu o desconto, não sai e entra o próximo do mesmo canal. Se baixou, sai com o preço novo.
-- **Amazon, Lomadee ou API fora do ar**: não dá para conferir, então só sai post de até 6 horas (`horas_sem_conferir` em `channels/geral/config.yml`).
+- **Amazon, Mercado Livre, Lomadee ou API fora do ar**: não dá para conferir, então só sai preço visto há até 3 horas (`horas_sem_conferir` em `channels/geral/config.yml`). A idade conta da hora em que o preço foi visto ("Preço de 29/12 às 11:58"), não da hora do post no nicho.
+- **Produto trocado**: quando a oferta veio de um canal do Telegram, o nome é comparado com o título da loja (`src/comparar.py`): marca, modelo (3 x 3s), versão (Pro, Plus...) e variante (mm, GB, V, ml, kg, unidades). Se divergir, não sai, e o log diz o motivo. O título vem da API da Shopee, da vitrine do Mercado Livre ou, na Amazon, do cartão que o Telegram mostra no post do nosso canal de nicho (a página da Amazon continua sem ser aberta). Sem título, o log diz "produto não conferido" e vale o limite de 3 horas.
 
-O log da execução mostra cada decisão em `[Conferência]`. Teste: `python tests/teste_conferir.py`.
+O log da execução mostra cada decisão em `[Conferência]`. Testes: `python tests/teste_conferir.py` e `python tests/teste_geral.py`.
+
+## Ritmo do canal Geral
+
+O cron do GitHub atrasa horas, então o workflow tenta a cada 30 minutos e quem decide é a hora real (`src/ritmo.py`): 1 oferta por rodada, das 8h às 22h de Brasília, com 45 minutos ou mais desde a última e no máximo 12 por dia. Fora disso a rodada termina sem erro e sem postar. Tudo se ajusta em `channels/geral/config.yml`. As ofertas sem nicho, que chamam a IA, têm até 3 rodadas por dia (contadas em `channels/geral/estado.json`).
+
+Para ver o que sairia sem tocar no canal: workflow **Simular canal Geral** (Actions → Run workflow), ou `python src/main.py geral --simular` com `TESTE_CHAT_ID`. Posta só no chat de teste e não salva histórico, bio nem avisos VIP.
 
 ## Página "link na bio"
 

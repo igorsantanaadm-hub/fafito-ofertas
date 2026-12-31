@@ -4,10 +4,17 @@ telegram_channel: "-1004316191192"
 # Ele reposta os melhores produtos dos canais filiais.
 # Configurações de curadoria para o repost:
 min_score_repost: 85       # só reposta produtos de alta pontuação
-max_posts_per_run: 5       # pode postar mais pois agrega vários canais
+max_posts_per_run: 1       # uma oferta por rodada: em bloco ninguém lê
 max_por_filial: 1          # no máximo 1 produto de cada canal por execução (variedade)
 janela_filial: 12          # só os 12 posts mais recentes de cada canal (preço ainda vale)
-horas_sem_conferir: 6      # Amazon e Lomadee não deixam conferir o preço: só reposta post de até 6 horas
+horas_sem_conferir: 3      # Amazon, Mercado Livre e Lomadee não deixam conferir o preço: só sai preço visto há até 3 horas
+
+# Ritmo (src/ritmo.py), sempre no horário de Brasília e pela hora real. O workflow tenta a cada 30 minutos
+# e estas regras decidem se sai um post, então o atraso do cron do GitHub não muda nada.
+hora_inicio: 8             # a partir das 8h00
+hora_fim: 22               # até 21h59
+minutos_entre_posts: 45    # tempo mínimo desde a última oferta do Geral
+max_posts_por_dia: 12
 canais_filiais:
   - tech
   - pet
@@ -21,8 +28,10 @@ canais_filiais:
 # Ofertas dos canais públicos (channels/fontes_telegram.yml) que não cabem em nenhum nicho, como
 # café e chocolate: saem direto aqui. 0 desliga.
 max_sem_nicho: 1
+max_rodadas_sem_nicho_dia: 3     # cada uma chama a IA (cota grátis do Gemini/Groq, dividida com os nichos)
+horas_entre_rodadas_sem_nicho: 4 # espalha as 3 pelo dia
 min_desconto_sem_nicho: 15
-telegram_horas: 6          # o Geral roda 3 vezes por dia: olha as últimas 6 horas
+telegram_horas: 6          # olha as últimas 6 horas (o que não dá para conferir ainda respeita horas_sem_conferir)
 recusados:
   - cerveja
   - whisky

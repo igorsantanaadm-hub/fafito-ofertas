@@ -5,6 +5,7 @@ import time
 import requests
 
 from curator import envio_nacional
+from nomes import cortar, nome_exibicao
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
@@ -76,7 +77,7 @@ def formatar_mensagem(p: dict, botao: bool = False) -> str:
     """Formata a mensagem de oferta para o Telegram com Markdown.
     botao=True: sem o link no texto (ele vai no botão "PEGAR OFERTA" abaixo do post)."""
     # Nome reescrito pelo redator (títulos do AliExpress vêm traduzidos por máquina)
-    nome = _esc((p.get("_nome") or p["productName"])[:60])
+    nome = _esc(nome_exibicao(p.get("_nome") or p["productName"]))
     preco = p["priceMin"] / 100_000
     # Desconto só vale entre 0 e 100%: a loja às vezes manda 100% (ou mais) por engano,
     # e aí a conta do preço "De" dividiria por zero. Nesse caso o post mostra só o preço.
@@ -145,8 +146,8 @@ def _validade(fim: str) -> str:
 def formatar_campanha(c: dict, link: str, canal: str) -> str:
     """Post de cupom (código) ou oferta (promoção da loja) da Lomadee."""
     eh_cupom = c.get("type") == "GenericCoupon"
-    titulo = _esc((c.get("name") or "Oferta especial")[:80])
-    descricao = _esc((c.get("description") or "").strip()[:200])
+    titulo = _esc(cortar(c.get("name") or "Oferta especial", 80))
+    descricao = _esc(cortar(c.get("description") or "", 200))
     validade = _validade((c.get("period") or {}).get("endAt") or "")
     tags = " ".join(f"\\#{t}" for t in HASHTAGS.get(canal, ["oferta"]))
 
@@ -167,7 +168,7 @@ def formatar_campanha(c: dict, link: str, canal: str) -> str:
 def formatar_lembrete(e: dict, canal: str, hora: str) -> str:
     """Aviso de último dia de um cupom já postado (radar de cupons). e = registro do log."""
     loja = _esc(e.get("loja") or "")
-    titulo = _esc(str(e.get("nome") or "")[:80])
+    titulo = _esc(cortar(e.get("nome") or "", 80))
     codigo = str(e.get("codigo", "")).replace("\\", "").replace("`", "")
     tags = " ".join(f"\\#{t}" for t in HASHTAGS.get(canal, ["oferta"]))
     linhas = [f"⏰ *ÚLTIMO DIA* do cupom{' ' + loja if loja else ''}",

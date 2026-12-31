@@ -96,6 +96,20 @@ def ler_posts(pagina: str) -> list:
     return sorted(posts, key=lambda p: p["id"])
 
 
+def titulos_das_previas(pagina: str) -> dict:
+    """{ASIN: título} do cartão que o Telegram mostra embaixo do post com link da Amazon. É o título da
+    própria loja, lido na página pública do canal: a página da Amazon continua sem ser aberta."""
+    titulos = {}
+    for bloco in pagina.split('<div class="tgme_widget_message_wrap')[1:]:
+        link = re.search(r'tgme_widget_message_link_preview"[^>]*href="([^"]+)"', bloco)
+        titulo = re.search(r'class="link_preview_title"[^>]*>([\s\S]*?)</div>', bloco)
+        asin = _asin(html_mod.unescape(link.group(1))) if link else ""
+        texto = " ".join(html_mod.unescape(re.sub(r"<[^>]+>", "", titulo.group(1))).split()) if titulo else ""
+        if asin and len(texto.split()) > 1 and not re.match(r"^(?:www\.)?amazon\b", texto, re.I):
+            titulos[asin] = texto
+    return titulos
+
+
 def baixar_canal(canal: str) -> list:
     resp = requests.get(f"https://t.me/s/{canal}", timeout=20, headers=CABECALHO)
     resp.raise_for_status()
@@ -450,7 +464,9 @@ def _produto_texto(o: dict, fonte: str, item_id: str, link: str) -> dict | None:
             "priceDiscountRate": round(desconto, 4), "ratingStar": None, "sales": None, "freeShipping": None,
             "offerLink": link, "productLink": link, "fonte": fonte, "_cupom": o["cupom"],
             "_condicoes": o.get("condicoes") or [],
-            "_preco_em": f"{quando:%d/%m} às {quando:%H:%M}", "_origem_tg": o["origem"]}
+            "_preco_em": f"{quando:%d/%m} às {quando:%H:%M}", "_origem_tg": o["origem"],
+            # como a loja chama o produto (API da Shopee, vitrine do Mercado Livre): conferir.py compara com o nome
+            **({"_titulo_loja": o["titulo"]} if o.get("titulo") else {})}
 
 
 def _aliexpress_por_ids(ofertas: list, cfg: dict) -> list:
@@ -488,6 +504,7 @@ def _completar_shopee(o: dict) -> str:
         return ""
     if not item:
         return ""
+    o["titulo"] = item.get("productName") or ""
     atual = shp._normalizar(dict(item, offerLink="-"))
     preco = atual["priceMin"] / 100_000
     cheio = preco / (1 - atual["priceDiscountRate"]) if 0 < atual["priceDiscountRate"] < 1 else preco
@@ -512,6 +529,7 @@ def _completar_ml(o: dict) -> str:
         return ""
     if not achado:
         return ""
+    o["titulo"] = achado["nome"]
     o["chave"], o["nome"] = achado["url"], o["nome"] or achado["nome"]
     cheio = achado["antigo"] or achado["preco"]
     if not o["antigo"] and 0 < o["preco"] < cheio <= o["preco"] * 3:

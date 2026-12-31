@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import aliexpress_fetch as ali  # noqa: E402
 import main  # noqa: E402
-main.ofertas_sem_nicho = lambda cfg, log: []  # testado em teste_novidades.py (aqui iria à internet)
+main.ofertas_sem_nicho = lambda cfg, log, *a: []  # testado em teste_novidades.py (aqui iria à internet)
 import shopee_fetch as shp  # noqa: E402
 from conferir import conferir  # noqa: E402
 
@@ -113,8 +113,8 @@ confere("Shopee do Telegram com cupom não compara", resumo(conferir(dict(tg, _c
 confere("Shopee do Telegram com cupom, antigo", conferir(dict(tg, _cupom="VALE"), h(9))[0], None)
 
 for fonte in ("amazon", "lomadee"):
-    confere(f"{fonte} recente", resumo(conferir(prod(fonte), h(5))), 100)
-    confere(f"{fonte} antigo", conferir(prod(fonte), h(7))[0], None)
+    confere(f"{fonte} recente", resumo(conferir(prod(fonte), h(2.9))), 100)
+    confere(f"{fonte} antigo", conferir(prod(fonte), h(3.1))[0], None)
     confere(f"{fonte} sem data", conferir(prod(fonte), "")[0], None)
     confere(f"{fonte}, limite do config", resumo(conferir(prod(fonte), h(7), 8)), 100)
 
@@ -137,6 +137,8 @@ with tempfile.TemporaryDirectory() as tmp:
     postados = []
     main.postar_oferta = lambda canal, p, extra="": postados.append((p["itemId"], p["priceMin"]))
     main._encerrar_com_falhas = lambda f: None
+    meio_dia = datetime(2026, 12, 30, 15, tzinfo=timezone.utc)  # 12h em Brasília, dentro da janela
+    main.agora_utc = lambda: meio_dia
     main.run_geral({"telegram_channel": "x", "canais_filiais": ["tech"]}, Path(tmp) / "channels/geral/posts_log.json")
     confere("Geral pula o que subiu e usa o preço novo", postados, [("ali-333", 9_000_000)])
     confere("log do canal de nicho não muda", (pasta / "posts_log.json").read_text(encoding="utf-8"), log)

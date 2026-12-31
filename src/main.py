@@ -4,7 +4,8 @@ main.py — Orquestrador do Canal de Ofertas
 Uso:
     python src/main.py tech          # roda canal tech com API real
     python src/main.py tech --mock   # roda com dados mockados
-    python src/main.py geral         # reposta os melhores dos filiais
+    python src/main.py geral         # reposta os melhores dos filiais (1 por rodada, ritmo.py)
+    python src/main.py geral --simular   # a mesma seleção, postada só no TESTE_CHAT_ID; não salva nada
 """
 
 import os
@@ -34,7 +35,8 @@ from publisher import (formatar_mensagem, formatar_campanha, postar, postar_ofer
                        formatar_lembrete, _validade)
 import cupom_arte
 import historico
-from conferir import conferir, HORAS_SEM_CONFERIR
+from conferir import conferir, idade_do_preco, tem_consulta, HORAS_SEM_CONFERIR
+import ritmo
 import vip
 import bio
 from rastreio import sub_id, link_com_origem
@@ -70,9 +72,14 @@ def filtrar_nicho(canal: str, nome_canal: str, candidatos: list, nomes_postados:
     return [p for p in candidatos if id(p) not in barrados]
 
 
+def agora_utc() -> datetime:
+    """A hora real. Os testes trocam esta função para simular outro horário."""
+    return datetime.now(timezone.utc)
+
+
 def _agora() -> str:
     """Hora do post no log (UTC, ISO), para regras por tempo como a dos cupons."""
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return agora_utc().isoformat(timespec="seconds")
 
 
 def intercalar_fontes(candidatos: list) -> list:
@@ -241,7 +248,9 @@ def lojas_com_cupom_recente(log: list, dias: float) -> set:
     return lojas
 
 
-def run(canal: str, mock: bool = False):
+def run(canal: str, mock: bool = False, simular: bool = False):
+    if simular and canal != "geral":
+        raise ValueError("--simular só existe no canal geral")
     cfg_path = PROJECT_ROOT / f"channels/{canal}/config.yml"
     log_path = PROJECT_ROOT / f"channels/{canal}/posts_log.json"
 
@@ -253,7 +262,7 @@ def run(canal: str, mock: bool = False):
 
     # Canal geral: repost dos filiais
     if canal == "geral":
-        run_geral(cfg, log_path)
+        run_geral(cfg, log_path, simular)
         return
 
     # Carrega historico para evitar repetir produtos
@@ -514,7 +523,7 @@ def _encerrar_com_falhas(falhas: list):
     o workflow salva o log mesmo assim (if: always()) e manda o alerta.
     """
     # vigia de riscos (10/12/2026): a Central conta as rodadas seguidas que falharam (dados/cotas.json)
-    if "--mock" not in sys.argv:
+    if "--mock" not in sys.argv and "--simular" not in sys.argv:
         import cotas
         canal = sys.argv[1] if len(sys.argv) > 1 else "?"
         cotas.producao(not falhas, f"{canal}: " + "; ".join(str(f) for f in falhas))
@@ -528,12 +537,12 @@ def _encerrar_com_falhas(falhas: list):
         sys.exit(1)
 
 
-def ofertas_sem_nicho(cfg: dict, log_geral: list) -> list:
+def ofertas_sem_nicho(cfg: dict, log_geral: list, antes_da_ia=lambda: None) -> list:
     """Ofertas dos canais públicos que não cabem em nenhum canal de nicho (café, chocolate, limpeza...):
-    antes se perdiam, agora saem direto no Geral. Até max_sem_nicho por execução (0 desliga). Sem a
-    resposta da IA não sai nada: não dá para saber se a oferta é de um nicho."""
-    maximo = int(cfg.get("max_sem_nicho", 1))
-    if maximo <= 0:
+    antes se perdiam, agora saem direto no Geral. Devolve da melhor para a pior; quem posta para na
+    primeira que passar na conferência (max_sem_nicho: 0 desliga). Sem a resposta da IA não sai nada:
+    não dá para saber se a oferta é de um nicho. antes_da_ia: chamada logo antes de gastar a cota."""
+    if int(cfg.get("max_sem_nicho", 1)) <= 0:
         return []
     try:
         produtos = buscar_produtos_telegram("geral", cfg)
@@ -545,45 +554,39 @@ def ofertas_sem_nicho(cfg: dict, log_geral: list) -> list:
     produtos = [p for p in produtos if str(p["itemId"]) not in ids
                 and not termo_recusado(p["productName"], cfg.get("recusados") or [])
                 and not loja_bloqueada(p.get("productLink", ""))
-                and not parecido(palavras_produto(p["productName"]), nomes)][:MAX_CLASSIFICAR]
+                and not parecido(palavras_produto(p["productName"]), nomes)]
+    # O preço que não dá para perguntar à loja e já está velho não vai sair: nem gasta a IA com ele
+    horas_max = float(cfg.get("horas_sem_conferir", HORAS_SEM_CONFERIR))
+    produtos = [p for p in produtos if tem_consulta(p) or not p.get("_preco_em")
+                or idade_do_preco(p, agora=agora_utc()) <= horas_max][:MAX_CLASSIFICAR]
     if not produtos:
         return []
+    antes_da_ia()
     votos, provedor = classificar(SEM_NICHO, [p["productName"] for p in produtos])
     if votos is None:
         print("[Geral] Ofertas sem nicho: a IA não respondeu, nada sai nesta rodada")
         return []
-    livres = selecionar_top([p for p, ok in zip(produtos, votos) if ok], min_score=0, top_n=maximo,
+    livres = selecionar_top([p for p, ok in zip(produtos, votos) if ok], min_score=0, top_n=len(produtos),
                             min_desconto=cfg.get("min_desconto_sem_nicho", 15))
     print(f"[Geral] Ofertas sem nicho ({provedor}): {len(produtos)} avaliadas, {sum(votos)} sem nicho, "
-          f"{len(livres)} para postar")
+          f"{len(livres)} com o desconto mínimo")
     for p in livres:
         p["_canal"] = "geral"
-        redator.aplicar(p, "geral")
     return livres
 
 
-def run_geral(cfg: dict, log_path: Path):
-    """
-    Canal geral: agrega os melhores produtos dos logs dos canais filiais
-    e reposta os que ainda não foram publicados no canal geral.
-    """
-    canal_geral = cfg["telegram_channel"]
+def candidatos_dos_filiais(cfg: dict, log_geral: list) -> list:
+    """Posts dos canais de nicho que podem sair no Geral, na ordem do rodízio: [(entry, filial, cfg_filial)]."""
     min_score = cfg.get("min_score_repost", 85)
-    max_posts = cfg.get("max_posts_per_run", 5)
     filiais = cfg.get("canais_filiais", [])
-    # Variedade: até max_por_filial produtos de cada canal por execução, só dos
-    # janela_filial posts mais recentes de cada um (o resto já saiu há dias e o
+    # Variedade: só dos janela_filial posts mais recentes de cada um (o resto já saiu há dias e o
     # preço pode ter mudado). Antes saíam 3 itens de Apple Watch numa rodada e
     # ventiladores de ontem, porque o empate em score 100 favorecia os mais antigos.
-    max_por_filial = cfg.get("max_por_filial", 1)
     janela = cfg.get("janela_filial", 12)
 
-    # Carrega log do canal geral para evitar repetições
-    log_geral = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
     ja_postados_geral = {str(p["itemId"]) for p in log_geral}
 
     candidatos = []
-    convites = {}  # filial → rodapé "Mais ofertas assim no 👉 @canal"
 
     for filial in filiais:
         log_filial_path = PROJECT_ROOT / f"channels/{filial}/posts_log.json"
@@ -603,9 +606,6 @@ def run_geral(cfg: dict, log_path: Path):
                 cfg_filial = yaml.safe_load(f) or {}
         recusados = cfg_filial.get("recusados") or []
         exigidos = cfg_filial.get("exigidos") or []
-        # @ público do canal de nicho: vira o convite no rodapé do repost
-        convites[filial] = convite_nicho(cfg_filial.get("link_publico") or "",
-                                        cfg_filial.get("channel_name") or filial)
 
         recentes = [e for e in log_filial if not str(e.get("itemId", "")).startswith("cmp-")][-janela:]
         for recencia, entry in enumerate(reversed(recentes)):  # 0 = post mais novo do canal
@@ -630,95 +630,138 @@ def run_geral(cfg: dict, log_path: Path):
                 print(f"[Geral] Sem palavra do nicho ({filial}): {nome[:50]}")
                 continue
 
-            candidatos.append((entry, filial, recencia))
+            candidatos.append((entry, filial, recencia, cfg_filial))
 
     if not candidatos:
         print("[Geral] Nenhum produto dos filiais atingiu o score minimo para repost")
 
-    # Ordem: primeiro os canais que apareceram menos nos últimos posts do Geral
-    # (rodízio), depois score, depois o mais recente. Sem repetir o mesmo produto
-    # ou um quase igual (outra loja, outro canal, 127V/220V).
-    uso = {}
-    for e in log_geral[-15:]:
+    # Rodízio, que vale de uma rodada para a outra: primeiro os canais que apareceram menos nos últimos
+    # posts do Geral e, no empate, o que está há mais tempo sem aparecer; depois score e o mais recente.
+    uso, ultima = {}, {}
+    for pos, e in enumerate(log_geral[-15:]):
         if e.get("canal"):
             uso[e["canal"]] = uso.get(e["canal"], 0) + 1
-    candidatos.sort(key=lambda c: (uso.get(c[1], 0), -c[0].get("score", 0), c[2]))
+            ultima[e["canal"]] = pos
+    candidatos.sort(key=lambda c: (uso.get(c[1], 0), ultima.get(c[1], -1), -c[0].get("score", 0), c[2]))
+    return [(entry, filial, cfg_filial) for entry, filial, _, cfg_filial in candidatos]
+
+
+def fila_do_geral(cfg: dict, log_geral: list, estado_path: Path, simular: bool):
+    """Entrega uma oferta por vez, na ordem em que devem ser tentadas. Quem posta para quando conseguir,
+    então a IA e as lojas só são consultadas até a primeira que servir."""
+    # Até 3 vezes por dia a vaga é das ofertas sem nicho (chamam a IA). Se nenhuma servir, segue o rodízio
+    if ritmo.vez_do_sem_nicho(cfg, ritmo.ler_estado(estado_path), agora_utc()):
+        anotar = (lambda: None) if simular else (lambda: ritmo.anotar_sem_nicho(estado_path, agora_utc()))
+        for p in ofertas_sem_nicho(cfg, log_geral, anotar):
+            yield ({"itemId": p["itemId"], "nome": p["productName"][:60], "score": p.get("_score", 0),
+                    "produto_data": p, "_novo": True}, "", {})
+    yield from candidatos_dos_filiais(cfg, log_geral)
+
+
+def run_geral(cfg: dict, log_path: Path, simular: bool = False):
+    """
+    Canal geral: posta a melhor oferta que ainda não saiu nele, dos canais filiais ou sem nicho.
+    Uma por rodada, na janela e no intervalo do config.yml (ritmo.py). Preço e produto são
+    conferidos imediatamente antes do envio (conferir.py).
+    simular: ignora o ritmo (só mostra se postaria agora), posta no TESTE_CHAT_ID e não salva nada.
+    """
+    destino = cfg["telegram_channel"]
+    if simular:
+        destino = os.getenv("TESTE_CHAT_ID", "").strip()
+        if not destino or destino == str(cfg["telegram_channel"]):
+            raise ValueError("--simular precisa de TESTE_CHAT_ID com um chat de teste, diferente do canal")
+
+    log_geral = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
+    espera = ritmo.motivo_para_esperar(cfg, log_geral, agora_utc())
+    if simular:
+        print(f"[Simulação] A rodada real postaria agora? {'NÃO: ' + espera if espera else 'SIM'}")
+    elif espera:
+        print(f"[Geral] Nada a postar agora: {espera}")
+        return
+
+    max_posts = cfg.get("max_posts_per_run", 1)
+    limites = {"": cfg.get("max_sem_nicho", 1)}  # filial → máximo por rodada ("" = sem nicho)
+    horas_max = float(cfg.get("horas_sem_conferir", HORAS_SEM_CONFERIR))
+    # Sem repetir o mesmo produto ou um quase igual (outra loja, outro canal, 127V/220V)
     nomes_geral = {chave_produto(e.get("nome", "")) for e in log_geral}
     palavras_geral = [palavras_produto(e.get("nome", "")) for e in log_geral]
-    selecionados = []
-    por_filial = {}
-    for entry, filial, _ in candidatos:
-        if len(selecionados) >= max_posts:
+    falhas, novos, por_filial = [], [], {}
+    postados = 0
+
+    for entry, filial, cfg_filial in fila_do_geral(cfg, log_geral, log_path.parent / "estado.json", simular):
+        if postados >= max_posts:
             break
-        if por_filial.get(filial, 0) >= max_por_filial:
+        if por_filial.get(filial, 0) >= limites.get(filial, cfg.get("max_por_filial", 1)):
             continue
-        nome = (entry.get("produto_data") or {}).get("productName") or entry.get("nome", "")
-        chave = chave_produto(entry.get("nome", ""))
-        palavras = palavras_produto(nome)
+        p = entry.get("produto_data")
+        nome = (p or {}).get("productName") or entry.get("nome", "")
+        chave, palavras = chave_produto(entry.get("nome", "")), palavras_produto(nome)
         if chave in nomes_geral or parecido(palavras, palavras_geral):
             continue
-        # Preço de agora na loja; se não serve mais, tenta o próximo do mesmo canal
-        if entry.get("produto_data"):
-            produto, motivo = conferir(entry["produto_data"], entry.get("postado_em") or "",
-                                       float(cfg.get("horas_sem_conferir", HORAS_SEM_CONFERIR)))
-            print(f"[Conferência] {'ok' if produto else 'NÃO SAI'} ({filial}) {nome[:45]}: {motivo}")
-            if not produto:
-                continue
-            entry = dict(entry, produto_data=produto)
-        nomes_geral.add(chave)
-        palavras_geral.append(palavras)
-        por_filial[filial] = por_filial.get(filial, 0) + 1
-        entry = dict(entry, _filial=filial)
-        selecionados.append(entry)
-
-    print(f"[Geral] {len(selecionados)} produto(s) selecionados para repost")
-    novos = ofertas_sem_nicho(cfg, log_geral)
-    selecionados += [{"itemId": p["itemId"], "nome": p["productName"][:60], "score": p.get("_score", 0),
-                      "produto_data": p, "_filial": "", "_novo": True} for p in novos]
-
-    falhas = []
-    repostados = 0
-    for entry in selecionados:
-        # Reconstrói a mensagem a partir dos dados salvos no log
-        p = entry.get("produto_data")
         if not p:
-            print(f"[Geral] Produto sem dados completos no log, pulando: {entry.get('nome', '')}")
+            print(f"[Geral] Produto sem dados completos no log, pulando: {nome}")
             continue
-        # Lomadee: link com o sub-ID do Geral, para a métrica separar o repost do post no nicho
-        if p.get("fonte") in ("lomadee", "shopee"):
-            p = dict(p, offerLink=link_com_origem(p, "tg", "geral"))
+
+        def confere(produto):
+            return conferir(produto, entry.get("postado_em") or "", horas_max, agora_utc(),
+                            cfg_filial.get("link_publico") or "")
+        origem = filial or "sem nicho"
+        p, motivo = confere(p)
+        if p and entry.get("_novo"):
+            # A chamada da IA pode demorar minutos: escreve só para a que vai sair e confere de novo depois
+            redator.aplicar(p, "geral")
+            p, motivo = confere(p)
+        # Lomadee e Shopee: link com o sub-ID do Geral, para a métrica separar o repost do post no nicho
+        if p and p.get("fonte") in ("lomadee", "shopee"):
+            p = dict(p)
+            p["offerLink"] = link_com_origem(p, "tg", "geral")
+        print(f"[Conferência] {'ok' if p else 'NÃO SAI'} ({origem}) {nome[:60]}: {motivo}")
+        if not p:
+            continue  # não serve mais: tenta a próxima
+        # A hora real de novo, colada no envio: as consultas acima podem ter atravessado as 22h
+        espera = "" if simular else ritmo.motivo_para_esperar(cfg, log_geral, agora_utc())
+        if espera:
+            print(f"[Geral] Parando antes do envio: {espera}")
+            break
         try:
-            postar_oferta(canal_geral, p, extra=convites.get(entry["_filial"], ""))
+            postar_oferta(destino, p, extra=convite_nicho(cfg_filial.get("link_publico") or "",
+                                                          cfg_filial.get("channel_name") or filial))
         except ErroDoCanal as e:
             falhas.append(str(e))
             print(f"[Geral] ERRO: {e} — parando esta execução")
             break
         except Exception as e:
-            falhas.append(f"{entry.get('nome', '')[:50]}: {e}")
-            print(f"[Geral] ERRO ao repostar {entry.get('nome', '')[:50]}: {e}")
+            falhas.append(f"{nome[:50]}: {e}")
+            print(f"[Geral] ERRO ao postar {nome[:50]}: {e}")
             continue
-        print(f"[Geral] Repostado: {entry.get('nome', '')[:50]}")
-        repostados += 1
-
+        print(f"{'[Simulação] Enviado ao chat de teste' if simular else '[Geral] Postado'} ({origem}): {nome[:60]}")
+        postados += 1
+        por_filial[filial] = por_filial.get(filial, 0) + 1
+        nomes_geral.add(chave)
+        palavras_geral.append(palavras)
+        if entry.get("_novo"):
+            novos.append(p)
         log_geral.append({
             "itemId": str(entry.get("itemId", "")),
             "nome": entry.get("nome", ""),
             "score": entry.get("score", 0),
-            "canal": entry.get("_filial", ""),
+            "canal": filial,
             "postado_em": _agora(),
             # só as que nasceram no Geral: a página da bio e os avisos leem daqui
             **({"produto_data": p} if entry.get("_novo") else {}),
         })
 
-    saiu = {e["itemId"] for e in log_geral if e.get("produto_data")}
-    novos = [p for p in novos if str(p["itemId"]) in saiu]
+    if simular:
+        print(f"[Simulação] Concluída: {postados} oferta(s) no chat de teste; histórico, bio e avisos VIP não mudaram")
+        _encerrar_com_falhas(falhas)
+        return
     if novos:
         vip.avisar(novos, cfg)
-    bio.atualizar("geral", dict(cfg, channel_name="Outros achados"), log_geral, novos=novos)
-
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    log_path.write_text(json.dumps(log_geral[-200:], ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[Geral] Concluido: {repostados} produto(s) repostado(s)")
+    if postados:
+        bio.atualizar("geral", dict(cfg, channel_name="Outros achados"), log_geral, novos=novos)
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(json.dumps(log_geral[-200:], ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[Geral] Concluido: {postados} oferta(s) postada(s)")
     _encerrar_com_falhas(falhas)
 
 
@@ -728,12 +771,12 @@ if __name__ == "__main__":
         sys.exit(1)
 
     canal = sys.argv[1]
-    usar_mock = "--mock" in sys.argv
+    usar_mock, simular = "--mock" in sys.argv, "--simular" in sys.argv
     try:
-        run(canal, mock=usar_mock)
+        run(canal, mock=usar_mock, simular=simular)
     except Exception as e:
         # erro inesperado também conta como rodada que falhou (vigia de riscos, 10/12/2026)
-        if not usar_mock:
+        if not usar_mock and not simular:
             import cotas
             cotas.producao(False, f"{canal}: {e}")
         raise

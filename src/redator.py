@@ -15,6 +15,7 @@ import os
 import re
 
 from classificador import GEMINI_MODELO, GEMINI_RESERVA, _post
+from nomes import cortar, nome_exibicao
 
 SISTEMA = """Você escreve para o Fafito Ofertas, canais de promoções no Telegram.
 Para cada produto, escreva uma CHAMADA: uma frase curta (até 45 caracteres), em
@@ -91,9 +92,9 @@ def escrever(p: dict, canal: str | None) -> dict:
         print(f"[Redator] Resposta inesperada ({e}) — post sem chamada")
         return {}
 
-    chamada = " ".join(str(dados.get("chamada", "")).split())[:60].upper()
-    sinopse = " ".join(str(dados.get("sinopse", "")).split())[:320] if canal == "livros" else ""
-    nome_limpo = " ".join(str(dados.get("nome", "")).split())[:60]
+    chamada = cortar(dados.get("chamada", ""), 60).upper()
+    sinopse = cortar(dados.get("sinopse", ""), 320) if canal == "livros" else ""
+    nome_limpo = nome_exibicao(dados.get("nome", ""))
     print(f"[Redator] {chamada or '(sem chamada)'} | {nome_limpo or '(nome original)'} — {nome[:40]}")
     return {k: v for k, v in (("chamada", chamada), ("sinopse", sinopse), ("nome", nome_limpo)) if v}
 
