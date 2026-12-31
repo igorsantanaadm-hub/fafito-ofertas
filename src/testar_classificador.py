@@ -34,7 +34,11 @@ def medir(titulo: str, fn, bateria=CASOS) -> None:
     print(f"\n==================== {titulo}")
     tot = {"so": 0, "palavras": 0, "juntos": 0, "n": 0}
     for canal, casos in bateria.items():
-        cfg = yaml.safe_load(open(RAIZ / f"channels/{canal}/config.yml", encoding="utf-8"))
+        caminho = RAIZ / f"channels/{canal}/config.yml"
+        if not caminho.exists():
+            print(f"{canal:11} canal removido, pulando")
+            continue
+        cfg = yaml.safe_load(caminho.read_text(encoding="utf-8"))
         nomes = [n for n, _ in casos]
         votos = fn(canal, nomes)
         time.sleep(7)  # respeita o limite por minuto do plano gratuito
