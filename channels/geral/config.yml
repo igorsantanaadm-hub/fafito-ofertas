@@ -9,7 +9,7 @@ max_por_filial: 1          # no máximo 1 produto de cada canal por execução (
 janela_filial: 12          # só os 12 posts mais recentes de cada canal (preço ainda vale)
 horas_sem_conferir: 3      # Amazon, Mercado Livre e Lomadee não deixam conferir o preço: só sai preço visto há até 3 horas
 
-# Ritmo (src/ritmo.py), sempre no horário de Brasília e pela hora real. O workflow tenta a cada 30 minutos
+# Ritmo (src/ritmo.py), sempre no horário de Brasília e pela hora real. O workflow tenta a cada 15 minutos
 # e estas regras decidem se sai um post, então o atraso do cron do GitHub não muda nada.
 hora_inicio: 8             # a partir das 8h00
 hora_fim: 22               # até 21h59

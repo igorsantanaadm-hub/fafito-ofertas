@@ -2,11 +2,11 @@ name: Canal Geral (Hub)
 
 on:
   schedule:
-    # Tentativas a cada 30 minutos, das 8h07 às 21h37 de Brasília (UTC-3). Quem decide se sai um post é o
+    # Tentativas a cada 15 minutos, das 8h07 às 21h52 de Brasília (UTC-3). Quem decide se sai um post é o
     # src/ritmo.py, pela hora real (janela, intervalo e limite em channels/geral/config.yml): rodada
     # atrasada pelo GitHub termina sem postar. Fora do minuto 0, que é o mais congestionado.
-    - cron: '7,37 11-23 * * *'   # 8h07 às 20h37
-    - cron: '7,37 0 * * *'       # 21h07 e 21h37
+    - cron: '7,22,37,52 11-23 * * *'   # 8h07 às 20h52
+    - cron: '7,22,37,52 0 * * *'       # 21h07 às 21h52
   workflow_dispatch:
 
 # Uma execução por vez: rodar manualmente perto do horário agendado não posta em dobro

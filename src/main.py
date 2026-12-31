@@ -11,6 +11,7 @@ Uso:
 import os
 import sys
 import json
+import time
 import yaml
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -673,6 +674,11 @@ def run_geral(cfg: dict, log_path: Path, simular: bool = False):
 
     log_geral = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
     espera = ritmo.motivo_para_esperar(cfg, log_geral, agora_utc())
+    falta = ritmo.segundos_que_faltam(cfg, log_geral, agora_utc())
+    if falta and not simular and not ritmo.motivo_para_esperar(cfg, log_geral, agora_utc() + timedelta(seconds=falta)):
+        print(f"[Geral] Faltam {falta:.0f} s para o intervalo mínimo: esperando")
+        time.sleep(falta)
+        espera = ritmo.motivo_para_esperar(cfg, log_geral, agora_utc())
     if simular:
         print(f"[Simulação] A rodada real postaria agora? {'NÃO: ' + espera if espera else 'SIM'}")
     elif espera:

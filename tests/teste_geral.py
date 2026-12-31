@@ -297,14 +297,29 @@ with tempfile.TemporaryDirectory() as tmp:
     confere("rodízio com 1 por rodada", sorted(e["canal"] for e in r.log()), ["moda", "pet", "tech"])
     r.rodar(brt(29, 12, 40))  # não dá 15 min
     confere("continua em 3", len(enviados), 3)
+    esperas = []
+
+    def dormir(segundos):
+        esperas.append(segundos)
+        Relogio.agora += timedelta(seconds=segundos)
+    dormir_real, main.time.sleep = main.time.sleep, dormir
+    r.rodar(brt(29, 12, 43))  # faltam 2 min: espera longa não, fica para a próxima
+    confere("faltando 2 min não espera", (len(enviados), esperas), (3, []))
+    r.rodar(brt(29, 12, 44) + timedelta(seconds=50))
+    confere("faltando 10 s espera e posta", (len(enviados), esperas), (4, [10]))
+    r.rodar(brt(29, 21, 59))
+    n = len(enviados)
+    r.rodar(brt(29, 22, 13) + timedelta(seconds=50))
+    confere("fora da janela nem espera", (len(enviados), esperas), (n, [10]))
+    main.time.sleep = dormir_real
 
     # 21h59 na entrada, 22h na hora do envio
     class Vira:
-        horas = [brt(29, 21, 59)] * 3
+        horas = [brt(29, 21, 59)] * 4
     main.agora_utc = lambda: Vira.horas.pop(0) if Vira.horas else brt(29, 22, 0)
     main.run_geral(dict(CFG, canais_filiais=FILIAIS, horas_sem_conferir=99), r.geral)
     main.agora_utc = lambda: Relogio.agora
-    confere("a hora é conferida de novo antes do envio", len(enviados), 3)
+    confere("a hora é conferida de novo antes do envio", len(enviados), n)
 
 # o dia inteiro, com tentativas a cada 30 minutos e ofertas sempre frescas
 with tempfile.TemporaryDirectory() as tmp:
@@ -403,9 +418,9 @@ for c in real[True]["schedule"]:  # o YAML lê a chave "on" como True
     a, _, b = h.partition("-")
     minutos |= {((hora - 3) % 24) * 60 + int(x) for hora in range(int(a), int(b or a) + 1) for x in m.split(",")}
 minutos = sorted(minutos)
-confere("cron: a cada 30 min, na janela, fora do minuto 0",
+confere("cron: a cada 15 min, na janela, fora do minuto 0",
         (minutos[0], minutos[-1], {b - a for a, b in zip(minutos, minutos[1:])}, any(x % 60 == 0 for x in minutos)),
-        (8 * 60 + 7, 21 * 60 + 37, {30}, False))
+        (8 * 60 + 7, 21 * 60 + 52, {15}, False))
 confere("simular: só manual", list(sim[True]), ["workflow_dispatch"])
 env_sim = ambiente(sim, "python src/main.py geral --simular")
 confere("simular: chat de alertas", env_sim.pop("TESTE_CHAT_ID"), "${{ secrets.TELEGRAM_ALERT_CHAT_ID }}")

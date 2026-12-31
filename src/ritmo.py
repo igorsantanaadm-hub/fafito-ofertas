@@ -2,7 +2,7 @@
 ritmo.py — Quando o canal Geral pode postar.
 
 O cron do GitHub atrasa horas (a rodada das 20h30 já saiu às 00h35 e à 01h46). Por isso o horário não
-depende dele: o workflow tenta a cada 30 minutos e estas regras decidem, pela hora real, se sai um post.
+depende dele: o workflow tenta a cada 15 minutos e estas regras decidem, pela hora real, se sai um post.
 Os valores ficam em channels/geral/config.yml.
 """
 
@@ -33,6 +33,20 @@ def _data(texto) -> datetime | None:
 def saiu_em(e: dict, agora: datetime) -> datetime | None:
     """Hora do post no log. A oferta postada à mão não grava postado_em: vale a hora do preço, que é a do post."""
     return _data(e.get("postado_em") or "") or visto_em(e.get("produto_data") or {}, "", agora)
+
+
+ESPERA_CURTA = 90  # segundos
+
+
+def segundos_que_faltam(cfg: dict, log: list, agora: datetime) -> float:
+    """Quanto falta para o intervalo mínimo, se for pouco (até ESPERA_CURTA); senão 0. A oferta sai alguns
+    segundos depois do começo da rodada: sem esta espera, a tentativa seguinte veria 14 min e 50 s e
+    perderia a vez."""
+    horas = [h for h in (saiu_em(e, agora) for e in log) if h]
+    if not horas:
+        return 0
+    falta = _valor(cfg, "minutos_entre_posts") * 60 - (agora - max(horas)).total_seconds()
+    return falta if 0 < falta <= ESPERA_CURTA else 0
 
 
 def motivo_para_esperar(cfg: dict, log: list, agora: datetime) -> str:
