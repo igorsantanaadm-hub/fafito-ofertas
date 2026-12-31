@@ -1,40 +1,5 @@
 [
   {
-    "itemId": "ali-1005011792432203",
-    "nome": "Tênis de Corrida Masculino Marathon com Placa de Carbono, Es",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-15T16:53:46+00:00"
-  },
-  {
-    "itemId": "amz-B08R91NTHY",
-    "nome": "Philco Air Fryer 12L 4 em 1 Digital 220V",
-    "score": 100,
-    "canal": "tech",
-    "postado_em": "2026-12-16T06:44:02+00:00"
-  },
-  {
-    "itemId": "shp-55865986117",
-    "nome": "JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea",
-    "score": 92,
-    "canal": "beleza",
-    "postado_em": "2026-12-16T06:44:03+00:00"
-  },
-  {
-    "itemId": "shp-26673082121",
-    "nome": "Fio De Fada De 2M Com Luzes De Fadas Led Para Decoração De C",
-    "score": 92,
-    "canal": "casa",
-    "postado_em": "2026-12-16T06:44:03+00:00"
-  },
-  {
-    "itemId": "shp-58266741003",
-    "nome": "Óculos de Sol Conceito Bico de Pato UV400 Unissex com Narigu",
-    "score": 88,
-    "canal": "moda",
-    "postado_em": "2026-12-16T06:44:04+00:00"
-  },
-  {
     "itemId": "shp-58255134868",
     "nome": "Kit de 10/20/30/40 Carrinhos de Brinquedo de Metal com Caixa",
     "score": 85,
@@ -1463,6 +1428,63 @@
       "_canal": "geral",
       "_chamada": "ZERO AÇÚCAR PRA COMER SEM CULPA 🍫",
       "_link_bio": "https://www.amazon.com.br/dp/B07XSHSCGN?tag=fafito-20"
+    }
+  },
+  {
+    "itemId": "shp-22797600447",
+    "nome": "Smartwatch Original X9 Ultra Série 9 Bússola 49mm NFC GPS Es",
+    "score": 88,
+    "canal": "fitness",
+    "postado_em": "2026-12-31T03:46:40+00:00"
+  },
+  {
+    "itemId": "shp-56867023852",
+    "nome": "Comedouro Elevado Pet Premium Inox Para Cachorro Gato Bebedo",
+    "score": 85,
+    "canal": "pet",
+    "postado_em": "2026-12-31T03:46:41+00:00"
+  },
+  {
+    "itemId": "amz-B0C482RTVV",
+    "nome": "Placa Mãe Gigabyte B760M Aorus Elite DDR5",
+    "score": 100,
+    "canal": "tech",
+    "postado_em": "2026-12-31T03:46:41+00:00"
+  },
+  {
+    "itemId": "shp-20197726295",
+    "nome": "Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológic",
+    "score": 88,
+    "canal": "casa",
+    "postado_em": "2026-12-31T03:46:42+00:00"
+  },
+  {
+    "itemId": "amz-B004Z99POE",
+    "nome": "Café Tradicional Melitta Vácuo 250g",
+    "score": 42,
+    "canal": "",
+    "postado_em": "2026-12-31T03:46:42+00:00",
+    "produto_data": {
+      "itemId": "amz-B004Z99POE",
+      "productName": "Café Tradicional Melitta Vácuo 250g",
+      "priceMin": 1329000,
+      "priceDiscountRate": 0.0,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B004Z99POE?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B004Z99POE?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "30/12 às 19:02",
+      "_origem_tg": "urubupromo/46178",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:urubupromo",
+      "_score": 42,
+      "_canal": "geral",
+      "_chamada": "PARA O CAFÉ DA TARDE ☕",
+      "_link_bio": "https://www.amazon.com.br/dp/B004Z99POE?tag=fafito-20"
     }
   }
 ]
