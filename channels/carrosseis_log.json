@@ -100,5 +100,23 @@
     ],
     "gerado_em": "2026-12-29T04:02:24+00:00",
     "post": 30
+  },
+  {
+    "itemId": "carrossel-20261231-6",
+    "serie": 6,
+    "modelo": "porcaria",
+    "gancho": "Coisas que comprei achando que era porcaria mas me apaixonei",
+    "itens": [
+      "ali-1005005925652493",
+      "ali-1005010444396649",
+      "ali-1005010628539612",
+      "shp-23094197445",
+      "ali-1005010154988579",
+      "shp-23493156114",
+      "shp-20997608223",
+      "ali-1005006283197633"
+    ],
+    "gerado_em": "2026-12-31T01:59:57+00:00",
+    "post": 35
   }
 ]
