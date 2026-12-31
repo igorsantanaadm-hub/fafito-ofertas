@@ -1,27 +1,5 @@
 [
   {
-    "itemId": "lmd-6b04891e2fc811261f847e2c",
-    "nome": "Livro Perdido",
-    "score": 100,
-    "postado_em": "2026-11-24T01:59:49+00:00",
-    "produto_data": {
-      "itemId": "lmd-6b04891e2fc811261f847e2c",
-      "productName": "Livro Perdido",
-      "priceMin": 2700000,
-      "priceDiscountRate": 0.5492,
-      "ratingStar": null,
-      "sales": null,
-      "freeShipping": null,
-      "offerLink": "https://lmdee.link/tr2vp4phFGRs",
-      "productLink": "https://www.livrariascuritiba.com.br/livro-perdido-lv331859/p?idsku=229866",
-      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/1819008_2",
-      "fonte": "lomadee",
-      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
-      "_score": 100,
-      "_canal": "livros"
-    }
-  },
-  {
     "itemId": "ali-1005007039414656",
     "nome": "6 pçs linha em forma de marcador rolo ponta curva forro cane",
     "score": 97,
@@ -5278,6 +5256,33 @@
         "bio-livros": "https://lmdee.link/XgcEsDSTmd2X?mdasc=bio-livros"
       },
       "_link_bio": "https://lmdee.link/XgcEsDSTmd2X?mdasc=bio-livros"
+    }
+  },
+  {
+    "itemId": "lmd-6b04894c2fc811261f84bd5d",
+    "nome": "Um Livro Divertido: Fazenda - Para Colorir",
+    "score": 71,
+    "score_partes": "desconto 24/40 · envio nacional 15/15",
+    "postado_em": "2026-12-31T19:03:10+00:00",
+    "produto_data": {
+      "itemId": "lmd-6b04894c2fc811261f84bd5d",
+      "productName": "Um Livro Divertido: Fazenda - Para Colorir",
+      "priceMin": 2090000,
+      "priceDiscountRate": 0.301,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://lmdee.link/fsC3s96XIvPP?mdasc=tg-livros",
+      "productLink": "https://www.livrariascuritiba.com.br/um-livro-divertido--fazenda---para-colorir-lv542668/p?idsku=528240",
+      "imagem": "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2230699_2",
+      "fonte": "lomadee",
+      "_lomadee_org": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "_score": 71,
+      "_sub_id": "tg-livros",
+      "_canal": "livros",
+      "_chamada": "LIVRO PRA CRIANÇAS COLORIR 🎨",
+      "_links": {},
+      "_link_bio": "https://lmdee.link/fsC3s96XIvPP?mdasc=tg-livros"
     }
   }
 ]
