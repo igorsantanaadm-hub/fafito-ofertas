@@ -488,5 +488,40 @@
     "tipo": "arte",
     "frase": "PARA GUARDAR A CHUPETA SEM SUJEIRA",
     "gerado_em": "2026-12-31T19:49:48+00:00"
+  },
+  {
+    "itemId": "shp-54418260857",
+    "canal": "tech",
+    "tipo": "arte",
+    "frase": "SOM POTENTE PRA FESTA NA PISCINA",
+    "gerado_em": "2027-01-01T19:46:50+00:00"
+  },
+  {
+    "itemId": "lmd-6b04891e2fc811261f847e2c",
+    "canal": "livros",
+    "tipo": "arte",
+    "frase": "PRA QUEM AMA UM BOM MISTÉRIO",
+    "gerado_em": "2027-01-01T19:46:52+00:00"
+  },
+  {
+    "itemId": "ali-1005012994037054",
+    "canal": "pet",
+    "tipo": "arte",
+    "frase": "SALVA O SOFÁ DOS ARRANHÕES",
+    "gerado_em": "2027-01-01T19:47:34+00:00"
+  },
+  {
+    "itemId": "ali-1005011587281268",
+    "canal": "baby",
+    "tipo": "arte",
+    "frase": "FACILITA A HORA DO LEITE",
+    "gerado_em": "2027-01-01T19:48:06+00:00"
+  },
+  {
+    "itemId": "ali-1005008148262080",
+    "canal": "fitness",
+    "tipo": "arte",
+    "frase": "PRA QUEM TREINA EM CASA",
+    "gerado_em": "2027-01-01T19:48:38+00:00"
   }
 ]
