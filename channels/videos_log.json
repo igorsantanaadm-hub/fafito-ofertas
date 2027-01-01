@@ -935,5 +935,20 @@
       "instagram": "18047142926849295",
       "facebook": "2258292791772351"
     }
+  },
+  {
+    "itemId": "lmd-6b04891e2fc811261f847e2c",
+    "canal": "livros",
+    "nome": "Livro Perdido",
+    "gancho": "Julguei antes, mas depois que testei não vivo mais sem",
+    "modelo": "julguei",
+    "roteiro": "ia",
+    "video_anuncio": false,
+    "gerado_em": "2027-01-01T03:55:21+00:00",
+    "post": 39,
+    "meta": {
+      "instagram": "18153152515560353",
+      "facebook": "2097243387612988"
+    }
   }
 ]
