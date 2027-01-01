@@ -1,12 +1,5 @@
 [
   {
-    "itemId": "amz-B0CZPSD2SC",
-    "nome": "Garrafa Térmica Aerolight Transit Stanley 591ml",
-    "score": 100,
-    "canal": "fitness",
-    "postado_em": "2026-12-16T07:45:17+00:00"
-  },
-  {
     "itemId": "shp-58266177953",
     "nome": "Hidrabene Sérum Facial GHK-Cu Peptídeo de Cobre – Firmeza e ",
     "score": 88,
@@ -1510,5 +1503,39 @@
     "score": 100,
     "canal": "livros",
     "postado_em": "2026-12-31T23:56:20+00:00"
+  },
+  {
+    "itemId": "shp-23697551153",
+    "nome": "Kit 2 Pneus 175/75 R14 Neupar Eco809 87T Novos Aro 14",
+    "score": 56,
+    "canal": "",
+    "postado_em": "2027-01-01T18:50:28+00:00",
+    "produto_data": {
+      "itemId": "shp-23697551153",
+      "productName": "Kit 2 Pneus 175/75 R14 Neupar Eco809 87T Novos Aro 14",
+      "priceMin": 44400000,
+      "priceDiscountRate": 0.2704,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://s.shopee.com.br/2Lb6eNUSwG",
+      "productLink": "https://shopee.com.br/product/674490148/23697551153",
+      "fonte": "shopee",
+      "_cupom": "1D01S0N4SH0",
+      "_condicoes": [],
+      "_preco_em": "01/01 às 15:18",
+      "_origem_tg": "fansdepromo/78026",
+      "_titulo_loja": "Kit 2 Pneus 175/75 R14 Neupar ECO809 87T Novos Aro 14",
+      "_sub_id": "tg-geral",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820le-mwr4ucf0sb9e6c",
+      "_termo": "telegram:fansdepromo",
+      "_score": 56,
+      "_canal": "geral",
+      "_chamada": "PARA TROCAR OS DOIS PNEUS DE UMA VEZ 🚗",
+      "_links": {
+        "bio-geral": "https://s.shopee.com.br/1W1zer2Zhq"
+      },
+      "_link_bio": "https://s.shopee.com.br/1W1zer2Zhq"
+    }
   }
 ]
