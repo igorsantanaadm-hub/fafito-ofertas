@@ -1,12 +1,5 @@
 [
   {
-    "itemId": "ali-1005006510589628",
-    "nome": "Cabo Baseus 100W Tipo C para USB C para iPhone 18 17 16, Cab",
-    "score": 88,
-    "canal": "tech",
-    "postado_em": "2026-12-16T07:45:18+00:00"
-  },
-  {
     "itemId": "shp-18997974535",
     "nome": "Jogo 2/4/6 Taças 340Ml Vidro Diamond Bico Jaca Abacaxi Conju",
     "score": 88,
@@ -1565,6 +1558,35 @@
         "bio-geral": "https://s.shopee.com.br/9ph7xCWNNQ"
       },
       "_link_bio": "https://s.shopee.com.br/9ph7xCWNNQ"
+    }
+  },
+  {
+    "itemId": "amz-B000XJ8YHY",
+    "nome": "Apontador Metal Classic 2 Furos Display X 20 Maped",
+    "score": 42,
+    "canal": "",
+    "postado_em": "2027-01-02T17:23:46+00:00",
+    "produto_data": {
+      "itemId": "amz-B000XJ8YHY",
+      "productName": "Apontador Metal Classic 2 Furos Display X 20 Maped",
+      "priceMin": 2600000,
+      "priceDiscountRate": 0.0,
+      "ratingStar": null,
+      "sales": null,
+      "freeShipping": null,
+      "offerLink": "https://www.amazon.com.br/dp/B000XJ8YHY?tag=fafito-20",
+      "productLink": "https://www.amazon.com.br/dp/B000XJ8YHY?tag=fafito-20",
+      "fonte": "amazon",
+      "_cupom": "",
+      "_condicoes": [],
+      "_preco_em": "02/01 às 12:51",
+      "_origem_tg": "fansdepromo/78222",
+      "_sub_id": "fafito-20",
+      "_termo": "telegram:fansdepromo",
+      "_score": 42,
+      "_canal": "geral",
+      "_chamada": "PARA A SUA MESA DE ESTUDO ✏️",
+      "_link_bio": "https://www.amazon.com.br/dp/B000XJ8YHY?tag=fafito-20"
     }
   }
 ]
