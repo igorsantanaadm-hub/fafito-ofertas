@@ -94,3 +94,6 @@
 {"data": "2027-01-01T10:09:46+00:00", "loja": "lomadee", "de": "2026-12-02", "ate": "2027-01-01", "pedidos": 0, "vendas": 0.0, "comissao": 0.0, "por_status": {}}
 {"data": "2027-01-01T10:09:46+00:00", "loja": "shopee", "de": "2026-12-02", "ate": "2027-01-01", "pedidos": 0, "vendas": 0.0, "comissao": 0.0, "por_status": {}}
 {"data": "2027-01-01T10:09:46+00:00", "loja": "aliexpress", "de": "2026-12-02", "ate": "2027-01-01", "pedidos": 0, "vendas": 0.0, "comissao": 0.0, "por_status": {}}
+{"data": "2027-01-02T09:32:55+00:00", "loja": "lomadee", "de": "2026-12-03", "ate": "2027-01-02", "pedidos": 0, "vendas": 0.0, "comissao": 0.0, "por_status": {}}
+{"data": "2027-01-02T09:32:55+00:00", "loja": "shopee", "de": "2026-12-03", "ate": "2027-01-02", "pedidos": 0, "vendas": 0.0, "comissao": 0.0, "por_status": {}}
+{"data": "2027-01-02T09:32:55+00:00", "loja": "aliexpress", "de": "2026-12-03", "ate": "2027-01-02", "pedidos": 0, "vendas": 0.0, "comissao": 0.0, "por_status": {}}
