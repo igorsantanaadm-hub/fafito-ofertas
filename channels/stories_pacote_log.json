@@ -523,5 +523,40 @@
     "tipo": "arte",
     "frase": "PRA QUEM TREINA EM CASA",
     "gerado_em": "2027-01-01T19:48:38+00:00"
+  },
+  {
+    "itemId": "shp-52118993857",
+    "canal": "tech",
+    "tipo": "arte",
+    "frase": "TV DE 50 POLEGADAS PRA SALA",
+    "gerado_em": "2027-01-02T18:17:27+00:00"
+  },
+  {
+    "itemId": "ali-1005010572764433",
+    "canal": "beleza",
+    "tipo": "arte",
+    "frase": "CORES NOVAS PROS SEUS ESMALTES",
+    "gerado_em": "2027-01-02T18:17:59+00:00"
+  },
+  {
+    "itemId": "shp-9212570285",
+    "canal": "fitness",
+    "tipo": "arte",
+    "frase": "PRA QUEM TREINA PESADO",
+    "gerado_em": "2027-01-02T18:18:01+00:00"
+  },
+  {
+    "itemId": "ali-1005012873002832",
+    "canal": "casa",
+    "tipo": "arte",
+    "frase": "PARA CARREGAR PRA OBRA TODA",
+    "gerado_em": "2027-01-02T18:18:33+00:00"
+  },
+  {
+    "itemId": "ali-1005013336126846",
+    "canal": "pet",
+    "tipo": "arte",
+    "frase": "PROTEGER O DOGUINHO DO FRIO",
+    "gerado_em": "2027-01-02T18:19:05+00:00"
   }
 ]
